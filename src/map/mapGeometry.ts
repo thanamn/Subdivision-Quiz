@@ -17,19 +17,30 @@ import {
   HEIGHT,
   TINY_GEOGRAPHIC_AREA,
   TINY_MARKER_MAX_SCREEN_RADIUS,
+  TINY_MARKER_HIT_SCREEN_RADIUS,
   TINY_MARKER_MIN_SCREEN_RADIUS,
+  TINY_CLICKABLE_MIN_AREA,
+  TINY_CLICKABLE_MIN_MAX_SIDE,
+  TINY_CLICKABLE_MIN_SIDE,
   TINY_PROJECTED_MAX_AREA,
   TINY_PROJECTED_MAX_SIDE,
   TINY_PROJECTED_MIN_SIDE,
-  TINY_ZOOM_AREA_DECAY,
-  TINY_ZOOM_MAX_AREA_FLOOR,
-  TINY_ZOOM_MAX_SIDE_FLOOR,
-  TINY_ZOOM_MIN_SIDE_DECAY,
-  TINY_ZOOM_MIN_SIDE_FLOOR,
-  TINY_ZOOM_SIDE_DECAY,
+  VIEWPORT_TINY_MARKER_LIMIT,
+  VIEWPORT_TINY_MARKER_MIN_ZOOM,
+  VIEWPORT_TINY_MARKER_PADDING,
   WIDTH,
 } from "./mapConstants";
 import type { HintBox, PathDatum, TinyMarkerVisibilityItem } from "./mapTypes";
+
+type Bounds = [[number, number], [number, number]];
+
+type TinyMarkerViewportOptions = {
+  maxVisible?: number;
+  minZoom?: number;
+  screenScale?: number;
+  viewportBounds: Bounds;
+  zoomScale: number;
+};
 
 export function featureCollection(features: SubdivisionFeature[]): FeatureCollection {
   return {
@@ -48,10 +59,70 @@ export function nativeNameText(feature: SubdivisionFeature) {
 export function visibleTinyMarkerItems<T extends TinyMarkerVisibilityItem>(
   markerData: T[],
   showOptionalTinyMarkers: boolean,
+  viewportOptions?: TinyMarkerViewportOptions,
 ) {
-  return showOptionalTinyMarkers
-    ? markerData
-    : markerData.filter((item) => item.tinyMarker?.alwaysVisible);
+  const requiredMarkers = markerData.filter(
+    (item) => item.tinyMarker?.alwaysVisible,
+  );
+
+  if (!showOptionalTinyMarkers) {
+    return requiredMarkers;
+  }
+
+  if (!viewportOptions) {
+    return markerData;
+  }
+
+  const maxVisible = viewportOptions.maxVisible ?? VIEWPORT_TINY_MARKER_LIMIT;
+  const canShowViewportGatedMarkers =
+    viewportOptions.zoomScale >=
+    (viewportOptions.minZoom ?? VIEWPORT_TINY_MARKER_MIN_ZOOM);
+  const optionalMarkers = markerData
+    .filter(
+      (item) =>
+        item.tinyMarker &&
+        !item.tinyMarker.alwaysVisible &&
+        tinyScreenSize(
+          item.tinyMarker,
+          viewportOptions.zoomScale,
+          viewportOptions.screenScale,
+        ) &&
+        (!item.tinyMarker.viewportGated ||
+          (canShowViewportGatedMarkers &&
+            item.bounds &&
+            boundsIntersect(item.bounds, viewportOptions.viewportBounds))),
+    )
+    .sort((a, b) => tinyMarkerArea(a) - tinyMarkerArea(b))
+    .slice(0, Math.max(0, maxVisible));
+
+  return [...requiredMarkers, ...optionalMarkers];
+}
+
+function tinyMarkerArea(item: TinyMarkerVisibilityItem) {
+  const marker = item.tinyMarker;
+  return marker ? marker.width * marker.height : Number.POSITIVE_INFINITY;
+}
+
+function boundsIntersect(bounds: Bounds, viewportBounds: Bounds) {
+  return (
+    bounds[1][0] >= viewportBounds[0][0] &&
+    bounds[0][0] <= viewportBounds[1][0] &&
+    bounds[1][1] >= viewportBounds[0][1] &&
+    bounds[0][1] <= viewportBounds[1][1]
+  );
+}
+
+export function viewportBoundsForTransform(
+  transform: { k: number; x: number; y: number },
+  padding = VIEWPORT_TINY_MARKER_PADDING,
+): Bounds {
+  return [
+    [(-transform.x - padding) / transform.k, (-transform.y - padding) / transform.k],
+    [
+      (WIDTH - transform.x + padding) / transform.k,
+      (HEIGHT - transform.y + padding) / transform.k,
+    ],
+  ];
 }
 
 type OutlineEdge = {
@@ -165,73 +236,112 @@ function isFinitePoint(point: [number, number]) {
   return point.every(Number.isFinite);
 }
 
-function tinyProjectedSize(bounds: [[number, number], [number, number]]) {
+function tinyProjectedSize(
+  bounds: [[number, number], [number, number]],
+  projectedArea: number,
+) {
   const width = bounds[1][0] - bounds[0][0];
   const height = bounds[1][1] - bounds[0][1];
-  const area = width * height;
   const maxSide = Math.max(width, height);
   const minSide = Math.min(width, height);
 
   return (
     maxSide < TINY_PROJECTED_MAX_SIDE ||
-    area < TINY_PROJECTED_MAX_AREA ||
+    projectedArea < TINY_PROJECTED_MAX_AREA ||
     minSide < TINY_PROJECTED_MIN_SIDE
   );
 }
 
-export function tinyScreenSize(
-  size: { height: number; width: number },
+function projectedAreaForSize(size: {
+  height: number;
+  projectedArea?: number;
+  width: number;
+}) {
+  return Number.isFinite(size.projectedArea)
+    ? Math.max(0, size.projectedArea!)
+    : Math.max(0, size.width * size.height);
+}
+
+function tinyScreenMetrics(
+  size: { height: number; projectedArea?: number; width: number },
   zoomScale: number,
+  screenScale = 1,
 ) {
-  const width = size.width * zoomScale;
-  const height = size.height * zoomScale;
-  const area = width * height;
-  const maxSide = Math.max(width, height);
-  const minSide = Math.min(width, height);
-  const maxSideThreshold = Math.max(
-    TINY_ZOOM_MAX_SIDE_FLOOR,
-    TINY_PROJECTED_MAX_SIDE / zoomScale ** TINY_ZOOM_SIDE_DECAY,
+  const renderedScale = zoomScale * screenScale;
+  const width = size.width * renderedScale;
+  const height = size.height * renderedScale;
+
+  return {
+    area: projectedAreaForSize(size) * renderedScale ** 2,
+    maxSide: Math.max(width, height),
+    minSide: Math.min(width, height),
+  };
+}
+
+function tinyClickabilityProgress(
+  size: { height: number; projectedArea?: number; width: number },
+  zoomScale: number,
+  screenScale = 1,
+) {
+  const { area, maxSide, minSide } = tinyScreenMetrics(
+    size,
+    zoomScale,
+    screenScale,
   );
-  const areaThreshold = Math.max(
-    TINY_ZOOM_MAX_AREA_FLOOR,
-    TINY_PROJECTED_MAX_AREA / zoomScale ** TINY_ZOOM_AREA_DECAY,
+
+  return clamp(
+    Math.min(
+      area / TINY_CLICKABLE_MIN_AREA,
+      maxSide / TINY_CLICKABLE_MIN_MAX_SIDE,
+      minSide / TINY_CLICKABLE_MIN_SIDE,
+    ),
+    0,
+    1,
   );
-  const minSideThreshold = Math.max(
-    TINY_ZOOM_MIN_SIDE_FLOOR,
-    TINY_PROJECTED_MIN_SIDE / zoomScale ** TINY_ZOOM_MIN_SIDE_DECAY,
+}
+
+export function tinyScreenSize(
+  size: { height: number; projectedArea?: number; width: number },
+  zoomScale: number,
+  screenScale = 1,
+) {
+  const { area, maxSide, minSide } = tinyScreenMetrics(
+    size,
+    zoomScale,
+    screenScale,
   );
 
   return (
-    maxSide < maxSideThreshold ||
-    area < areaThreshold ||
-    minSide < minSideThreshold
+    maxSide < TINY_CLICKABLE_MIN_MAX_SIDE ||
+    area < TINY_CLICKABLE_MIN_AREA ||
+    minSide < TINY_CLICKABLE_MIN_SIDE
   );
 }
 
 export function tinyMarkerRadius(
-  size: { height: number; width: number },
+  size: { height: number; projectedArea?: number; width: number },
   zoomScale: number,
+  screenScale = 1,
 ) {
-  const screenWidth = size.width * zoomScale;
-  const screenHeight = size.height * zoomScale;
-  const maxSide = Math.max(screenWidth, screenHeight);
+  const progress = tinyClickabilityProgress(size, zoomScale, screenScale);
   const screenRadius =
-    maxSide < TINY_PROJECTED_MIN_SIDE
-      ? TINY_MARKER_MAX_SCREEN_RADIUS
-      : Math.max(
-          TINY_MARKER_MIN_SCREEN_RADIUS,
-          Math.min(TINY_MARKER_MAX_SCREEN_RADIUS, maxSide * 0.42),
-        );
+    TINY_MARKER_MAX_SCREEN_RADIUS -
+    (TINY_MARKER_MAX_SCREEN_RADIUS - TINY_MARKER_MIN_SCREEN_RADIUS) *
+      progress;
 
-  return screenRadius / zoomScale;
+  return screenRadius / (zoomScale * screenScale);
+}
+
+export function tinyMarkerHitRadius(zoomScale: number, screenScale = 1) {
+  return TINY_MARKER_HIT_SCREEN_RADIUS / (zoomScale * screenScale);
 }
 
 export function tinyMarkerOpacity(
-  size: { height: number; width: number },
+  size: { height: number; projectedArea?: number; width: number },
   zoomScale: number,
+  screenScale = 1,
 ) {
-  const maxSide = Math.max(size.width * zoomScale, size.height * zoomScale);
-  return maxSide < TINY_PROJECTED_MIN_SIDE ? 0.95 : 0.85;
+  return 0.96 - tinyClickabilityProgress(size, zoomScale, screenScale) * 0.08;
 }
 
 export function tinyMarkerForFeature(
@@ -252,17 +362,23 @@ export function tinyMarkerForFeature(
   }
 
   const geographicArea = geoArea(feature);
+  const projectedArea = path.area(feature);
+  if (!Number.isFinite(projectedArea)) {
+    return null;
+  }
   const collapsedGeometry =
     geographicArea < COLLAPSED_GEOGRAPHIC_AREA && (width === 0 || height === 0);
   const geographicallyTiny = geographicArea < TINY_GEOGRAPHIC_AREA;
-  const projectedTiny =
-    scope.kind === "country" && tinyProjectedSize(bounds);
+  const projectedTiny = tinyProjectedSize(bounds, projectedArea);
 
-  return projectedTiny || (scope.kind !== "country" && geographicallyTiny)
-    ? {
-        alwaysVisible: collapsedGeometry,
-        height,
-        width,
+  return projectedTiny || geographicallyTiny
+      ? {
+          alwaysVisible: collapsedGeometry,
+          geographicallyTiny,
+          height,
+          projectedArea,
+          viewportGated: scope.kind !== "country",
+          width,
         x: centroid[0],
         y: centroid[1],
       }
@@ -366,4 +482,23 @@ export function focusTransformForItem(item: PathDatum) {
   const y = HEIGHT / 2 - centerY * scale;
 
   return zoomIdentity.translate(x, y).scale(scale);
+}
+
+export function focusTransformForBounds(
+  bounds: [[number, number], [number, number]],
+  minimumZoom = VIEWPORT_TINY_MARKER_MIN_ZOOM,
+) {
+  const width = Math.max(bounds[1][0] - bounds[0][0], 1);
+  const height = Math.max(bounds[1][1] - bounds[0][1], 1);
+  const centerX = (bounds[0][0] + bounds[1][0]) / 2;
+  const centerY = (bounds[0][1] + bounds[1][1]) / 2;
+  const fitScale = Math.min(
+    (WIDTH - FOCUS_PADDING_X * 2) / width,
+    (HEIGHT - FOCUS_PADDING_Y * 2) / height,
+  );
+  const scale = clamp(fitScale, minimumZoom, FOCUS_MAX_ZOOM);
+
+  return zoomIdentity
+    .translate(WIDTH / 2 - centerX * scale, HEIGHT / 2 - centerY * scale)
+    .scale(scale);
 }

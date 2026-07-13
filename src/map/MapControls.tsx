@@ -1,17 +1,17 @@
 import { MapPin, Maximize2, Minus, Plus } from "lucide-react";
 
 export function MapControls({
-  effectiveTinyMarkersVisible,
-  forceTinyMarkers,
-  hasOptionalTinyMarkers,
+  guidesEnabled,
+  guidesForced,
+  hasNavigationGuides,
   resetZoom,
   setTinyMarkersVisible,
   tinyMarkerToggleLabel,
   zoomBy,
 }: {
-  effectiveTinyMarkersVisible: boolean;
-  forceTinyMarkers: boolean;
-  hasOptionalTinyMarkers: boolean;
+  guidesEnabled: boolean;
+  guidesForced: boolean;
+  hasNavigationGuides: boolean;
   resetZoom: () => void;
   setTinyMarkersVisible: (updater: (current: boolean) => boolean) => void;
   tinyMarkerToggleLabel: string;
@@ -46,14 +46,14 @@ export function MapControls({
       <button
         type="button"
         className={
-          hasOptionalTinyMarkers && effectiveTinyMarkersVisible
+          hasNavigationGuides && guidesEnabled
             ? "detail-toggle is-active"
             : "detail-toggle"
         }
         title={tinyMarkerToggleLabel}
         aria-label={tinyMarkerToggleLabel}
-        aria-pressed={hasOptionalTinyMarkers && effectiveTinyMarkersVisible}
-        disabled={!hasOptionalTinyMarkers || forceTinyMarkers}
+        aria-pressed={hasNavigationGuides && guidesEnabled}
+        disabled={!hasNavigationGuides || guidesForced}
         onClick={() => setTinyMarkersVisible((current) => !current)}
       >
         <MapPin size={17} aria-hidden="true" />

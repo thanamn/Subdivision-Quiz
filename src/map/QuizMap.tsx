@@ -9,6 +9,7 @@ import { MapControls } from "./MapControls";
 import {
   CountryCompletionGlowOverlay,
   MapShapes,
+  TinyNavigationGuides,
   TinyMarkers,
   WrongFlashOverlay,
 } from "./MapShapes";
@@ -18,18 +19,28 @@ import {
   MAP_COLORS,
   MAP_MAX_ZOOM,
   TINY_MARKERS_KEY,
+  VIEWPORT_TINY_MARKER_LIMIT,
+  VIEWPORT_TINY_MARKER_MIN_ZOOM,
   WIDTH,
 } from "./mapConstants";
 import {
   countryOutlinePathForFeatures,
   featureCollection,
+  focusTransformForBounds,
   focusTransformForItem,
   hintBoxForFeature,
   nativeNameText,
   tinyMarkerForFeature,
+  viewportBoundsForTransform,
   visibleTinyMarkerItems,
 } from "./mapGeometry";
-import type { PathDatum, QuizMapProps, TooltipState } from "./mapTypes";
+import { tinyMarkerNavigationGuides } from "./tinyMarkerOverviewPolicy";
+import type {
+  PathDatum,
+  QuizMapProps,
+  TinyNavigationGuide,
+  TooltipState,
+} from "./mapTypes";
 
 export { visibleTinyMarkerItems } from "./mapGeometry";
 
@@ -69,9 +80,11 @@ function QuizMap({
   const mapGroupRef = useRef<SVGGElement | null>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const zoomScaleRef = useRef(1);
-  const zoomFrameRef = useRef<number | null>(null);
+  const zoomTransformRef = useRef(zoomIdentity);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
+  const [mapScreenScale, setMapScreenScale] = useState(1);
   const [zoomScale, setZoomScale] = useState(1);
+  const [zoomTransform, setZoomTransform] = useState(zoomIdentity);
   const [tinyMarkersVisible, setTinyMarkersVisible] = useState(
     initialTinyMarkersVisible,
   );
@@ -119,6 +132,11 @@ function QuizMap({
     () => pathData.filter((item) => item.tinyMarker),
     [pathData],
   );
+  const navigationGuideData = useMemo(
+    () =>
+      scope.kind === "country" ? [] : tinyMarkerNavigationGuides(pathData),
+    [pathData, scope.kind],
+  );
   const optionalTinyMarkerData = useMemo(
     () => tinyMarkerData.filter((item) => !item.tinyMarker?.alwaysVisible),
     [tinyMarkerData],
@@ -127,25 +145,48 @@ function QuizMap({
     () => tinyMarkerData.filter((item) => item.tinyMarker?.alwaysVisible),
     [tinyMarkerData],
   );
-  const hasOptionalTinyMarkers = optionalTinyMarkerData.length > 0;
-  const effectiveTinyMarkersVisible = tinyMarkersVisible || forceTinyMarkers;
+  const hasContextualTinyMarkers = optionalTinyMarkerData.length > 0;
+  const guidesEnabled = tinyMarkersVisible || forceTinyMarkers;
+  const viewportTinyMarkerOptions = useMemo(
+    () =>
+      scope.kind === "country"
+        ? undefined
+        : {
+            maxVisible: VIEWPORT_TINY_MARKER_LIMIT,
+            minZoom: forceTinyMarkers ? 1 : VIEWPORT_TINY_MARKER_MIN_ZOOM,
+            screenScale: mapScreenScale,
+            viewportBounds: viewportBoundsForTransform(zoomTransform),
+            zoomScale,
+          },
+    [forceTinyMarkers, mapScreenScale, scope.kind, zoomScale, zoomTransform],
+  );
+  const contextualMarkersVisible =
+    hasContextualTinyMarkers &&
+    (scope.kind === "country" ||
+      forceTinyMarkers ||
+      zoomScale >= VIEWPORT_TINY_MARKER_MIN_ZOOM);
   const visibleTinyMarkerData = visibleTinyMarkerItems(
     tinyMarkerData,
-    effectiveTinyMarkersVisible,
+    contextualMarkersVisible,
+    viewportTinyMarkerOptions,
   );
+  const visibleNavigationGuides =
+    guidesEnabled && zoomScale < VIEWPORT_TINY_MARKER_MIN_ZOOM
+      ? navigationGuideData
+      : [];
   const isMultiCountryMap = useMemo(
     () => new Set(features.map((feature) => feature.properties.countryCode)).size > 1,
     [features],
   );
-  const tinyMarkerToggleLabel = hasOptionalTinyMarkers
+  const tinyMarkerToggleLabel = navigationGuideData.length
     ? forceTinyMarkers
-      ? "Small subdivisions use clickable dots in Click mode"
+      ? "Tiny-place guides are enabled"
       : tinyMarkersVisible
-      ? "Hide tiny places"
-      : "Show tiny places"
+        ? "Hide tiny-place guides"
+        : "Show tiny-place guides"
     : requiredTinyMarkerData.length
       ? "Required tiny-place markers are always shown"
-      : "No tiny places in this view";
+      : "No tiny-place guides in this view";
   const hintBox = useMemo(() => {
     const target = currentTargetId
       ? features.find((feature) => feature.properties.id === currentTargetId)
@@ -208,17 +249,40 @@ function QuizMap({
     }
 
     const svgNode = svgRef.current;
-    const svg = select(svgRef.current);
-    const updateZoomScale = (scale: number) => {
-      zoomScaleRef.current = scale;
-      if (zoomFrameRef.current !== null) {
-        return;
+    const updateMapScreenScale = () => {
+      const rect = svgNode.getBoundingClientRect();
+      const nextScale = Math.min(rect.width / WIDTH, rect.height / HEIGHT);
+      if (Number.isFinite(nextScale) && nextScale > 0) {
+        setMapScreenScale(nextScale);
       }
+    };
 
-      zoomFrameRef.current = window.requestAnimationFrame(() => {
-        zoomFrameRef.current = null;
-        setZoomScale(zoomScaleRef.current);
-      });
+    updateMapScreenScale();
+    const resizeObserver =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(updateMapScreenScale);
+    resizeObserver?.observe(svgNode);
+    window.addEventListener("resize", updateMapScreenScale);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", updateMapScreenScale);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!svgRef.current) {
+      return undefined;
+    }
+
+    const svgNode = svgRef.current;
+    const svg = select(svgRef.current);
+    const commitZoomTransform = (transform: typeof zoomIdentity) => {
+      zoomScaleRef.current = transform.k;
+      zoomTransformRef.current = transform;
+      setZoomScale(transform.k);
+      setZoomTransform(transform);
     };
     const mapZoom = zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, MAP_MAX_ZOOM])
@@ -227,8 +291,12 @@ function QuizMap({
         [WIDTH * 2, HEIGHT * 2],
       ])
       .on("zoom", (event) => {
+        zoomScaleRef.current = event.transform.k;
+        zoomTransformRef.current = event.transform;
         mapGroupRef.current?.setAttribute("transform", event.transform.toString());
-        updateZoomScale(event.transform.k);
+      })
+      .on("end", (event) => {
+        commitZoomTransform(event.transform);
       });
 
     svg.call(mapZoom).on("dblclick.zoom", null);
@@ -243,9 +311,6 @@ function QuizMap({
         capture: true,
       });
       svg.on(".zoom", null);
-      if (zoomFrameRef.current !== null) {
-        window.cancelAnimationFrame(zoomFrameRef.current);
-      }
     };
   }, []);
 
@@ -255,7 +320,9 @@ function QuizMap({
     }
 
     zoomScaleRef.current = 1;
+    zoomTransformRef.current = zoomIdentity;
     setZoomScale(1);
+    setZoomTransform(zoomIdentity);
     select(svgRef.current)
       .transition()
       .duration(260)
@@ -293,9 +360,26 @@ function QuizMap({
       .call(zoomRef.current.transform, zoomIdentity);
   }
 
+  const activateNavigationGuide = useCallback(
+    (guide: TinyNavigationGuide) => {
+      if (!svgRef.current || !zoomRef.current) {
+        return;
+      }
+
+      select(svgRef.current)
+        .transition()
+        .duration(360)
+        .call(
+          zoomRef.current.transform,
+          focusTransformForBounds(guide.bounds),
+        );
+    },
+    [],
+  );
+
   const showTooltip = useCallback(
     (
-      event: MouseEvent<SVGPathElement | SVGCircleElement>,
+      event: MouseEvent<SVGElement>,
       feature: SubdivisionFeature,
       forceShow = false,
     ) => {
@@ -332,7 +416,7 @@ function QuizMap({
 
   const clickFeature = useCallback(
     (
-      event: MouseEvent<SVGPathElement | SVGCircleElement>,
+      event: MouseEvent<SVGElement>,
       feature: SubdivisionFeature,
     ) => {
       onFeatureClick?.(feature);
@@ -382,6 +466,7 @@ function QuizMap({
           <CountryCompletionGlowOverlay
             items={countryCompletionGlowItems}
             run={completedCountryGlowRun}
+            screenScale={mapScreenScale}
             zoomScale={zoomScale}
           />
           {countryOutlinePath ? (
@@ -408,6 +493,14 @@ function QuizMap({
               height={hintBox.height}
             />
           ) : null}
+          {visibleNavigationGuides.length ? (
+            <TinyNavigationGuides
+              guides={visibleNavigationGuides}
+              screenScale={mapScreenScale}
+              zoomScale={zoomScale}
+              onActivate={activateNavigationGuide}
+            />
+          ) : null}
           {visibleTinyMarkerData.length ? (
             <TinyMarkers
               activeId={activeId}
@@ -416,6 +509,7 @@ function QuizMap({
               markerData={visibleTinyMarkerData}
               revealed={revealed}
               revealedIds={revealedIds}
+              screenScale={mapScreenScale}
               wrongIds={wrongIds}
               zoomScale={zoomScale}
               onClick={clickFeature}
@@ -424,14 +518,18 @@ function QuizMap({
               onMove={showTooltip}
             />
           ) : null}
-          <WrongFlashOverlay item={wrongFlashItem} zoomScale={zoomScale} />
+          <WrongFlashOverlay
+            item={wrongFlashItem}
+            screenScale={mapScreenScale}
+            zoomScale={zoomScale}
+          />
         </g>
       </svg>
 
       <MapControls
-        effectiveTinyMarkersVisible={effectiveTinyMarkersVisible}
-        forceTinyMarkers={forceTinyMarkers}
-        hasOptionalTinyMarkers={hasOptionalTinyMarkers}
+        guidesEnabled={guidesEnabled}
+        guidesForced={forceTinyMarkers}
+        hasNavigationGuides={navigationGuideData.length > 0}
         resetZoom={resetZoom}
         setTinyMarkersVisible={setTinyMarkersVisible}
         tinyMarkerToggleLabel={tinyMarkerToggleLabel}

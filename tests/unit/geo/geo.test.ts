@@ -451,8 +451,14 @@ describe("country, region, and scope helpers", () => {
 
 describe("visibleTinyMarkerItems", () => {
   it("keeps required collapsed-geometry markers visible when optional markers are off", () => {
-    const required = { id: "collapsed-point", tinyMarker: { alwaysVisible: true } };
-    const optional = { id: "SYC-5220", tinyMarker: { alwaysVisible: false } };
+    const required = {
+      id: "collapsed-point",
+      tinyMarker: { alwaysVisible: true, height: 0, width: 0 },
+    };
+    const optional = {
+      id: "SYC-5220",
+      tinyMarker: { alwaysVisible: false, height: 1, width: 1 },
+    };
 
     expect(visibleTinyMarkerItems([required, optional], false)).toEqual([
       required,

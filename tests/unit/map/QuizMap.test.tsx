@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import QuizMap from "../../../src/map/QuizMap";
-import { MAP_MAX_ZOOM } from "../../../src/map/mapConstants";
+import { MAP_MAX_ZOOM, TINY_MARKERS_KEY } from "../../../src/map/mapConstants";
 import type { Scope, SubdivisionFeature } from "../../../src/domain/types";
 
 const countryScope: Scope = { kind: "country", value: "TST" };
@@ -14,6 +14,7 @@ function makeFeature(
   name: string,
   geometry: SubdivisionFeature["geometry"],
   colorIndex = 0,
+  countryCode = "TST",
 ): SubdivisionFeature {
   return {
     type: "Feature",
@@ -23,8 +24,8 @@ function makeFeature(
       adm1Code: id,
       aliases: [name],
       colorIndex,
-      country: "Testland",
-      countryCode: "TST",
+      country: countryCode === "TST" ? "Testland" : "Islandia",
+      countryCode,
       id,
       localNames: [`${name} local`],
       name,
@@ -83,6 +84,77 @@ const optionalTiny = makeFeature(
   },
   5,
 );
+const remoteIslandTiny = makeFeature(
+  "ASM-4999",
+  "Manu'a Islands",
+  {
+    type: "Polygon",
+    coordinates: [
+      [
+        [10, 0],
+        [10, 0.01],
+        [10.01, 0.01],
+        [10.01, 0],
+        [10, 0],
+      ],
+    ],
+  },
+  5,
+  "ASM",
+);
+const projectedOnlyTiny = makeFeature(
+  "projected-only-tiny",
+  "Projected Only Tiny",
+  {
+    type: "Polygon",
+    coordinates: [
+      [
+        [20, 0],
+        [120, 0],
+        [120, 0.01],
+        [20, 0.01],
+        [20, 0],
+      ],
+    ],
+  },
+  6,
+);
+const pituffikTiny = makeFeature(
+  "GRL-2738",
+  "Pituffik",
+  {
+    type: "Polygon",
+    coordinates: [
+      [
+        [10, 0],
+        [10, 0.01],
+        [10.01, 0.01],
+        [10.01, 0],
+        [10, 0],
+      ],
+    ],
+  },
+  7,
+  "GRL",
+);
+const hongKongTiny = makeFeature(
+  "HKG-5154",
+  "Wan Chai",
+  {
+    type: "Polygon",
+    coordinates: [
+      [
+        [10, 0],
+        [10, 0.01],
+        [10.01, 0.01],
+        [10.01, 0],
+        [10, 0],
+      ],
+    ],
+  },
+  8,
+  "HKG",
+);
 
 function renderMap(
   props: Partial<ComponentProps<typeof QuizMap>> = {},
@@ -131,14 +203,14 @@ describe("QuizMap", () => {
     expect(screen.getByTestId("map-region-delta")).toHaveClass("is-pending");
   });
 
-  it("renders required and forced tiny markers", () => {
+  it("renders required and country-scope contextual tiny markers", () => {
     const { rerender } = renderMap({
       features: [alpha, collapsedTiny, optionalTiny],
       forceTinyMarkers: false,
     });
 
     expect(screen.getByTestId("tiny-marker-tiny")).toBeInTheDocument();
-    expect(screen.queryByTestId("tiny-marker-optional-tiny")).not.toBeInTheDocument();
+    expect(screen.getByTestId("tiny-marker-optional-tiny")).toBeInTheDocument();
 
     rerender(
       <QuizMap
@@ -154,6 +226,68 @@ describe("QuizMap", () => {
 
     expect(screen.getByTestId("tiny-marker-tiny")).toBeInTheDocument();
     expect(screen.getByTestId("tiny-marker-optional-tiny")).toBeInTheDocument();
+  });
+
+  it("keeps broad-scope answer dots behind the zoom gate", () => {
+    window.localStorage.setItem(TINY_MARKERS_KEY, "1");
+
+    renderMap({
+      features: [alpha, optionalTiny, remoteIslandTiny, projectedOnlyTiny],
+      scope: { kind: "world", value: "world" },
+    });
+
+    expect(screen.queryByTestId("tiny-marker-optional-tiny")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("tiny-marker-ASM-4999")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("tiny-marker-projected-only-tiny")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Hide tiny-place guides" }),
+    ).toBeEnabled();
+    expect(
+      screen.getByTestId("tiny-guide-american-samoa-outliers"),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps debated non-island places behind contextual zoom", () => {
+    window.localStorage.setItem(TINY_MARKERS_KEY, "1");
+
+    renderMap({
+      features: [alpha, pituffikTiny, hongKongTiny],
+      scope: { kind: "world", value: "world" },
+    });
+
+    expect(screen.queryByTestId("tiny-marker-GRL-2738")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("tiny-marker-HKG-5154")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("tiny-guide-GRL-2738")).not.toBeInTheDocument();
+  });
+
+  it("keeps overview navigation guides opt-in", () => {
+    renderMap({
+      features: [alpha, remoteIslandTiny],
+      scope: { kind: "world", value: "world" },
+    });
+
+    expect(
+      screen.queryByTestId("tiny-guide-american-samoa-outliers"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show tiny-place guides" }),
+    ).toBeEnabled();
+  });
+
+  it("does not carry the legacy tiny-marker preference into guides", () => {
+    window.localStorage.setItem("subdivision-quiz:tiny-markers", "1");
+
+    renderMap({
+      features: [alpha, remoteIslandTiny],
+      scope: { kind: "world", value: "world" },
+    });
+
+    expect(
+      screen.queryByTestId("tiny-guide-american-samoa-outliers"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show tiny-place guides" }),
+    ).toHaveAttribute("aria-pressed", "false");
   });
 
   it("draws country outlines only for the full reveal state", () => {

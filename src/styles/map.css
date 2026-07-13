@@ -102,6 +102,32 @@
   filter: brightness(0.96) saturate(1.08);
 }
 
+.tiny-navigation-guide {
+  cursor: zoom-in;
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: #0c6264;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.tiny-marker-target {
+  cursor: pointer;
+}
+
+.tiny-marker-hit-target {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+
+.tiny-navigation-guide:hover,
+.tiny-navigation-guide:focus-visible {
+  fill: #dff1f0;
+  stroke: #172126;
+  outline: none;
+}
+
 .zoom-controls {
   position: absolute;
   right: 12px;

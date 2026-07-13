@@ -2,12 +2,14 @@ import { memo } from "react";
 import type { CSSProperties } from "react";
 import {
   tinyMarkerOpacity,
+  tinyMarkerHitRadius,
   tinyMarkerRadius,
   tinyScreenSize,
 } from "./mapGeometry";
 import type {
   MapFeaturePointerHandler,
   PathDatum,
+  TinyNavigationGuide,
 } from "./mapTypes";
 
 type MapShapesProps = {
@@ -31,6 +33,7 @@ type TinyMarkersProps = {
   markerData: PathDatum[];
   revealed: boolean;
   revealedIds: Set<string>;
+  screenScale: number;
   wrongIds: Set<string>;
   zoomScale: number;
   onClick?: MapFeaturePointerHandler;
@@ -41,6 +44,14 @@ type TinyMarkersProps = {
 
 type WrongFlashOverlayProps = {
   item: PathDatum | null;
+  screenScale: number;
+  zoomScale: number;
+};
+
+type TinyNavigationGuidesProps = {
+  guides: TinyNavigationGuide[];
+  onActivate: (guide: TinyNavigationGuide) => void;
+  screenScale: number;
   zoomScale: number;
 };
 
@@ -53,6 +64,7 @@ type CountryGlowItem = {
 type CountryCompletionGlowOverlayProps = {
   items: CountryGlowItem[];
   run: number;
+  screenScale: number;
   zoomScale: number;
 };
 
@@ -116,6 +128,7 @@ export const TinyMarkers = memo(function TinyMarkers({
   markerData,
   revealed,
   revealedIds,
+  screenScale,
   wrongIds,
   zoomScale,
   onClick,
@@ -132,13 +145,17 @@ export const TinyMarkers = memo(function TinyMarkers({
 
         if (
           !item.tinyMarker.alwaysVisible &&
-          !tinyScreenSize(item.tinyMarker, zoomScale)
+          !tinyScreenSize(item.tinyMarker, zoomScale, screenScale)
         ) {
           return null;
         }
 
-        const radius = tinyMarkerRadius(item.tinyMarker, zoomScale);
-        const markerOpacity = tinyMarkerOpacity(item.tinyMarker, zoomScale);
+        const radius = tinyMarkerRadius(item.tinyMarker, zoomScale, screenScale);
+        const markerOpacity = tinyMarkerOpacity(
+          item.tinyMarker,
+          zoomScale,
+          screenScale,
+        );
         const isFound = guessed.has(item.id);
         const isWrong = wrongIds.has(item.id);
         const isRevealed = revealedIds.has(item.id);
@@ -159,32 +176,81 @@ export const TinyMarkers = memo(function TinyMarkers({
           .join(" ");
 
         return (
-          <circle
+          <g
             key={item.id}
-            data-testid={`tiny-marker-${item.id}`}
-            className={className}
-            cx={item.tinyMarker.x}
-            cy={item.tinyMarker.y}
-            r={radius}
-            style={
-              {
-                ...item.style,
-                "--marker-opacity": markerOpacity,
-              } as CSSProperties
-            }
+            className="tiny-marker-target"
             onMouseEnter={() => onEnter(item.feature)}
             onMouseMove={(event) => onMove(event, item.feature)}
             onMouseLeave={onLeave}
             onClick={(event) => onClick?.(event, item.feature)}
-          />
+          >
+            <circle
+              className="tiny-marker-hit-target"
+              cx={item.tinyMarker.x}
+              cy={item.tinyMarker.y}
+              r={Math.max(
+                radius,
+                tinyMarkerHitRadius(zoomScale, screenScale),
+              )}
+            />
+            <circle
+              data-testid={`tiny-marker-${item.id}`}
+              className={className}
+              cx={item.tinyMarker.x}
+              cy={item.tinyMarker.y}
+              r={radius}
+              style={
+                {
+                  ...item.style,
+                  "--marker-opacity": markerOpacity,
+                } as CSSProperties
+              }
+            />
+          </g>
         );
       })}
     </>
   );
 });
 
+export const TinyNavigationGuides = memo(function TinyNavigationGuides({
+  guides,
+  onActivate,
+  screenScale,
+  zoomScale,
+}: TinyNavigationGuidesProps) {
+  return (
+    <g className="tiny-navigation-guides">
+      {guides.map((guide) => (
+        <circle
+          key={guide.id}
+          data-testid={`tiny-guide-${guide.id}`}
+          className="tiny-navigation-guide"
+          cx={guide.x}
+          cy={guide.y}
+          r={7 / (zoomScale * screenScale)}
+          role="button"
+          tabIndex={0}
+          aria-label={guide.label}
+          onClick={(event) => {
+            event.stopPropagation();
+            onActivate(guide);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onActivate(guide);
+            }
+          }}
+        />
+      ))}
+    </g>
+  );
+});
+
 export const WrongFlashOverlay = memo(function WrongFlashOverlay({
   item,
+  screenScale,
   zoomScale,
 }: WrongFlashOverlayProps) {
   if (!item) {
@@ -192,7 +258,10 @@ export const WrongFlashOverlay = memo(function WrongFlashOverlay({
   }
 
   const radius = item.tinyMarker
-    ? Math.max(tinyMarkerRadius(item.tinyMarker, zoomScale), 4 / zoomScale)
+    ? Math.max(
+        tinyMarkerRadius(item.tinyMarker, zoomScale, screenScale),
+        4 / (zoomScale * screenScale),
+      )
     : null;
 
   return (
@@ -214,6 +283,7 @@ export const CountryCompletionGlowOverlay = memo(
   function CountryCompletionGlowOverlay({
     items,
     run,
+    screenScale,
     zoomScale,
   }: CountryCompletionGlowOverlayProps) {
     if (!items.length || !run) {
@@ -246,7 +316,10 @@ export const CountryCompletionGlowOverlay = memo(
                   className="country-completion-glow-marker"
                   cx={marker.tinyMarker.x}
                   cy={marker.tinyMarker.y}
-                  r={Math.max(tinyMarkerRadius(marker.tinyMarker, zoomScale), 5 / zoomScale)}
+                  r={Math.max(
+                    tinyMarkerRadius(marker.tinyMarker, zoomScale, screenScale),
+                    5 / (zoomScale * screenScale),
+                  )}
                 />
               ) : null,
             )}

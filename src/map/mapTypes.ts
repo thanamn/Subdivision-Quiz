@@ -42,14 +42,35 @@ export type PathDatum = {
 
 export type TinyMarkerDatum = {
   alwaysVisible: boolean;
+  geographicallyTiny?: boolean;
   height: number;
+  projectedArea?: number;
+  viewportGated?: boolean;
   width: number;
   x: number;
   y: number;
 };
 
 export type TinyMarkerVisibilityItem = {
-  tinyMarker: { alwaysVisible: boolean } | null;
+  bounds?: [[number, number], [number, number]];
+  tinyMarker:
+    | {
+        alwaysVisible: boolean;
+        geographicallyTiny?: boolean;
+        projectedArea?: number;
+        viewportGated?: boolean;
+        height: number;
+        width: number;
+      }
+    | null;
+};
+
+export type TinyNavigationGuide = {
+  bounds: [[number, number], [number, number]];
+  id: string;
+  label: string;
+  x: number;
+  y: number;
 };
 
 export type HintBox = {
@@ -60,6 +81,6 @@ export type HintBox = {
 };
 
 export type MapFeaturePointerHandler = (
-  event: MouseEvent<SVGPathElement | SVGCircleElement>,
+  event: MouseEvent<SVGElement>,
   feature: SubdivisionFeature,
 ) => void;

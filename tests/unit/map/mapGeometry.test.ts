@@ -1,4 +1,4 @@
-import { geoMercator, geoPath } from "d3-geo";
+import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
 import { describe, expect, it } from "vitest";
 import type { Geometry } from "geojson";
 import type { Scope, SubdivisionFeature } from "../../../src/domain/types";
@@ -11,9 +11,11 @@ import {
   featureCollection,
   focusTransformForItem,
   tinyMarkerForFeature,
+  tinyMarkerHitRadius,
   tinyMarkerOpacity,
   tinyMarkerRadius,
   tinyScreenSize,
+  viewportBoundsForTransform,
   visibleTinyMarkerItems,
 } from "../../../src/map/mapGeometry";
 import { FOCUS_TINY_MIN_ZOOM, WIDTH, HEIGHT } from "../../../src/map/mapConstants";
@@ -73,13 +75,11 @@ function mapPath(scale = 100) {
 }
 
 describe("tiny marker geometry", () => {
-  it("creates country-scope helper dots for projected-small shapes only", () => {
+  it("creates helper dots for projected-small shapes in any scope", () => {
     const projectedSmall = makeFeature("projected-small", square(-5, -5, 10));
     const path = mapPath(0.1);
 
-    const marker = tinyMarkerForFeature(projectedSmall, path, countryScope);
-
-    expect(marker).toEqual(
+    expect(tinyMarkerForFeature(projectedSmall, path, countryScope)).toEqual(
       expect.objectContaining({
         alwaysVisible: false,
         height: expect.any(Number),
@@ -88,7 +88,15 @@ describe("tiny marker geometry", () => {
         y: expect.any(Number),
       }),
     );
-    expect(tinyMarkerForFeature(projectedSmall, path, worldScope)).toBeNull();
+    expect(tinyMarkerForFeature(projectedSmall, path, worldScope)).toEqual(
+      expect.objectContaining({
+        alwaysVisible: false,
+        height: expect.any(Number),
+        width: expect.any(Number),
+        x: expect.any(Number),
+        y: expect.any(Number),
+      }),
+    );
   });
 
   it("keeps zero-size geometries as required always-visible helper dots", () => {
@@ -124,8 +132,14 @@ describe("tiny marker geometry", () => {
   });
 
   it("filters optional helper dots unless they are explicitly visible", () => {
-    const required = { id: "required", tinyMarker: { alwaysVisible: true } };
-    const optional = { id: "optional", tinyMarker: { alwaysVisible: false } };
+    const required = {
+      id: "required",
+      tinyMarker: { alwaysVisible: true, height: 0, width: 0 },
+    };
+    const optional = {
+      id: "optional",
+      tinyMarker: { alwaysVisible: false, height: 1, width: 1 },
+    };
     const normal = { id: "normal", tinyMarker: null };
 
     expect(visibleTinyMarkerItems([required, optional, normal], false)).toEqual([
@@ -138,19 +152,127 @@ describe("tiny marker geometry", () => {
     ]);
   });
 
+  it("gates broad-scope helper dots by zoom and viewport", () => {
+    const required = {
+      bounds: [
+        [1000, 1000],
+        [1000, 1000],
+      ] as [[number, number], [number, number]],
+      id: "required",
+      tinyMarker: { alwaysVisible: true, height: 0, width: 0 },
+    };
+    const geographicTiny = {
+      bounds: [
+        [200, 200],
+        [202, 202],
+      ] as [[number, number], [number, number]],
+      id: "geographic-tiny",
+      tinyMarker: { alwaysVisible: false, height: 2, width: 2 },
+    };
+    const visible = {
+      bounds: [
+        [10, 10],
+        [12, 12],
+      ] as [[number, number], [number, number]],
+      id: "visible",
+      tinyMarker: {
+        alwaysVisible: false,
+        height: 2,
+        viewportGated: true,
+        width: 2,
+      },
+    };
+    const offscreen = {
+      bounds: [
+        [2000, 2000],
+        [2002, 2002],
+      ] as [[number, number], [number, number]],
+      id: "offscreen",
+      tinyMarker: {
+        alwaysVisible: false,
+        height: 2,
+        viewportGated: true,
+        width: 2,
+      },
+    };
+    const viewportBounds = viewportBoundsForTransform({ k: 4, x: 0, y: 0 }, 0);
+
+    expect(
+      visibleTinyMarkerItems([required, geographicTiny, visible, offscreen], true, {
+        viewportBounds,
+        zoomScale: 2,
+      }),
+    ).toEqual([required, geographicTiny]);
+    expect(
+      visibleTinyMarkerItems([required, geographicTiny, visible, offscreen], true, {
+        viewportBounds,
+        zoomScale: 4,
+      }),
+    ).toEqual([required, geographicTiny, visible]);
+  });
+
   it("hides optional helper dots once zoom makes the feature readable", () => {
     expect(tinyScreenSize({ width: 10, height: 10 }, 1)).toBe(true);
     expect(tinyScreenSize({ width: 10, height: 10 }, 10)).toBe(false);
     expect(tinyScreenSize({ width: 100, height: 0.001 }, 100)).toBe(true);
+    expect(
+      tinyScreenSize(
+        { width: 30, height: 20, projectedArea: 1 },
+        1,
+      ),
+    ).toBe(true);
+    expect(
+      tinyScreenSize(
+        { width: 30, height: 20, projectedArea: 300 },
+        1,
+      ),
+    ).toBe(false);
   });
 
-  it("scales helper-dot radius and opacity by on-screen size", () => {
-    expect(tinyMarkerRadius({ width: 1, height: 1 }, 1)).toBe(8);
-    expect(tinyMarkerRadius({ width: 1, height: 1 }, 4)).toBe(2);
-    expect(tinyMarkerRadius({ width: 10, height: 10 }, 1)).toBeCloseTo(4.2);
+  it("smoothly scales helper dots while preserving a generous hit target", () => {
+    expect(tinyMarkerRadius({ width: 1, height: 1 }, 1)).toBeCloseTo(8.983);
+    expect(tinyMarkerRadius({ width: 1, height: 1 }, 4)).toBeCloseTo(2.183);
+    expect(tinyMarkerRadius({ width: 10, height: 10 }, 1)).toBeCloseTo(7.636);
 
-    expect(tinyMarkerOpacity({ width: 1, height: 1 }, 1)).toBe(0.95);
-    expect(tinyMarkerOpacity({ width: 10, height: 10 }, 1)).toBe(0.85);
+    const beforeOldBreakpoint =
+      tinyMarkerRadius({ width: 1, height: 1 }, 4.9) * 4.9;
+    const afterOldBreakpoint =
+      tinyMarkerRadius({ width: 1, height: 1 }, 5.1) * 5.1;
+    expect(Math.abs(beforeOldBreakpoint - afterOldBreakpoint)).toBeLessThan(0.1);
+    expect(afterOldBreakpoint).toBeGreaterThan(8.5);
+
+    expect(tinyMarkerHitRadius(1)).toBe(10);
+    expect(tinyMarkerHitRadius(4)).toBe(2.5);
+    expect(tinyMarkerHitRadius(4, 0.5)).toBe(5);
+    expect(tinyMarkerOpacity({ width: 1, height: 1 }, 1)).toBeCloseTo(0.96, 2);
+    expect(tinyMarkerOpacity({ width: 10, height: 10 }, 1)).toBeCloseTo(0.924);
+  });
+
+  it("keeps fragmented archipelagos assisted until their land is clickable", () => {
+    const lakshadweep = allFeatures.find(
+      (feature) => feature.properties.name === "Lakshadweep",
+    );
+    expect(lakshadweep).toBeTruthy();
+
+    const path = geoPath(
+      geoEqualEarth().fitExtent(
+        [
+          [18, 18],
+          [WIDTH - 18, HEIGHT - 18],
+        ],
+        featureCollection(allFeatures),
+      ),
+    );
+    const marker = tinyMarkerForFeature(lakshadweep!, path, worldScope);
+    expect(marker).toBeTruthy();
+
+    const zoomAtTwentyPixelBounds =
+      20 / Math.max(marker!.width, marker!.height);
+    expect(tinyScreenSize(marker!, zoomAtTwentyPixelBounds)).toBe(true);
+    expect(
+      tinyMarkerRadius(marker!, zoomAtTwentyPixelBounds) *
+        zoomAtTwentyPixelBounds,
+    ).toBeGreaterThan(8);
   });
 
   it("focuses tiny features around the helper dot at the minimum tiny zoom", () => {
