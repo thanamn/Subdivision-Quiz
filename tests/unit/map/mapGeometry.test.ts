@@ -311,9 +311,9 @@ describe("tiny marker geometry", () => {
     expect(Math.abs(beforeOldBreakpoint - afterOldBreakpoint)).toBeLessThan(0.1);
     expect(afterOldBreakpoint).toBeGreaterThan(8.5);
 
-    expect(tinyMarkerHitRadius(1)).toBe(10);
-    expect(tinyMarkerHitRadius(4)).toBe(2.5);
-    expect(tinyMarkerHitRadius(4, 0.5)).toBe(5);
+    expect(tinyMarkerHitRadius(1)).toBe(8);
+    expect(tinyMarkerHitRadius(4)).toBe(2);
+    expect(tinyMarkerHitRadius(4, 0.5)).toBe(4);
     expect(tinyMarkerOpacity({ width: 1, height: 1 }, 1)).toBeCloseTo(0.96, 2);
     expect(tinyMarkerOpacity({ width: 10, height: 10 }, 1)).toBeCloseTo(0.924);
   });

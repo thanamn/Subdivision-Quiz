@@ -3,8 +3,13 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import QuizMap from "../../../src/map/QuizMap";
-import { MAP_MAX_ZOOM, TINY_MARKERS_KEY } from "../../../src/map/mapConstants";
+import QuizMap, { minimumZoomForScope } from "../../../src/map/QuizMap";
+import {
+  MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM,
+  TINY_DOTS_KEY,
+  TINY_MARKERS_KEY,
+} from "../../../src/map/mapConstants";
 import type { Scope, SubdivisionFeature } from "../../../src/domain/types";
 
 const countryScope: Scope = { kind: "country", value: "TST" };
@@ -244,7 +249,7 @@ describe("QuizMap", () => {
     expect(screen.queryByTestId("tiny-marker-ASM-4999")).not.toBeInTheDocument();
     expect(screen.queryByTestId("tiny-marker-projected-only-tiny")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Hide tiny-place guides" }),
+      screen.getByRole("button", { name: "Hide remote-island locators" }),
     ).toBeEnabled();
     expect(
       screen.getByTestId("tiny-guide-american-samoa-outliers"),
@@ -274,7 +279,7 @@ describe("QuizMap", () => {
       screen.queryByTestId("tiny-guide-american-samoa-outliers"),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Show tiny-place guides" }),
+      screen.getByRole("button", { name: "Show remote-island locators" }),
     ).toBeEnabled();
   });
 
@@ -290,7 +295,45 @@ describe("QuizMap", () => {
       screen.queryByTestId("tiny-guide-american-samoa-outliers"),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Show tiny-place guides" }),
+      screen.getByRole("button", { name: "Show remote-island locators" }),
+    ).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("keeps click dots and remote-island locators as independent preferences", () => {
+    window.localStorage.setItem(TINY_DOTS_KEY, "0");
+    window.localStorage.setItem(TINY_MARKERS_KEY, "1");
+
+    renderMap({
+      features: [alpha, remoteIslandTiny],
+      scope: { kind: "world", value: "world" },
+    });
+
+    expect(screen.queryByTestId("tiny-marker-ASM-4999")).not.toBeInTheDocument();
+    expect(
+      screen.getByTestId("tiny-guide-american-samoa-outliers"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show small-region click dots" }),
+    ).toHaveAttribute("aria-pressed", "false");
+    expect(
+      screen.getByRole("button", { name: "Hide remote-island locators" }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("lets players hide optional click dots while retaining required markers", () => {
+    renderMap({ features: [alpha, collapsedTiny, optionalTiny] });
+
+    expect(screen.getByTestId("tiny-marker-tiny")).toBeInTheDocument();
+    expect(screen.getByTestId("tiny-marker-optional-tiny")).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Hide small-region click dots" }),
+    );
+
+    expect(screen.getByTestId("tiny-marker-tiny")).toBeInTheDocument();
+    expect(screen.queryByTestId("tiny-marker-optional-tiny")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show small-region click dots" }),
     ).toHaveAttribute("aria-pressed", "false");
   });
 
@@ -359,6 +402,42 @@ describe("QuizMap", () => {
     expect(onFeatureClick).toHaveBeenCalledWith(collapsedTiny);
   });
 
+  it("places generous marker hit targets behind land and visible dots", () => {
+    renderMap({ features: [alpha, collapsedTiny] });
+
+    const hitTarget = screen.getByTestId("tiny-marker-hit-tiny");
+    const land = screen.getByTestId("map-region-alpha");
+    const marker = screen.getByTestId("tiny-marker-tiny");
+
+    expect(
+      hitTarget.compareDocumentPosition(land) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      land.compareDocumentPosition(marker) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("only flashes a marker silhouette while that marker is visible", () => {
+    const { unmount } = renderMap({
+      features: [alpha, optionalTiny],
+      wrongFlashId: "optional-tiny",
+    });
+
+    expect(document.querySelector(".wrong-flash-shape")).toBeInTheDocument();
+    expect(document.querySelector(".wrong-flash-marker")).toBeInTheDocument();
+
+    unmount();
+    window.localStorage.setItem(TINY_DOTS_KEY, "0");
+
+    renderMap({
+      features: [alpha, optionalTiny],
+      wrongFlashId: "optional-tiny",
+    });
+
+    expect(document.querySelector(".wrong-flash-shape")).toBeInTheDocument();
+    expect(document.querySelector(".wrong-flash-marker")).not.toBeInTheDocument();
+  });
+
   it("does not reveal pending tooltips, but shows known region details", () => {
     const { rerender } = renderMap({ features: [alpha] });
     const region = screen.getByTestId("map-region-alpha");
@@ -418,5 +497,14 @@ describe("QuizMap", () => {
 
   it("allows deeper manual zoom levels", () => {
     expect(MAP_MAX_ZOOM).toBeGreaterThan(500);
+  });
+
+  it("allows region and country maps to zoom out beyond their fitted view", () => {
+    expect(minimumZoomForScope({ kind: "world", value: "world" })).toBe(1);
+    expect(minimumZoomForScope({ kind: "region", value: "Americas" })).toBe(
+      MAP_MIN_ZOOM,
+    );
+    expect(minimumZoomForScope(countryScope)).toBe(MAP_MIN_ZOOM);
+    expect(MAP_MIN_ZOOM).toBeLessThan(1);
   });
 });

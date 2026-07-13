@@ -41,9 +41,20 @@ type TinyMarkersProps = {
   onMove: MapFeaturePointerHandler;
 };
 
+type TinyMarkerHitTargetsProps = {
+  markerData: PathDatum[];
+  screenScale: number;
+  zoomScale: number;
+  onClick?: MapFeaturePointerHandler;
+  onEnter: (feature: PathDatum["feature"]) => void;
+  onLeave: () => void;
+  onMove: MapFeaturePointerHandler;
+};
+
 type WrongFlashOverlayProps = {
   item: PathDatum | null;
   screenScale: number;
+  showMarker: boolean;
   zoomScale: number;
 };
 
@@ -181,15 +192,6 @@ export const TinyMarkers = memo(function TinyMarkers({
             onClick={(event) => onClick?.(event, item.feature)}
           >
             <circle
-              className="tiny-marker-hit-target"
-              cx={item.tinyMarker.x}
-              cy={item.tinyMarker.y}
-              r={Math.max(
-                radius,
-                tinyMarkerHitRadius(zoomScale, screenScale),
-              )}
-            />
-            <circle
               data-testid={`tiny-marker-${item.id}`}
               className={className}
               cx={item.tinyMarker.x}
@@ -240,6 +242,46 @@ export const TinyNavigationGuides = memo(function TinyNavigationGuides({
           }}
         />
       ))}
+    </g>
+  );
+});
+
+export const TinyMarkerHitTargets = memo(function TinyMarkerHitTargets({
+  markerData,
+  screenScale,
+  zoomScale,
+  onClick,
+  onEnter,
+  onLeave,
+  onMove,
+}: TinyMarkerHitTargetsProps) {
+  return (
+    <g className="tiny-marker-hit-targets">
+      {markerData.map((item) => {
+        if (!item.tinyMarker) {
+          return null;
+        }
+
+        const radius = tinyMarkerRadius(item.tinyMarker, zoomScale, screenScale);
+
+        return (
+          <circle
+            key={item.id}
+            data-testid={`tiny-marker-hit-${item.id}`}
+            className="tiny-marker-hit-target"
+            cx={item.tinyMarker.x}
+            cy={item.tinyMarker.y}
+            r={Math.max(
+              radius,
+              tinyMarkerHitRadius(zoomScale, screenScale),
+            )}
+            onMouseEnter={() => onEnter(item.feature)}
+            onMouseMove={(event) => onMove(event, item.feature)}
+            onMouseLeave={onLeave}
+            onClick={(event) => onClick?.(event, item.feature)}
+          />
+        );
+      })}
     </g>
   );
 });
@@ -303,13 +345,14 @@ function subdivisionClassName(
 export const WrongFlashOverlay = memo(function WrongFlashOverlay({
   item,
   screenScale,
+  showMarker,
   zoomScale,
 }: WrongFlashOverlayProps) {
   if (!item) {
     return null;
   }
 
-  const radius = item.tinyMarker
+  const radius = item.tinyMarker && showMarker
     ? Math.max(
         tinyMarkerRadius(item.tinyMarker, zoomScale, screenScale),
         4 / (zoomScale * screenScale),

@@ -4,12 +4,13 @@ import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
 import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
-import type { SubdivisionFeature } from "../domain/types";
+import type { Scope, SubdivisionFeature } from "../domain/types";
 import { MapControls } from "./MapControls";
 import {
   ActiveFeatureOverlay,
   CountryCompletionGlowOverlay,
   MapShapes,
+  TinyMarkerHitTargets,
   TinyNavigationGuides,
   TinyMarkers,
   WrongFlashOverlay,
@@ -19,6 +20,8 @@ import {
   HEIGHT,
   MAP_COLORS,
   MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM,
+  TINY_DOTS_KEY,
   TINY_MARKERS_KEY,
   VIEWPORT_TINY_MARKER_LIMIT,
   VIEWPORT_TINY_MARKER_MIN_ZOOM,
@@ -45,12 +48,17 @@ import type {
 
 export { visibleTinyMarkerItems } from "./mapGeometry";
 
-function initialTinyMarkersVisible() {
+export function minimumZoomForScope(scope: Scope) {
+  return scope.kind === "world" ? 1 : MAP_MIN_ZOOM;
+}
+
+function initialStoredPreference(key: string, defaultValue: boolean) {
   if (typeof window === "undefined") {
-    return false;
+    return defaultValue;
   }
 
-  return window.localStorage.getItem(TINY_MARKERS_KEY) === "1";
+  const storedValue = window.localStorage.getItem(key);
+  return storedValue === null ? defaultValue : storedValue === "1";
 }
 
 function preventMapWheelScroll(event: WheelEvent) {
@@ -86,9 +94,13 @@ function QuizMap({
   const [mapScreenScale, setMapScreenScale] = useState(1);
   const [zoomScale, setZoomScale] = useState(1);
   const [zoomTransform, setZoomTransform] = useState(zoomIdentity);
-  const [tinyMarkersVisible, setTinyMarkersVisible] = useState(
-    initialTinyMarkersVisible,
+  const [tinyDotsVisible, setTinyDotsVisible] = useState(() =>
+    initialStoredPreference(TINY_DOTS_KEY, true),
   );
+  const [islandGuidesVisible, setIslandGuidesVisible] = useState(() =>
+    initialStoredPreference(TINY_MARKERS_KEY, false),
+  );
+  const minimumZoom = minimumZoomForScope(scope);
 
   const path = useMemo(() => {
     const projection =
@@ -151,7 +163,7 @@ function QuizMap({
     [tinyMarkerData],
   );
   const hasContextualTinyMarkers = optionalTinyMarkerData.length > 0;
-  const guidesEnabled = tinyMarkersVisible || forceTinyMarkers;
+  const dotsEnabled = tinyDotsVisible || forceTinyMarkers;
   const viewportTinyMarkerOptions = useMemo(
     () =>
       scope.kind === "country"
@@ -167,6 +179,7 @@ function QuizMap({
   );
   const contextualMarkersVisible =
     hasContextualTinyMarkers &&
+    dotsEnabled &&
     (scope.kind === "country" ||
       forceTinyMarkers ||
       zoomScale >= VIEWPORT_TINY_MARKER_MIN_ZOOM);
@@ -179,23 +192,18 @@ function QuizMap({
       ),
     [contextualMarkersVisible, tinyMarkerData, viewportTinyMarkerOptions],
   );
+  const visibleTinyMarkerIds = useMemo(
+    () => new Set(visibleTinyMarkerData.map((item) => item.id)),
+    [visibleTinyMarkerData],
+  );
   const visibleNavigationGuides =
-    guidesEnabled && zoomScale < VIEWPORT_TINY_MARKER_MIN_ZOOM
+    islandGuidesVisible && zoomScale < VIEWPORT_TINY_MARKER_MIN_ZOOM
       ? navigationGuideData
       : [];
   const isMultiCountryMap = useMemo(
     () => new Set(features.map((feature) => feature.properties.countryCode)).size > 1,
     [features],
   );
-  const tinyMarkerToggleLabel = navigationGuideData.length
-    ? forceTinyMarkers
-      ? "Tiny-place guides are enabled"
-      : tinyMarkersVisible
-        ? "Hide tiny-place guides"
-        : "Show tiny-place guides"
-    : requiredTinyMarkerData.length
-      ? "Required tiny-place markers are always shown"
-      : "No tiny-place guides in this view";
   const hintBox = useMemo(() => {
     const target = currentTargetId
       ? features.find((feature) => feature.properties.id === currentTargetId)
@@ -247,10 +255,17 @@ function QuizMap({
 
   useEffect(() => {
     window.localStorage.setItem(
-      TINY_MARKERS_KEY,
-      tinyMarkersVisible ? "1" : "0",
+      TINY_DOTS_KEY,
+      tinyDotsVisible ? "1" : "0",
     );
-  }, [tinyMarkersVisible]);
+  }, [tinyDotsVisible]);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      TINY_MARKERS_KEY,
+      islandGuidesVisible ? "1" : "0",
+    );
+  }, [islandGuidesVisible]);
 
   useEffect(() => {
     if (!svgRef.current) {
@@ -301,7 +316,7 @@ function QuizMap({
       setZoomTransform(transform);
     };
     const mapZoom = zoom<SVGSVGElement, unknown>()
-      .scaleExtent([1, MAP_MAX_ZOOM])
+      .scaleExtent([minimumZoom, MAP_MAX_ZOOM])
       .translateExtent([
         [-WIDTH, -HEIGHT],
         [WIDTH * 2, HEIGHT * 2],
@@ -328,7 +343,7 @@ function QuizMap({
       });
       svg.on(".zoom", null);
     };
-  }, []);
+  }, [minimumZoom]);
 
   useEffect(() => {
     if (!svgRef.current || !zoomRef.current) {
@@ -470,6 +485,17 @@ function QuizMap({
       >
         <rect className="map-water" width={WIDTH} height={HEIGHT} />
         <g ref={mapGroupRef}>
+          {visibleTinyMarkerData.length ? (
+            <TinyMarkerHitTargets
+              markerData={visibleTinyMarkerData}
+              screenScale={mapScreenScale}
+              zoomScale={zoomScale}
+              onClick={clickFeature}
+              onEnter={enterFeature}
+              onLeave={leaveFeature}
+              onMove={showTooltip}
+            />
+          ) : null}
           <MapShapes
             clickable={clickable}
             guessed={guessed}
@@ -547,18 +573,23 @@ function QuizMap({
           <WrongFlashOverlay
             item={wrongFlashItem}
             screenScale={mapScreenScale}
+            showMarker={Boolean(
+              wrongFlashItem && visibleTinyMarkerIds.has(wrongFlashItem.id),
+            )}
             zoomScale={zoomScale}
           />
         </g>
       </svg>
 
       <MapControls
-        guidesEnabled={guidesEnabled}
-        guidesForced={forceTinyMarkers}
+        dotsEnabled={dotsEnabled}
+        dotsForced={forceTinyMarkers}
+        guidesEnabled={islandGuidesVisible}
         hasNavigationGuides={navigationGuideData.length > 0}
+        hasTinyMarkers={optionalTinyMarkerData.length > 0}
         resetZoom={resetZoom}
-        setTinyMarkersVisible={setTinyMarkersVisible}
-        tinyMarkerToggleLabel={tinyMarkerToggleLabel}
+        setDotsVisible={setTinyDotsVisible}
+        setGuidesVisible={setIslandGuidesVisible}
         zoomBy={zoomBy}
       />
 
