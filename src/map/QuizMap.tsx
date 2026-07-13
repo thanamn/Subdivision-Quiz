@@ -7,6 +7,7 @@ import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import type { SubdivisionFeature } from "../domain/types";
 import { MapControls } from "./MapControls";
 import {
+  ActiveFeatureOverlay,
   CountryCompletionGlowOverlay,
   MapShapes,
   TinyNavigationGuides,
@@ -115,7 +116,7 @@ function QuizMap({
             id: feature.properties.id,
             feature,
             d,
-            tinyMarker: tinyMarkerForFeature(feature, path, scope),
+            tinyMarker: tinyMarkerForFeature(feature, path, scope, bounds),
             style: {
               "--found-fill": MAP_COLORS[feature.properties.colorIndex],
             } as CSSProperties,
@@ -130,6 +131,10 @@ function QuizMap({
   );
   const tinyMarkerData = useMemo(
     () => pathData.filter((item) => item.tinyMarker),
+    [pathData],
+  );
+  const pathDataById = useMemo(
+    () => new Map(pathData.map((item) => [item.id, item])),
     [pathData],
   );
   const navigationGuideData = useMemo(
@@ -165,10 +170,14 @@ function QuizMap({
     (scope.kind === "country" ||
       forceTinyMarkers ||
       zoomScale >= VIEWPORT_TINY_MARKER_MIN_ZOOM);
-  const visibleTinyMarkerData = visibleTinyMarkerItems(
-    tinyMarkerData,
-    contextualMarkersVisible,
-    viewportTinyMarkerOptions,
+  const visibleTinyMarkerData = useMemo(
+    () =>
+      visibleTinyMarkerItems(
+        tinyMarkerData,
+        contextualMarkersVisible,
+        viewportTinyMarkerOptions,
+      ),
+    [contextualMarkersVisible, tinyMarkerData, viewportTinyMarkerOptions],
   );
   const visibleNavigationGuides =
     guidesEnabled && zoomScale < VIEWPORT_TINY_MARKER_MIN_ZOOM
@@ -195,8 +204,8 @@ function QuizMap({
     return target ? hintBoxForFeature(target, features, path, hintLevel) : null;
   }, [currentTargetId, features, hintLevel, path]);
   const wrongFlashItem = useMemo(
-    () => pathData.find((item) => item.id === wrongFlashId) || null,
-    [pathData, wrongFlashId],
+    () => (wrongFlashId ? pathDataById.get(wrongFlashId) || null : null),
+    [pathDataById, wrongFlashId],
   );
   const countryCompletionGlowItems = useMemo(() => {
     if (!completedCountryGlowCodes.length || !completedCountryGlowRun) {
@@ -230,8 +239,8 @@ function QuizMap({
     [features, path, shouldShowCountryOutline],
   );
   const focusItem = useMemo(
-    () => pathData.find((item) => item.id === focusFeatureId) || null,
-    [focusFeatureId, pathData],
+    () => (focusFeatureId ? pathDataById.get(focusFeatureId) || null : null),
+    [focusFeatureId, pathDataById],
   );
 
   const scopeResetKey = `${scope.kind}:${scope.value}:${features.length}`;
@@ -253,7 +262,9 @@ function QuizMap({
       const rect = svgNode.getBoundingClientRect();
       const nextScale = Math.min(rect.width / WIDTH, rect.height / HEIGHT);
       if (Number.isFinite(nextScale) && nextScale > 0) {
-        setMapScreenScale(nextScale);
+        setMapScreenScale((current) =>
+          Math.abs(current - nextScale) < 0.005 ? current : nextScale,
+        );
       }
     };
 
@@ -262,12 +273,17 @@ function QuizMap({
       typeof ResizeObserver === "undefined"
         ? null
         : new ResizeObserver(updateMapScreenScale);
-    resizeObserver?.observe(svgNode);
-    window.addEventListener("resize", updateMapScreenScale);
+    if (resizeObserver) {
+      resizeObserver.observe(svgNode);
+    } else {
+      window.addEventListener("resize", updateMapScreenScale);
+    }
 
     return () => {
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", updateMapScreenScale);
+      if (!resizeObserver) {
+        window.removeEventListener("resize", updateMapScreenScale);
+      }
     };
   }, []);
 
@@ -376,6 +392,10 @@ function QuizMap({
     },
     [],
   );
+  const activePathItem = useMemo(
+    () => (activeId ? pathDataById.get(activeId) || null : null),
+    [activeId, pathDataById],
+  );
 
   const showTooltip = useCallback(
     (
@@ -451,7 +471,6 @@ function QuizMap({
         <rect className="map-water" width={WIDTH} height={HEIGHT} />
         <g ref={mapGroupRef}>
           <MapShapes
-            activeId={activeId}
             clickable={clickable}
             guessed={guessed}
             pathData={pathData}
@@ -462,6 +481,13 @@ function QuizMap({
             onEnter={enterFeature}
             onLeave={leaveFeature}
             onMove={showTooltip}
+          />
+          <ActiveFeatureOverlay
+            guessed={guessed}
+            item={activePathItem}
+            revealed={revealed}
+            revealedIds={revealedIds}
+            wrongIds={wrongIds}
           />
           <CountryCompletionGlowOverlay
             items={countryCompletionGlowItems}

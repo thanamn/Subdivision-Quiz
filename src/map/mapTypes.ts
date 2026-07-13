@@ -61,6 +61,8 @@ export type TinyMarkerVisibilityItem = {
         viewportGated?: boolean;
         height: number;
         width: number;
+        x?: number;
+        y?: number;
       }
     | null;
 };

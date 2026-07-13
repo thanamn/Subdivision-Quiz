@@ -89,18 +89,56 @@ export function visibleTinyMarkerItems<T extends TinyMarkerVisibilityItem>(
         ) &&
         (!item.tinyMarker.viewportGated ||
           (canShowViewportGatedMarkers &&
-            item.bounds &&
-            boundsIntersect(item.bounds, viewportOptions.viewportBounds))),
+            markerIntersectsViewport(item, viewportOptions.viewportBounds))),
     )
-    .sort((a, b) => tinyMarkerArea(a) - tinyMarkerArea(b))
+    .sort(
+      (a, b) =>
+        tinyMarkerPriority(
+          a,
+          viewportOptions.zoomScale,
+          viewportOptions.screenScale,
+        ) -
+        tinyMarkerPriority(
+          b,
+          viewportOptions.zoomScale,
+          viewportOptions.screenScale,
+        ),
+    )
     .slice(0, Math.max(0, maxVisible));
 
   return [...requiredMarkers, ...optionalMarkers];
 }
 
-function tinyMarkerArea(item: TinyMarkerVisibilityItem) {
+function tinyMarkerPriority(
+  item: TinyMarkerVisibilityItem,
+  zoomScale: number,
+  screenScale = 1,
+) {
   const marker = item.tinyMarker;
-  return marker ? marker.width * marker.height : Number.POSITIVE_INFINITY;
+  return marker
+    ? tinyClickabilityProgress(marker, zoomScale, screenScale)
+    : Number.POSITIVE_INFINITY;
+}
+
+function markerIntersectsViewport(
+  item: TinyMarkerVisibilityItem,
+  viewportBounds: Bounds,
+) {
+  const marker = item.tinyMarker;
+  if (
+    marker &&
+    Number.isFinite(marker.x) &&
+    Number.isFinite(marker.y)
+  ) {
+    return (
+      marker.x! >= viewportBounds[0][0] &&
+      marker.x! <= viewportBounds[1][0] &&
+      marker.y! >= viewportBounds[0][1] &&
+      marker.y! <= viewportBounds[1][1]
+    );
+  }
+
+  return Boolean(item.bounds && boundsIntersect(item.bounds, viewportBounds));
 }
 
 function boundsIntersect(bounds: Bounds, viewportBounds: Bounds) {
@@ -348,13 +386,9 @@ export function tinyMarkerForFeature(
   feature: SubdivisionFeature,
   path: ReturnType<typeof geoPath>,
   scope: Scope,
+  precomputedBounds?: Bounds,
 ) {
-  const centroid = path.centroid(feature);
-  if (!isFinitePoint(centroid)) {
-    return null;
-  }
-
-  const bounds = path.bounds(feature);
+  const bounds = precomputedBounds ?? path.bounds(feature);
   const width = bounds[1][0] - bounds[0][0];
   const height = bounds[1][1] - bounds[0][1];
   if (![width, height].every(Number.isFinite)) {
@@ -370,19 +404,25 @@ export function tinyMarkerForFeature(
     geographicArea < COLLAPSED_GEOGRAPHIC_AREA && (width === 0 || height === 0);
   const geographicallyTiny = geographicArea < TINY_GEOGRAPHIC_AREA;
   const projectedTiny = tinyProjectedSize(bounds, projectedArea);
+  if (!projectedTiny && !geographicallyTiny) {
+    return null;
+  }
 
-  return projectedTiny || geographicallyTiny
-      ? {
-          alwaysVisible: collapsedGeometry,
-          geographicallyTiny,
-          height,
-          projectedArea,
-          viewportGated: scope.kind !== "country",
-          width,
-        x: centroid[0],
-        y: centroid[1],
-      }
-    : null;
+  const centroid = path.centroid(feature);
+  if (!isFinitePoint(centroid)) {
+    return null;
+  }
+
+  return {
+    alwaysVisible: collapsedGeometry,
+    geographicallyTiny,
+    height,
+    projectedArea,
+    viewportGated: scope.kind !== "country",
+    width,
+    x: centroid[0],
+    y: centroid[1],
+  };
 }
 
 function clamp(value: number, min: number, max: number) {

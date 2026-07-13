@@ -13,7 +13,6 @@ import type {
 } from "./mapTypes";
 
 type MapShapesProps = {
-  activeId: string | null;
   clickable: boolean;
   guessed: Set<string>;
   pathData: PathDatum[];
@@ -48,6 +47,14 @@ type WrongFlashOverlayProps = {
   zoomScale: number;
 };
 
+type ActiveFeatureOverlayProps = {
+  guessed: Set<string>;
+  item: PathDatum | null;
+  revealed: boolean;
+  revealedIds: Set<string>;
+  wrongIds: Set<string>;
+};
+
 type TinyNavigationGuidesProps = {
   guides: TinyNavigationGuide[];
   onActivate: (guide: TinyNavigationGuide) => void;
@@ -69,7 +76,6 @@ type CountryCompletionGlowOverlayProps = {
 };
 
 export const MapShapes = memo(function MapShapes({
-  activeId,
   clickable,
   guessed,
   pathData,
@@ -84,24 +90,14 @@ export const MapShapes = memo(function MapShapes({
   return (
     <>
       {pathData.map((item) => {
-        const isFound = guessed.has(item.id);
-        const isWrong = wrongIds.has(item.id);
-        const isRevealed = revealedIds.has(item.id);
-        const isActive = activeId === item.id;
-        const className = [
-          "subdivision",
-          clickable ? "is-clickable" : "",
-          isFound
-            ? "is-found"
-            : isWrong
-              ? "is-wrong"
-              : revealed || isRevealed
-                ? "is-missed"
-                : "is-pending",
-          isActive ? "is-active" : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
+        const className = subdivisionClassName(
+          item,
+          clickable,
+          guessed,
+          revealed,
+          revealedIds,
+          wrongIds,
+        );
 
         return (
           <path
@@ -247,6 +243,62 @@ export const TinyNavigationGuides = memo(function TinyNavigationGuides({
     </g>
   );
 });
+
+export const ActiveFeatureOverlay = memo(function ActiveFeatureOverlay({
+  guessed,
+  item,
+  revealed,
+  revealedIds,
+  wrongIds,
+}: ActiveFeatureOverlayProps) {
+  if (!item) {
+    return null;
+  }
+
+  return (
+    <path
+      data-testid="active-feature-overlay"
+      className={`${subdivisionClassName(
+        item,
+        false,
+        guessed,
+        revealed,
+        revealedIds,
+        wrongIds,
+      )} is-active active-feature-overlay`}
+      d={item.d}
+      style={item.style}
+      pointerEvents="none"
+    />
+  );
+});
+
+function subdivisionClassName(
+  item: PathDatum,
+  clickable: boolean,
+  guessed: Set<string>,
+  revealed: boolean,
+  revealedIds: Set<string>,
+  wrongIds: Set<string>,
+) {
+  const isFound = guessed.has(item.id);
+  const isWrong = wrongIds.has(item.id);
+  const isRevealed = revealedIds.has(item.id);
+
+  return [
+    "subdivision",
+    clickable ? "is-clickable" : "",
+    isFound
+      ? "is-found"
+      : isWrong
+        ? "is-wrong"
+        : revealed || isRevealed
+          ? "is-missed"
+          : "is-pending",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 export const WrongFlashOverlay = memo(function WrongFlashOverlay({
   item,

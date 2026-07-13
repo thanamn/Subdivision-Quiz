@@ -197,6 +197,10 @@ describe("QuizMap", () => {
     );
     expect(screen.getByTestId("map-region-beta")).toHaveClass(
       "is-wrong",
+    );
+    expect(screen.getByTestId("map-region-beta")).not.toHaveClass("is-active");
+    expect(screen.getByTestId("active-feature-overlay")).toHaveClass(
+      "is-wrong",
       "is-active",
     );
     expect(screen.getByTestId("map-region-gamma")).toHaveClass("is-missed");

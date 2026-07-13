@@ -1,5 +1,5 @@
 import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Geometry } from "geojson";
 import type { Scope, SubdivisionFeature } from "../../../src/domain/types";
 import topology from "../../../public/data/admin1.topo.json";
@@ -118,8 +118,12 @@ describe("tiny marker geometry", () => {
 
   it("does not create helper dots for normal-size country shapes", () => {
     const normal = makeFeature("normal", square(-5, -5, 10));
+    const path = mapPath(100);
+    const bounds = path.bounds(normal);
+    const centroidSpy = vi.spyOn(path, "centroid");
 
-    expect(tinyMarkerForFeature(normal, mapPath(100), countryScope)).toBeNull();
+    expect(tinyMarkerForFeature(normal, path, countryScope, bounds)).toBeNull();
+    expect(centroidSpy).not.toHaveBeenCalled();
   });
 
   it("returns null instead of placing a dot for invalid geometry", () => {
@@ -209,6 +213,72 @@ describe("tiny marker geometry", () => {
         zoomScale: 4,
       }),
     ).toEqual([required, geographicTiny, visible]);
+  });
+
+  it("prioritizes the least clickable visible markers without spending slots offscreen", () => {
+    const fragmented = {
+      bounds: [
+        [0, 0],
+        [30, 20],
+      ] as [[number, number], [number, number]],
+      id: "fragmented",
+      tinyMarker: {
+        alwaysVisible: false,
+        height: 20,
+        projectedArea: 1,
+        viewportGated: true,
+        width: 30,
+        x: 10,
+        y: 10,
+      },
+    };
+    const compact = {
+      bounds: [
+        [20, 20],
+        [21, 21],
+      ] as [[number, number], [number, number]],
+      id: "compact",
+      tinyMarker: {
+        alwaysVisible: false,
+        height: 1,
+        projectedArea: 10,
+        viewportGated: true,
+        width: 1,
+        x: 20,
+        y: 20,
+      },
+    };
+    const broadButOffscreen = {
+      bounds: [
+        [0, 0],
+        [1000, 1000],
+      ] as [[number, number], [number, number]],
+      id: "offscreen-centroid",
+      tinyMarker: {
+        alwaysVisible: false,
+        height: 1000,
+        projectedArea: 1,
+        viewportGated: true,
+        width: 1000,
+        x: 900,
+        y: 900,
+      },
+    };
+
+    expect(
+      visibleTinyMarkerItems(
+        [compact, broadButOffscreen, fragmented],
+        true,
+        {
+          maxVisible: 1,
+          viewportBounds: [
+            [0, 0],
+            [100, 100],
+          ],
+          zoomScale: 4,
+        },
+      ),
+    ).toEqual([fragmented]);
   });
 
   it("hides optional helper dots once zoom makes the feature readable", () => {
