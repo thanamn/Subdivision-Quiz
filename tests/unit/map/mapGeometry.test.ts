@@ -20,6 +20,7 @@ import {
 } from "../../../src/map/mapGeometry";
 import { FOCUS_TINY_MIN_ZOOM, WIDTH, HEIGHT } from "../../../src/map/mapConstants";
 import type { PathDatum } from "../../../src/map/mapTypes";
+import { projectionForScope } from "../../../src/map/QuizMap";
 
 const countryScope: Scope = { kind: "country", value: "TST" };
 const worldScope: Scope = { kind: "world", value: "world" };
@@ -73,6 +74,33 @@ function square(left: number, bottom: number, size: number): Geometry {
 function mapPath(scale = 100) {
   return geoPath(geoMercator().scale(scale).translate([WIDTH / 2, HEIGHT / 2]));
 }
+
+describe("scope projections", () => {
+  it("renders Antarctica as a bounded polar shape instead of its complement", () => {
+    const antarcticScope: Scope = { kind: "region", value: "Antarctic" };
+    const antarcticFeatures = allFeatures.filter(
+      (feature) => feature.properties.region === "Antarctic",
+    );
+    const antarctica = antarcticFeatures.find(
+      (feature) => feature.properties.id === "ATA+00?",
+    );
+    const projection = projectionForScope(antarcticScope);
+    projection.fitExtent(
+      [
+        [18, 18],
+        [WIDTH - 18, HEIGHT - 18],
+      ],
+      featureCollection(antarcticFeatures),
+    );
+    const path = geoPath(projection);
+
+    expect(antarctica).toBeDefined();
+    expect(antarcticFeatures.length).toBeGreaterThan(8);
+    expect(path.area(antarctica!)).toBeGreaterThan(10_000);
+    expect(path.area(antarctica!)).toBeLessThan(WIDTH * HEIGHT * 0.5);
+    expect(path.bounds(antarctica!).flat().every(Number.isFinite)).toBe(true);
+  });
+});
 
 describe("tiny marker geometry", () => {
   it("creates helper dots for projected-small shapes in any scope", () => {

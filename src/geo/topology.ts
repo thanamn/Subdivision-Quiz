@@ -8,6 +8,7 @@ import type {
 } from "../domain/types";
 import { compactAliases, removeEnglishTypeWords, splitAliases } from "./aliases";
 import { normalizeGuess } from "./normalization";
+import { regionAssignmentForSubdivision } from "./regionOverrides";
 import {
   DISPLAY_NAME_OVERRIDES,
   EXTRA_ALIAS_OVERRIDES,
@@ -199,6 +200,12 @@ function toSubdivisionFeature(
     return null;
   }
 
+  const subdivisionId = raw.adm1_code || `${countryCode}-${index}`;
+  const regionAssignment = regionAssignmentForSubdivision(subdivisionId, {
+    region: countryInfo?.region || "Other",
+    subregion: countryInfo?.subregion || "Other",
+  });
+
   const localNames = compactLocalNames([raw.gn_name, raw.name], name);
   const sourceNativeNames = naturalEarthNativeNames(raw, countryInfo?.languageCodes);
   const fallbackLocalNativeName =
@@ -230,13 +237,13 @@ function toSubdivisionFeature(
   ]);
 
   const properties: SubdivisionProperties = {
-    id: raw.adm1_code || `${countryCode}-${index}`,
-    adm1Code: raw.adm1_code || `${countryCode}-${index}`,
+    id: subdivisionId,
+    adm1Code: subdivisionId,
     countryCode,
     countryIso2: raw.iso_a2,
     country,
-    region: countryInfo?.region || "Other",
-    subregion: countryInfo?.subregion || "Other",
+    region: regionAssignment.region,
+    subregion: regionAssignment.subregion,
     name,
     localNames,
     nativeNames,

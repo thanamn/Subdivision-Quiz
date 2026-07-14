@@ -3,12 +3,17 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import QuizMap, { minimumZoomForScope } from "../../../src/map/QuizMap";
+import QuizMap, {
+  minimumZoomForScope,
+  tinyMarkerRevealZoomForScope,
+} from "../../../src/map/QuizMap";
 import {
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM,
+  REGION_TINY_MARKER_MIN_ZOOM,
   TINY_DOTS_KEY,
   TINY_MARKERS_KEY,
+  WORLD_TINY_MARKER_MIN_ZOOM,
 } from "../../../src/map/mapConstants";
 import type { Scope, SubdivisionFeature } from "../../../src/domain/types";
 
@@ -506,5 +511,19 @@ describe("QuizMap", () => {
     );
     expect(minimumZoomForScope(countryScope)).toBe(MAP_MIN_ZOOM);
     expect(MAP_MIN_ZOOM).toBeLessThan(1);
+  });
+
+  it("reveals helper dots earlier in region scope than world scope", () => {
+    expect(tinyMarkerRevealZoomForScope(countryScope)).toBe(1);
+    expect(
+      tinyMarkerRevealZoomForScope({ kind: "region", value: "Asia" }),
+    ).toBe(REGION_TINY_MARKER_MIN_ZOOM);
+    expect(
+      tinyMarkerRevealZoomForScope({ kind: "world", value: "world" }),
+    ).toBe(WORLD_TINY_MARKER_MIN_ZOOM);
+    expect(1.65 ** 2).toBeGreaterThan(REGION_TINY_MARKER_MIN_ZOOM);
+    expect(REGION_TINY_MARKER_MIN_ZOOM).toBeLessThan(
+      WORLD_TINY_MARKER_MIN_ZOOM,
+    );
   });
 });

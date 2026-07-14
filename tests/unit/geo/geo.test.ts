@@ -373,8 +373,7 @@ describe("country, region, and scope helpers", () => {
   });
 
   it("rolls countries into region summaries", () => {
-    const countries = buildCountrySummaries(allFeatures);
-    const regions = buildRegionSummaries(countries);
+    const regions = buildRegionSummaries(allFeatures);
     const asia = regions.find((region) => region.name === "Asia");
     const eastAsia = regions.find((region) => region.name === "East Asia");
     const southeastAsia = regions.find(
@@ -407,21 +406,55 @@ describe("country, region, and scope helpers", () => {
     ]));
     expect(asia?.countries).toBeGreaterThan(40);
     expect(asia?.count).toBe(
-      countries
-        .filter((country) => country.region === "Asia")
-        .reduce((sum, country) => sum + country.count, 0),
+      allFeatures.filter((feature) => feature.properties.region === "Asia")
+        .length,
     );
     expect(eastAsia?.count).toBe(
-      countries
-        .filter((country) => country.subregion === "Eastern Asia")
-        .reduce((sum, country) => sum + country.count, 0),
+      allFeatures.filter(
+        (feature) => feature.properties.subregion === "Eastern Asia",
+      ).length,
     );
     expect(southeastAsia?.count).toBe(
-      countries
-        .filter((country) => country.subregion === "South-Eastern Asia")
-        .reduce((sum, country) => sum + country.count, 0),
+      allFeatures.filter(
+        (feature) => feature.properties.subregion === "South-Eastern Asia",
+      ).length,
     );
     expect(arabWorld?.countries).toBeGreaterThan(10);
+  });
+
+  it("places detached overseas subdivisions in their geographic region", () => {
+    const hawaii = allFeatures.find((feature) => feature.properties.id === "USA-3517");
+    const frenchGuiana = allFeatures.find(
+      (feature) => feature.properties.id === "FRA-2000",
+    );
+    const bonaire = allFeatures.find(
+      (feature) => feature.properties.id === "NLD-5149",
+    );
+    const bouvet = allFeatures.find(
+      (feature) => feature.properties.id === "BVT+00?",
+    );
+
+    expect(hawaii?.properties).toMatchObject({
+      countryCode: "USA",
+      region: "Oceania",
+      subregion: "Polynesia",
+    });
+    expect(frenchGuiana?.properties).toMatchObject({
+      countryCode: "FRA",
+      region: "Americas",
+      subregion: "South America",
+    });
+    expect(bonaire?.properties.subregion).toBe("Caribbean");
+    expect(bouvet?.properties.region).toBe("Antarctic");
+    expect(
+      featureInScope(hawaii!, { kind: "country", value: "USA" }),
+    ).toBe(true);
+    expect(
+      featureInScope(hawaii!, { kind: "region", value: "North America" }),
+    ).toBe(false);
+    expect(
+      featureInScope(hawaii!, { kind: "region", value: "Polynesia" }),
+    ).toBe(true);
   });
 
   it("checks feature scope membership and labels", () => {

@@ -127,13 +127,17 @@ export function buildCountrySummaries(features: SubdivisionFeature[]) {
   return [...countries.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function buildRegionSummaries(countries: CountrySummary[]) {
+export function buildRegionSummaries(features: SubdivisionFeature[]) {
   const summaries = REGION_DEFINITIONS.map((region) => {
-    const regionCountries = countries.filter(region.matches);
+    const regionFeatures = features.filter((feature) =>
+      region.matches(feature.properties),
+    );
     return {
       name: region.name,
-      count: regionCountries.reduce((sum, country) => sum + country.count, 0),
-      countries: regionCountries.length,
+      count: regionFeatures.length,
+      countries: new Set(
+        regionFeatures.map((feature) => feature.properties.countryCode),
+      ).size,
     };
   });
 

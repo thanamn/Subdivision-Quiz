@@ -256,7 +256,7 @@ export default function App() {
   }, [shouldLoadSubdivisionMedia]);
 
   const countries = useMemo(() => buildCountrySummaries(allFeatures), [allFeatures]);
-  const regions = useMemo(() => buildRegionSummaries(countries), [countries]);
+  const regions = useMemo(() => buildRegionSummaries(allFeatures), [allFeatures]);
   const scopedFeatures = useMemo(
     () => allFeatures.filter((feature) => featureInScope(feature, scope)),
     [allFeatures, scope],

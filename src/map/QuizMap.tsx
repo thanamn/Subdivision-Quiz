@@ -1,6 +1,11 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
-import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
+import {
+  geoAzimuthalEqualArea,
+  geoEqualEarth,
+  geoMercator,
+  geoPath,
+} from "d3-geo";
 import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
@@ -21,11 +26,12 @@ import {
   MAP_COLORS,
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM,
+  REGION_TINY_MARKER_MIN_ZOOM,
   TINY_DOTS_KEY,
   TINY_MARKERS_KEY,
   VIEWPORT_TINY_MARKER_LIMIT,
-  VIEWPORT_TINY_MARKER_MIN_ZOOM,
   WIDTH,
+  WORLD_TINY_MARKER_MIN_ZOOM,
 } from "./mapConstants";
 import {
   countryOutlinePathForFeatures,
@@ -50,6 +56,31 @@ export { visibleTinyMarkerItems } from "./mapGeometry";
 
 export function minimumZoomForScope(scope: Scope) {
   return scope.kind === "world" ? 1 : MAP_MIN_ZOOM;
+}
+
+export function tinyMarkerRevealZoomForScope(scope: Scope) {
+  if (scope.kind === "country") {
+    return 1;
+  }
+
+  return scope.kind === "region"
+    ? REGION_TINY_MARKER_MIN_ZOOM
+    : WORLD_TINY_MARKER_MIN_ZOOM;
+}
+
+export function projectionForScope(scope: Scope) {
+  if (scope.kind === "world") {
+    return geoEqualEarth();
+  }
+
+  if (
+    (scope.kind === "region" && scope.value === "Antarctic") ||
+    (scope.kind === "country" && scope.value === "ATA")
+  ) {
+    return geoAzimuthalEqualArea().rotate([0, 90]);
+  }
+
+  return geoMercator();
 }
 
 function initialStoredPreference(key: string, defaultValue: boolean) {
@@ -101,10 +132,10 @@ function QuizMap({
     initialStoredPreference(TINY_MARKERS_KEY, false),
   );
   const minimumZoom = minimumZoomForScope(scope);
+  const tinyMarkerRevealZoom = tinyMarkerRevealZoomForScope(scope);
 
   const path = useMemo(() => {
-    const projection =
-      scope.kind === "world" ? geoEqualEarth() : geoMercator();
+    const projection = projectionForScope(scope);
 
     projection.fitExtent(
       [
@@ -170,19 +201,26 @@ function QuizMap({
         ? undefined
         : {
             maxVisible: VIEWPORT_TINY_MARKER_LIMIT,
-            minZoom: forceTinyMarkers ? 1 : VIEWPORT_TINY_MARKER_MIN_ZOOM,
+            minZoom: forceTinyMarkers ? 1 : tinyMarkerRevealZoom,
             screenScale: mapScreenScale,
             viewportBounds: viewportBoundsForTransform(zoomTransform),
             zoomScale,
           },
-    [forceTinyMarkers, mapScreenScale, scope.kind, zoomScale, zoomTransform],
+    [
+      forceTinyMarkers,
+      mapScreenScale,
+      scope.kind,
+      tinyMarkerRevealZoom,
+      zoomScale,
+      zoomTransform,
+    ],
   );
   const contextualMarkersVisible =
     hasContextualTinyMarkers &&
     dotsEnabled &&
     (scope.kind === "country" ||
       forceTinyMarkers ||
-      zoomScale >= VIEWPORT_TINY_MARKER_MIN_ZOOM);
+      zoomScale >= tinyMarkerRevealZoom);
   const visibleTinyMarkerData = useMemo(
     () =>
       visibleTinyMarkerItems(
@@ -197,7 +235,7 @@ function QuizMap({
     [visibleTinyMarkerData],
   );
   const visibleNavigationGuides =
-    islandGuidesVisible && zoomScale < VIEWPORT_TINY_MARKER_MIN_ZOOM
+    islandGuidesVisible && zoomScale < tinyMarkerRevealZoom
       ? navigationGuideData
       : [];
   const isMultiCountryMap = useMemo(
@@ -402,10 +440,10 @@ function QuizMap({
         .duration(360)
         .call(
           zoomRef.current.transform,
-          focusTransformForBounds(guide.bounds),
+          focusTransformForBounds(guide.bounds, tinyMarkerRevealZoom),
         );
     },
-    [],
+    [tinyMarkerRevealZoom],
   );
   const activePathItem = useMemo(
     () => (activeId ? pathDataById.get(activeId) || null : null),

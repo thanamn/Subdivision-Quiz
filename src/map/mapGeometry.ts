@@ -26,8 +26,8 @@ import {
   TINY_PROJECTED_MAX_SIDE,
   TINY_PROJECTED_MIN_SIDE,
   VIEWPORT_TINY_MARKER_LIMIT,
-  VIEWPORT_TINY_MARKER_MIN_ZOOM,
   VIEWPORT_TINY_MARKER_PADDING,
+  WORLD_TINY_MARKER_MIN_ZOOM,
   WIDTH,
 } from "./mapConstants";
 import type { HintBox, PathDatum, TinyMarkerVisibilityItem } from "./mapTypes";
@@ -76,7 +76,7 @@ export function visibleTinyMarkerItems<T extends TinyMarkerVisibilityItem>(
   const maxVisible = viewportOptions.maxVisible ?? VIEWPORT_TINY_MARKER_LIMIT;
   const canShowViewportGatedMarkers =
     viewportOptions.zoomScale >=
-    (viewportOptions.minZoom ?? VIEWPORT_TINY_MARKER_MIN_ZOOM);
+    (viewportOptions.minZoom ?? WORLD_TINY_MARKER_MIN_ZOOM);
   const optionalMarkers = markerData
     .filter(
       (item) =>
@@ -526,7 +526,7 @@ export function focusTransformForItem(item: PathDatum) {
 
 export function focusTransformForBounds(
   bounds: [[number, number], [number, number]],
-  minimumZoom = VIEWPORT_TINY_MARKER_MIN_ZOOM,
+  minimumZoom = WORLD_TINY_MARKER_MIN_ZOOM,
 ) {
   const width = Math.max(bounds[1][0] - bounds[0][0], 1);
   const height = Math.max(bounds[1][1] - bounds[0][1], 1);
