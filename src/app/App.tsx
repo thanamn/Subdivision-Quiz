@@ -806,7 +806,9 @@ export default function App() {
                     findPromptDetail={findPromptDetail}
                     findPromptTitle={findPromptTitle}
                   />
-                  <NoticeBar notice={visibleNotice} />
+                  <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                    {visibleNotice}
+                  </div>
                 </div>
               ) : null}
 

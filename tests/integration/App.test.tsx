@@ -261,7 +261,8 @@ describe("App loading and shell", () => {
     await user.click(screen.getByRole("button", { name: "Click" }));
 
     expect(screen.getByRole("button", { name: "Click" })).toHaveClass("is-active");
-    expect(screen.getByText("Click this subdivision")).toBeInTheDocument();
+    expect(screen.queryByText("Click this subdivision")).not.toBeInTheDocument();
+    expect(document.querySelector(".find-prompt strong")).toHaveTextContent(/.+/);
     expect(window.localStorage.getItem(QUIZ_MODE_KEY)).toBe("find");
     expect(window.location.search).toBe("?country=JPN&mode=find");
 
@@ -468,8 +469,9 @@ describe("App Find mode", () => {
 
     await renderLoaded("/?country=JPN&mode=find");
 
-    const prompt = await screen.findByText("Click this subdivision");
-    expect(document.querySelector(".find-map-hud")).toContainElement(prompt);
+    const findHud = document.querySelector(".find-map-hud") as HTMLElement;
+    const prompt = await within(findHud).findByText("Hokkaidō");
+    expect(findHud).toContainElement(prompt);
     expect(document.querySelector(".map-heading-actions")).toContainElement(
       screen.getByRole("button", { name: "Hint" }),
     );
@@ -504,7 +506,7 @@ describe("App Find mode", () => {
     );
   });
 
-  it("wrong clicks increment wrong count, show the notice, and keep tried regions identifiable", async () => {
+  it("wrong clicks increment wrong count, announce feedback, and keep tried regions identifiable", async () => {
     const target = mockRandomForFeature("JPN", "Hokkaidō");
     const wrong = featuresFor("JPN").find(
       (feature) => feature.properties.id !== target.properties.id,
@@ -516,7 +518,8 @@ describe("App Find mode", () => {
     await user.click(screen.getByTestId(`mock-map-feature-${wrong!.properties.id}`));
 
     expect(metricValue("wrong")).toBe("1");
-    expect(screen.getByText(/Try again\./)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/Try again\./);
+    expect(screen.getByRole("status")).toHaveClass("sr-only");
     expect(screen.getByTestId(`mock-map-feature-${wrong!.properties.id}`)).toHaveClass(
       "is-wrong",
     );
