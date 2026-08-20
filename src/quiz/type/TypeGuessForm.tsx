@@ -17,6 +17,7 @@ export function TypeGuessForm({
       <Search size={18} aria-hidden="true" />
       <input
         ref={inputRef}
+        aria-label="Subdivision answer"
         value={query}
         onChange={(event) => handleQueryChange(event.target.value)}
         placeholder="Type a subdivision"

@@ -94,7 +94,7 @@ const allFeatures = loadAdmin1Topology(
 const mediaLookup = (subdivisionMedia as SubdivisionMediaData).media || {};
 
 const QUIZ_MODE_KEY = "subdivision-quiz:quiz-mode";
-const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v1";
+const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v2";
 
 function featuresFor(countryCode: string) {
   return allFeatures.filter(
@@ -237,9 +237,8 @@ describe("App loading and shell", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Subdivision Quiz" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /World/ })).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Region" })).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Country" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Map World/ })).toBeInTheDocument();
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Quiz mode" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Type" })).toHaveClass("is-active");
     expect(screen.getByPlaceholderText("Type a subdivision")).toBeInTheDocument();
@@ -277,14 +276,14 @@ describe("App loading and shell", () => {
     const user = userEvent.setup();
     await renderLoaded("/");
 
-    const countryInput = screen.getByRole("combobox", { name: "Country" });
-    await user.click(countryInput);
+    await user.click(screen.getByRole("button", { name: /Map World/ }));
+    const countryInput = screen.getByRole("combobox", { name: "Search countries" });
     await user.type(countryInput, "jap");
 
     const listbox = screen.getByRole("listbox", { name: "Country results" });
     expect(
       within(listbox).getByRole("option", {
-        name: "Japan, 47 subdivisions",
+        name: /Japan.*47 subdivisions/,
       }),
     ).toBeInTheDocument();
 
@@ -301,14 +300,15 @@ describe("App loading and shell", () => {
     const user = userEvent.setup();
     await renderLoaded("/");
 
-    const regionInput = screen.getByRole("combobox", { name: "Region" });
-    await user.click(regionInput);
+    await user.click(screen.getByRole("button", { name: /Map World/ }));
+    await user.click(screen.getByRole("tab", { name: "Regions" }));
+    const regionInput = screen.getByRole("combobox", { name: "Search regions" });
     await user.type(regionInput, "oce");
 
     const listbox = screen.getByRole("listbox", { name: "Region results" });
     expect(
       within(listbox).getByRole("option", {
-        name: /Oceania, .* subdivisions, .* countries/,
+        name: /Oceania.*countries.*subdivisions/,
       }),
     ).toBeInTheDocument();
 
@@ -348,7 +348,7 @@ describe("App loading and shell", () => {
       name: "First-level divisions around the world",
     });
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText("How to play!")).toBeInTheDocument();
+    expect(within(dialog).getByText("How to play")).toBeInTheDocument();
     expect(
       within(dialog).getByText(
         "Many names can work for the same place, like Hokkaidō, Hokkaido, or 北海道.",
@@ -359,6 +359,12 @@ describe("App loading and shell", () => {
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(window.localStorage.getItem(TUTORIAL_KEY)).toBe("1");
+
+    await user.click(screen.getByRole("button", { name: "How to play" }));
+    expect(
+      screen.getByRole("dialog", { name: "First-level divisions around the world" }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close tutorial" }));
 
     cleanup();
     await renderLoaded("/");
@@ -430,7 +436,8 @@ describe("App Type mode", () => {
 
     await user.type(screen.getByPlaceholderText("Type a subdivision"), "CDMX");
     await screen.findByText("Added Mexico City.");
-    await user.click(screen.getByRole("button", { name: "Reset" }));
+    await user.click(screen.getByText("Options"));
+    await user.click(screen.getByRole("button", { name: "Reset progress" }));
 
     expect(window.confirm).toHaveBeenCalledWith("Restart the Mexico quiz?");
     await waitFor(() => expect(window.localStorage.getItem(activeKey)).toBe("[]"));
@@ -461,7 +468,11 @@ describe("App Find mode", () => {
 
     await renderLoaded("/?country=JPN&mode=find");
 
-    await screen.findByText("Click this subdivision");
+    const prompt = await screen.findByText("Click this subdivision");
+    expect(document.querySelector(".find-map-hud")).toContainElement(prompt);
+    expect(document.querySelector(".map-heading-actions")).toContainElement(
+      screen.getByRole("button", { name: "Hint" }),
+    );
     await waitFor(() =>
       expect(screen.getByTestId("quiz-map")).toHaveAttribute(
         "data-current-target-id",
@@ -485,10 +496,11 @@ describe("App Find mode", () => {
     expect(screen.getByText(/^Correct:/)).toBeInTheDocument();
     expect(metricValue("done")).toBe("1");
     expect(metricValue("left")).toBe("46");
-    expect(screen.getByText("Recent")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Review 1/ }));
+    expect(screen.getByRole("heading", { name: "Completed" })).toBeInTheDocument();
     expect(screen.getAllByText("Hokkaidō").length).toBeGreaterThan(0);
     await waitFor(() =>
-      expect(screen.getAllByAltText(`Flag for ${target.properties.name}`).length).toBeGreaterThanOrEqual(2),
+      expect(screen.getAllByAltText(`Flag for ${target.properties.name}`).length).toBeGreaterThanOrEqual(1),
     );
   });
 
@@ -508,6 +520,7 @@ describe("App Find mode", () => {
     expect(screen.getByTestId(`mock-map-feature-${wrong!.properties.id}`)).toHaveClass(
       "is-wrong",
     );
+    await user.click(screen.getByRole("button", { name: /Review 0/ }));
     expect(screen.getByText("Wrong clicks")).toBeInTheDocument();
     expect(screen.getAllByText(wrong!.properties.name).length).toBeGreaterThan(0);
   });
@@ -580,12 +593,14 @@ describe("App Find mode", () => {
     await renderLoaded("/?country=JPN&mode=find");
 
     await user.click(screen.getByRole("button", { name: "Hint" }));
-    await user.click(screen.getByRole("button", { name: "Reset" }));
+    await user.click(screen.getByText("Options"));
+    await user.click(screen.getByRole("button", { name: "Reset progress" }));
 
     expect(window.confirm).toHaveBeenCalledWith("Restart the Japan quiz?");
     expect(screen.getByText("Progress reset.")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "End quiz" }));
+    await user.click(screen.getByText("Options"));
+    await user.click(screen.getByRole("button", { name: "End and reveal" }));
 
     expect(screen.getByText("Quiz ended. The remaining subdivisions are revealed.")).toBeInTheDocument();
     expect(screen.getAllByText("Quiz ended").length).toBeGreaterThan(0);

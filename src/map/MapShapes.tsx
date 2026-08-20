@@ -5,15 +5,14 @@ import {
   tinyMarkerRadius,
   tinyScreenSize,
 } from "./mapGeometry";
-import type {
-  MapFeaturePointerHandler,
-  PathDatum,
-} from "./mapTypes";
+import type { MapFeaturePointerHandler, PathDatum } from "./mapTypes";
 
 type MapShapesProps = {
   activeId: string | null;
   clickable: boolean;
   guessed: Set<string>;
+  keyboardActiveId: string | null;
+  markerIds: Set<string>;
   pathData: PathDatum[];
   revealed: boolean;
   revealedIds: Set<string>;
@@ -28,6 +27,7 @@ type TinyMarkersProps = {
   activeId: string | null;
   clickable: boolean;
   guessed: Set<string>;
+  keyboardActiveId: string | null;
   markerData: PathDatum[];
   revealed: boolean;
   revealedIds: Set<string>;
@@ -60,6 +60,8 @@ export const MapShapes = memo(function MapShapes({
   activeId,
   clickable,
   guessed,
+  keyboardActiveId,
+  markerIds,
   pathData,
   revealed,
   revealedIds,
@@ -71,11 +73,13 @@ export const MapShapes = memo(function MapShapes({
 }: MapShapesProps) {
   return (
     <>
-      {pathData.map((item) => {
+      {pathData.map((item, index) => {
         const isFound = guessed.has(item.id);
         const isWrong = wrongIds.has(item.id);
         const isRevealed = revealedIds.has(item.id);
         const isActive = activeId === item.id;
+        const canShowName = isFound || isWrong || isRevealed || revealed;
+        const isKeyboardTarget = clickable && !markerIds.has(item.id);
         const className = [
           "subdivision",
           clickable ? "is-clickable" : "",
@@ -95,13 +99,27 @@ export const MapShapes = memo(function MapShapes({
           <path
             key={item.id}
             data-testid={`map-region-${item.id}`}
+            data-feature-id={item.id}
             className={className}
             d={item.d}
             style={item.style}
+            role={isKeyboardTarget ? "button" : undefined}
+            tabIndex={
+              isKeyboardTarget && keyboardActiveId === item.id ? 0 : -1
+            }
+            aria-label={
+              isKeyboardTarget
+                ? canShowName
+                  ? `${item.feature.properties.name}, ${item.feature.properties.typeEn} in ${item.feature.properties.country}`
+                  : `Map area ${index + 1} of ${pathData.length}`
+                : undefined
+            }
             onMouseEnter={() => onEnter(item.feature)}
             onMouseMove={(event) => onMove(event, item.feature)}
             onMouseLeave={onLeave}
             onClick={(event) => onClick?.(event, item.feature)}
+            onFocus={() => onEnter(item.feature)}
+            onBlur={onLeave}
           />
         );
       })}
@@ -113,6 +131,7 @@ export const TinyMarkers = memo(function TinyMarkers({
   activeId,
   clickable,
   guessed,
+  keyboardActiveId,
   markerData,
   revealed,
   revealedIds,
@@ -125,7 +144,7 @@ export const TinyMarkers = memo(function TinyMarkers({
 }: TinyMarkersProps) {
   return (
     <>
-      {markerData.map((item) => {
+      {markerData.map((item, index) => {
         if (!item.tinyMarker) {
           return null;
         }
@@ -143,6 +162,7 @@ export const TinyMarkers = memo(function TinyMarkers({
         const isWrong = wrongIds.has(item.id);
         const isRevealed = revealedIds.has(item.id);
         const isActive = activeId === item.id;
+        const canShowName = isFound || isWrong || isRevealed || revealed;
         const className = [
           "tiny-marker",
           clickable ? "is-clickable" : "",
@@ -162,6 +182,7 @@ export const TinyMarkers = memo(function TinyMarkers({
           <circle
             key={item.id}
             data-testid={`tiny-marker-${item.id}`}
+            data-feature-id={item.id}
             className={className}
             cx={item.tinyMarker.x}
             cy={item.tinyMarker.y}
@@ -172,10 +193,21 @@ export const TinyMarkers = memo(function TinyMarkers({
                 "--marker-opacity": markerOpacity,
               } as CSSProperties
             }
+            role={clickable ? "button" : undefined}
+            tabIndex={clickable && keyboardActiveId === item.id ? 0 : -1}
+            aria-label={
+              clickable
+                ? canShowName
+                  ? `${item.feature.properties.name}, ${item.feature.properties.typeEn} in ${item.feature.properties.country}`
+                  : `Small-place marker ${index + 1} of ${markerData.length}`
+                : undefined
+            }
             onMouseEnter={() => onEnter(item.feature)}
             onMouseMove={(event) => onMove(event, item.feature)}
             onMouseLeave={onLeave}
             onClick={(event) => onClick?.(event, item.feature)}
+            onFocus={() => onEnter(item.feature)}
+            onBlur={onLeave}
           />
         );
       })}
@@ -196,7 +228,11 @@ export const WrongFlashOverlay = memo(function WrongFlashOverlay({
     : null;
 
   return (
-    <g className="wrong-flash-overlay" pointerEvents="none">
+    <g
+      className="wrong-flash-overlay"
+      data-testid="wrong-flash-overlay"
+      pointerEvents="none"
+    >
       <path className="wrong-flash-shape" d={item.d} />
       {item.tinyMarker && radius ? (
         <circle

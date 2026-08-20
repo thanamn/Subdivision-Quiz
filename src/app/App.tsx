@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { promptNames } from "../domain/featureNames";
 import type { MatchMode, QuizMode } from "../quiz/quizTypes";
 import { EMPTY_FIND_STATS } from "../quiz/quizTypes";
@@ -47,7 +46,6 @@ import {
   buildRegionSummaries,
   byCountryThenName,
   featureInScope,
-  normalizeGuess,
   scopeKey,
   scopeLabel,
 } from "../geo/index";
@@ -173,9 +171,7 @@ export default function App() {
   const [notice, setNotice] = useState("Loading map data...");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [gaveUp, setGaveUp] = useState(false);
-  const [countrySearch, setCountrySearch] = useState("");
-  const [countrySearchOpen, setCountrySearchOpen] = useState(false);
-  const [countryHighlightIndex, setCountryHighlightIndex] = useState(0);
+  const [activityOpen, setActivityOpen] = useState(false);
   const [quizMode, setQuizMode] = useState<QuizMode>(initialQuizMode);
   const [matchMode, setMatchMode] = useState<MatchMode>(() => {
     if (typeof window === "undefined") {
@@ -273,28 +269,6 @@ export default function App() {
   const key = scopeKey(scope);
   const currentProgressKey = progressStorageKey(key, quizMode);
   const label = scopeLabel(scope, countries);
-  const selectedCountry = useMemo(
-    () =>
-      scope.kind === "country"
-        ? countries.find((country) => country.code === scope.value)
-        : undefined,
-    [countries, scope],
-  );
-  const countrySearchTerm = normalizeGuess(countrySearch);
-  const filteredCountries = useMemo(() => {
-    const matches = countrySearchTerm
-      ? countries.filter((country) => {
-          const normalizedName = normalizeGuess(country.name);
-          const normalizedCode = normalizeGuess(country.code);
-          return (
-            normalizedName.includes(countrySearchTerm) ||
-            normalizedCode === countrySearchTerm
-          );
-        })
-      : countries;
-
-    return matches;
-  }, [countries, countrySearchTerm]);
   const total = activeFeatures.length;
   const completedIds = useMemo(() => {
     if (quizMode === "type") {
@@ -438,10 +412,6 @@ export default function App() {
   }, [matchMode]);
 
   useEffect(() => {
-    setCountryHighlightIndex(0);
-  }, [countrySearchTerm]);
-
-  useEffect(() => {
     if (total) {
       setNotice(
         sourceSupplementalNameCount
@@ -529,6 +499,7 @@ export default function App() {
   useEffect(() => {
     setProgressReady(false);
     setGaveUp(false);
+    setActivityOpen(false);
     typeQuiz.resetTypeQuiz();
     setRecent([]);
     setActiveId(null);
@@ -676,6 +647,7 @@ export default function App() {
 
   function giveUpQuiz() {
     setGaveUp(true);
+    setActivityOpen(true);
     if (quizMode === "find") {
       findQuiz.giveUpFindQuiz();
       return;
@@ -719,6 +691,7 @@ export default function App() {
     typeQuiz.resetTypeQuiz();
     setRecent([]);
     setGaveUp(false);
+    setActivityOpen(false);
     setActiveId(null);
     resetQuizTimer();
     setNotice("Progress reset.");
@@ -732,120 +705,26 @@ export default function App() {
     }
   }, [quizMode]);
 
-  function selectCountry(country: { code: string; name: string }) {
-    setScope({ kind: "country", value: country.code });
-    setCountrySearch("");
-    setCountrySearchOpen(false);
-    setCountryHighlightIndex(0);
-  }
-
-  useEffect(() => {
-    function targetIsTypingField(target: EventTarget | null) {
-      if (!(target instanceof HTMLElement)) {
-        return false;
-      }
-
-      return Boolean(
-        target.closest("input, textarea, select, [contenteditable='true']"),
-      );
-    }
-
-    function handleShortcut(event: globalThis.KeyboardEvent) {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
-        return;
-      }
-
-      if (event.key === "Escape" && countrySearchOpen) {
-        event.preventDefault();
-        setCountrySearchOpen(false);
-        setCountrySearch("");
-        return;
-      }
-
-      if (quizMode !== "find" || targetIsTypingField(event.target)) {
-        return;
-      }
-
-      const shortcut = event.key.toLowerCase();
-      if (shortcut === "h") {
-        event.preventDefault();
-        findQuiz.requestHint();
-      } else if (shortcut === "s") {
-        event.preventDefault();
-        findQuiz.skipFindTarget();
-      } else if (shortcut === "a") {
-        event.preventDefault();
-        findQuiz.revealFindTarget();
-      }
-    }
-
-    window.addEventListener("keydown", handleShortcut);
-    return () => window.removeEventListener("keydown", handleShortcut);
-  }, [
-    countrySearchOpen,
-    findQuiz.requestHint,
-    findQuiz.revealFindTarget,
-    findQuiz.skipFindTarget,
-    quizMode,
-  ]);
-
-  function handleCountrySearchKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setCountrySearchOpen(true);
-      setCountryHighlightIndex((current) =>
-        filteredCountries.length ? Math.min(current + 1, filteredCountries.length - 1) : 0,
-      );
-      return;
-    }
-
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setCountrySearchOpen(true);
-      setCountryHighlightIndex((current) => Math.max(current - 1, 0));
-      return;
-    }
-
-    if (event.key === "Enter") {
-      if (filteredCountries.length) {
-        event.preventDefault();
-        selectCountry(filteredCountries[countryHighlightIndex] || filteredCountries[0]);
-      }
-      return;
-    }
-
-    if (event.key === "Escape") {
-      setCountrySearchOpen(false);
-      setCountrySearch("");
-    }
-  }
-
   return (
     <div className="app">
+      <a className="skip-link" href="#quiz-main">
+        Skip to quiz
+      </a>
       <CompletionConfetti run={confettiRun} />
       {showTutorial ? <TutorialOverlay dismissTutorial={dismissTutorial} /> : null}
 
       <TopBar
-        countryHighlightIndex={countryHighlightIndex}
-        countrySearch={countrySearch}
-        countrySearchOpen={countrySearchOpen}
-        filteredCountries={filteredCountries}
-        handleCountrySearchKeyDown={handleCountrySearchKeyDown}
+        countries={countries}
+        openTutorial={() => setShowTutorial(true)}
         quizMode={quizMode}
         regions={regions}
-        restartQuiz={restartQuiz}
         scope={scope}
-        selectedCountry={selectedCountry}
-        selectCountry={selectCountry}
-        setCountryHighlightIndex={setCountryHighlightIndex}
-        setCountrySearch={setCountrySearch}
-        setCountrySearchOpen={setCountrySearchOpen}
         setQuizMode={setQuizMode}
         setScope={setScope}
         shareResult={shareResult}
       />
 
-      <main className="workspace">
+      <main className="workspace" id="quiz-main" tabIndex={-1}>
         <section className="play-area">
           <ProgressStats
             completedCount={quizMode === "find" ? completedIds.size : guessed.size}
@@ -856,56 +735,51 @@ export default function App() {
             missingCount={missingCount}
             percent={percent}
             quizMode={quizMode}
+            reviewCount={completedReviewCount}
+            reviewOpen={activityOpen}
             regions={regions}
             scope={scope}
+            sessionActions={
+              quizMode === "type" ? (
+                <TypeActions
+                  complete={complete}
+                  gaveUp={gaveUp}
+                  giveUpQuiz={giveUpQuiz}
+                  guessedCount={guessed.size}
+                  restartQuiz={restartQuiz}
+                />
+              ) : (
+                <FindActions
+                  complete={complete}
+                  completedCount={completedIds.size}
+                  currentTarget={findQuiz.currentTarget}
+                  findStats={findQuiz.findStats}
+                  gaveUp={gaveUp}
+                  giveUpQuiz={giveUpQuiz}
+                  hintLevel={findQuiz.hintLevel}
+                  requestHint={findQuiz.requestHint}
+                  restartQuiz={restartQuiz}
+                  revealFindTarget={findQuiz.revealFindTarget}
+                  skipFindTarget={findQuiz.skipFindTarget}
+                />
+              )
+            }
+            setReviewOpen={setActivityOpen}
             total={total}
           />
 
-          <div className={quizMode === "find" ? "quiz-bar is-find-mode" : "quiz-bar"}>
-            {quizMode === "type" ? (
-              <>
-                <TypeGuessForm
-                  handleQueryChange={typeQuiz.handleQueryChange}
-                  inputRef={inputRef}
-                  query={typeQuiz.query}
-                  submitGuess={typeQuiz.submitGuess}
-                />
-                <TypeMatchModeSwitch matchMode={matchMode} setMatchMode={setMatchMode} />
-              </>
-            ) : (
-              <FindPrompt
-                currentTargetMedia={currentTargetMedia}
-                findPromptDetail={findPromptDetail}
-                findPromptTitle={findPromptTitle}
+          {quizMode === "type" ? (
+            <div className="quiz-bar">
+              <TypeGuessForm
+                handleQueryChange={typeQuiz.handleQueryChange}
+                inputRef={inputRef}
+                query={typeQuiz.query}
+                submitGuess={typeQuiz.submitGuess}
               />
-            )}
-
-            <NoticeBar notice={visibleNotice} />
-
-            {quizMode === "type" ? (
-              <TypeActions
-                complete={complete}
-                gaveUp={gaveUp}
-                giveUpQuiz={giveUpQuiz}
-                guessedCount={guessed.size}
-                restartQuiz={restartQuiz}
-              />
-            ) : (
-              <FindActions
-                complete={complete}
-                completedCount={completedIds.size}
-                currentTarget={findQuiz.currentTarget}
-                findStats={findQuiz.findStats}
-                gaveUp={gaveUp}
-                giveUpQuiz={giveUpQuiz}
-                hintLevel={findQuiz.hintLevel}
-                requestHint={findQuiz.requestHint}
-                restartQuiz={restartQuiz}
-                revealFindTarget={findQuiz.revealFindTarget}
-                skipFindTarget={findQuiz.skipFindTarget}
-              />
-            )}
-          </div>
+              <TypeMatchModeSwitch matchMode={matchMode} setMatchMode={setMatchMode} />
+              <NoticeBar notice={visibleNotice} />
+            </div>
+          ) : null}
 
           {quizMode === "type" ? (
             <AmbiguousMatches
@@ -921,25 +795,37 @@ export default function App() {
               <span>{loadingError}</span>
             </div>
           ) : (
-            <QuizMap
-              features={activeFeatures}
-              guessed={guessed}
-              revealed={gaveUp || complete}
-              revealedIds={revealedIds}
-              wrongIds={findQuiz.wrongIdSet}
-              wrongFlashId={findQuiz.wrongFlashId}
-              activeId={activeId}
-              completedCountryGlowCodes={completedCountryGlow.codes}
-              completedCountryGlowRun={completedCountryGlow.run}
-              scope={scope}
-              clickable={quizMode === "find" && !complete && !gaveUp}
-              currentTargetId={findQuiz.currentTarget?.properties.id || null}
-              focusFeatureId={findQuiz.mapFocusRequest?.id || null}
-              focusRequestNonce={findQuiz.mapFocusRequest?.nonce || 0}
-              hintLevel={findQuiz.hintLevel}
-              onHover={setActiveId}
-              onFeatureClick={findQuiz.handleFeatureClick}
-            />
+            <div className={quizMode === "find" ? "map-stage is-find-stage" : "map-stage"}>
+              {quizMode === "find" ? (
+                <div className="find-map-hud">
+                  <FindPrompt
+                    currentTargetMedia={currentTargetMedia}
+                    findPromptDetail={findPromptDetail}
+                    findPromptTitle={findPromptTitle}
+                  />
+                  <NoticeBar notice={visibleNotice} />
+                </div>
+              ) : null}
+              <QuizMap
+                features={activeFeatures}
+                guessed={guessed}
+                revealed={gaveUp || complete}
+                revealedIds={revealedIds}
+                wrongIds={findQuiz.wrongIdSet}
+                wrongFlashId={findQuiz.wrongFlashId}
+                activeId={activeId}
+                completedCountryGlowCodes={completedCountryGlow.codes}
+                completedCountryGlowRun={completedCountryGlow.run}
+                scope={scope}
+                clickable={quizMode === "find" && !complete && !gaveUp}
+                currentTargetId={findQuiz.currentTarget?.properties.id || null}
+                focusFeatureId={findQuiz.mapFocusRequest?.id || null}
+                focusRequestNonce={findQuiz.mapFocusRequest?.nonce || 0}
+                hintLevel={findQuiz.hintLevel}
+                onHover={setActiveId}
+                onFeatureClick={findQuiz.handleFeatureClick}
+              />
+            </div>
           )}
         </section>
 
@@ -952,8 +838,10 @@ export default function App() {
           missingCount={missingCount}
           missingPreviewFeatures={missingPreviewFeatures}
           quizMode={quizMode}
-          recent={recent}
+          onClose={() => setActivityOpen(false)}
+          open={activityOpen}
           setActiveId={setActiveId}
+          total={total}
           wrongClickFeatures={findQuiz.wrongClickFeatures}
         />
       </main>

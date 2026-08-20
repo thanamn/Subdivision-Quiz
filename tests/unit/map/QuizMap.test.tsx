@@ -183,6 +183,15 @@ describe("QuizMap", () => {
     expect(screen.getByTestId("country-completion-glow-TST")).toBeInTheDocument();
   });
 
+  it("draws a transient highlight over the latest wrong click", () => {
+    renderMap({ wrongFlashId: "beta" });
+
+    expect(screen.getByTestId("wrong-flash-overlay")).toBeInTheDocument();
+    expect(screen.getByTestId("wrong-flash-overlay").querySelector("path")).toHaveClass(
+      "wrong-flash-shape",
+    );
+  });
+
   it("skips the expensive country outline in world reveal state", () => {
     renderMap({
       revealed: true,
@@ -219,6 +228,51 @@ describe("QuizMap", () => {
     fireEvent.click(screen.getByTestId("tiny-marker-tiny"));
 
     expect(onFeatureClick).toHaveBeenCalledWith(collapsedTiny);
+  });
+
+  it("supports roving keyboard navigation and selection in Click mode", () => {
+    const onFeatureClick = vi.fn();
+    const keyboardAlpha = makeFeature(
+      "keyboard-alpha",
+      "Keyboard Alpha",
+      { type: "Point", coordinates: [0, 0] },
+    );
+    const keyboardBeta = makeFeature(
+      "keyboard-beta",
+      "Keyboard Beta",
+      { type: "Point", coordinates: [4, 0] },
+    );
+    renderMap({
+      clickable: true,
+      features: [keyboardAlpha, keyboardBeta],
+      forceTinyMarkers: true,
+      onFeatureClick,
+    });
+
+    expect(
+      screen.getByRole("group", { name: "Interactive subdivision quiz map" }),
+    ).toHaveAttribute("aria-describedby", "map-keyboard-instructions");
+    expect(
+      screen.getByText(/arrow keys.*Enter or Space/i),
+    ).toBeInTheDocument();
+
+    const alphaRegion = screen.getByTestId("tiny-marker-keyboard-alpha");
+    const betaRegion = screen.getByTestId("tiny-marker-keyboard-beta");
+    expect(alphaRegion).toHaveAttribute("tabindex", "0");
+    expect(betaRegion).toHaveAttribute("tabindex", "-1");
+
+    alphaRegion.focus();
+    fireEvent.keyDown(alphaRegion, { key: "Enter" });
+    expect(onFeatureClick.mock.calls[0]?.[0]?.properties.id).toBe("keyboard-alpha");
+
+    fireEvent.keyDown(alphaRegion, { key: "ArrowRight" });
+    const nextRegion = document.querySelector<SVGCircleElement>(
+      ".tiny-marker[tabindex='0']",
+    );
+    expect(nextRegion).toBeTruthy();
+    expect(nextRegion).not.toBe(alphaRegion);
+
+    expect(onFeatureClick).toHaveBeenCalledTimes(1);
   });
 
   it("does not reveal pending tooltips, but shows known region details", () => {

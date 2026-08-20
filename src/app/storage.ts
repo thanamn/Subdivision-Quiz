@@ -4,7 +4,7 @@ import type { QuizMode } from "../quiz/quizTypes";
 export const LAST_SCOPE_KEY = "subdivision-quiz:last-scope";
 export const MATCH_MODE_KEY = "subdivision-quiz:match-mode";
 export const QUIZ_MODE_KEY = "subdivision-quiz:quiz-mode";
-export const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v1";
+export const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v2";
 
 export function initialScope(): Scope {
   if (typeof window === "undefined") {

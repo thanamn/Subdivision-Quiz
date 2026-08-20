@@ -75,7 +75,7 @@ export function TutorialOverlay({
 
         <div className="tutorial-kicker">
           <Globe2 size={18} aria-hidden="true" />
-          <span>How to play!</span>
+          <span>How to play</span>
         </div>
 
         <h2 id="tutorial-title">
@@ -84,14 +84,14 @@ export function TutorialOverlay({
         </h2>
         <p className="tutorial-lede">
           Test yourself on states, provinces, prefectures, and other first-level
-          administrative divisions. Pick a country, region, or the whole world.
+          divisions. Choose a map, then keep your attention on the geography.
         </p>
 
         <div className="tutorial-steps" aria-label="How the quiz works">
           <div>
             <MapPinned size={20} aria-hidden="true" />
             <strong>Choose your map</strong>
-            <span>Pick a country, region, or the world, then choose Type or Click.</span>
+            <span>Use the Map menu for a country, region, or the whole world.</span>
           </div>
           <div>
             <CheckCircle2 size={20} aria-hidden="true" />
@@ -104,9 +104,13 @@ export function TutorialOverlay({
           <div>
             <MousePointer2 size={20} aria-hidden="true" />
             <strong>Click targets</strong>
-            <span>Find the prompted division on the map; tiny places can use markers.</span>
+            <span>Use the map—or arrow keys and Enter—to find each target.</span>
           </div>
         </div>
+
+        <p className="tutorial-review-note">
+          Open <strong>Review</strong> whenever you want to revisit completed answers.
+        </p>
 
         <button
           type="button"

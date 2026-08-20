@@ -1,6 +1,7 @@
-import { Eye, Flag, Lightbulb, RotateCcw, SkipForward } from "lucide-react";
+import { Eye, Lightbulb, SkipForward } from "lucide-react";
 import { MAX_FIND_HINTS, type FindStats } from "../quizTypes";
 import type { SubdivisionFeature } from "../../domain/types";
+import { SessionMenu } from "../../components/SessionMenu";
 
 export function FindActions({
   complete,
@@ -58,33 +59,19 @@ export function FindActions({
           Show answer
         </button>
       </div>
-      <div className="session-action-group">
-        <button
-          type="button"
-          className="danger-action"
-          onClick={giveUpQuiz}
-          disabled={gaveUp || complete}
-        >
-          <Flag size={17} aria-hidden="true" />
-          End quiz
-        </button>
-        <button
-          type="button"
-          className="reset-action"
-          onClick={restartQuiz}
-          disabled={
-            !gaveUp &&
-            !completedCount &&
-            !findStats.wrong &&
-            !findStats.hints &&
-            !findStats.reveals &&
-            !findStats.skips
-          }
-        >
-          <RotateCcw size={17} aria-hidden="true" />
-          Reset
-        </button>
-      </div>
+      <SessionMenu
+        canEnd={!gaveUp && !complete}
+        canReset={Boolean(
+          gaveUp ||
+            completedCount ||
+            findStats.wrong ||
+            findStats.hints ||
+            findStats.reveals ||
+            findStats.skips,
+        )}
+        giveUpQuiz={giveUpQuiz}
+        restartQuiz={restartQuiz}
+      />
     </div>
   );
 }

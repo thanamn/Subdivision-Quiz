@@ -1,4 +1,4 @@
-export const WIDTH = 1000;
+export const WIDTH = 1200;
 export const HEIGHT = 620;
 export const MAP_MAX_ZOOM = 1000;
 export const FOCUS_MAX_ZOOM = 180;

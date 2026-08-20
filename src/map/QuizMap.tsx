@@ -1,5 +1,8 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, MouseEvent } from "react";
+import type {
+  CSSProperties,
+  MouseEvent,
+} from "react";
 import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
 import { select } from "d3-selection";
 import "d3-transition";
@@ -72,6 +75,7 @@ function QuizMap({
   const zoomFrameRef = useRef<number | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [zoomScale, setZoomScale] = useState(1);
+  const [keyboardActiveId, setKeyboardActiveId] = useState<string | null>(null);
   const [tinyMarkersVisible, setTinyMarkersVisible] = useState(
     initialTinyMarkersVisible,
   );
@@ -129,9 +133,13 @@ function QuizMap({
   );
   const hasOptionalTinyMarkers = optionalTinyMarkerData.length > 0;
   const effectiveTinyMarkersVisible = tinyMarkersVisible || forceTinyMarkers;
-  const visibleTinyMarkerData = visibleTinyMarkerItems(
-    tinyMarkerData,
-    effectiveTinyMarkersVisible,
+  const visibleTinyMarkerData = useMemo(
+    () => visibleTinyMarkerItems(tinyMarkerData, effectiveTinyMarkersVisible),
+    [effectiveTinyMarkersVisible, tinyMarkerData],
+  );
+  const visibleTinyMarkerIds = useMemo(
+    () => new Set(visibleTinyMarkerData.map((item) => item.id)),
+    [visibleTinyMarkerData],
   );
   const isMultiCountryMap = useMemo(
     () => new Set(features.map((feature) => feature.properties.countryCode)).size > 1,
@@ -201,6 +209,19 @@ function QuizMap({
       tinyMarkersVisible ? "1" : "0",
     );
   }, [tinyMarkersVisible]);
+
+  useEffect(() => {
+    if (!clickable || !pathData.length) {
+      setKeyboardActiveId(null);
+      return;
+    }
+
+    setKeyboardActiveId((current) =>
+      current && pathData.some((item) => item.id === current)
+        ? current
+        : pathData[0].id,
+    );
+  }, [clickable, pathData, scopeResetKey]);
 
   useEffect(() => {
     if (!svgRef.current) {
@@ -355,14 +376,107 @@ function QuizMap({
     onHover(null);
   }, [onHover]);
 
+  const handleFeatureKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      if (!clickable) {
+        return;
+      }
+
+      const pressedKey = event.key;
+      const featureId =
+        event.target instanceof Element
+          ? event.target.getAttribute("data-feature-id")
+          : null;
+      const feature = pathData.find((item) => item.id === featureId)?.feature;
+      if (!feature) {
+        return;
+      }
+
+      if (pressedKey === "Enter" || pressedKey === " ") {
+        event.preventDefault();
+        onFeatureClick?.(feature);
+        return;
+      }
+
+      const direction = {
+        ArrowDown: [0, 1],
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+      }[pressedKey];
+      const currentIndex = pathData.findIndex((item) => item.id === feature.properties.id);
+      let nextItem: PathDatum | undefined;
+
+      if (pressedKey === "Home") {
+        nextItem = pathData[0];
+      } else if (pressedKey === "End") {
+        nextItem = pathData[pathData.length - 1];
+      } else if (direction && currentIndex >= 0) {
+        const current = pathData[currentIndex];
+        const currentX = (current.bounds[0][0] + current.bounds[1][0]) / 2;
+        const currentY = (current.bounds[0][1] + current.bounds[1][1]) / 2;
+        const [directionX, directionY] = direction;
+
+        nextItem = pathData
+          .filter((item) => item.id !== current.id)
+          .map((item) => {
+            const itemX = (item.bounds[0][0] + item.bounds[1][0]) / 2;
+            const itemY = (item.bounds[0][1] + item.bounds[1][1]) / 2;
+            const deltaX = itemX - currentX;
+            const deltaY = itemY - currentY;
+            const primary = deltaX * directionX + deltaY * directionY;
+            const perpendicular = Math.abs(deltaX * directionY - deltaY * directionX);
+            return { item, primary, score: primary + perpendicular * 1.7 };
+          })
+          .filter((candidate) => candidate.primary > 1)
+          .sort((a, b) => a.score - b.score)[0]?.item;
+      }
+
+      if (!nextItem) {
+        return;
+      }
+
+      event.preventDefault();
+      setKeyboardActiveId(nextItem.id);
+      onHover(nextItem.id);
+      window.requestAnimationFrame(() => {
+        const focusTarget = [...(svgRef.current?.querySelectorAll<SVGElement>(
+          "[data-feature-id]",
+        ) || [])].find(
+          (element) =>
+            element.getAttribute("data-feature-id") === nextItem.id &&
+            element.getAttribute("tabindex") === "0",
+        );
+        focusTarget?.focus();
+      });
+    },
+    [clickable, onFeatureClick, onHover, pathData],
+  );
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) {
+      return undefined;
+    }
+
+    svg.addEventListener("keydown", handleFeatureKeyDown);
+    return () => svg.removeEventListener("keydown", handleFeatureKeyDown);
+  }, [handleFeatureKeyDown]);
+
   return (
     <div className={isMultiCountryMap ? "map-shell is-multi-country" : "map-shell"}>
+      {clickable ? (
+        <p className="sr-only" id="map-keyboard-instructions">
+          Use the arrow keys to move between subdivisions. Press Enter or Space to select.
+        </p>
+      ) : null}
       <svg
         ref={svgRef}
         className="quiz-map"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        role="img"
+        role={clickable ? "group" : "img"}
         aria-label="Interactive subdivision quiz map"
+        aria-describedby={clickable ? "map-keyboard-instructions" : undefined}
       >
         <rect className="map-water" width={WIDTH} height={HEIGHT} />
         <g ref={mapGroupRef}>
@@ -370,6 +484,8 @@ function QuizMap({
             activeId={activeId}
             clickable={clickable}
             guessed={guessed}
+            keyboardActiveId={keyboardActiveId}
+            markerIds={visibleTinyMarkerIds}
             pathData={pathData}
             revealed={revealed}
             revealedIds={revealedIds}
@@ -413,6 +529,7 @@ function QuizMap({
               activeId={activeId}
               clickable={clickable}
               guessed={guessed}
+              keyboardActiveId={keyboardActiveId}
               markerData={visibleTinyMarkerData}
               revealed={revealed}
               revealedIds={revealedIds}

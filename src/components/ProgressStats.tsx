@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { ListChecks } from "lucide-react";
 import type { CountrySummary, RegionSummary, Scope } from "../domain/types";
 import type { FindStats, QuizMode } from "../quiz/quizTypes";
 import { formatDuration } from "../quiz/useQuizTimer";
@@ -11,8 +13,12 @@ export function ProgressStats({
   missingCount,
   percent,
   quizMode,
+  reviewCount,
+  reviewOpen,
   regions,
   scope,
+  sessionActions,
+  setReviewOpen,
   total,
 }: {
   completedCount: number;
@@ -23,8 +29,12 @@ export function ProgressStats({
   missingCount: number;
   percent: number;
   quizMode: QuizMode;
+  reviewCount: number;
+  reviewOpen: boolean;
   regions: RegionSummary[];
   scope: Scope;
+  sessionActions: ReactNode;
+  setReviewOpen: (open: boolean) => void;
   total: number;
 }) {
   return (
@@ -43,31 +53,46 @@ export function ProgressStats({
                 } countries`}
           </span>
         </div>
-        <div className={quizMode === "find" ? "metric-row is-find-mode" : "metric-row"}>
-          <div>
-            <strong>{completedCount.toLocaleString()}</strong>
-            <span>{quizMode === "find" ? "done" : "found"}</span>
+        <div className="map-heading-actions">
+          {sessionActions}
+          <div className={quizMode === "find" ? "metric-row is-find-mode" : "metric-row"}>
+            <div>
+              <strong>{completedCount.toLocaleString()}</strong>
+              <span>{quizMode === "find" ? "done" : "found"}</span>
+            </div>
+            <div>
+              <strong>{missingCount.toLocaleString()}</strong>
+              <span>left</span>
+            </div>
+            {quizMode === "find" ? (
+              <>
+                <div>
+                  <strong>{findStats.wrong.toLocaleString()}</strong>
+                  <span>wrong</span>
+                </div>
+                <div>
+                  <strong>{findStats.hints.toLocaleString()}</strong>
+                  <span>hints</span>
+                </div>
+              </>
+            ) : null}
+            <div>
+              <strong>{formatDuration(elapsed)}</strong>
+              <span>time</span>
+            </div>
           </div>
-          <div>
-            <strong>{missingCount.toLocaleString()}</strong>
-            <span>left</span>
-          </div>
-          {quizMode === "find" ? (
-            <>
-              <div>
-                <strong>{findStats.wrong.toLocaleString()}</strong>
-                <span>wrong</span>
-              </div>
-              <div>
-                <strong>{findStats.hints.toLocaleString()}</strong>
-                <span>hints</span>
-              </div>
-            </>
-          ) : null}
-          <div>
-            <strong>{formatDuration(elapsed)}</strong>
-            <span>time</span>
-          </div>
+          <button
+            id="review-toggle"
+            type="button"
+            className="review-toggle"
+            aria-expanded={reviewOpen}
+            aria-controls="activity-panel"
+            onClick={() => setReviewOpen(!reviewOpen)}
+          >
+            <ListChecks size={17} aria-hidden="true" />
+            Review
+            <span>{reviewCount.toLocaleString()}</span>
+          </button>
         </div>
       </div>
 

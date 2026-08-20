@@ -1,5 +1,5 @@
-import { Flag, RotateCcw } from "lucide-react";
 import type { MatchMode } from "../quizTypes";
+import { SessionMenu } from "../../components/SessionMenu";
 
 export function TypeMatchModeSwitch({
   matchMode,
@@ -42,25 +42,13 @@ export function TypeActions({
   restartQuiz: () => void;
 }) {
   return (
-    <div className="panel-actions">
-      <button
-        type="button"
-        className="danger-action"
-        onClick={giveUpQuiz}
-        disabled={gaveUp || complete}
-      >
-        <Flag size={17} aria-hidden="true" />
-        End quiz
-      </button>
-      <button
-        type="button"
-        className="reset-action"
-        onClick={restartQuiz}
-        disabled={!guessedCount && !gaveUp}
-      >
-        <RotateCcw size={17} aria-hidden="true" />
-        Reset
-      </button>
+    <div className="panel-actions type-actions">
+      <SessionMenu
+        canEnd={!gaveUp && !complete}
+        canReset={Boolean(guessedCount || gaveUp)}
+        giveUpQuiz={giveUpQuiz}
+        restartQuiz={restartQuiz}
+      />
     </div>
   );
 }
