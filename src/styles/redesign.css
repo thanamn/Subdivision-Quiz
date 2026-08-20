@@ -19,6 +19,13 @@
   --shadow-sm: 0 2px 8px rgba(20, 42, 45, 0.08);
   --shadow-md: 0 14px 36px rgba(20, 42, 45, 0.14);
   --shadow-lg: 0 28px 72px rgba(20, 42, 45, 0.22);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -78,9 +85,9 @@ summary:active {
 .skip-link {
   position: fixed;
   z-index: 2000;
-  top: 8px;
-  left: 12px;
-  padding: 9px 14px;
+  top: var(--space-2);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--ink);
   color: var(--surface);
@@ -99,8 +106,8 @@ summary:active {
   display: flex;
   min-height: 54px;
   flex-wrap: nowrap;
-  gap: 14px;
-  padding: 6px clamp(12px, 1.6vw, 22px);
+  gap: var(--space-3);
+  padding: var(--space-1) clamp(var(--space-2), 1.6vw, var(--space-4));
   border-bottom: 1px solid rgba(151, 170, 167, 0.72);
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 1px 0 rgba(20, 42, 45, 0.04);
@@ -109,7 +116,7 @@ summary:active {
 
 .brand {
   flex: 0 0 auto;
-  gap: 9px;
+  gap: var(--space-2);
   color: var(--ink);
   text-decoration: none;
 }
@@ -141,11 +148,11 @@ summary:active {
   justify-content: flex-end;
   flex: 1 1 auto;
   min-width: 0;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .top-actions {
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .icon-button,
@@ -179,8 +186,8 @@ summary:active {
   align-items: center;
   width: clamp(210px, 22vw, 310px);
   min-height: 38px;
-  gap: 9px;
-  padding: 4px 10px;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -223,12 +230,12 @@ summary:active {
 .map-picker-panel {
   position: absolute;
   z-index: 80;
-  top: calc(100% + 9px);
+  top: calc(100% + var(--space-2));
   right: 0;
   display: grid;
-  width: min(420px, calc(100vw - 28px));
-  gap: 12px;
-  padding: 14px;
+  width: min(420px, calc(100vw - var(--space-5)));
+  gap: var(--space-3);
+  padding: var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -241,7 +248,7 @@ summary:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .map-picker-heading > div {
@@ -261,8 +268,8 @@ summary:active {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
-  gap: 7px;
-  padding: 0 10px;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface-muted);
@@ -280,8 +287,8 @@ summary:active {
 .quiz-mode-switch,
 .mode-row {
   display: grid;
-  gap: 4px;
-  padding: 3px;
+  gap: var(--space-1);
+  padding: var(--space-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-muted);
@@ -326,7 +333,7 @@ summary:active {
 .quiz-mode-switch button {
   display: inline-flex;
   min-height: 32px;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .map-picker-search {
@@ -337,7 +344,7 @@ summary:active {
 
 .map-picker-search > svg {
   position: absolute;
-  left: 11px;
+  left: var(--space-3);
   color: var(--ink-muted);
   pointer-events: none;
 }
@@ -345,7 +352,7 @@ summary:active {
 .map-picker-search input {
   width: 100%;
   min-height: 42px;
-  padding: 0 12px 0 36px;
+  padding: 0 var(--space-3) 0 var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -361,7 +368,7 @@ summary:active {
   display: grid;
   max-height: min(330px, 50vh);
   overflow-y: auto;
-  gap: 3px;
+  gap: var(--space-1);
   scrollbar-color: var(--line-strong) transparent;
 }
 
@@ -369,9 +376,9 @@ summary:active {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 48px;
-  padding: 7px 9px;
+  padding: var(--space-2);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink);
@@ -407,14 +414,14 @@ summary:active {
 
 .map-picker-empty {
   margin: 0;
-  padding: 16px 9px;
+  padding: var(--space-3) var(--space-2);
 }
 
 .workspace {
   display: block;
   width: min(100%, 1840px);
   margin: 0 auto;
-  padding: 8px clamp(10px, 1.3vw, 20px) 14px;
+  padding: var(--space-2) clamp(var(--space-2), 1.3vw, var(--space-4)) var(--space-3);
 }
 
 .play-area {
@@ -423,8 +430,8 @@ summary:active {
 
 .map-heading {
   min-height: 50px;
-  gap: 14px;
-  padding: 2px 0 5px;
+  gap: var(--space-3);
+  padding: 0 0 var(--space-2);
 }
 
 .map-heading > div:first-child {
@@ -441,7 +448,7 @@ summary:active {
 }
 
 .map-heading > div:first-child > span {
-  margin-top: 2px;
+  margin-top: var(--space-1);
   color: var(--ink-muted);
   font-size: 0.84rem;
 }
@@ -450,7 +457,7 @@ summary:active {
   display: flex;
   align-items: stretch;
   flex: 0 0 auto;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .map-heading-actions > .panel-actions {
@@ -474,7 +481,7 @@ summary:active {
 
 .metric-row div {
   gap: 0;
-  padding: 4px 9px;
+  padding: var(--space-1) var(--space-2);
   border-color: var(--line);
 }
 
@@ -493,9 +500,9 @@ summary:active {
 .review-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-2);
   min-height: 40px;
-  padding: 0 11px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -513,7 +520,7 @@ summary:active {
 .review-toggle > span {
   min-width: 24px;
   margin: 0;
-  padding: 2px 6px;
+  padding: var(--space-1) var(--space-2);
   border-radius: 999px;
   background: var(--paper-deep);
   color: var(--ink-soft);
@@ -537,25 +544,25 @@ summary:active {
   display: grid;
   grid-template-columns: auto minmax(200px, 1fr) auto;
   align-items: center;
-  gap: 8px;
-  margin-top: 6px;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 .quiz-bar.is-find-mode {
   grid-template-columns: minmax(320px, 1.25fr) minmax(170px, 0.75fr) auto;
   min-height: 68px;
   gap: 0;
-  margin-top: 4px;
-  padding: 4px 0;
+  margin-top: var(--space-1);
+  padding: var(--space-1) 0;
   border-bottom: 1px solid var(--line);
 }
 
 .quiz-bar:not(.is-find-mode) {
   grid-template-columns: auto minmax(360px, 1fr) minmax(160px, 0.6fr);
   min-height: 58px;
-  gap: 8px;
-  margin-top: 4px;
-  padding: 4px 0;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-1) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -615,7 +622,7 @@ summary:active {
 
 .guess-form {
   min-height: 50px;
-  padding: 5px 5px 5px 14px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
   border: 2px solid var(--sea);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -679,18 +686,18 @@ summary:active {
   display: flex;
   grid-template-columns: none;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .panel-actions.find-actions .quiz-action-group {
   display: flex;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .panel-actions.find-actions button {
   width: auto;
   min-height: 38px;
-  padding: 0 9px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -718,8 +725,8 @@ summary:active {
   display: inline-flex;
   min-height: 38px;
   align-items: center;
-  gap: 6px;
-  padding: 0 10px;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -743,12 +750,12 @@ summary:active {
 .session-menu-popover {
   position: absolute;
   z-index: 30;
-  top: calc(100% + 7px);
+  top: calc(100% + var(--space-2));
   right: 0;
   display: grid;
   width: 190px;
-  gap: 3px;
-  padding: 6px;
+  gap: var(--space-1);
+  padding: var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -760,8 +767,8 @@ summary:active {
   display: flex;
   min-height: 38px;
   align-items: center;
-  gap: 8px;
-  padding: 0 9px;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink-soft);
@@ -779,8 +786,8 @@ summary:active {
 .find-prompt {
   grid-template-columns: 112px minmax(0, 1fr);
   min-height: 72px;
-  gap: 16px;
-  padding: 4px 16px 4px 0;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -820,8 +827,8 @@ summary:active {
 .find-map-hud {
   position: absolute;
   z-index: 8;
-  top: 16px;
-  left: 16px;
+  top: var(--space-3);
+  left: var(--space-3);
   display: grid;
   width: min(384px, calc(100% - 96px));
   overflow: hidden;
@@ -836,7 +843,7 @@ summary:active {
 
 .find-map-hud .find-prompt {
   min-height: 88px;
-  padding: 8px 16px;
+  padding: var(--space-2) var(--space-3);
 }
 
 .find-map-hud .subdivision-media-link {
@@ -846,7 +853,7 @@ summary:active {
 .find-map-hud .notice {
   height: auto;
   min-height: 40px;
-  padding: 8px 16px;
+  padding: var(--space-2) var(--space-3);
   border-top: 1px solid var(--line);
   border-left: 0;
   background: rgba(246, 248, 249, 0.92);
@@ -857,7 +864,7 @@ summary:active {
 .quiz-bar.is-find-mode .notice {
   height: auto;
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-left-width: 1px;
   font-size: 0.8rem;
   white-space: normal;
@@ -956,7 +963,7 @@ summary:active {
 }
 
 .zoom-controls {
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .zoom-controls button {
@@ -1019,8 +1026,8 @@ summary:active {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px;
+  gap: var(--space-3);
+  padding: var(--space-4);
   border-bottom: 1px solid var(--line);
   background: var(--surface-muted);
 }
@@ -1038,13 +1045,13 @@ summary:active {
 }
 
 .drawer-heading h2 {
-  margin: 2px 0 0;
+  margin: var(--space-1) 0 0;
   font-size: 1.55rem;
   letter-spacing: -0.035em;
 }
 
 .drawer-heading p {
-  margin: 2px 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--ink-muted);
   font-size: 0.84rem;
 }
@@ -1059,12 +1066,12 @@ summary:active {
   display: grid;
   align-content: start;
   overflow-y: auto;
-  gap: 20px;
-  padding: 18px 20px;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
 }
 
 .answer-section {
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .section-title {
@@ -1078,7 +1085,7 @@ summary:active {
 .answer-list,
 .answer-list.compact {
   max-height: none;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .resolver-list button,
@@ -1106,7 +1113,7 @@ summary:active {
 }
 
 .data-credit {
-  padding: 14px 20px;
+  padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--line);
   color: var(--ink-muted);
   background: var(--surface-muted);
@@ -1122,9 +1129,9 @@ summary:active {
 }
 
 .tutorial-card {
-  gap: 16px;
+  gap: var(--space-3);
   width: min(680px, 100%);
-  padding: 30px;
+  padding: var(--space-5);
   border: 1px solid rgba(255, 255, 255, 0.52);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -1149,7 +1156,7 @@ summary:active {
 }
 
 .tutorial-review-note {
-  margin: -2px 0 0;
+  margin: calc(-1 * var(--space-1)) 0 0;
   color: var(--ink-muted);
   font-size: 0.9rem;
   text-align: center;
@@ -1260,7 +1267,7 @@ summary:active {
   }
 
   .workspace {
-    padding-top: 10px;
+    padding-top: var(--space-2);
   }
 
   .quiz-bar:not(.is-find-mode) {
@@ -1293,7 +1300,7 @@ summary:active {
 
   .quiz-bar.is-find-mode {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
+    gap: var(--space-2);
     border-bottom: 0;
   }
 
@@ -1310,7 +1317,7 @@ summary:active {
   .quiz-bar.is-find-mode .find-prompt {
     grid-column: 1 / -1;
     order: 2;
-    padding: 4px 0;
+    padding: var(--space-1) 0;
     border-bottom: 1px solid var(--line);
   }
 
@@ -1323,7 +1330,7 @@ summary:active {
   .find-map-hud {
     position: static;
     width: 100%;
-    margin: 8px 0 4px;
+    margin: var(--space-2) 0 var(--space-1);
     box-shadow: none;
   }
 
@@ -1339,8 +1346,8 @@ summary:active {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 8px 10px;
-    padding: 10px 12px;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
   }
 
   .brand {
@@ -1373,7 +1380,7 @@ summary:active {
 
   .find-prompt {
     grid-template-columns: 80px minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .find-prompt .subdivision-media.is-small {
@@ -1393,7 +1400,7 @@ summary:active {
   .map-heading {
     align-items: stretch;
     flex-direction: column;
-    gap: 9px;
+    gap: var(--space-2);
   }
 
   .map-heading-actions {
@@ -1564,7 +1571,7 @@ summary:active {
   }
 
   .metric-row div {
-    padding: 7px 5px;
+    padding: var(--space-2) var(--space-1);
   }
 
   .review-toggle {
@@ -1586,7 +1593,7 @@ summary:active {
 
   .panel-actions.find-actions .quiz-action-group button {
     min-width: 0;
-    padding: 0 7px;
+    padding: 0 var(--space-2);
   }
 
   .session-menu > summary span {
