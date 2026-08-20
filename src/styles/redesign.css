@@ -1607,6 +1607,200 @@ summary:active {
   }
 }
 
+@media (min-width: 921px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .workspace {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .play-area,
+  .map-stage {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .map-stage {
+    overflow: hidden;
+    background: var(--water);
+    isolation: isolate;
+  }
+
+  .map-stage.has-map-error {
+    display: grid;
+    place-items: center;
+  }
+
+  .map-stage > .map-shell,
+  .map-stage.is-find-stage > .map-shell {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .map-session-hud {
+    position: absolute;
+    z-index: 10;
+    bottom: var(--space-3);
+    left: 50%;
+    width: min(1180px, calc(100% - var(--space-5)));
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  .map-session-hud .map-heading {
+    position: relative;
+    min-height: 56px;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid rgba(156, 172, 174, 0.88);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 1px 2px rgba(19, 40, 44, 0.08),
+      0 12px 32px rgba(19, 40, 44, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  .map-session-hud .map-heading > div:first-child {
+    flex: 1 1 170px;
+    padding: 0 var(--space-2);
+  }
+
+  .map-session-hud .map-heading h2 {
+    font-size: 1rem;
+    letter-spacing: -0.025em;
+  }
+
+  .map-session-hud .map-heading > div:first-child > span {
+    margin-top: 0;
+    font-size: 0.72rem;
+  }
+
+  .map-session-hud .map-heading-actions {
+    width: auto;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+
+  .map-session-hud .progress-track {
+    position: absolute;
+    right: var(--space-2);
+    bottom: 0;
+    left: var(--space-2);
+    height: 3px;
+    overflow: hidden;
+    background: rgba(204, 213, 215, 0.72);
+  }
+
+  .map-session-hud button,
+  .map-session-hud summary {
+    pointer-events: auto;
+  }
+
+  .type-map-hud {
+    position: absolute;
+    z-index: 9;
+    top: var(--space-3);
+    left: var(--space-3);
+    width: min(720px, calc(100% - 96px));
+  }
+
+  .type-map-hud .quiz-bar {
+    grid-template-columns: 160px minmax(280px, 1fr);
+    min-height: 0;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2);
+    overflow: hidden;
+    border: 1px solid rgba(156, 172, 174, 0.88);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 1px 2px rgba(19, 40, 44, 0.08),
+      0 12px 32px rgba(19, 40, 44, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  .type-map-hud .quiz-bar .mode-row {
+    width: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .type-map-hud .quiz-bar .guess-form {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .type-map-hud .quiz-bar .notice {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 32px;
+    height: auto;
+    padding: 0 var(--space-2);
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    font-size: 0.8rem;
+    white-space: normal;
+  }
+
+  .type-map-hud .map-resolver {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: var(--shadow-md);
+  }
+
+  .error-panel {
+    width: min(520px, calc(100% - var(--space-5)));
+    margin: 0;
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@media (min-width: 921px) and (max-width: 1180px) {
+  .map-session-hud {
+    width: max-content;
+    max-width: calc(100% - var(--space-5));
+  }
+
+  .map-session-hud .map-heading > div:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .map-session-hud .map-heading-actions {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

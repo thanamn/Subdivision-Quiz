@@ -726,76 +726,79 @@ export default function App() {
 
       <main className="workspace" id="quiz-main" tabIndex={-1}>
         <section className="play-area">
-          <ProgressStats
-            completedCount={quizMode === "find" ? completedIds.size : guessed.size}
-            countries={countries}
-            elapsed={elapsed}
-            findStats={findQuiz.findStats}
-            label={label}
-            missingCount={missingCount}
-            percent={percent}
-            quizMode={quizMode}
-            reviewCount={completedReviewCount}
-            reviewOpen={activityOpen}
-            regions={regions}
-            scope={scope}
-            sessionActions={
-              quizMode === "type" ? (
-                <TypeActions
-                  complete={complete}
-                  gaveUp={gaveUp}
-                  giveUpQuiz={giveUpQuiz}
-                  guessedCount={guessed.size}
-                  restartQuiz={restartQuiz}
-                />
-              ) : (
-                <FindActions
-                  complete={complete}
-                  completedCount={completedIds.size}
-                  currentTarget={findQuiz.currentTarget}
-                  findStats={findQuiz.findStats}
-                  gaveUp={gaveUp}
-                  giveUpQuiz={giveUpQuiz}
-                  hintLevel={findQuiz.hintLevel}
-                  requestHint={findQuiz.requestHint}
-                  restartQuiz={restartQuiz}
-                  revealFindTarget={findQuiz.revealFindTarget}
-                  skipFindTarget={findQuiz.skipFindTarget}
-                />
-              )
-            }
-            setReviewOpen={setActivityOpen}
-            total={total}
-          />
-
-          {quizMode === "type" ? (
-            <div className="quiz-bar">
-              <TypeGuessForm
-                handleQueryChange={typeQuiz.handleQueryChange}
-                inputRef={inputRef}
-                query={typeQuiz.query}
-                submitGuess={typeQuiz.submitGuess}
-              />
-              <TypeMatchModeSwitch matchMode={matchMode} setMatchMode={setMatchMode} />
-              <NoticeBar notice={visibleNotice} />
-            </div>
-          ) : null}
-
-          {quizMode === "type" ? (
-            <AmbiguousMatches
-              addGuesses={typeQuiz.addGuesses}
-              ambiguous={typeQuiz.ambiguous}
-              setActiveId={setActiveId}
-            />
-          ) : null}
-
           {loadingError ? (
-            <div className="error-panel">
-              <strong>Map data failed to load.</strong>
-              <span>{loadingError}</span>
+            <div className="map-stage has-map-error">
+              <div className="error-panel">
+                <strong>Map data failed to load.</strong>
+                <span>{loadingError}</span>
+              </div>
             </div>
           ) : (
             <div className={quizMode === "find" ? "map-stage is-find-stage" : "map-stage"}>
+              <div className="map-session-hud">
+                <ProgressStats
+                  completedCount={quizMode === "find" ? completedIds.size : guessed.size}
+                  countries={countries}
+                  elapsed={elapsed}
+                  findStats={findQuiz.findStats}
+                  label={label}
+                  missingCount={missingCount}
+                  percent={percent}
+                  quizMode={quizMode}
+                  reviewCount={completedReviewCount}
+                  reviewOpen={activityOpen}
+                  regions={regions}
+                  scope={scope}
+                  sessionActions={
+                    quizMode === "type" ? (
+                      <TypeActions
+                        complete={complete}
+                        gaveUp={gaveUp}
+                        giveUpQuiz={giveUpQuiz}
+                        guessedCount={guessed.size}
+                        restartQuiz={restartQuiz}
+                      />
+                    ) : (
+                      <FindActions
+                        complete={complete}
+                        completedCount={completedIds.size}
+                        currentTarget={findQuiz.currentTarget}
+                        findStats={findQuiz.findStats}
+                        gaveUp={gaveUp}
+                        giveUpQuiz={giveUpQuiz}
+                        hintLevel={findQuiz.hintLevel}
+                        requestHint={findQuiz.requestHint}
+                        restartQuiz={restartQuiz}
+                        revealFindTarget={findQuiz.revealFindTarget}
+                        skipFindTarget={findQuiz.skipFindTarget}
+                      />
+                    )
+                  }
+                  setReviewOpen={setActivityOpen}
+                  total={total}
+                />
+              </div>
+
+              {quizMode === "type" ? (
+                <div className="type-map-hud">
+                  <div className="quiz-bar">
+                    <TypeGuessForm
+                      handleQueryChange={typeQuiz.handleQueryChange}
+                      inputRef={inputRef}
+                      query={typeQuiz.query}
+                      submitGuess={typeQuiz.submitGuess}
+                    />
+                    <TypeMatchModeSwitch matchMode={matchMode} setMatchMode={setMatchMode} />
+                    <NoticeBar notice={visibleNotice} />
+                  </div>
+                  <AmbiguousMatches
+                    addGuesses={typeQuiz.addGuesses}
+                    ambiguous={typeQuiz.ambiguous}
+                    setActiveId={setActiveId}
+                  />
+                </div>
+              ) : null}
+
               {quizMode === "find" ? (
                 <div className="find-map-hud">
                   <FindPrompt
@@ -806,6 +809,7 @@ export default function App() {
                   <NoticeBar notice={visibleNotice} />
                 </div>
               ) : null}
+
               <QuizMap
                 features={activeFeatures}
                 guessed={guessed}
