@@ -1,4 +1,3 @@
-import { MousePointer2 } from "lucide-react";
 import { SubdivisionMediaPreview } from "../../components/SubdivisionMediaPreview";
 import type { SubdivisionMedia } from "../../domain/types";
 
@@ -11,13 +10,13 @@ export function FindPrompt({
   findPromptDetail: string;
   findPromptTitle: string;
 }) {
+  const promptClassName = currentTargetMedia
+    ? "find-prompt has-media"
+    : "find-prompt is-text-only";
+
   return (
-    <div className="find-prompt" aria-live="polite">
-      {currentTargetMedia ? (
-        <SubdivisionMediaPreview media={currentTargetMedia} />
-      ) : (
-        <MousePointer2 size={20} aria-hidden="true" />
-      )}
+    <div className={promptClassName} aria-live="polite">
+      {currentTargetMedia ? <SubdivisionMediaPreview media={currentTargetMedia} /> : null}
       <div>
         <strong>{findPromptTitle}</strong>
         <span>{findPromptDetail}</span>

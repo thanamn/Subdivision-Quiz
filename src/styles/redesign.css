@@ -794,6 +794,14 @@ summary:active {
   box-shadow: none;
 }
 
+.find-prompt.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.find-prompt.is-text-only strong {
+  font-size: 1.25rem;
+}
+
 .find-prompt .subdivision-media.is-small {
   width: 112px;
 }
