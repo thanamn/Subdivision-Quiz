@@ -3,7 +3,11 @@ import { fileURLToPath } from "node:url";
 import type { CountryRegionLookup } from "../../src/geo/topologyTypes";
 import { readJson, writeCompactJson, writeJson, writeText } from "./pipeline/io";
 import { buildJapanVerticalSlice } from "./pipeline/japan";
-import { renderJapanMigrationReport } from "./pipeline/report";
+import { buildMexicoVerticalSlice } from "./pipeline/mexico";
+import {
+  renderJapanMigrationReport,
+  renderMexicoMigrationReport,
+} from "./pipeline/report";
 import type {
   OvertureBakeoff,
   EditorialOverlayDocument,
@@ -37,7 +41,7 @@ function attributionManifest(): RuntimeAttributionManifest {
         attribution:
           "Overture Maps Foundation and contributors; Natural Earth; Wikidata; Subdivision Quiz editorial data",
         notes:
-          "Japan uses canonical Overture identity/name metadata with Natural Earth runtime geometry; other jurisdictions remain legacy fallbacks.",
+          "Japan and Mexico use canonical Overture identity/name metadata with Natural Earth runtime geometry; other jurisdictions remain legacy fallbacks.",
       },
       {
         path: "data/country-regions.json",
@@ -62,7 +66,15 @@ function attributionManifest(): RuntimeAttributionManifest {
 
 export async function buildCanonicalRuntime() {
   // discover release -> ingest retained source extracts
-  const [release, bakeoff, overlays, identityRegistry, topology, countryRegions] = await Promise.all([
+  const [
+    release,
+    bakeoff,
+    overlays,
+    japanIdentityRegistry,
+    mexicoIdentityRegistry,
+    topology,
+    countryRegions,
+  ] = await Promise.all([
     readJson<ReleasePin>(rootPath("data/canonical/overture-release.json")),
     readJson<OvertureBakeoff>(
       rootPath("data/canonical/bakeoff/overture-2026-08-19.0.json"),
@@ -72,6 +84,9 @@ export async function buildCanonicalRuntime() {
     ),
     readJson<IdentityRegistry>(
       rootPath("data/canonical/identities/japan.json"),
+    ),
+    readJson<IdentityRegistry>(
+      rootPath("data/canonical/identities/mexico.json"),
     ),
     readJson<RuntimeTopology>(rootPath("public/data/admin1.topo.json")),
     readJson<CountryRegionLookup>(rootPath("public/data/country-regions.json")),
@@ -85,7 +100,15 @@ export async function buildCanonicalRuntime() {
     bakeoff,
     release,
     overlays,
-    identityRegistry,
+    identityRegistry: japanIdentityRegistry,
+  });
+  const mexico = buildMexicoVerticalSlice({
+    topology: japan.topology,
+    countryRegions,
+    bakeoff,
+    release,
+    overlays,
+    identityRegistry: mexicoIdentityRegistry,
   });
 
   // emit reviewed canonical records, optimized runtime metadata, attribution,
@@ -95,7 +118,11 @@ export async function buildCanonicalRuntime() {
       rootPath("data/canonical/records/japan.json"),
       japan.canonicalDocument,
     ),
-    writeCompactJson(rootPath("public/data/admin1.topo.json"), japan.topology),
+    writeJson(
+      rootPath("data/canonical/records/mexico.json"),
+      mexico.canonicalDocument,
+    ),
+    writeCompactJson(rootPath("public/data/admin1.topo.json"), mexico.topology),
     writeJson(
       rootPath("public/data/data-attribution.json"),
       attributionManifest(),
@@ -104,12 +131,21 @@ export async function buildCanonicalRuntime() {
       rootPath("docs/data-foundation/japan-vertical-slice.md"),
       renderJapanMigrationReport(japan.comparison),
     ),
+    writeText(
+      rootPath("docs/data-foundation/mexico-vertical-slice.md"),
+      renderMexicoMigrationReport(mexico.comparison),
+    ),
   ]);
 
   console.log(
     `Canonical Japan slice: ${japan.comparison.canonicalCount} records, ` +
       `${japan.comparison.isoCrosswalkCount} ISO crosswalks, ` +
       `${japan.comparison.overtureGeometryReferenceCount} Overture geometry references`,
+  );
+  console.log(
+    `Canonical Mexico slice: ${mexico.comparison.canonicalCount} records, ` +
+      `${mexico.comparison.isoCrosswalkCount} project identity crosswalks, ` +
+      `${mexico.comparison.overtureGeometryReferenceCount} Overture geometry references`,
   );
   console.log(
     "Runtime compatibility: 0 ID changes, 0 display changes, 0 answer changes, unchanged geometry arcs",

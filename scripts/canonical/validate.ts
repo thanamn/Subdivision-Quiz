@@ -64,6 +64,14 @@ const documents = [
     definition: "identityRegistryDocument",
   },
   {
+    file: "data/canonical/records/mexico.json",
+    definition: "canonicalRecordDocument",
+  },
+  {
+    file: "data/canonical/identities/mexico.json",
+    definition: "identityRegistryDocument",
+  },
+  {
     file: "data/canonical/bakeoff/config.json",
     definition: "bakeoffConfigDocument",
   },
@@ -507,6 +515,168 @@ function validateJapanMigrationSemantics(
   }
 }
 
+function validateMexicoMigrationSemantics(
+  root: string,
+  file: string,
+  payload: JsonRecord,
+  identityRegistry: JsonRecord,
+  issues: ValidationIssue[],
+) {
+  const records = Array.isArray(payload.records)
+    ? (payload.records as JsonRecord[])
+    : [];
+  if (records.length !== 32) {
+    issues.push({
+      file,
+      message: `Mexico policy requires 32 records, found ${records.length}`,
+    });
+  }
+
+  const identities = Array.isArray(identityRegistry.identities)
+    ? (identityRegistry.identities as JsonRecord[])
+    : [];
+  uniqueFieldValues(
+    "data/canonical/identities/mexico.json",
+    "Mexico project identity",
+    identities,
+    "projectId",
+    issues,
+  );
+  if (identities.length !== 32) {
+    issues.push({
+      file: "data/canonical/identities/mexico.json",
+      message: `Mexico registry requires 32 identities, found ${identities.length}`,
+    });
+  }
+
+  const identityByProjectId = new Map(
+    identities.map((identity) => [String(identity.projectId), identity]),
+  );
+  const overtureIds = new Set<string>();
+  for (const record of records) {
+    const projectId = String(record.id || "");
+    const identity = identityByProjectId.get(projectId);
+    if (!identity) {
+      issues.push({ file, message: `${projectId}: missing project identity registry entry` });
+      continue;
+    }
+    const identifiers = Array.isArray(record.identifiers)
+      ? (record.identifiers as JsonRecord[])
+      : [];
+    const registryIdentifiers = Array.isArray(identity.matchIdentifiers)
+      ? (identity.matchIdentifiers as JsonRecord[])
+      : [];
+    const currentIso = registryIdentifiers.find(
+      (identifier) => identifier.system === "iso-3166-2",
+    )?.value;
+    if (
+      typeof currentIso !== "string" ||
+      !identifiers.some(
+        (identifier) =>
+          identifier.system === "iso-3166-2" &&
+          identifier.value === currentIso,
+      )
+    ) {
+      issues.push({ file, message: `${projectId}: missing current Mexico ISO crosswalk` });
+    }
+    const overture = identifiers.find(
+      (identifier) => identifier.system === "overture-gers",
+    )?.value;
+    if (typeof overture !== "string" || !overture) {
+      issues.push({ file, message: `${projectId}: missing Overture GERS cross-reference` });
+    } else {
+      overtureIds.add(overture);
+    }
+  }
+  if (overtureIds.size !== records.length) {
+    issues.push({ file, message: "Mexico Overture cross-references are not unique" });
+  }
+
+  const mexicoCity = records.find(
+    (record) => record.id === "sq-subdivision-mx-cmx",
+  );
+  const mexicoCityIdentifiers = Array.isArray(mexicoCity?.identifiers)
+    ? (mexicoCity?.identifiers as JsonRecord[])
+    : [];
+  const mexicoCityNames = Array.isArray(mexicoCity?.names)
+    ? (mexicoCity?.names as JsonRecord[])
+    : [];
+  const mexicoCityPostal =
+    mexicoCity?.codes && typeof mexicoCity.codes === "object"
+      ? ((mexicoCity.codes as JsonRecord).postal as JsonRecord[] | undefined)
+      : undefined;
+  for (const iso of ["MX-CMX", "MX-DIF"]) {
+    if (
+      !mexicoCityIdentifiers.some(
+        (identifier) =>
+          identifier.system === "iso-3166-2" && identifier.value === iso,
+      )
+    ) {
+      issues.push({ file, message: `Mexico City must retain identifier ${iso}` });
+    }
+  }
+  if (!mexicoCityPostal?.some((code) => code.value === "DF")) {
+    issues.push({ file, message: "Mexico City must retain DF as a stored postal code" });
+  }
+  const editorialCdmx = mexicoCityNames.find(
+    (name) =>
+      name.value === "CDMX" &&
+      name.kind === "abbreviation" &&
+      name.acceptedAsAnswer === true &&
+      name.editorialDecision &&
+      typeof name.editorialDecision === "object",
+  );
+  if (!editorialCdmx) {
+    issues.push({ file, message: "Mexico City must retain the reviewed CDMX answer" });
+  }
+  for (const rejectedCode of ["MX-CMX", "CMX", "DF"]) {
+    if (
+      mexicoCityNames.some(
+        (name) => name.value === rejectedCode && name.acceptedAsAnswer === true,
+      )
+    ) {
+      issues.push({
+        file,
+        message: `Mexico City code ${rejectedCode} must not be an accepted name`,
+      });
+    }
+  }
+
+  const topology = readJson(path.join(root, "public/data/admin1.topo.json"));
+  const objects = topology.objects as JsonRecord | undefined;
+  const geometries = objects
+    ? Object.values(objects).flatMap((object) =>
+        object && typeof object === "object" &&
+        "geometries" in object &&
+        Array.isArray((object as JsonRecord).geometries)
+          ? ((object as JsonRecord).geometries as unknown[])
+          : [],
+      )
+    : [];
+  const mexicoGeometries = geometries.filter((geometry) => {
+    const properties =
+      geometry && typeof geometry === "object"
+        ? ((geometry as JsonRecord).properties as JsonRecord | undefined)
+        : undefined;
+    return properties?.adm0_a3 === "MEX";
+  });
+  const migrated = mexicoGeometries.filter((geometry) => {
+    const properties = (geometry as JsonRecord).properties as JsonRecord;
+    return (
+      typeof properties.canonical_id === "string" &&
+      typeof properties.overture_id === "string" &&
+      properties.canonical_source_release === "2026-08-19.0" &&
+      Array.isArray(properties.canonical_names)
+    );
+  });
+  if (mexicoGeometries.length !== 33 || migrated.length !== 32) {
+    issues.push({
+      file: "public/data/admin1.topo.json",
+      message: `Expected 32 playable migrations plus one legacy Mexico placeholder, found ${migrated.length}/${mexicoGeometries.length}`,
+    });
+  }
+}
+
 export function validateFoundationDocuments(root = defaultRoot): ValidationResult {
   const issues: ValidationIssue[] = [];
   const schemaPath = path.join(
@@ -539,9 +709,11 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
   const media = loaded.get("data/canonical/media.json")?.media;
   const exampleRecords = loaded.get("data/canonical/examples/mexico-city.json")?.records;
   const japanRecords = loaded.get("data/canonical/records/japan.json")?.records;
+  const mexicoRecords = loaded.get("data/canonical/records/mexico.json")?.records;
   const records = [
     ...(Array.isArray(exampleRecords) ? exampleRecords : []),
     ...(Array.isArray(japanRecords) ? japanRecords : []),
+    ...(Array.isArray(mexicoRecords) ? mexicoRecords : []),
   ];
   const bakeoffConfig = loaded.get("data/canonical/bakeoff/config.json") || {};
   const bakeoffOutput =
@@ -569,7 +741,20 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     loaded.get("data/canonical/records/japan.json") || {},
     issues,
   );
-  uniqueIds("canonical record documents", "canonical record", records, issues);
+  validateCanonicalSemantics(
+    "data/canonical/records/mexico.json",
+    loaded.get("data/canonical/records/mexico.json") || {},
+    issues,
+  );
+  uniqueIds(
+    "production canonical record documents",
+    "canonical record",
+    [
+      ...(Array.isArray(japanRecords) ? japanRecords : []),
+      ...(Array.isArray(mexicoRecords) ? mexicoRecords : []),
+    ],
+    issues,
+  );
   validateMediaSemantics(
     root,
     "data/canonical/media.json",
@@ -629,6 +814,13 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     "data/canonical/records/japan.json",
     loaded.get("data/canonical/records/japan.json") || {},
     loaded.get("data/canonical/identities/japan.json") || {},
+    issues,
+  );
+  validateMexicoMigrationSemantics(
+    root,
+    "data/canonical/records/mexico.json",
+    loaded.get("data/canonical/records/mexico.json") || {},
+    loaded.get("data/canonical/identities/mexico.json") || {},
     issues,
   );
 

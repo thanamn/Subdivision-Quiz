@@ -1,6 +1,8 @@
 import type { Geometry } from "geojson";
 import type {
   CanonicalRecordDocument,
+  NameKind,
+  NameOverlay,
   RuntimeNameCandidate,
 } from "../../../src/domain/canonical";
 import type { RawAdmin1Properties } from "../../../src/domain/types";
@@ -134,6 +136,7 @@ export type EditorialOverlayDocument = {
         reason?: string;
       }
     >;
+    names?: NameOverlay;
     review: {
       reason: string;
       reviewedAt: string;
@@ -170,7 +173,27 @@ export type RuntimeAttributionManifest = {
   }>;
 };
 
-export type JapanComparison = {
+export type CountryMigrationConfig = {
+  id: string;
+  label: string;
+  unitLabel: string;
+  legacyCountryCode: string;
+  countryCode: string;
+  expectedCount: number;
+  localLanguages: string[];
+  romanizationLanguage?: string;
+  legacyLocalNameKind?: NameKind;
+  geographicRegions: string[];
+  quizCollections: string[];
+  requiredEditorialDecisionIds?: string[];
+  reviewReason: string;
+  geometryPolicy: string;
+};
+
+export type CountryComparison = {
+  countryCode: string;
+  countryLabel: string;
+  unitLabel: string;
   releaseId: string;
   legacyCount: number;
   canonicalCount: number;
@@ -198,13 +221,23 @@ export type JapanComparison = {
   arcsSha256After: string;
   sourceTimestampRange: { earliest: string | null; latest: string | null };
   geometryDecision: "legacy-natural-earth-runtime";
+  identityCrosswalks: Array<{
+    projectId: string;
+    legacyCode: string;
+    currentCode: string;
+    matchedBy: string;
+  }>;
+  editorialNameDecisionCount: number;
 };
 
-export type JapanVerticalSlice = {
+export type CountryVerticalSlice = {
   canonicalDocument: CanonicalRecordDocument;
-  comparison: JapanComparison;
+  comparison: CountryComparison;
   topology: RuntimeTopology;
-  runtimeNamesByIsoCode: Map<string, RuntimeNameCandidate[]>;
+  runtimeNamesByAdm1Code: Map<string, RuntimeNameCandidate[]>;
 };
+
+export type JapanComparison = CountryComparison;
+export type JapanVerticalSlice = CountryVerticalSlice;
 
 export type GeoJsonGeometry = Geometry;

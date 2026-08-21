@@ -5,7 +5,7 @@ runtime topology and the Wikidata/Wikimedia Commons media cache.
 
 | Check | Count |
 | --- | ---: |
-| Canonical entities reviewed | 47 |
+| Canonical entities reviewed | 79 |
 | Missing flag/emblem | 0 |
 | Unresolved Commons file reference | 0 |
 | Missing per-asset license label | 0 |
