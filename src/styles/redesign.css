@@ -1200,6 +1200,17 @@ summary:active {
   }
 }
 
+@keyframes session-menu-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes found-pulse {
   0% {
     filter: brightness(1.22) saturate(0.7);
@@ -1713,6 +1724,13 @@ summary:active {
   .map-session-hud button,
   .map-session-hud summary {
     pointer-events: auto;
+  }
+
+  .map-session-hud .session-menu-popover {
+    top: auto;
+    bottom: calc(100% + var(--space-2));
+    transform-origin: right bottom;
+    animation-name: session-menu-in-up;
   }
 
   .type-map-hud {
