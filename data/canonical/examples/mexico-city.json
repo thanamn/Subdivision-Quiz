@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "sq-subdivision-mx-cmx",
+      "status": "active",
+      "identifiers": [
+        { "system": "overture-gers", "value": "58f7fe14-0bdb-4078-998d-dcd77f095dfe" },
+        { "system": "wikidata", "value": "Q1489" },
+        { "system": "iso-3166-2", "value": "MX-CMX" },
+        { "system": "osm-relation", "value": "1376330" }
+      ],
+      "names": [
+        {
+          "value": "Ciudad de México",
+          "language": "es",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-08-19.0",
+              "recordId": "58f7fe14-0bdb-4078-998d-dcd77f095dfe",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-23T01:51:00Z",
+              "retrievedAt": "2026-08-22"
+            }
+          ]
+        },
+        {
+          "value": "Mexico City",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-08-19.0",
+              "recordId": "58f7fe14-0bdb-4078-998d-dcd77f095dfe",
+              "propertyPath": "/names/common/en",
+              "retrievedAt": "2026-08-22"
+            }
+          ]
+        },
+        {
+          "value": "MX-CMX",
+          "kind": "iso-code",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-08-19.0",
+              "recordId": "58f7fe14-0bdb-4078-998d-dcd77f095dfe",
+              "propertyPath": "/region",
+              "retrievedAt": "2026-08-22"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": ["MX"],
+        "level": 1,
+        "localType": [
+          {
+            "value": "entidad federativa",
+            "language": "es",
+            "script": "Latn",
+            "kind": "official",
+            "acceptedAsAnswer": false,
+            "displayEligible": true,
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "url": "https://www.cdmx.gob.mx/",
+                "license": "official-name-reference",
+                "retrievedAt": "2026-08-22"
+              }
+            ]
+          }
+        ]
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:fc20aaf8-7a12-4cb2-9b0b-ebb1a4b652aa",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-08-19.0",
+                "recordId": "58f7fe14-0bdb-4078-998d-dcd77f095dfe",
+                "propertyPath": "/parent_division_id",
+                "retrievedAt": "2026-08-22"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MX",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "url": "https://www.iso.org/obp/ui/#iso:code:3166:MX",
+                "license": "reference-only",
+                "retrievedAt": "2026-08-22"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": ["geo-north-america"],
+        "quizCollections": ["quiz-mexico-federal-entities"]
+      },
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "retrievedAt": "2026-08-22"
+            }
+          ]
+        }
+      ],
+      "validity": { "from": "2016-01-29" },
+      "fieldProvenance": {
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-08-19.0",
+            "recordId": "58f7fe14-0bdb-4078-998d-dcd77f095dfe",
+            "retrievedAt": "2026-08-22"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "retrievedAt": "2026-08-22"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-08-19.0",
+          "recordId": "58f7fe14-0bdb-4078-998d-dcd77f095dfe",
+          "sourceTimestamp": "2026-07-23T01:51:00Z",
+          "retrievedAt": "2026-08-22"
+        }
+      ],
+      "review": {
+        "reason": "Vertical-slice example; not yet connected to production runtime data.",
+        "reviewedAt": "2026-08-22",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

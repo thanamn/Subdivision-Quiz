@@ -1,0 +1,656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://subdivisionquiz.dev/schema/foundation.schema.json",
+  "title": "Subdivision Quiz canonical data foundation",
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^sq-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/date" },
+        "to": { "$ref": "#/$defs/date" }
+      }
+    },
+    "externalIdentifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "value"],
+      "properties": {
+        "system": {
+          "enum": [
+            "overture-gers",
+            "wikidata",
+            "iso-3166-2",
+            "iso-3166-1-alpha-2",
+            "osm-relation",
+            "natural-earth-adm1",
+            "official"
+          ]
+        },
+        "value": { "type": "string", "minLength": 1 },
+        "validity": { "$ref": "#/$defs/validity" }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "release": { "type": "string" },
+        "recordId": { "type": "string" },
+        "propertyPath": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "license": { "type": "string" },
+        "sourceTimestamp": { "$ref": "#/$defs/dateTime" },
+        "retrievedAt": { "$ref": "#/$defs/date" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "reviewedAt"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 8 },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "reviewer": { "type": "string" },
+        "sourceUrl": { "type": "string", "pattern": "^https?://" },
+        "sourceLicense": { "type": "string", "minLength": 1 }
+      }
+    },
+    "editorialDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reason", "reviewedAt"],
+      "properties": {
+        "decision": { "enum": ["accept", "reject"] },
+        "reason": { "type": "string", "minLength": 8 },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "decisionId": { "type": "string" }
+      }
+    },
+    "typedName": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "acceptedAsAnswer",
+        "displayEligible",
+        "provenance"
+      ],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "language": { "type": "string" },
+        "script": { "type": "string" },
+        "kind": {
+          "enum": [
+            "canonical",
+            "official",
+            "common",
+            "alternate",
+            "historical",
+            "romanization",
+            "abbreviation",
+            "postal-code",
+            "iso-code",
+            "administrative-code"
+          ]
+        },
+        "acceptedAsAnswer": { "type": "boolean" },
+        "displayEligible": { "type": "boolean" },
+        "perspectives": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        },
+        "editorialDecision": { "$ref": "#/$defs/editorialDecision" }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetId", "provenance"],
+      "properties": {
+        "targetId": { "type": "string", "minLength": 1 },
+        "role": { "type": "string" },
+        "perspectives": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        }
+      }
+    },
+    "geometryReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "variant"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/sourceReference" },
+        "variant": {
+          "enum": [
+            "land",
+            "territorial",
+            "land-and-territorial",
+            "boundary",
+            "point",
+            "legacy"
+          ]
+        },
+        "bbox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            { "type": "number" },
+            { "type": "number" },
+            { "type": "number" },
+            { "type": "number" }
+          ],
+          "items": false
+        },
+        "validity": { "$ref": "#/$defs/validity" }
+      }
+    },
+    "mediaRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "entityId",
+        "kind",
+        "asset",
+        "originalSource",
+        "license",
+        "attribution",
+        "reviewedAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "entityId": { "$ref": "#/$defs/projectId" },
+        "kind": { "enum": ["flag", "emblem", "coat-of-arms"] },
+        "asset": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "localPath": { "type": "string", "minLength": 1 },
+            "remoteUrl": { "type": "string", "pattern": "^https?://" }
+          },
+          "minProperties": 1,
+          "maxProperties": 1
+        },
+        "originalSource": { "type": "string", "pattern": "^https?://" },
+        "creator": { "type": "string" },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "pattern": "^https?://" },
+        "attribution": { "type": "string", "minLength": 1 },
+        "validity": { "$ref": "#/$defs/validity" },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "objectFit": { "enum": ["contain", "cover"] },
+            "objectPosition": { "type": "string" }
+          }
+        }
+      }
+    },
+    "canonicalRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "identifiers",
+        "names",
+        "administration",
+        "relationships",
+        "fieldProvenance",
+        "sourceSnapshots",
+        "review"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/projectId" },
+        "status": { "enum": ["active", "historical", "proposed", "excluded"] },
+        "identifiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/externalIdentifier" }
+        },
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/typedName" }
+        },
+        "administration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countryCodes"],
+          "properties": {
+            "countryCodes": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "level": { "type": "integer", "minimum": 0 },
+            "localType": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/typedName" }
+            }
+          }
+        },
+        "relationships": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "administrativeParents",
+            "sovereigns",
+            "geographicRegions",
+            "quizCollections"
+          ],
+          "properties": {
+            "administrativeParents": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/relationship" }
+            },
+            "sovereigns": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/relationship" }
+            },
+            "geographicRegions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "quizCollections": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "geometryReferences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/geometryReference" }
+        },
+        "politicalPerspectives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "entities", "provenance"],
+            "properties": {
+              "mode": { "enum": ["accepted-by", "disputed-by", "manual-review"] },
+              "entities": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "provenance": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/sourceReference" }
+              }
+            }
+          }
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "fieldProvenance": {
+          "type": "object",
+          "minProperties": 1,
+          "patternProperties": {
+            "^/": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/sourceReference" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "sourceSnapshots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "canonicalRecordDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "records"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "records": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/canonicalRecord" }
+        }
+      }
+    },
+    "nameRejection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "reason"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "language": { "type": "string" },
+        "kind": { "$ref": "#/$defs/typedName/properties/kind" },
+        "reason": { "type": "string", "minLength": 8 }
+      }
+    },
+    "overlayDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "action", "target", "review"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "action": { "enum": ["add", "override", "exclude", "merge", "split"] },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "projectId": { "$ref": "#/$defs/projectId" },
+            "externalIdentifiers": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/externalIdentifier" }
+            }
+          },
+          "minProperties": 1
+        },
+        "record": { "$ref": "#/$defs/canonicalRecord" },
+        "fieldOverrides": { "type": "object" },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/typedName" }
+            },
+            "reject": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/nameRejection" }
+            }
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/mediaRecord" }
+            },
+            "removeIds": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "mergeSourceIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "splitTargetIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/projectId" },
+          "uniqueItems": true
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "editorialOverlayDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "decisions"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "decisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/overlayDecision" }
+        }
+      }
+    },
+    "jurisdictionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "match",
+        "playableLevels",
+        "dependencyTreatment",
+        "perspectivePolicy",
+        "review"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countryCodes"],
+          "properties": {
+            "countryCodes": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "sovereignIds": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "playableLevels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subtypes"],
+            "properties": {
+              "subtypes": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "adminLevels": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 0 },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "dependencyTreatment": {
+          "enum": [
+            "separate-jurisdictions",
+            "include-with-sovereign",
+            "exclude",
+            "manual-review"
+          ]
+        },
+        "geographicRegions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "quizCollections": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "perspectivePolicy": {
+          "enum": ["neutral-only", "configured-perspective", "manual-review"]
+        },
+        "notes": { "type": "string" },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "jurisdictionPolicyDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "policies"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "policies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/jurisdictionPolicy" }
+        }
+      }
+    },
+    "mediaDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "media"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "media": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mediaRecord" }
+        }
+      }
+    },
+    "sourceLedgerEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role",
+        "sourceUrl",
+        "license",
+        "compatibilityStatus",
+        "reviewedAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "sourceUrl": { "type": "string", "pattern": "^https?://" },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "url"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "url": { "type": "string", "pattern": "^https?://" }
+          }
+        },
+        "attribution": { "type": "string" },
+        "compatibilityStatus": { "enum": ["accepted", "review-required", "excluded"] },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "notes": { "type": "string" }
+      }
+    },
+    "sourceLedgerDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "databaseLicense", "sources"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "databaseLicense": { "const": "ODbL-1.0" },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceLedgerEntry" }
+        }
+      }
+    },
+    "releasePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "releaseId",
+        "releaseDate",
+        "schema",
+        "discoveredAt",
+        "stacCatalogUrl",
+        "collections",
+        "retention"
+      ],
+      "properties": {
+        "source": { "const": "overture" },
+        "releaseId": { "type": "string" },
+        "releaseDate": { "$ref": "#/$defs/date" },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["calendarVersion", "stacVersion", "status"],
+          "properties": {
+            "calendarVersion": { "type": "string" },
+            "stacVersion": { "type": ["string", "null"] },
+            "status": { "enum": ["verified", "metadata-inconsistency"] }
+          }
+        },
+        "discoveredAt": { "$ref": "#/$defs/date" },
+        "stacCatalogUrl": { "type": "string", "pattern": "^https?://" },
+        "collections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["division", "division_area", "division_boundary"],
+          "properties": {
+            "division": { "$ref": "#/$defs/releaseCollection" },
+            "division_area": { "$ref": "#/$defs/releaseCollection" },
+            "division_boundary": { "$ref": "#/$defs/releaseCollection" }
+          }
+        },
+        "retention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["publicDataMaximumDays", "requiresRetainedReviewedExtract"],
+          "properties": {
+            "publicDataMaximumDays": { "type": "integer", "minimum": 1 },
+            "requiresRetainedReviewedExtract": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "releaseCollection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["featureCount", "license", "stacUrl", "s3Uri"],
+      "properties": {
+        "featureCount": { "type": "integer", "minimum": 1 },
+        "license": { "const": "ODbL-1.0" },
+        "stacUrl": { "type": "string", "pattern": "^https?://" },
+        "s3Uri": { "type": "string", "pattern": "^s3://" }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "sources": [
+    {
+      "id": "overture-divisions",
+      "name": "Overture Maps Divisions",
+      "role": "Preferred candidate identity, hierarchy, names, provenance, and geometry source",
+      "sourceUrl": "https://docs.overturemaps.org/guides/divisions/",
+      "license": {
+        "id": "ODbL-1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "attribution": "Overture Maps Foundation and applicable source contributors",
+      "compatibilityStatus": "accepted",
+      "reviewedAt": "2026-08-22",
+      "notes": "Field-level source licenses and attribution still remain attached during ingest."
+    },
+    {
+      "id": "natural-earth-admin1",
+      "name": "Natural Earth Admin 1 States and Provinces",
+      "role": "Legacy geometry and naming fallback",
+      "sourceUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "license": {
+        "id": "public-domain",
+        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+      },
+      "compatibilityStatus": "accepted",
+      "reviewedAt": "2026-08-22"
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata structured data",
+      "role": "External identifiers and structured name enrichment",
+      "sourceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "compatibilityStatus": "accepted",
+      "reviewedAt": "2026-08-22",
+      "notes": "CC0 applies to structured data, not linked Wikimedia Commons media."
+    },
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons media",
+      "role": "Flag, emblem, and coat-of-arms assets",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "license": {
+        "id": "per-asset",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+      },
+      "compatibilityStatus": "review-required",
+      "reviewedAt": "2026-08-22",
+      "notes": "Every file requires an independent license and attribution record."
+    },
+    {
+      "id": "project-editorial",
+      "name": "Subdivision Quiz editorial decisions",
+      "role": "Reviewed additions, overrides, exclusions, merges, splits, and policy",
+      "sourceUrl": "https://github.com/thanamn/Subdivision-Quiz",
+      "license": {
+        "id": "ODbL-1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "compatibilityStatus": "accepted",
+      "reviewedAt": "2026-08-22"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "decisions": [
+    {
+      "id": "editorial-mx-cdmx-answer-policy-v1",
+      "action": "override",
+      "target": {
+        "projectId": "sq-subdivision-mx-cmx",
+        "externalIdentifiers": [
+          {
+            "system": "overture-gers",
+            "value": "58f7fe14-0bdb-4078-998d-dcd77f095dfe"
+          },
+          {
+            "system": "iso-3166-2",
+            "value": "MX-CMX"
+          },
+          {
+            "system": "wikidata",
+            "value": "Q1489"
+          }
+        ]
+      },
+      "names": {
+        "add": [
+          {
+            "value": "CDMX",
+            "language": "es",
+            "script": "Latn",
+            "kind": "abbreviation",
+            "acceptedAsAnswer": true,
+            "displayEligible": false,
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "url": "https://www.cdmx.gob.mx/",
+                "license": "official-name-reference",
+                "retrievedAt": "2026-08-22"
+              }
+            ],
+            "editorialDecision": {
+              "decision": "accept",
+              "reason": "Widely used genuine short name for Ciudad de México.",
+              "reviewedAt": "2026-08-22",
+              "decisionId": "editorial-mx-cdmx-answer-policy-v1"
+            }
+          }
+        ],
+        "reject": [
+          {
+            "value": "MX-CMX",
+            "kind": "iso-code",
+            "reason": "ISO subdivision code, not a place name answer."
+          },
+          {
+            "value": "CMX",
+            "kind": "administrative-code",
+            "reason": "Code tail, not a curated name or abbreviation."
+          }
+        ]
+      },
+      "review": {
+        "reason": "Preserve a known genuine abbreviation while rejecting administrative codes.",
+        "reviewedAt": "2026-08-22",
+        "sourceUrl": "https://www.cdmx.gob.mx/",
+        "sourceLicense": "official-name-reference"
+      }
+    }
+  ]
+}

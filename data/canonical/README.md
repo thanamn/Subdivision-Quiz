@@ -1,0 +1,52 @@
+# Canonical data foundation
+
+This directory is the human-reviewed input surface for the future modular data
+pipeline. Files under `public/data/` remain generated runtime outputs and must
+not be edited to make a lasting correction.
+
+## Layout
+
+- `schema/foundation.schema.json` defines canonical records, typed names,
+  jurisdiction policies, editorial decisions, media metadata, the source
+  ledger, and the pinned Overture release.
+- `overture-release.json` pins the proof of concept to `2026-08-19.0` and
+  records the STAC/release-calendar schema inconsistency.
+- `sources.json` is the machine-readable data and licensing ledger.
+- `policies/jurisdictions.json` chooses playable levels and keeps sovereign,
+  administrative, geographic, collection, and perspective policy separate.
+- `editorial/overlays.json` stores additions, field/name/media overrides,
+  exclusions, merges, and splits. Every decision requires review metadata.
+- `media.json` is the manual flag/emblem/coat-of-arms ledger. Assets retain
+  their own licenses rather than inheriting the geographic database license.
+- `examples/` contains validation examples only. They are not production data.
+
+## Precedence
+
+```text
+explicit project editorial decision
+  > jurisdiction policy
+  > preferred authoritative enrichment
+  > Overture candidate value
+  > legacy fallback
+```
+
+Equal-precedence disagreements are validation/review conflicts. A source refresh
+must reapply overlays by stable project ID and external cross-reference; it must
+not replace project IDs or silently discard manual decisions.
+
+## Validation
+
+Run:
+
+```sh
+npm run data:validate
+```
+
+`npm run check` includes this command before the Vitest and production build
+steps. Validation covers JSON Schema structure plus cross-document source IDs,
+duplicate IDs, typed-name semantics, overlay action requirements, the explicit
+release pin, and local media references.
+
+Remote media availability is intentionally not required for an offline build.
+The later enrichment/report phase will perform network-aware broken-reference
+and missing-media audits.
