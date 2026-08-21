@@ -1,0 +1,97 @@
+categories:
+  release:
+    detail_level: detailed
+    fields:
+      - release_id
+      - release_date
+      - schema_version
+      - stac_reported_schema_version
+      - retention_policy
+      - feature_count_in_release
+      - collection_extent_bbox
+  identity:
+    detail_level: detailed
+    fields:
+      - feature_type
+      - gers_id
+      - source_ids
+      - osm_relation_id
+      - wikidata_id
+      - iso_3166_2
+      - registry_lifecycle
+      - columns_changed
+  classification_and_hierarchy:
+    detail_level: detailed
+    fields:
+      - subtype
+      - class
+      - administrative_level
+      - local_type
+      - country_code
+      - synthetic_country_code_flag
+      - parent_division_id
+      - hierarchies
+      - sovereign_association
+      - geographic_regions
+      - quiz_collections
+  names:
+    detail_level: detailed
+    fields:
+      - value
+      - language
+      - script
+      - semantic_kind
+      - accepted_as_answer
+      - display_eligible
+      - perspectives
+      - validity
+      - provenance
+  geometry_and_boundaries:
+    detail_level: detailed
+    fields:
+      - division_area_id
+      - geometry_variant
+      - is_land
+      - is_territorial
+      - bbox
+      - boundary_division_ids
+      - boundary_pair_key
+      - is_disputed
+      - geometry_quality_findings
+  provenance_and_licensing:
+    detail_level: detailed
+    fields:
+      - source_dataset
+      - source_property_path
+      - source_record_id
+      - source_provider
+      - source_resource
+      - source_version
+      - source_update_time
+      - source_license_spdx
+      - attribution
+  access_and_artifacts:
+    detail_level: moderate
+    fields:
+      - stac_collection_url
+      - geoparquet_uri
+      - pmtiles_uri
+      - bytes_transferred
+      - artifact_support
+      - bridge_datasets
+  editorial_and_migration:
+    detail_level: detailed
+    fields:
+      - project_id
+      - crosswalk_status
+      - precedence_layer
+      - overlay_conflict
+      - review_reason
+      - review_date
+      - validity
+uncertain:
+  - ODbL derivative-database boundary for each future public artifact
+  - release 2026-08-19.0 STAC schema version is null while calendar reports v1.18.0
+  - completeness of political perspective metadata by jurisdiction
+  - authority and semantics of synthetic country codes
+  - bridge-file support for division_boundary

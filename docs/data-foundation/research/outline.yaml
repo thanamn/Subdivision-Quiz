@@ -1,0 +1,22 @@
+topic: Overture Maps Divisions data foundation for Subdivision Quiz
+items:
+  - release lifecycle, retention, schema evolution, and explicit release pinning
+  - STAC discovery and release-artifact metadata
+  - division, division_area, and division_boundary schema semantics
+  - GERS identity, registry lifecycle, bridge files, and changelogs
+  - cloud-native GeoParquet access with filtered DuckDB queries
+  - property-level provenance and source licensing
+  - hierarchy, dependencies, synthetic codes, and political perspectives
+  - typed and perspective-aware naming policy
+  - geometry variants, boundary adjacency, and cartographic signals
+  - OSM and geoBoundaries coverage/categorization limitations
+  - representative jurisdiction bake-off and canonical integration risks
+execution:
+  batch_size: 1
+  items_per_agent: 1
+  output_dir: ./results
+source_priority:
+  - official Overture documentation and release metadata
+  - Open Data Commons license text and summary
+  - official source-provider documentation
+  - project repository baseline
