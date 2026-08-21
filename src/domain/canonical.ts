@@ -46,6 +46,17 @@ export type TypedNameCandidate = {
   editorialDecision?: EditorialNameDecision;
 };
 
+/** Compact typed-name payload emitted into runtime assets after policy is applied. */
+export type RuntimeNameCandidate = Pick<
+  TypedNameCandidate,
+  | "value"
+  | "language"
+  | "script"
+  | "kind"
+  | "acceptedAsAnswer"
+  | "displayEligible"
+>;
+
 export type ExternalIdentifier = {
   system:
     | "overture-gers"
@@ -56,6 +67,90 @@ export type ExternalIdentifier = {
     | "natural-earth-adm1"
     | "official";
   value: string;
+};
+
+export type CanonicalCode = {
+  value: string;
+  provenance: SourceReference[];
+  validity?: {
+    from?: string;
+    to?: string;
+  };
+};
+
+export type CanonicalRelationship = {
+  targetId: string;
+  role: "default-parent" | "alternate-parent" | "sovereign" | "administered-by";
+  perspectives?: string[];
+  provenance: SourceReference[];
+  validity?: {
+    from?: string;
+    to?: string;
+  };
+};
+
+export type CanonicalGeometryReference = {
+  id: string;
+  source: SourceReference;
+  variant:
+    | "land"
+    | "territorial"
+    | "land-and-territorial"
+    | "boundary"
+    | "point"
+    | "legacy";
+  availability?: "embedded-runtime" | "external" | "reference-only";
+  bbox?: [number, number, number, number];
+  geometryType?: string;
+  vertexCount?: number;
+  sha256?: string;
+};
+
+export type CanonicalRecord = {
+  id: string;
+  status: "active" | "historical" | "proposed" | "excluded";
+  identifiers: ExternalIdentifier[];
+  codes?: {
+    postal?: CanonicalCode[];
+    administrative?: CanonicalCode[];
+  };
+  names: TypedNameCandidate[];
+  administration: {
+    countryCodes: string[];
+    level?: number;
+    localType?: TypedNameCandidate[];
+  };
+  relationships: {
+    administrativeParents: CanonicalRelationship[];
+    sovereigns: CanonicalRelationship[];
+    geographicRegions: string[];
+    quizCollections: string[];
+  };
+  geometryReferences?: CanonicalGeometryReference[];
+  politicalPerspectives?: Array<{
+    mode: "accepted-by" | "disputed-by" | "manual-review";
+    entities: string[];
+    provenance: SourceReference[];
+  }>;
+  validity?: {
+    from?: string;
+    to?: string;
+  };
+  fieldProvenance: Record<string, SourceReference[]>;
+  sourceSnapshots: SourceReference[];
+  review: {
+    reason: string;
+    reviewedAt: string;
+    sourceUrl?: string;
+    sourceLicense?: string;
+  };
+};
+
+export type CanonicalRecordDocument = {
+  schemaVersion: string;
+  databaseLicense?: string;
+  databaseLicenseUrl?: string;
+  records: CanonicalRecord[];
 };
 
 export type NameClassificationContext = {

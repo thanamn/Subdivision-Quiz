@@ -70,6 +70,33 @@
         "sourceUrl": "https://www.cdmx.gob.mx/",
         "sourceLicense": "official-name-reference"
       }
+    },
+    {
+      "id": "editorial-jp-hokkaido-wikidata-v1",
+      "action": "override",
+      "target": {
+        "projectId": "sq-subdivision-jp-01",
+        "externalIdentifiers": [
+          {
+            "system": "overture-gers",
+            "value": "2fd443b9-2e07-41d0-a23d-09391905b646"
+          },
+          { "system": "iso-3166-2", "value": "JP-01" }
+        ]
+      },
+      "fieldOverrides": {
+        "/identifiers/wikidata": {
+          "value": "Q1037393",
+          "rejectedSourceValue": "Q35581",
+          "reason": "Q1037393 is the Hokkaido prefecture; Q35581 is the physical island and is not the playable administrative entity."
+        }
+      },
+      "review": {
+        "reason": "Keep the administrative prefecture identity separate from the physical island with the same name.",
+        "reviewedAt": "2026-08-22",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1037393",
+        "sourceLicense": "CC0-1.0"
+      }
     }
   ]
 }

@@ -504,13 +504,14 @@ describe("mediaForFeature", () => {
     expect(mediaKindLabel(lookup.Q25282)).toBe("Emblem");
   });
 
-  it("includes Hokkaido's prefectural flag despite Natural Earth using the island QID", () => {
+  it("uses Hokkaido's reviewed prefectural identity for media", () => {
     const hokkaido = featuresFor("JPN").find(
       (feature) => feature.properties.name === "Hokkaidō",
     );
     const media = mediaForFeature(hokkaido, mediaLookup);
 
     expect(hokkaido?.properties.wikidataId).toBe("Q35581");
+    expect(hokkaido?.properties.canonicalWikidataId).toBe("Q1037393");
     expect(media?.kind).toBe("flag");
     expect(media?.file).toBe("Flag of Hokkaido Prefecture.svg");
   });

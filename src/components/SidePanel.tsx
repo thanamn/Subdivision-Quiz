@@ -155,11 +155,43 @@ export function SidePanel({
           <span>
             Map data: {" "}
             <a
+              href="https://docs.overturemaps.org/attribution/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Overture
+            </a>
+            {", "}
+            <a
               href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/"
               target="_blank"
               rel="noreferrer"
             >
               Natural Earth ADM1
+            </a>
+            {", "}
+            <a
+              href="https://www.wikidata.org/wiki/Wikidata:Licensing"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Wikidata
+            </a>
+            {", "}
+            <a
+              href="https://github.com/mledoze/countries"
+              target="_blank"
+              rel="noreferrer"
+            >
+              countries
+            </a>
+            {" · "}
+            <a
+              href={`${import.meta.env.BASE_URL}data/data-attribution.json`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Attribution &amp; ODbL 1.0
             </a>
           </span>
         </div>

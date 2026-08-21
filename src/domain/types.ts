@@ -1,4 +1,5 @@
 import type { Feature, Geometry } from "geojson";
+import type { RuntimeNameCandidate } from "./canonical";
 
 export type RawAdmin1Properties = {
   adm1_code?: string;
@@ -49,6 +50,11 @@ export type RawAdmin1Properties = {
   postal?: string;
   iso_3166_2?: string;
   wikidataid?: string;
+  canonical_id?: string;
+  overture_id?: string;
+  canonical_source_release?: string;
+  canonical_wikidata_id?: string;
+  canonical_names?: RuntimeNameCandidate[];
 };
 
 export type NativeName = {
@@ -78,6 +84,7 @@ export type SubdivisionMediaData = {
 
 export type SubdivisionProperties = {
   id: string;
+  canonicalId?: string;
   adm1Code: string;
   countryCode: string;
   countryIso2?: string;
@@ -91,10 +98,14 @@ export type SubdivisionProperties = {
   typeEn: string;
   code?: string;
   wikidataId?: string;
+  overtureId?: string;
+  canonicalSourceRelease?: string;
+  canonicalWikidataId?: string;
   postal?: string;
   longitude?: number;
   latitude?: number;
   aliases: string[];
+  nameCandidates?: RuntimeNameCandidate[];
   colorIndex: number;
 };
 

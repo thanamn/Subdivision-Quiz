@@ -58,6 +58,20 @@
         "retrievedAt": { "$ref": "#/$defs/date" }
       }
     },
+    "codeReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "validity": { "$ref": "#/$defs/validity" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        }
+      }
+    },
     "review": {
       "type": "object",
       "additionalProperties": false,
@@ -162,6 +176,9 @@
             "legacy"
           ]
         },
+        "availability": {
+          "enum": ["embedded-runtime", "external", "reference-only"]
+        },
         "bbox": {
           "type": "array",
           "minItems": 4,
@@ -174,6 +191,9 @@
           ],
           "items": false
         },
+        "geometryType": { "type": "string", "minLength": 1 },
+        "vertexCount": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
         "validity": { "$ref": "#/$defs/validity" }
       }
     },
@@ -241,6 +261,20 @@
         "identifiers": {
           "type": "array",
           "items": { "$ref": "#/$defs/externalIdentifier" }
+        },
+        "codes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "postal": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/codeReference" }
+            },
+            "administrative": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/codeReference" }
+            }
+          }
         },
         "names": {
           "type": "array",
@@ -347,9 +381,49 @@
       "required": ["schemaVersion", "records"],
       "properties": {
         "schemaVersion": { "const": "1.0.0" },
+        "databaseLicense": { "const": "ODbL-1.0" },
+        "databaseLicenseUrl": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
         "records": {
           "type": "array",
           "items": { "$ref": "#/$defs/canonicalRecord" }
+        }
+      }
+    },
+    "identityRegistryDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "countryCode",
+        "reviewedAt",
+        "reason",
+        "identities"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "countryCode": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "reason": { "type": "string", "minLength": 8 },
+        "identities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["projectId", "matchIdentifiers"],
+            "properties": {
+              "projectId": { "$ref": "#/$defs/projectId" },
+              "matchIdentifiers": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/externalIdentifier" }
+              },
+              "notes": { "type": "string" }
+            }
+          }
         }
       }
     },
@@ -588,6 +662,36 @@
         "sources": {
           "type": "array",
           "items": { "$ref": "#/$defs/sourceLedgerEntry" }
+        }
+      }
+    },
+    "attributionManifestDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "runtimeFiles"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "runtimeFiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "license", "licenseUrl", "sources", "attribution"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^data/" },
+              "license": { "type": "string", "minLength": 1 },
+              "licenseUrl": { "type": "string", "pattern": "^https?://" },
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "attribution": { "type": "string", "minLength": 1 },
+              "notes": { "type": "string" }
+            }
+          }
         }
       }
     },

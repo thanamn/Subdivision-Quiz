@@ -5,8 +5,21 @@ export function buildNameIndex(features: SubdivisionFeature[]) {
   const index = new Map<string, SubdivisionFeature[]>();
 
   for (const feature of features) {
-    for (const alias of feature.properties.aliases) {
-      if (isPostalOrCodeAlias(feature, alias)) {
+    const usesTypedPolicy = Boolean(feature.properties.nameCandidates?.length);
+    const candidates = usesTypedPolicy
+      ? feature.properties.nameCandidates || []
+      : feature.properties.aliases.map((value) => ({
+          value,
+          acceptedAsAnswer: true,
+        }));
+
+    for (const candidate of candidates) {
+      if (!candidate.acceptedAsAnswer) {
+        continue;
+      }
+
+      const alias = candidate.value;
+      if (!usesTypedPolicy && isPostalOrCodeAlias(feature, alias)) {
         continue;
       }
 

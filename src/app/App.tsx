@@ -24,6 +24,7 @@ import {
   mergeNativeNames,
   NATIVE_LABEL_FEATURE_LIMIT,
 } from "../domain/nativeNames";
+import { wikidataIdForFeature } from "../domain/identifiers";
 import { CompletionConfetti } from "../components/CompletionConfetti";
 import { NoticeBar } from "../components/NoticeBar";
 import { ProgressStats } from "../components/ProgressStats";
@@ -260,7 +261,7 @@ export default function App() {
   const activeFeatures = useMemo(
     () =>
       scopedFeatures.map((feature) => {
-        const qid = feature.properties.wikidataId;
+        const qid = wikidataIdForFeature(feature);
         return qid ? mergeNativeNames(feature, nativeNameLookup[qid] || []) : feature;
       }),
     [nativeNameLookup, scopedFeatures],
@@ -434,7 +435,7 @@ export default function App() {
     }
 
     const featuresNeedingNativeLabels = scopedFeatures.filter((feature) => {
-      const qid = feature.properties.wikidataId;
+      const qid = wikidataIdForFeature(feature);
       const languages = countryRegionLookup[feature.properties.countryCode]?.languageCodes || [];
       return Boolean(
         qid &&
@@ -452,7 +453,7 @@ export default function App() {
     let cancelled = false;
     let settled = false;
     const requestedQids = featuresNeedingNativeLabels
-      .map((feature) => feature.properties.wikidataId)
+      .map(wikidataIdForFeature)
       .filter((qid): qid is string => Boolean(qid));
     for (const qid of requestedQids) {
       nativeNameAttemptedQidsRef.current.add(qid);

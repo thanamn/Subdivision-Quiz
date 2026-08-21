@@ -218,19 +218,29 @@ function toSubdivisionFeature(
       name,
     ),
   );
-  const aliases = compactAliases([
-    name,
-    raw.name,
-    validNameEnAlias(raw, name),
-    raw.name_alt,
-    fallbackLocalNativeName?.name,
-    raw.gn_name,
-    ...(raw.adm1_code ? EXTRA_ALIAS_OVERRIDES[raw.adm1_code] || [] : []),
-    ...nativeNames.map((nativeName) => nativeName.name),
-  ]);
+  const nameCandidates = raw.canonical_names?.length
+    ? raw.canonical_names.map((candidate) => ({ ...candidate }))
+    : undefined;
+  const aliases = nameCandidates
+    ? compactAliases(
+        nameCandidates
+          .filter((candidate) => candidate.acceptedAsAnswer)
+          .map((candidate) => candidate.value),
+      )
+    : compactAliases([
+        name,
+        raw.name,
+        validNameEnAlias(raw, name),
+        raw.name_alt,
+        fallbackLocalNativeName?.name,
+        raw.gn_name,
+        ...(raw.adm1_code ? EXTRA_ALIAS_OVERRIDES[raw.adm1_code] || [] : []),
+        ...nativeNames.map((nativeName) => nativeName.name),
+      ]);
 
   const properties: SubdivisionProperties = {
     id: raw.adm1_code || `${countryCode}-${index}`,
+    canonicalId: raw.canonical_id,
     adm1Code: raw.adm1_code || `${countryCode}-${index}`,
     countryCode,
     countryIso2: raw.iso_a2,
@@ -244,10 +254,14 @@ function toSubdivisionFeature(
     typeEn: raw.type_en || raw.type || "Subdivision",
     code: raw.iso_3166_2,
     wikidataId: raw.wikidataid,
+    overtureId: raw.overture_id,
+    canonicalSourceRelease: raw.canonical_source_release,
+    canonicalWikidataId: raw.canonical_wikidata_id,
     postal: raw.postal,
     longitude: raw.longitude,
     latitude: raw.latitude,
     aliases,
+    nameCandidates,
     colorIndex: preferredCountryColorIndex(countryCode, COLOR_PALETTE_SIZE),
   };
 

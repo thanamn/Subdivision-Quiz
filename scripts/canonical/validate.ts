@@ -56,12 +56,24 @@ const documents = [
     definition: "canonicalRecordDocument",
   },
   {
+    file: "data/canonical/records/japan.json",
+    definition: "canonicalRecordDocument",
+  },
+  {
+    file: "data/canonical/identities/japan.json",
+    definition: "identityRegistryDocument",
+  },
+  {
     file: "data/canonical/bakeoff/config.json",
     definition: "bakeoffConfigDocument",
   },
   {
     file: "data/canonical/bakeoff/overture-2026-08-19.0.json",
     definition: "overtureBakeoffDocument",
+  },
+  {
+    file: "public/data/data-attribution.json",
+    definition: "attributionManifestDocument",
   },
 ] as const;
 
@@ -343,6 +355,158 @@ function validateBakeoffSemantics(
   }
 }
 
+function validateAttributionSemantics(
+  file: string,
+  payload: JsonRecord,
+  knownSources: Set<string>,
+  issues: ValidationIssue[],
+) {
+  const runtimeFiles = Array.isArray(payload.runtimeFiles)
+    ? payload.runtimeFiles
+    : [];
+  uniqueFieldValues(file, "attributed runtime path", runtimeFiles, "path", issues);
+
+  for (const item of runtimeFiles) {
+    if (!item || typeof item !== "object") {
+      continue;
+    }
+    const runtimeFile = item as JsonRecord;
+    for (const sourceId of Array.isArray(runtimeFile.sources)
+      ? runtimeFile.sources
+      : []) {
+      if (typeof sourceId === "string" && !knownSources.has(sourceId)) {
+        issues.push({
+          file,
+          message: `${runtimeFile.path}: unknown attribution source ${sourceId}`,
+        });
+      }
+    }
+  }
+}
+
+function validateJapanMigrationSemantics(
+  root: string,
+  file: string,
+  payload: JsonRecord,
+  identityRegistry: JsonRecord,
+  issues: ValidationIssue[],
+) {
+  const records = Array.isArray(payload.records) ? payload.records : [];
+  if (records.length !== 47) {
+    issues.push({ file, message: `Japan policy requires 47 records, found ${records.length}` });
+  }
+
+  const isoCodes = new Set<string>();
+  const overtureIds = new Set<string>();
+  const identities = Array.isArray(identityRegistry.identities)
+    ? (identityRegistry.identities as JsonRecord[])
+    : [];
+  const identityByIso = new Map<string, string>();
+  uniqueFieldValues(
+    "data/canonical/identities/japan.json",
+    "Japan project identity",
+    identities,
+    "projectId",
+    issues,
+  );
+  for (const identity of identities) {
+    const identifiers = Array.isArray(identity.matchIdentifiers)
+      ? (identity.matchIdentifiers as JsonRecord[])
+      : [];
+    for (const identifier of identifiers) {
+      if (
+        identifier.system === "iso-3166-2" &&
+        typeof identifier.value === "string"
+      ) {
+        if (identityByIso.has(identifier.value)) {
+          issues.push({
+            file: "data/canonical/identities/japan.json",
+            message: `Duplicate registry ISO match ${identifier.value}`,
+          });
+        }
+        identityByIso.set(identifier.value, String(identity.projectId));
+      }
+    }
+  }
+  if (identityByIso.size !== 47) {
+    issues.push({
+      file: "data/canonical/identities/japan.json",
+      message: `Japan registry requires 47 ISO matches, found ${identityByIso.size}`,
+    });
+  }
+  for (const item of records) {
+    if (!item || typeof item !== "object") {
+      continue;
+    }
+    const record = item as JsonRecord;
+    const identifiers = Array.isArray(record.identifiers)
+      ? (record.identifiers as JsonRecord[])
+      : [];
+    const iso = identifiers.find((identifier) => identifier.system === "iso-3166-2")
+      ?.value;
+    const overture = identifiers.find(
+      (identifier) => identifier.system === "overture-gers",
+    )?.value;
+    if (typeof iso !== "string" || !/^JP-[0-9]{2}$/.test(iso)) {
+      issues.push({ file, message: `${record.id}: missing valid Japan ISO crosswalk` });
+    } else {
+      isoCodes.add(iso);
+      if (record.id !== identityByIso.get(iso)) {
+        issues.push({
+          file,
+          message: `${record.id}: does not match the project identity registry for ${iso}`,
+        });
+      }
+    }
+    if (typeof overture !== "string" || !overture) {
+      issues.push({ file, message: `${record.id}: missing Overture GERS cross-reference` });
+    } else {
+      overtureIds.add(overture);
+    }
+  }
+  if (isoCodes.size !== records.length) {
+    issues.push({ file, message: "Japan ISO crosswalks are not unique" });
+  }
+  if (overtureIds.size !== records.length) {
+    issues.push({ file, message: "Japan Overture cross-references are not unique" });
+  }
+
+  const topologyPath = path.join(root, "public/data/admin1.topo.json");
+  const topology = readJson(topologyPath);
+  const objects = topology.objects as JsonRecord | undefined;
+  const geometries = objects
+    ? Object.values(objects).flatMap((object) =>
+        object && typeof object === "object" &&
+        "geometries" in object &&
+        Array.isArray((object as JsonRecord).geometries)
+          ? ((object as JsonRecord).geometries as unknown[])
+          : [],
+      )
+    : [];
+  const japanGeometries = geometries.filter((geometry) => {
+    const properties =
+      geometry && typeof geometry === "object"
+        ? ((geometry as JsonRecord).properties as JsonRecord | undefined)
+        : undefined;
+    return properties?.adm0_a3 === "JPN";
+  });
+  const migrated = japanGeometries.filter((geometry) => {
+    const properties = (geometry as JsonRecord).properties as JsonRecord;
+    return (
+      typeof properties.canonical_id === "string" &&
+      typeof properties.overture_id === "string" &&
+      properties.canonical_source_release === "2026-08-19.0" &&
+      Array.isArray(properties.canonical_names)
+    );
+  });
+  if (japanGeometries.length !== 47 || migrated.length !== 47) {
+    issues.push({
+      file: "public/data/admin1.topo.json",
+      message: `Expected 47 canonically migrated Japan geometries, found ${migrated.length}/${japanGeometries.length}`,
+    });
+  }
+}
+
 export function validateFoundationDocuments(root = defaultRoot): ValidationResult {
   const issues: ValidationIssue[] = [];
   const schemaPath = path.join(
@@ -373,7 +537,12 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
   const policies = loaded.get("data/canonical/policies/jurisdictions.json")?.policies;
   const decisions = loaded.get("data/canonical/editorial/overlays.json")?.decisions;
   const media = loaded.get("data/canonical/media.json")?.media;
-  const records = loaded.get("data/canonical/examples/mexico-city.json")?.records;
+  const exampleRecords = loaded.get("data/canonical/examples/mexico-city.json")?.records;
+  const japanRecords = loaded.get("data/canonical/records/japan.json")?.records;
+  const records = [
+    ...(Array.isArray(exampleRecords) ? exampleRecords : []),
+    ...(Array.isArray(japanRecords) ? japanRecords : []),
+  ];
   const bakeoffConfig = loaded.get("data/canonical/bakeoff/config.json") || {};
   const bakeoffOutput =
     loaded.get("data/canonical/bakeoff/overture-2026-08-19.0.json") || {};
@@ -395,6 +564,12 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     loaded.get("data/canonical/examples/mexico-city.json") || {},
     issues,
   );
+  validateCanonicalSemantics(
+    "data/canonical/records/japan.json",
+    loaded.get("data/canonical/records/japan.json") || {},
+    issues,
+  );
+  uniqueIds("canonical record documents", "canonical record", records, issues);
   validateMediaSemantics(
     root,
     "data/canonical/media.json",
@@ -412,6 +587,12 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
           )
           .filter(Boolean)
       : [],
+  );
+  validateAttributionSemantics(
+    "public/data/data-attribution.json",
+    loaded.get("public/data/data-attribution.json") || {},
+    knownSources,
+    issues,
   );
   const referencedSources = new Set<string>();
   for (const [file, payload] of loaded) {
@@ -443,6 +624,13 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     release || {},
     issues,
   );
+  validateJapanMigrationSemantics(
+    root,
+    "data/canonical/records/japan.json",
+    loaded.get("data/canonical/records/japan.json") || {},
+    loaded.get("data/canonical/identities/japan.json") || {},
+    issues,
+  );
 
   const bakeoffJurisdictions = Array.isArray(bakeoffOutput.jurisdictions)
     ? bakeoffOutput.jurisdictions
@@ -461,7 +649,7 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
 
   return {
     documentCount: documents.length,
-    recordCount: Array.isArray(records) ? records.length : 0,
+    recordCount: records.length,
     decisionCount: Array.isArray(decisions) ? decisions.length : 0,
     policyCount: Array.isArray(policies) ? policies.length : 0,
     mediaCount: Array.isArray(media) ? media.length : 0,
@@ -486,7 +674,7 @@ function main() {
   console.log(
     [
       `Validated ${result.documentCount} canonical foundation documents`,
-      `${result.recordCount} example record`,
+      `${result.recordCount} canonical records`,
       `${result.decisionCount} editorial decision`,
       `${result.policyCount} jurisdiction policies`,
       `${result.mediaCount} manual media records`,

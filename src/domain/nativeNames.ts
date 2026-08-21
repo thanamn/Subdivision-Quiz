@@ -1,5 +1,6 @@
 import { normalizeGuess } from "../geo/normalization";
 import type { CountryRegionLookup } from "../geo/topologyTypes";
+import { wikidataIdForFeature } from "./identifiers";
 import type { NativeName, SubdivisionFeature } from "./types";
 
 const WIKIDATA_ENDPOINT = "https://www.wikidata.org/w/api.php";
@@ -71,7 +72,7 @@ export async function fetchNativeNamesForFeatures(
   const qidToFeature = new Map<string, SubdivisionFeature>();
 
   for (const feature of features) {
-    const qid = feature.properties.wikidataId;
+    const qid = wikidataIdForFeature(feature);
     const languages = countryRegions[feature.properties.countryCode]?.languageCodes || [];
 
     if (!qid || !languages.length || feature.properties.nativeNames.length) {

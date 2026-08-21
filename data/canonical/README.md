@@ -20,6 +20,10 @@ not be edited to make a lasting correction.
   their own licenses rather than inheriting the geographic database license.
 - `bakeoff/` contains the bounded representative-jurisdiction query config and
   its pinned Overture review extract. It is source evidence, not runtime data.
+- `records/` contains reviewed production canonical records. Japan is the first
+  vertical slice; its stable project IDs do not depend on Overture record life.
+- `identities/` is the project-owned ID registry. Importers crosswalk into it
+  and fail for review when upstream identifiers split, merge, or disappear.
 - `examples/` contains validation examples only. They are not production data.
 
 ## Precedence
@@ -63,3 +67,14 @@ npm run overture:bakeoff
 
 On Windows, `py -m pip ...` is also supported. The npm runner selects `py` or
 `python` without silently changing the configured release.
+
+## Production vertical slices
+
+Run `npm run data:canonical` to rebuild reviewed canonical records and project
+them into the already-generated runtime topology. The stage currently migrates
+Japan identity and typed names while retaining Natural Earth geometry and
+legacy runtime IDs. It fails if counts, crosswalks, prompts, accepted answers,
+runtime IDs, or topology arcs change unexpectedly.
+
+The complete `npm run data` sequence builds the legacy fallback first, applies
+the canonical slices second, then builds independently licensed media metadata.
