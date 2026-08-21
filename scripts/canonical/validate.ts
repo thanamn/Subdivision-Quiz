@@ -19,6 +19,8 @@ type ValidationResult = {
   policyCount: number;
   mediaCount: number;
   sourceCount: number;
+  bakeoffJurisdictionCount: number;
+  bakeoffDivisionCount: number;
   issues: ValidationIssue[];
 };
 
@@ -52,6 +54,14 @@ const documents = [
   {
     file: "data/canonical/examples/mexico-city.json",
     definition: "canonicalRecordDocument",
+  },
+  {
+    file: "data/canonical/bakeoff/config.json",
+    definition: "bakeoffConfigDocument",
+  },
+  {
+    file: "data/canonical/bakeoff/overture-2026-08-19.0.json",
+    definition: "overtureBakeoffDocument",
   },
 ] as const;
 
@@ -88,6 +98,33 @@ function uniqueIds(
       issues.push({ file, message: `Duplicate ${label} ID: ${id}` });
     }
     seen.add(id);
+  }
+}
+
+function uniqueFieldValues(
+  file: string,
+  label: string,
+  items: unknown,
+  field: string,
+  issues: ValidationIssue[],
+) {
+  if (!Array.isArray(items)) {
+    return;
+  }
+
+  const seen = new Set<string>();
+  for (const item of items) {
+    const value =
+      item && typeof item === "object" && field in item
+        ? String((item as JsonRecord)[field] || "")
+        : "";
+    if (!value) {
+      continue;
+    }
+    if (seen.has(value)) {
+      issues.push({ file, message: `Duplicate ${label}: ${value}` });
+    }
+    seen.add(value);
   }
 }
 
@@ -229,6 +266,83 @@ function validateMediaSemantics(
   }
 }
 
+function validateBakeoffSemantics(
+  configFile: string,
+  config: JsonRecord,
+  outputFile: string,
+  output: JsonRecord,
+  release: JsonRecord,
+  issues: ValidationIssue[],
+) {
+  const configJurisdictions = Array.isArray(config.jurisdictions)
+    ? config.jurisdictions
+    : [];
+  const outputJurisdictions = Array.isArray(output.jurisdictions)
+    ? output.jurisdictions
+    : [];
+  uniqueIds(configFile, "bake-off jurisdiction", configJurisdictions, issues);
+  uniqueIds(outputFile, "bake-off jurisdiction", outputJurisdictions, issues);
+
+  const configIds = configJurisdictions
+    .map((item) =>
+      item && typeof item === "object" && "id" in item
+        ? String((item as { id?: unknown }).id || "")
+        : "",
+    )
+    .filter(Boolean)
+    .sort();
+  const outputIds = outputJurisdictions
+    .map((item) =>
+      item && typeof item === "object" && "id" in item
+        ? String((item as { id?: unknown }).id || "")
+        : "",
+    )
+    .filter(Boolean)
+    .sort();
+  if (JSON.stringify(configIds) !== JSON.stringify(outputIds)) {
+    issues.push({
+      file: outputFile,
+      message: "Baked jurisdiction IDs do not match the review config",
+    });
+  }
+
+  for (const item of outputJurisdictions) {
+    if (!item || typeof item !== "object") {
+      continue;
+    }
+    const jurisdiction = item as JsonRecord;
+    uniqueFieldValues(
+      outputFile,
+      `${jurisdiction.id} Overture division`,
+      jurisdiction.divisions,
+      "overtureId",
+      issues,
+    );
+    const boundarySummary = jurisdiction.boundarySummary as JsonRecord | undefined;
+    uniqueFieldValues(
+      outputFile,
+      `${jurisdiction.id} boundary sample`,
+      boundarySummary?.samplePairs,
+      "boundaryId",
+      issues,
+    );
+  }
+
+  const source = output.source as JsonRecord | undefined;
+  if (source?.releaseId !== release.releaseId) {
+    issues.push({
+      file: outputFile,
+      message: "Baked release does not match the explicit release pin",
+    });
+  }
+  if (source?.license !== "ODbL-1.0") {
+    issues.push({
+      file: outputFile,
+      message: "Overture review extract must retain the ODbL-1.0 license",
+    });
+  }
+}
+
 export function validateFoundationDocuments(root = defaultRoot): ValidationResult {
   const issues: ValidationIssue[] = [];
   const schemaPath = path.join(
@@ -260,6 +374,9 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
   const decisions = loaded.get("data/canonical/editorial/overlays.json")?.decisions;
   const media = loaded.get("data/canonical/media.json")?.media;
   const records = loaded.get("data/canonical/examples/mexico-city.json")?.records;
+  const bakeoffConfig = loaded.get("data/canonical/bakeoff/config.json") || {};
+  const bakeoffOutput =
+    loaded.get("data/canonical/bakeoff/overture-2026-08-19.0.json") || {};
 
   uniqueIds("data/canonical/sources.json", "source", sources, issues);
   uniqueIds(
@@ -318,6 +435,29 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
       message: "Proof of concept must remain pinned to 2026-08-19.0",
     });
   }
+  validateBakeoffSemantics(
+    "data/canonical/bakeoff/config.json",
+    bakeoffConfig,
+    "data/canonical/bakeoff/overture-2026-08-19.0.json",
+    bakeoffOutput,
+    release || {},
+    issues,
+  );
+
+  const bakeoffJurisdictions = Array.isArray(bakeoffOutput.jurisdictions)
+    ? bakeoffOutput.jurisdictions
+    : [];
+  const bakeoffDivisionCount = bakeoffJurisdictions.reduce(
+    (count, item) =>
+      count +
+      (item &&
+      typeof item === "object" &&
+      "divisions" in item &&
+      Array.isArray((item as { divisions?: unknown }).divisions)
+        ? (item as { divisions: unknown[] }).divisions.length
+        : 0),
+    0,
+  );
 
   return {
     documentCount: documents.length,
@@ -326,6 +466,8 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     policyCount: Array.isArray(policies) ? policies.length : 0,
     mediaCount: Array.isArray(media) ? media.length : 0,
     sourceCount: Array.isArray(sources) ? sources.length : 0,
+    bakeoffJurisdictionCount: bakeoffJurisdictions.length,
+    bakeoffDivisionCount,
     issues,
   };
 }
@@ -349,6 +491,7 @@ function main() {
       `${result.policyCount} jurisdiction policies`,
       `${result.mediaCount} manual media records`,
       `${result.sourceCount} source ledger entries`,
+      `${result.bakeoffDivisionCount} bake-off candidates across ${result.bakeoffJurisdictionCount} cases`,
     ].join("; "),
   );
 }

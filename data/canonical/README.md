@@ -18,6 +18,8 @@ not be edited to make a lasting correction.
   exclusions, merges, and splits. Every decision requires review metadata.
 - `media.json` is the manual flag/emblem/coat-of-arms ledger. Assets retain
   their own licenses rather than inheriting the geographic database license.
+- `bakeoff/` contains the bounded representative-jurisdiction query config and
+  its pinned Overture review extract. It is source evidence, not runtime data.
 - `examples/` contains validation examples only. They are not production data.
 
 ## Precedence
@@ -50,3 +52,14 @@ release pin, and local media references.
 Remote media availability is intentionally not required for an offline build.
 The later enrichment/report phase will perform network-aware broken-reference
 and missing-media audits.
+
+To refresh the explicitly pinned Overture review extract and its readable diff,
+install the isolated Python requirement and run:
+
+```sh
+python -m pip install -r scripts/overture/requirements.txt
+npm run overture:bakeoff
+```
+
+On Windows, `py -m pip ...` is also supported. The npm runner selects `py` or
+`python` without silently changing the configured release.

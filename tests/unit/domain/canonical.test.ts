@@ -152,12 +152,14 @@ describe("canonical foundation documents", () => {
 
     expect(result.issues).toEqual([]);
     expect(result).toMatchObject({
-      documentCount: 6,
+      documentCount: 8,
       recordCount: 1,
       decisionCount: 1,
       policyCount: 5,
       mediaCount: 0,
       sourceCount: 5,
+      bakeoffJurisdictionCount: 9,
+      bakeoffDivisionCount: 254,
     });
   });
 });

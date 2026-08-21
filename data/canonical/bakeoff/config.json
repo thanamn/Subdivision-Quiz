@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "releaseId": "2026-08-19.0",
+  "querySubtypes": ["country", "dependency", "region"],
+  "jurisdictions": [
+    {
+      "id": "japan",
+      "label": "Japan",
+      "countryCodes": ["JP"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Straightforward 47-prefecture control case."
+    },
+    {
+      "id": "united-states-and-territories",
+      "label": "United States and overseas territories",
+      "countryCodes": ["US", "AS", "GU", "MP", "PR", "UM", "VI"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Separate administration, sovereignty, physical region, and quiz collection."
+    },
+    {
+      "id": "france-and-overseas",
+      "label": "France and overseas jurisdictions",
+      "countryCodes": ["FR", "BL", "GF", "GP", "MF", "MQ", "NC", "PF", "PM", "RE", "TF", "WF", "YT"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Compare mainland regions with independently coded overseas hierarchies."
+    },
+    {
+      "id": "vietnam-2025",
+      "label": "Vietnam after the 2025 reorganization",
+      "countryCodes": ["VN"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Confirm the current 34-unit provincial-level hierarchy and source timestamps."
+    },
+    {
+      "id": "indonesia",
+      "label": "Indonesia",
+      "countryCodes": ["ID"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Complex archipelago and recent province additions."
+    },
+    {
+      "id": "small-island-edge-cases",
+      "label": "Singapore and Vatican City",
+      "countryCodes": ["SG", "VA"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "One small state with five playable regions and one with no first-level regions."
+    },
+    {
+      "id": "cyprus",
+      "label": "Cyprus",
+      "countryCodes": ["CY"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Ambiguous and perspective-sensitive administrative coverage."
+    },
+    {
+      "id": "western-sahara",
+      "label": "Western Sahara perspective probe",
+      "countryCodes": ["MA"],
+      "matchWikidataIds": ["Q6250"],
+      "legacyCountryCodes": ["SAH"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Verify whether hierarchy and dispute metadata represent the contested status."
+    },
+    {
+      "id": "mexico",
+      "label": "Mexico",
+      "countryCodes": ["MX"],
+      "playableSubtypes": ["region"],
+      "adminLevels": [1],
+      "focus": "Known name-versus-code cases and the expected 32 federal entities."
+    }
+  ]
+}

@@ -651,6 +651,309 @@
         "stacUrl": { "type": "string", "pattern": "^https?://" },
         "s3Uri": { "type": "string", "pattern": "^s3://" }
       }
+    },
+    "bakeoffJurisdictionConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "countryCodes",
+        "playableSubtypes",
+        "adminLevels",
+        "focus"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "countryCodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "uniqueItems": true
+        },
+        "matchWikidataIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^Q[0-9]+$" },
+          "uniqueItems": true
+        },
+        "legacyCountryCodes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "playableSubtypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "adminLevels": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "uniqueItems": true
+        },
+        "focus": { "type": "string", "minLength": 8 }
+      }
+    },
+    "bakeoffConfigDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "releaseId", "querySubtypes", "jurisdictions"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "releaseId": { "const": "2026-08-19.0" },
+        "querySubtypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "jurisdictions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bakeoffJurisdictionConfig" }
+        }
+      }
+    },
+    "overtureBbox": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["xmin", "xmax", "ymin", "ymax"],
+      "properties": {
+        "xmin": { "type": "number" },
+        "xmax": { "type": "number" },
+        "ymin": { "type": "number" },
+        "ymax": { "type": "number" }
+      }
+    },
+    "overtureSourceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datasets",
+        "licenses",
+        "baseRecordIds",
+        "osmRelationIds",
+        "latestUpdateTime",
+        "propertyLevelSourceCount",
+        "totalSourceCount"
+      ],
+      "properties": {
+        "datasets": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "licenses": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "baseRecordIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "osmRelationIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "latestUpdateTime": { "type": ["string", "null"] },
+        "propertyLevelSourceCount": { "type": "integer", "minimum": 0 },
+        "totalSourceCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "overtureGeometryVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "areaId",
+        "variant",
+        "class",
+        "bbox",
+        "geometryType",
+        "vertexCount",
+        "geometrySha256",
+        "sourceSummary"
+      ],
+      "properties": {
+        "areaId": { "type": "string", "minLength": 1 },
+        "variant": { "enum": ["land", "territorial", "land-and-territorial"] },
+        "class": { "type": ["string", "null"] },
+        "bbox": { "$ref": "#/$defs/overtureBbox" },
+        "geometryType": { "type": ["string", "null"] },
+        "vertexCount": { "type": ["integer", "null"], "minimum": 0 },
+        "geometrySha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sourceSummary": { "$ref": "#/$defs/overtureSourceSummary" }
+      }
+    },
+    "overtureNameSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "common", "rules", "ruleCount", "keptRuleCount"],
+      "properties": {
+        "primary": { "type": ["string", "null"] },
+        "common": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "variant", "language", "perspectives", "between"],
+            "properties": {
+              "value": { "type": ["string", "null"] },
+              "variant": { "type": ["string", "null"] },
+              "language": { "type": ["string", "null"] },
+              "perspectives": {},
+              "between": {}
+            }
+          }
+        },
+        "ruleCount": { "type": "integer", "minimum": 0 },
+        "keptRuleCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "overtureDivisionCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overtureId",
+        "version",
+        "names",
+        "subtype",
+        "country",
+        "region",
+        "adminLevel",
+        "class",
+        "localType",
+        "hierarchies",
+        "parentDivisionId",
+        "perspectives",
+        "wikidata",
+        "bbox",
+        "sourceSummary",
+        "geometryVariants"
+      ],
+      "properties": {
+        "overtureId": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 0 },
+        "names": { "$ref": "#/$defs/overtureNameSummary" },
+        "subtype": { "type": "string" },
+        "country": { "type": "string" },
+        "region": { "type": ["string", "null"] },
+        "adminLevel": { "type": ["integer", "null"], "minimum": 0 },
+        "class": { "type": ["string", "null"] },
+        "localType": {},
+        "hierarchies": { "type": "array" },
+        "parentDivisionId": { "type": ["string", "null"] },
+        "perspectives": {},
+        "wikidata": { "type": ["string", "null"] },
+        "bbox": { "$ref": "#/$defs/overtureBbox" },
+        "sourceSummary": { "$ref": "#/$defs/overtureSourceSummary" },
+        "geometryVariants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/overtureGeometryVariant" }
+        }
+      }
+    },
+    "overtureBoundarySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "disputedCount",
+        "perspectiveCount",
+        "samplePairs"
+      ],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "disputedCount": { "type": "integer", "minimum": 0 },
+        "perspectiveCount": { "type": "integer", "minimum": 0 },
+        "samplePairs": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["boundaryId", "divisionIds", "pairKey"],
+            "properties": {
+              "boundaryId": { "type": "string" },
+              "divisionIds": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "string" }
+              },
+              "pairKey": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "overtureBakeoffDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "source", "query", "jurisdictions"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "releaseId", "calendarSchemaVersion", "stacSchemaVersion", "queriedAt", "duckdbVersion", "license", "stacUrl"],
+          "properties": {
+            "name": { "const": "Overture Maps Divisions" },
+            "releaseId": { "const": "2026-08-19.0" },
+            "calendarSchemaVersion": { "type": "string" },
+            "stacSchemaVersion": { "type": ["string", "null"] },
+            "queriedAt": { "$ref": "#/$defs/date" },
+            "duckdbVersion": { "type": "string" },
+            "license": { "const": "ODbL-1.0" },
+            "stacUrl": { "type": "string", "pattern": "^https?://" }
+          }
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countryCodes", "subtypes", "featureTypes", "geometryHandling", "limitations"],
+          "properties": {
+            "countryCodes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "subtypes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "featureTypes": { "type": "array", "items": { "enum": ["division", "division_area", "division_boundary"] }, "uniqueItems": true },
+            "geometryHandling": { "type": "string" },
+            "limitations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "selection", "focus", "levelSummary", "divisions", "boundarySummary"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "selection": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["countryCodes", "matchWikidataIds", "legacyCountryCodes", "playableSubtypes", "adminLevels"],
+                "properties": {
+                  "countryCodes": { "type": "array", "items": { "type": "string" } },
+                  "matchWikidataIds": { "type": "array", "items": { "type": "string" } },
+                  "legacyCountryCodes": { "type": "array", "items": { "type": "string" } },
+                  "playableSubtypes": { "type": "array", "items": { "type": "string" } },
+                  "adminLevels": { "type": "array", "items": { "type": "integer" } }
+                }
+              },
+              "focus": { "type": "string" },
+              "levelSummary": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["country", "subtype", "adminLevel", "count"],
+                  "properties": {
+                    "country": { "type": "string" },
+                    "subtype": { "type": "string" },
+                    "adminLevel": { "type": ["integer", "null"] },
+                    "count": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              },
+              "divisions": { "type": "array", "items": { "$ref": "#/$defs/overtureDivisionCandidate" } },
+              "boundarySummary": { "$ref": "#/$defs/overtureBoundarySummary" }
+            }
+          }
+        }
+      }
     }
   }
 }

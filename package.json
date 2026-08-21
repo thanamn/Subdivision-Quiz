@@ -10,6 +10,7 @@
     "test:run": "vitest run",
     "check": "npm run data:validate && npm run test:run && npm run build",
     "data:validate": "tsx scripts/canonical/validate.ts",
+    "overture:bakeoff": "tsx scripts/overture/run.ts",
     "audit:short-latin": "node scripts/audit-short-latin-matches.mjs",
     "media": "node scripts/build-subdivision-media.mjs",
     "preview": "vite preview --host 127.0.0.1",
