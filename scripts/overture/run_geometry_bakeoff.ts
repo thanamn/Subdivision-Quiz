@@ -22,7 +22,7 @@ function pythonCommand() {
 
 const result = spawnSync(
   pythonCommand(),
-  ["scripts/overture/geometry_bakeoff.py"],
+  ["scripts/overture/geometry_bakeoff.py", ...process.argv.slice(2)],
   {
     cwd: root,
     stdio: "inherit",
