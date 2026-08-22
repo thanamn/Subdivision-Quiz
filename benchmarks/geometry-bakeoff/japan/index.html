@@ -4,53 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../benchmark.css" />
     <title>Japan geometry bake-off · Subdivision Quiz</title>
-    <style>
-      :root {
-        color: #17221d;
-        background: #eef3ef;
-        font-family: "Segoe UI", system-ui, sans-serif;
-      }
-      * { box-sizing: border-box; }
-      body { margin: 0; }
-      main { width: min(1480px, 100%); margin: 0 auto; padding: 28px; }
-      header { display: grid; gap: 8px; margin-bottom: 22px; }
-      h1, h2, p { margin: 0; }
-      h1 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -0.04em; }
-      header p { max-width: 78ch; color: #536159; line-height: 1.55; }
-      #status { color: #345b46; font-weight: 700; }
-      .summary {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-        margin: 18px 0;
-      }
-      .summary div, .card {
-        background: #fff;
-        border: 1px solid #cfdbd3;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgb(37 62 48 / 7%);
-      }
-      .summary div { padding: 13px 15px; }
-      .summary strong { display: block; font-size: 1.25rem; }
-      .summary span { color: #66746c; font-size: 0.78rem; }
-      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .card { overflow: hidden; }
-      .card-copy { display: flex; justify-content: space-between; gap: 18px; padding: 15px 17px 10px; }
-      .card-copy p { color: #68766e; font-size: 0.82rem; line-height: 1.4; text-align: right; }
-      svg { display: block; width: 100%; aspect-ratio: 720 / 520; background: #f7faf8; }
-      path { fill: #b9d8c4; stroke: #345b46; stroke-width: 0.75; vector-effect: non-scaling-stroke; }
-      path:hover { fill: #e87055; }
-      dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 12px 17px 17px; }
-      dt { color: #718078; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
-      dd { margin: 2px 0 0; font-size: 0.88rem; font-weight: 700; }
-      footer { margin-top: 18px; color: #66746c; font-size: 0.82rem; line-height: 1.5; }
-      code { color: #244c38; }
-      @media (max-width: 900px) {
-        main { padding: 18px; }
-        .summary, .grid { grid-template-columns: 1fr; }
-      }
-    </style>
   </head>
   <body>
     <main>
@@ -62,15 +17,19 @@
           three build-time simplifications of pinned Overture land geometry.
           This page is an engineering artifact and is not part of the quiz.
         </p>
+        <nav aria-label="Geometry bake-off scopes">
+          <strong>Japan</strong>
+          <a href="../asia/">Asia</a>
+        </nav>
       </header>
       <section class="summary" id="summary" aria-label="Source summary"></section>
       <section class="grid" id="maps" aria-label="Geometry comparisons"></section>
       <footer>
         Overture Maps Foundation and contributors; Natural Earth; Subdivision
         Quiz processing. Generated geographic assets are ODbL 1.0. Hover a
-        prefecture to exercise the same basic SVG fill feedback used by the quiz.
+        prefecture, scroll or use the buttons to zoom, and drag to pan.
       </footer>
     </main>
-    <script type="module" src="./benchmark.js"></script>
+    <script type="module" src="../benchmark.js"></script>
   </body>
 </html>
