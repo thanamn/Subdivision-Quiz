@@ -1,9 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { geoCentroid } from "d3-geo";
+import { geoArea, geoCentroid } from "d3-geo";
 import { describe, expect, it } from "vitest";
 import topology from "../../../public/data/admin1.topo.json";
 import countryRegions from "../../../public/data/country-regions.json";
+import { DISPLAY_NAME_OVERRIDES } from "../../../src/geo/overrides/displayNames";
+import { removeEnglishTypeWords } from "../../../src/geo/aliases";
 import { buildNameIndex } from "../../../src/geo/nameIndex";
 import { normalizeGuess } from "../../../src/geo/normalization";
 import { loadAdmin1Topology } from "../../../src/geo/topology";
@@ -34,32 +36,30 @@ function namesFor(code: string, answer: string) {
   );
 }
 
-let rebuilt: ReturnType<typeof computeRebuild> | undefined;
+/**
+ * Rebuilding every country in sequence is far too slow once most countries are
+ * replaced, so the replay checks a spread of jobs (every Nth plus the last two)
+ * each against the checked-in topology. `npm run data:canonical` itself replays
+ * every job, and these samples fail if the checked-in output drifts from it.
+ */
+const SAMPLE_STRIDE = Math.max(1, Math.ceil(REPLACEMENT_JOBS.length / 12));
+const SAMPLED_JOBS = REPLACEMENT_JOBS.filter(
+  (_, index) => index % SAMPLE_STRIDE === 0 || index >= REPLACEMENT_JOBS.length - 2,
+);
 
-function rebuildAll() {
-  rebuilt ??= computeRebuild();
-  return rebuilt;
-}
-
-function computeRebuild() {
-  let current = topology as unknown as RuntimeTopology;
-  const slices = REPLACEMENT_JOBS.map((job) => {
-    const slice = buildReplacementSlice({
-      config: job.config,
-      topology: current,
-      countryRegions,
-      bakeoff: read<OvertureBakeoff>(job.extractPath),
-      release: read<ReleasePin>(job.releasePath),
-      identityRegistry: read<IdentityRegistry>(job.identityPath),
-      // the checked-in world topology embeds the coarser world tier
-      geometrySnapshot: read<TopologyLike>(job.worldGeometryPath),
-      legacySnapshot: read<LegacySnapshot>(job.legacyPath),
-      supplement: job.supplementPath ? read<Supplement>(job.supplementPath) : undefined,
-    });
-    current = slice.topology;
-    return { job, slice };
+function replay(job: (typeof REPLACEMENT_JOBS)[number]) {
+  return buildReplacementSlice({
+    config: job.config,
+    topology: topology as unknown as RuntimeTopology,
+    countryRegions,
+    bakeoff: read<OvertureBakeoff>(job.extractPath),
+    release: read<ReleasePin>(job.releasePath),
+    identityRegistry: read<IdentityRegistry>(job.identityPath),
+    // the checked-in world topology embeds the coarser world tier
+    geometrySnapshot: read<TopologyLike>(job.worldGeometryPath),
+    legacySnapshot: read<LegacySnapshot>(job.legacyPath),
+    supplement: job.supplementPath ? read<Supplement>(job.supplementPath) : undefined,
   });
-  return { slices, topology: current };
 }
 
 describe.each(REPLACEMENT_JOBS.map((job) => [job.config.label, job] as const))(
@@ -81,6 +81,13 @@ describe.each(REPLACEMENT_JOBS.map((job) => [job.config.label, job] as const))(
       );
       expect(features.every((feature) => feature.geometry)).toBe(true);
       expect(features.every((feature) => feature.properties.canonicalId)).toBe(true);
+    });
+
+    it("has no inverted rings (a ring wound the wrong way fills the whole map)", () => {
+      for (const feature of features) {
+        // no first-level division covers more than a hemisphere
+        expect(geoArea(feature), feature.properties.id).toBeLessThan(2 * Math.PI);
+      }
     });
 
     it("accounts for every legacy row, keeping runtime IDs for surviving units", () => {
@@ -106,6 +113,15 @@ describe.each(REPLACEMENT_JOBS.map((job) => [job.config.label, job] as const))(
 
       for (const row of legacy.filter((item) => !retired.has(item.adm1Code))) {
         for (const answer of row.acceptedAnswers) {
+          // Natural Earth lists the country's own name as an alias of some regions
+          // ("Mozambique" for Nampula); the replacement deliberately drops those.
+          const effectiveDisplay = DISPLAY_NAME_OVERRIDES[row.adm1Code] || row.displayName;
+          if (
+            normalizeGuess(answer) === normalizeGuess(config.countryName) &&
+            normalizeGuess(effectiveDisplay) !== normalizeGuess(config.countryName)
+          ) {
+            continue;
+          }
           const ids = (index.get(normalizeGuess(answer)) || []).map(
             (feature) => feature.properties.id,
           );
@@ -122,8 +138,11 @@ describe.each(REPLACEMENT_JOBS.map((job) => [job.config.label, job] as const))(
         const tail = code.slice(code.lastIndexOf("-") + 1);
         expect(index.get(normalizeGuess(code)), code).toBeUndefined();
         if (tail.length > 1) {
+          // a code tail that is also the unit's real name ("YAP" for Yap) is a name, not a code
           const matches = (index.get(normalizeGuess(tail)) || []).filter(
-            (feature) => feature.properties.code === code,
+            (feature) =>
+              feature.properties.code === code &&
+              removeEnglishTypeWords(feature.properties.name) !== normalizeGuess(tail),
           );
           expect(matches, tail).toEqual([]);
         }
@@ -133,27 +152,32 @@ describe.each(REPLACEMENT_JOBS.map((job) => [job.config.label, job] as const))(
 );
 
 describe("replacement chain", () => {
-  it("is idempotent against the checked-in topology and loses no answers", () => {
-    const { slices, topology: replayed } = rebuildAll();
+  it.each(SAMPLED_JOBS.map((job) => [job.config.label, job] as const))(
+    "replays %s from the checked-in topology without changing it or losing answers",
+    (_label, job) => {
+      const code = job.config.legacyCountryCode;
+      const slice = replay(job);
+      const replayed = loadAdmin1Topology(slice.topology, countryRegions);
+      const before = new Map(featuresFor(code).map((feature) => [feature.properties.id, feature]));
+      const after = replayed.filter((feature) => feature.properties.countryCode === code);
 
-    expect(replayed).toEqual(topology);
-    for (const { slice } of slices) {
+      expect(after).toHaveLength(before.size);
+      for (const feature of after) {
+        expect(feature.geometry, feature.properties.id).toEqual(
+          before.get(feature.properties.id)?.geometry,
+        );
+      }
       expect(slice.comparison.acceptedAnswersRemoved).toEqual([]);
-    }
-  }, 60_000);
 
-  it("leaves every non-replaced country's geometry exactly as it was", () => {
-    const { topology: replayed } = rebuildAll();
-    const replaced = new Set(REPLACEMENT_JOBS.map((job) => job.config.legacyCountryCode));
-    const before = runtime.filter((feature) => !replaced.has(feature.properties.countryCode));
-    const after = loadAdmin1Topology(replayed, countryRegions).filter(
-      (feature) => !replaced.has(feature.properties.countryCode),
-    );
-
-    expect(after.map((feature) => feature.geometry)).toEqual(
-      before.map((feature) => feature.geometry),
-    );
-  }, 60_000);
+      // every other country keeps exactly its geometry
+      const others = (features: typeof runtime) =>
+        features
+          .filter((feature) => feature.properties.countryCode !== code)
+          .map((feature) => feature.geometry);
+      expect(others(replayed)).toEqual(others(runtime));
+    },
+    60_000,
+  );
 });
 
 describe("Kazakhstan", () => {

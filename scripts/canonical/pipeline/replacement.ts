@@ -10,6 +10,7 @@ import {
   type TypedNameCandidate,
 } from "../../../src/domain/canonical";
 import type { RawAdmin1Properties } from "../../../src/domain/types";
+import { DISPLAY_NAME_OVERRIDES } from "../../../src/geo/overrides/displayNames";
 import { buildNameIndex } from "../../../src/geo/nameIndex";
 import { normalizeGuess } from "../../../src/geo/normalization";
 import { loadAdmin1Topology } from "../../../src/geo/topology";
@@ -107,6 +108,7 @@ export type ReplacementComparison = {
   removedLegacyFeatures: number;
   addedArcs: number;
   droppedRings: number;
+  placeholderFeatures: number;
   sourceTimestampRange: { earliest: string | null; latest: string | null };
 };
 
@@ -350,6 +352,23 @@ function applySupplement(units: Unit[], supplement: Supplement | undefined, conf
   return units;
 }
 
+/**
+ * Some Overture primary names list several scripts in one string ("Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس").
+ * When no English name exists, show the leading Latin part; the full string stays an
+ * accepted answer through the official-name candidate.
+ */
+function latinDisplayName(name: string) {
+  const cleaned = name.replace(/`/g, "'");
+  const tokens = cleaned.split(/\s+/);
+  const firstOtherScript = tokens.findIndex(
+    (token) => /\p{L}/u.test(token) && !/^[\p{Script=Latin}\p{M}\p{P}\p{N}]+$/u.test(token),
+  );
+  if (firstOtherScript <= 0) {
+    return cleaned;
+  }
+  return tokens.slice(0, firstOtherScript).join(" ").replace(/[\s/|·–-]+$/u, "") || cleaned;
+}
+
 function unitLabel(unit: Unit) {
   return unit.iso || unit.wikidata || unit.overtureId;
 }
@@ -357,6 +376,22 @@ function unitLabel(unit: Unit) {
 function unitKey(unit: Unit) {
   return unit.iso ? isoTail(unit.iso) : unit.wikidata || unit.overtureId.slice(0, 8);
 }
+
+/**
+ * Typed names are unique up to spacing and punctuation, so "Beni Shangul" folds into
+ * "Benishangul". The spelling the quiz used to accept must not vanish with it, so the
+ * folded spellings are kept here and emitted as runtime answers.
+ */
+/**
+ * Natural Earth sometimes lists the country's own name as an alias of one of its regions
+ * ("Denmark" for the Capital Region). That is not an answer for the region.
+ */
+function isCountryNameAlias(value: string, displayName: string, config: ReplacementConfig) {
+  const country = normalizeGuess(config.countryName);
+  return normalizeGuess(value) === country && normalizeGuess(displayName) !== country;
+}
+
+const spellingVariants = new WeakMap<TypedNameCandidate, string[]>();
 
 function buildNames({
   unit,
@@ -395,12 +430,25 @@ function buildNames({
       names.set(key, candidate);
       return;
     }
-    names.set(key, {
+    const merged = {
       ...existing,
       acceptedAsAnswer: existing.acceptedAsAnswer || candidate.acceptedAsAnswer,
       displayEligible: existing.displayEligible || candidate.displayEligible,
       provenance: [...existing.provenance, ...candidate.provenance],
-    });
+    };
+    const known = spellingVariants.get(existing) || [];
+    const variants = [...known];
+    if (
+      candidate.acceptedAsAnswer &&
+      normalizeGuess(candidate.value) !== normalizeGuess(existing.value) &&
+      !variants.some((value) => normalizeGuess(value) === normalizeGuess(candidate.value))
+    ) {
+      variants.push(candidate.value);
+    }
+    if (variants.length) {
+      spellingVariants.set(merged, variants);
+    }
+    names.set(key, merged);
   };
 
   add({
@@ -475,7 +523,7 @@ function buildNames({
       .map((value) => normalizeGuess(value)),
   );
   for (const value of legacy?.acceptedAnswers || []) {
-    if (ownNames.has(normalizeGuess(value))) {
+    if (ownNames.has(normalizeGuess(value)) || isCountryNameAlias(value, displayName, config)) {
       continue;
     }
     add({
@@ -746,8 +794,11 @@ export function buildReplacementSlice({
     }
     const chosenAreaId = sourceGeometry.properties?.id as string | undefined;
     const wikidata = unit.wikidata || legacy?.properties.wikidataid || undefined;
-    const english = unit.commonEnglish || unit.primary || unitLabel(unit);
-    const legacyDisplay = legacy ? legacy.properties.name_en || legacy.displayName : undefined;
+    const english =
+      unit.commonEnglish || (unit.primary ? latinDisplayName(unit.primary) : unitLabel(unit));
+    const legacyDisplay = legacy
+      ? DISPLAY_NAME_OVERRIDES[legacy.adm1Code] || legacy.properties.name_en || legacy.displayName
+      : undefined;
     const strippedEnglish =
       (config.displayNameStripPrefixes || []).reduce(
         (name, prefix) => (name.startsWith(prefix) ? name.slice(prefix.length) : name),
@@ -799,14 +850,30 @@ export function buildReplacementSlice({
         seenRuntimeNames.add(key);
         return true;
       })
-      .map((name) => ({
-        value: name.value,
-        ...(name.language ? { language: name.language } : {}),
-        ...(name.script ? { script: name.script } : {}),
-        kind: name.kind,
-        acceptedAsAnswer: true,
-        displayEligible: name.displayEligible,
-      }));
+      .flatMap((name) => [
+        {
+          value: name.value,
+          ...(name.language ? { language: name.language } : {}),
+          ...(name.script ? { script: name.script } : {}),
+          kind: name.kind,
+          acceptedAsAnswer: true,
+          displayEligible: name.displayEligible,
+        },
+        // spellings that differ only in spacing keep working as answers
+        ...(spellingVariants.get(name) || [])
+          .filter((value) => !seenRuntimeNames.has(normalizeGuess(value)))
+          .map((value) => {
+            seenRuntimeNames.add(normalizeGuess(value));
+            return {
+              value,
+              ...(name.language ? { language: name.language } : {}),
+              ...(scriptFor(value) ? { script: scriptFor(value) } : {}),
+              kind: name.kind,
+              acceptedAsAnswer: true,
+              displayEligible: false,
+            };
+          }),
+      ]);
 
     items.push({
       sourceGeometry,
@@ -826,6 +893,10 @@ export function buildReplacementSlice({
         postal: legacy?.properties.postal,
         iso_3166_2: unit.iso,
         wikidataid: wikidata,
+        // translations the legacy build already enriched (Canadian French, say) stay attached
+        ...(legacy?.properties.native_names?.length
+          ? { native_names: legacy.properties.native_names }
+          : {}),
         longitude: legacy?.properties.longitude,
         latitude: legacy?.properties.latitude,
         canonical_id: identity.projectId,
@@ -974,7 +1045,21 @@ export function buildReplacementSlice({
     releaseId: release.releaseId,
   });
 
-  const features = loadAdmin1Topology(replaced.topology, countryRegions).filter(
+  // Decode only this country: converting the whole world once per country is what makes a
+  // build with hundreds of replacements slow. Arcs are shared, so the view is cheap.
+  const objectName = Object.keys(replaced.topology.objects)[0];
+  const countryView = {
+    ...replaced.topology,
+    objects: {
+      [objectName]: {
+        ...replaced.topology.objects[objectName],
+        geometries: (replaced.topology.objects[objectName].geometries || []).filter(
+          (geometry) => geometry.properties?.adm0_a3 === config.legacyCountryCode,
+        ),
+      },
+    },
+  };
+  const features = loadAdmin1Topology(countryView, countryRegions).filter(
     (feature) => feature.properties.countryCode === config.legacyCountryCode,
   );
   if (
@@ -988,7 +1073,15 @@ export function buildReplacementSlice({
   const legacyKeys = new Set(
     legacySnapshot.features
       .filter((feature) => !retired.has(feature.adm1Code))
-      .flatMap((feature) => feature.acceptedAnswers.map(normalizeGuess)),
+      .flatMap((feature) =>
+        feature.acceptedAnswers
+          .filter((answer) => !isCountryNameAlias(
+              answer,
+              DISPLAY_NAME_OVERRIDES[feature.adm1Code] || feature.displayName,
+              config,
+            ))
+          .map(normalizeGuess),
+      ),
   );
   const acceptedAnswersRemoved = [...legacyKeys].filter((key) => !newKeys.has(key)).sort();
   if (acceptedAnswersRemoved.length) {
@@ -1030,6 +1123,7 @@ export function buildReplacementSlice({
       removedLegacyFeatures: replaced.stats.removedFeatures,
       addedArcs: replaced.stats.addedArcs,
       droppedRings: replaced.stats.droppedRings,
+      placeholderFeatures: replaced.stats.placeholderFeatures,
       sourceTimestampRange: {
         earliest: sourceTimestamps[0] || null,
         latest: sourceTimestamps.at(-1) || null,

@@ -41,18 +41,13 @@ Natural Earth has not caught up yet. Vietnam's 2025 reorganization is merged
 from the checked-in Natural Earth source geometries into 34 current
 provincial-level units in `src/geo/overrides/vietnam2025.ts`.
 
-Countries whose Natural Earth rows were stale or mixed levels (Indonesia,
-Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North
-Macedonia) are replaced at build time by current Overture units; see
-`docs/data-foundation/*-replacement-slice.md`.
-
-`country-regions.json` gives each country its default region. Which regions the
-quiz offers, which subdivisions follow their physical region instead of their
-country's (Réunion, French Guiana, Hawaii, Russia east of the Urals, ...), and
-the political collections (United States and territories, France and overseas,
-...) are data in `data/canonical/policies/regions.json`. The build bakes the
-overrides into the topology as `geo_region`/`geo_subregion`. Collections never
-change a subdivision's region.
+Most countries are now built from current Overture first-level units instead of Natural
+Earth (194 of 251 codes at the last count; see `docs/data-foundation/*-replacement-slice.md`
+and the ledger in `data/canonical/policies/playable-levels.json`). Natural Earth remains the
+source where Overture has no first-level units for a territory, where the level is still to be
+decided (France, Italy, Spain and a few others), and for a handful of special codes. The world
+topology embeds the coarser geometry tier; `detail/<ISO3>.topo.json` holds each replaced
+country on a much finer grid for when it is opened on its own.
 
 See `freshness-audit.md` for other checked countries with known stale or
 mixed-level Admin-1 data.

@@ -181,6 +181,7 @@ keeping it.
 | Newly accepted answers | ${comparison.acceptedAnswersAdded} |
 | Overture arcs added to the runtime topology | ${comparison.addedArcs} |
 | Sub-grid island rings dropped while re-quantizing | ${comparison.droppedRings} |
+| Units smaller than a grid cell, kept as marker squares in the world map | ${comparison.placeholderFeatures} |
 
 Overture source timestamps range from
 \`${comparison.sourceTimestampRange.earliest || "not retained"}\` to

@@ -125,11 +125,23 @@ per-country chunks in `public/data/detail/` use `geometryTier` (detail, 2%) on a
 fine as the retained snapshot; the app swaps a chunk in when a country is opened on its
 own. `GEOMETRY_TIER` and `WORLD_GEOMETRY_TIER` override the tiers for a comparison.
 
-Adding a country: add it to the extract config and `policies/replacements.json`, run
-`npm run data:snapshot -- --country <ISO3>`, refresh the extract and both geometry tiers
-(`npm run overture:replacements`, or the Python scripts directly with `--tier balanced` and
-`--tier detail`), propose its identities with `npm run data:identities -- --slug <slug>`
-(review the retired rows), then `npm run data:canonical` and update the ledger.
+Adding countries (a batch at a time, one Overture query and one area scan per batch):
+
+```sh
+npm run data:snapshot -- --country <ISO3>            # keep the Natural Earth rows being replaced
+npm run data:countries -- --phase config --codes AAA,BBB [--pair AAA=county/2]
+python scripts/overture/import_bakeoff.py --config <config> --release <release>   --output <extract> --only <slug,slug>              # incremental: merges into the extract
+python scripts/overture/extract_replacement_geometry.py --config <config> --release <release>   --extract <extract> --tier detail,balanced --only <slug,slug>
+npm run data:countries -- --phase jobs --codes AAA,BBB     # policy jobs from the extract
+npm run data:identities -- --missing                       # propose project IDs; review retired rows
+npm run data:countries -- --phase ledger --codes AAA,BBB   # record it in the ledger
+npm run data:canonical && npm run check
+```
+
+The playable level defaults to Overture's first level (region, admin level 1). Disputed or
+separately listed areas go in `excludeWikidataIds`, areas without an ISO code can be dropped
+with `requireRegionCode`, and countries whose first level is a different level take `--pair`.
+Use a Python that has DuckDB (`python`, not necessarily `py`).
 
 The current replacement release is `2026-10-21.0` (schema v2.0.0). Japan and Mexico
 still cite the original `2026-08-19.0` pin, which remains valid because its

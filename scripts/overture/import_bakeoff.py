@@ -262,11 +262,26 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     parser.add_argument("--release", type=Path, default=RELEASE_PATH)
+    parser.add_argument(
+        "--only",
+        help="Comma-separated jurisdiction ids. Only these are queried; the rest of an "
+        "existing output for the same release is kept, so a new batch of countries does "
+        "not re-query (or change) the ones already retained.",
+    )
     args = parser.parse_args()
 
     config = read_json(args.config)
     release = read_json(args.release)
     validate_inputs(config, release)
+    only = set(args.only.split(",")) if args.only else None
+    if only:
+        known = {item["id"] for item in config["jurisdictions"]}
+        if only - known:
+            raise RuntimeError(f"Unknown jurisdictions: {sorted(only - known)}")
+        config = {
+            **config,
+            "jurisdictions": [item for item in config["jurisdictions"] if item["id"] in only],
+        }
 
     stac = fetch_json(release["stacCatalogUrl"])
     if stac.get("id") != release["releaseId"]:
@@ -429,6 +444,18 @@ def main() -> None:
         },
         "jurisdictions": jurisdictions,
     }
+
+    if only and args.output.exists():
+        previous = read_json(args.output)
+        if previous["source"]["releaseId"] != release["releaseId"]:
+            raise RuntimeError("The existing extract is from a different release; run without --only.")
+        kept = [item for item in previous["jurisdictions"] if item["id"] not in only]
+        # previous jurisdictions first, the new batch after, so the order stays stable
+        output["jurisdictions"] = kept + output["jurisdictions"]
+        output["query"]["countryCodes"] = sorted(
+            set(previous["query"]["countryCodes"]) | set(output["query"]["countryCodes"])
+        )
+        output["source"]["queriedAt"] = previous["source"]["queriedAt"]
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

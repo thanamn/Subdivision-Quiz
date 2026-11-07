@@ -184,10 +184,7 @@ describe("tiny marker geometry", () => {
     const seychelles = allFeatures.filter(
       (feature) => feature.properties.countryCode === "SYC",
     );
-    const takamaka = seychelles.find(
-      (feature) => feature.properties.name === "Takamaka",
-    );
-    expect(takamaka).toBeTruthy();
+    expect(seychelles.length).toBeGreaterThan(20);
 
     const path = geoPath(
       geoMercator().fitExtent(
@@ -198,21 +195,17 @@ describe("tiny marker geometry", () => {
         featureCollection(seychelles),
       ),
     );
-    const marker = tinyMarkerForFeature(
-      takamaka!,
-      path,
-      { kind: "country", value: "SYC" },
-    );
+    const markers = seychelles
+      .map((feature) => tinyMarkerForFeature(feature, path, { kind: "country", value: "SYC" }))
+      .filter((marker) => marker !== null);
+    const optional = markers.filter((marker) => marker?.alwaysVisible === false);
 
-    expect(marker).toEqual(
-      expect.objectContaining({
-        alwaysVisible: false,
-        height: expect.any(Number),
-        width: expect.any(Number),
-      }),
-    );
-    expect(marker?.width).toBeGreaterThan(0);
-    expect(marker?.height).toBeGreaterThan(0);
+    // some districts are tiny but still drawn, so they only get an optional helper dot
+    expect(optional.length).toBeGreaterThan(0);
+    for (const marker of optional) {
+      expect(marker?.width).toBeGreaterThan(0);
+      expect(marker?.height).toBeGreaterThan(0);
+    }
   });
 });
 

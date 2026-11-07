@@ -115,6 +115,18 @@ function readJson(filePath: string) {
   return JSON.parse(readFileSync(filePath, "utf8")) as JsonRecord;
 }
 
+// The runtime topology is read once per country check; with hundreds of countries that
+// dominated the run. Validation only reads it, so one parsed copy is shared.
+const topologyCache = new Map<string, JsonRecord>();
+function readTopology(filePath: string) {
+  let value = topologyCache.get(filePath);
+  if (!value) {
+    value = readJson(filePath);
+    topologyCache.set(filePath, value);
+  }
+  return value;
+}
+
 function ajvMessage(error: ErrorObject) {
   const location = error.instancePath || "/";
   return `${location} ${error.message || "is invalid"}`;
@@ -649,7 +661,7 @@ function validateJapanMigrationSemantics(
   }
 
   const topologyPath = path.join(root, "public/data/admin1.topo.json");
-  const topology = readJson(topologyPath);
+  const topology = readTopology(topologyPath);
   const objects = topology.objects as JsonRecord | undefined;
   const geometries = objects
     ? Object.values(objects).flatMap((object) =>
@@ -811,7 +823,7 @@ function validateMexicoMigrationSemantics(
     }
   }
 
-  const topology = readJson(path.join(root, "public/data/admin1.topo.json"));
+  const topology = readTopology(path.join(root, "public/data/admin1.topo.json"));
   const objects = topology.objects as JsonRecord | undefined;
   const geometries = objects
     ? Object.values(objects).flatMap((object) =>
@@ -958,7 +970,7 @@ function validateReplacementSemantics(
     }
   }
 
-  const topology = readJson(path.join(root, "public/data/admin1.topo.json"));
+  const topology = readTopology(path.join(root, "public/data/admin1.topo.json"));
   const objects = topology.objects as JsonRecord | undefined;
   const geometries = objects
     ? Object.values(objects).flatMap((object) =>
@@ -998,14 +1010,18 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
   const ajv = new Ajv2020({ allErrors: true, strict: true });
   ajv.addSchema(schema, schemaId);
 
+  const validators = new Map<string, ReturnType<typeof ajv.compile>>();
   const loaded = new Map<string, JsonRecord>();
   for (const document of documents) {
     const absolutePath = path.join(root, document.file);
     const payload = readJson(absolutePath);
     loaded.set(document.file, payload);
-    const validate = ajv.compile({
-      $ref: `${schemaId}#/$defs/${document.definition}`,
-    });
+    // compile once per definition; hundreds of country records share one
+    let validate = validators.get(document.definition);
+    if (!validate) {
+      validate = ajv.compile({ $ref: `${schemaId}#/$defs/${document.definition}` });
+      validators.set(document.definition, validate);
+    }
 
     if (!validate(payload)) {
       for (const error of validate.errors || []) {

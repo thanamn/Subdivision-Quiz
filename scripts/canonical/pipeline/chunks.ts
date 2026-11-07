@@ -68,6 +68,8 @@ export function buildDetailChunk({
     legacyCountryCode,
     source,
     items,
+    // the chunk's grid is already as fine as the source, so keep every point
+    simplifyCells: 0,
   });
   topology.metadata = recordMigration(undefined, {
     countryCode: legacyCountryCode,

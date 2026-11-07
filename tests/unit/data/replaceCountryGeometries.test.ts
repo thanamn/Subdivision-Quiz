@@ -11,12 +11,13 @@ import type { RuntimeTopology } from "../../../scripts/canonical/pipeline/types"
 const transform = { scale: [1, 1] as [number, number], translate: [0, 0] as [number, number] };
 
 function rect(x0: number, y0: number, x1: number, y1: number) {
+  // clockwise (y up), like the exterior rings the pipeline produces
   return [
     [x0, y0],
-    [x1 - x0, 0],
     [0, y1 - y0],
-    [x0 - x1, 0],
+    [x1 - x0, 0],
     [0, y0 - y1],
+    [x0 - x1, 0],
   ];
 }
 
@@ -42,10 +43,10 @@ const source: TopologyLike = {
   transform: { scale: [0.5, 0.5], translate: [100, 0] },
   arcs: [
     // 100..104 square, in 0.5 steps => 8 units
-    [[0, 0], [8, 0], [0, 8], [-8, 0], [0, -8]],
+    [[0, 0], [0, 8], [8, 0], [0, -8], [-8, 0]],
     // a 0.1-degree island that collapses on a 1-degree grid
     [[20, 20], [0, 0], [0, 0], [0, 0], [0, 0]],
-    [[40, 0], [4, 0], [0, 4], [-4, 0], [0, -4]],
+    [[40, 0], [0, 4], [4, 0], [0, -4], [-4, 0]],
   ],
   objects: {
     overture: {
@@ -61,6 +62,8 @@ function replace() {
   return replaceCountryGeometries(target, {
     legacyCountryCode: "AAA",
     source,
+    // the fixtures are tiny and exact, so keep every point
+    simplifyCells: 0,
     items: [
       {
         sourceGeometry: source.objects.overture.geometries![0],
@@ -111,7 +114,7 @@ describe("replaceCountryGeometries", () => {
     const ring = (square?.geometry?.coordinates as number[][][][])[0][0];
 
     expect(ring[0]).toEqual([100, 0]);
-    expect(ring[1]).toEqual([104, 0]);
+    expect(ring[1]).toEqual([100, 4]);
     expect(ring[2]).toEqual([104, 4]);
   });
 
@@ -136,6 +139,7 @@ describe("replaceCountryGeometries", () => {
     const second = replaceCountryGeometries(first.topology, {
       legacyCountryCode: "AAA",
       source,
+      simplifyCells: 0,
       items: [
         {
           sourceGeometry: source.objects.overture.geometries![0],

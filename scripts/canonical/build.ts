@@ -118,7 +118,7 @@ export async function buildCanonicalRuntime() {
   const detailChunks: Array<{ adm0: string; topology: RuntimeTopology }> = [];
   const replacements: Array<{
     job: (typeof REPLACEMENT_JOBS)[number];
-    slice: ReturnType<typeof buildReplacementSlice>;
+    slice: Pick<ReturnType<typeof buildReplacementSlice>, "canonicalDocument" | "comparison">;
   }> = [];
   for (const job of REPLACEMENT_JOBS) {
     const [
@@ -168,7 +168,11 @@ export async function buildCanonicalRuntime() {
         source: geometrySnapshot,
       }),
     });
-    replacements.push({ job, slice });
+    // keep only what is written later; each slice also holds a full copy of the world topology
+    replacements.push({
+      job,
+      slice: { canonicalDocument: slice.canonicalDocument, comparison: slice.comparison },
+    });
   }
   const japan = buildJapanVerticalSlice({
     topology: replacedTopology,

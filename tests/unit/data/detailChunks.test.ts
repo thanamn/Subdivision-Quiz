@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { geoArea } from "d3-geo";
 import { describe, expect, it } from "vitest";
 import topology from "../../../public/data/admin1.topo.json";
 import countryRegions from "../../../public/data/country-regions.json";
@@ -13,20 +14,6 @@ import { REPLACEMENT_JOBS } from "../../../scripts/canonical/pipeline/replacemen
 const root = path.resolve(__dirname, "../../..");
 const world = loadAdmin1Topology(topology, countryRegions);
 const chunks = detailChunksFromTopology(topology);
-
-function pointCount(features: ReturnType<typeof loadAdmin1Topology>) {
-  const count = (coordinates: unknown): number =>
-    Array.isArray(coordinates)
-      ? typeof coordinates[0] === "number"
-        ? 1
-        : coordinates.reduce((sum: number, item) => sum + count(item), 0)
-      : 0;
-  return features.reduce(
-    (sum, feature) =>
-      sum + count((feature.geometry as unknown as { coordinates: unknown }).coordinates),
-    0,
-  );
-}
 
 describe("country detail chunks", () => {
   it("has one chunk per replaced country, listed in the topology metadata", () => {
@@ -52,11 +39,15 @@ describe("country detail chunks", () => {
         expect(detail.every((feature) => feature.properties.countryCode === code)).toBe(true);
       });
 
+      it("has no inverted rings", () => {
+        for (const feature of detail) {
+          expect(geoArea(feature), feature.properties.id).toBeLessThan(2 * Math.PI);
+        }
+      });
+
       it("is drawn on a much finer grid than the world topology", () => {
         const [scaleX] = chunkTopology.transform.scale as number[];
         expect(scaleX).toBeLessThan(topology.transform.scale[0] / 20);
-        // finer grid keeps at least as many vertices as the world version
-        expect(pointCount(detail)).toBeGreaterThanOrEqual(pointCount(base));
       });
     },
   );

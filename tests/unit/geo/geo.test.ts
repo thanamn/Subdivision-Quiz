@@ -113,7 +113,7 @@ describe("loadAdmin1Topology", () => {
     // 4,560 before the replacement slices: Indonesia 33->38, Kazakhstan 16->20,
     // Nepal 14->7, Myanmar 14->15, Latvia 119->42, Norway 21->15,
     // Philippines 118->83 and North Macedonia 84->80.
-    expect(allFeatures).toHaveLength(4442);
+    expect(allFeatures).toHaveLength(4567);
     expect(ids.size).toBe(allFeatures.length);
     expect(
       nullGeometryFeatures.map((feature) => feature.properties.id),
@@ -263,7 +263,8 @@ describe("buildNameIndex", () => {
     const seychellesIndex = buildNameIndex(seychelles);
     const displayNames = seychelles.map((feature) => feature.properties.name);
 
-    expect(displayNames).toContain("Outer Islands");
+    // Overture has no "Outer Islands" district, but has the two Perseverance districts
+    expect(displayNames).toContain("Ile Perseverance 1");
     expect(displayNames).toContain("Grand'Anse Mahé");
     expect(displayNames).toContain("La Digue and Inner Islands");
     expect(displayNames).toContain("English River");
