@@ -1,0 +1,686 @@
+@media (max-width: 1100px) {
+  .map-heading {
+    flex-wrap: wrap;
+  }
+
+  .map-heading-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .map-shell {
+    height: clamp(520px, calc(100vh - 247px), 920px);
+    height: clamp(520px, calc(100dvh - 247px), 920px);
+  }
+
+  .map-stage.is-find-stage .map-shell {
+    height: clamp(520px, calc(100vh - 183px), 920px);
+    height: clamp(520px, calc(100dvh - 183px), 920px);
+  }
+}
+
+@media (max-width: 920px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .header-controls {
+    order: 3;
+    width: 100%;
+  }
+
+  .map-picker {
+    flex: 1;
+  }
+
+  .map-picker-trigger {
+    width: 100%;
+  }
+
+  .workspace {
+    padding-top: var(--space-2);
+  }
+
+  .quiz-bar:not(.is-find-mode) {
+    grid-template-columns: auto minmax(180px, 1fr) auto;
+  }
+
+  .quiz-bar:not(.is-find-mode) .mode-row {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+  }
+
+  .quiz-bar:not(.is-find-mode) .notice {
+    grid-column: 2;
+    grid-row: auto;
+    order: 1;
+  }
+
+  .quiz-bar:not(.is-find-mode) .panel-actions {
+    grid-column: 3;
+    grid-row: auto;
+    order: 1;
+  }
+
+  .quiz-bar:not(.is-find-mode) .guess-form {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 2;
+  }
+
+  .quiz-bar.is-find-mode {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2);
+    border-bottom: 0;
+  }
+
+  .quiz-bar.is-find-mode .notice {
+    grid-column: 1;
+    order: 1;
+  }
+
+  .quiz-bar.is-find-mode .find-actions {
+    grid-column: 2;
+    order: 1;
+  }
+
+  .quiz-bar.is-find-mode .find-prompt {
+    grid-column: 1 / -1;
+    order: 2;
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Stacked layout: controls take their natural height, the map fills the rest. */
+  .app {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  .workspace,
+  .play-area,
+  .map-stage {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .map-shell,
+  .map-stage.is-find-stage .map-shell {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 420px;
+    aspect-ratio: auto;
+  }
+
+  .find-map-hud {
+    position: static;
+    width: 100%;
+    margin: var(--space-2) 0 var(--space-1);
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .brand {
+    align-items: center;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .top-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .top-actions .icon-button {
+    flex: none;
+  }
+
+  .header-controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: center;
+    order: initial;
+  }
+
+  .quiz-mode-switch {
+    width: auto;
+    min-width: 160px;
+  }
+
+  .find-prompt {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .find-prompt .subdivision-media.is-small {
+    width: 80px;
+  }
+
+  .find-prompt .subdivision-media.is-small img {
+    max-width: 72px;
+    max-height: 48px;
+  }
+
+  .map-picker-panel {
+    right: auto;
+    left: 0;
+  }
+
+  /* The map picker already names the scope, so the title block yields its space
+     to the controls and the map. */
+  .map-heading {
+    min-height: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .map-heading > div:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .map-heading-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .map-heading-actions > .panel-actions {
+    width: 100%;
+    order: 2;
+  }
+
+  .map-heading-actions:has(> .type-actions) {
+    flex-wrap: nowrap;
+  }
+
+  .map-heading-actions > .type-actions {
+    width: auto;
+    order: 3;
+  }
+
+  .icon-button,
+  .zoom-controls button,
+  .drawer-close {
+    width: var(--hit);
+    height: var(--hit);
+  }
+
+  .map-picker-trigger {
+    min-height: var(--hit);
+  }
+
+  .session-menu > summary {
+    min-height: var(--hit);
+  }
+
+  .map-heading-actions > .metric-row,
+  .map-heading-actions > .review-toggle {
+    order: 1;
+  }
+
+  .map-heading-actions > .metric-row {
+    flex: 1;
+  }
+
+  .metric-row {
+    flex: 1;
+  }
+
+  .quiz-bar,
+  .quiz-bar.is-find-mode {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .quiz-bar:not(.is-find-mode) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Type mode: toggle and status share one line, the answer field sits directly
+     above the map. */
+  .quiz-bar:not(.is-find-mode) {
+    grid-template-columns: auto minmax(0, 1fr);
+    border-bottom: 0;
+    padding: 0;
+  }
+
+  .quiz-bar:not(.is-find-mode) .mode-row {
+    grid-column: 1;
+    order: 1;
+  }
+
+  .quiz-bar:not(.is-find-mode) .notice {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    grid-column: 2;
+    align-items: center;
+    padding: 0 var(--space-1);
+    overflow: visible;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    white-space: normal;
+    order: 1;
+  }
+
+  .quiz-bar:not(.is-find-mode) .guess-form {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .quiz-bar .mode-row {
+    width: auto;
+    min-width: 0;
+  }
+
+  .quiz-bar .mode-row button {
+    padding: 0 12px;
+  }
+
+  .quiz-bar .notice {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .quiz-bar .guess-form,
+  .quiz-bar .find-prompt {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .quiz-bar.is-find-mode .find-prompt {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .quiz-bar .panel-actions,
+  .quiz-bar .find-actions {
+    grid-column: 2;
+  }
+
+  .quiz-bar.is-find-mode .notice {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .quiz-bar.is-find-mode .find-actions {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    order: 1;
+  }
+
+  .panel-actions.find-actions .quiz-action-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .panel-actions.find-actions {
+    grid-column: 1 / -1;
+  }
+
+  .map-shell,
+  .map-stage.is-find-stage .map-shell {
+    min-height: 360px;
+  }
+
+  .drawer-scrim {
+    inset: 0;
+  }
+
+  .side-panel {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: min(78vh, 680px);
+    border-top: 1px solid var(--line-strong);
+    border-left: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: translateY(102%);
+  }
+
+  .side-panel.is-open {
+    transform: translateY(0);
+    animation-name: drawer-up;
+  }
+
+  @keyframes drawer-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .brand h1 {
+    font-size: 1rem;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .quiz-mode-switch {
+    min-width: 0;
+  }
+
+  .quiz-mode-switch button {
+    padding: 0 var(--space-2);
+  }
+
+  .guess-form {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .guess-form button {
+    grid-column: auto;
+  }
+
+  .metric-row {
+    grid-template-columns: repeat(3, minmax(52px, 1fr));
+  }
+
+  .metric-row.is-find-mode {
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+  }
+
+  .metric-row div {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .metric-row div:first-child {
+    padding-left: var(--space-2);
+  }
+
+  .review-toggle {
+    padding: 0 var(--space-2);
+    font-size: 0;
+  }
+
+  .review-toggle > span {
+    font-size: 0.7rem;
+  }
+
+  /* Hint, skip, reveal and options share one row instead of stacking. */
+  .panel-actions.find-actions {
+    align-items: stretch;
+    flex-direction: row;
+  }
+
+  .panel-actions.find-actions .quiz-action-group {
+    flex: 1 1 auto;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: var(--space-2);
+  }
+
+  .panel-actions.find-actions .quiz-action-group button {
+    grid-column: auto;
+    gap: var(--space-1);
+  }
+
+  .panel-actions.find-actions .quiz-action-group button {
+    min-width: 0;
+    padding: 0 var(--space-2);
+  }
+
+  .session-menu > summary span {
+    display: none;
+  }
+
+  .session-menu > summary {
+    width: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (min-width: 921px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .workspace {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .play-area,
+  .map-stage {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .map-stage {
+    overflow: hidden;
+    background: var(--water);
+    isolation: isolate;
+  }
+
+  .map-stage.has-map-error {
+    display: grid;
+    place-items: center;
+  }
+
+  .map-stage > .map-shell,
+  .map-stage.is-find-stage > .map-shell {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .map-session-hud {
+    position: absolute;
+    z-index: 10;
+    bottom: var(--space-3);
+    left: 50%;
+    width: min(1180px, calc(100% - var(--space-5)));
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  .map-session-hud .map-heading {
+    position: relative;
+    min-height: 56px;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid rgba(156, 172, 174, 0.88);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 1px 2px rgba(19, 40, 44, 0.08),
+      0 12px 32px rgba(19, 40, 44, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  .map-session-hud .map-heading > div:first-child {
+    flex: 1 1 170px;
+    padding: 0 var(--space-2);
+  }
+
+  .map-session-hud .map-heading h2 {
+    font-size: 1rem;
+    letter-spacing: -0.025em;
+  }
+
+  .map-session-hud .map-heading > div:first-child > span {
+    margin-top: 0;
+    font-size: 0.72rem;
+  }
+
+  .map-session-hud .map-heading-actions {
+    width: auto;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+
+  .map-session-hud .progress-track {
+    position: absolute;
+    right: var(--space-2);
+    bottom: 0;
+    left: var(--space-2);
+    height: 3px;
+    overflow: hidden;
+    background: rgba(204, 213, 215, 0.72);
+  }
+
+  .map-session-hud button,
+  .map-session-hud summary {
+    pointer-events: auto;
+  }
+
+  .map-session-hud .session-menu-popover {
+    top: auto;
+    bottom: calc(100% + var(--space-2));
+    transform-origin: right bottom;
+    animation-name: session-menu-in-up;
+  }
+
+  .type-map-hud {
+    position: absolute;
+    z-index: 9;
+    top: var(--space-3);
+    left: var(--space-3);
+    width: min(720px, calc(100% - 96px));
+  }
+
+  .type-map-hud .quiz-bar {
+    grid-template-columns: auto minmax(280px, 1fr);
+    min-height: 0;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2);
+    overflow: hidden;
+    border: 1px solid rgba(156, 172, 174, 0.88);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 1px 2px rgba(19, 40, 44, 0.08),
+      0 12px 32px rgba(19, 40, 44, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  .type-map-hud .quiz-bar .mode-row {
+    width: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .type-map-hud .quiz-bar .guess-form {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .type-map-hud .quiz-bar .notice {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 32px;
+    height: auto;
+    padding: 0 var(--space-2);
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    font-size: 0.8rem;
+    white-space: normal;
+  }
+
+  .type-map-hud .map-resolver {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: var(--shadow-md);
+  }
+
+  .error-panel {
+    width: min(520px, calc(100% - var(--space-5)));
+    margin: 0;
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@media (min-width: 921px) and (max-width: 1180px) {
+  .map-session-hud {
+    width: max-content;
+    max-width: calc(100% - var(--space-5));
+  }
+
+  .map-session-hud .map-heading > div:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .map-session-hud .map-heading-actions {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Very narrow phones: labels give way to icons only when there is truly no room. */
+@media (max-width: 359px) {
+  .quiz-mode-switch button {
+    width: 42px;
+    font-size: 0;
+  }
+}
+

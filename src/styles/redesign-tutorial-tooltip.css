@@ -1,0 +1,126 @@
+.tutorial-overlay {
+  background: rgba(20, 42, 45, 0.54);
+  backdrop-filter: blur(5px);
+}
+
+.tutorial-card {
+  gap: var(--space-3);
+  width: min(680px, 100%);
+  padding: var(--space-5);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.tutorial-card h2 {
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  letter-spacing: -0.045em;
+}
+
+.tutorial-lede,
+.tutorial-steps span {
+  color: var(--ink-muted);
+}
+
+.tutorial-review-note {
+  margin: calc(-1 * var(--space-1)) 0 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.tutorial-steps {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.tutorial-steps div {
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  row-gap: 2px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.tutorial-steps svg {
+  grid-row: 1 / span 2;
+  margin-top: 2px;
+  color: var(--sea);
+}
+
+.tutorial-steps strong,
+.tutorial-steps span {
+  grid-column: 2;
+}
+
+.tutorial-start {
+  border-color: var(--sea-dark);
+  border-radius: var(--radius-md);
+  background: var(--sea);
+  color: var(--surface);
+  font-weight: 650;
+}
+
+.tutorial-start:hover {
+  background: var(--sea-dark);
+}
+
+.map-tooltip {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(20, 42, 45, 0.96);
+  color: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: tooltip-in var(--duration-fast) var(--ease-out);
+}
+
+@keyframes picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes session-menu-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes found-pulse {
+  0% {
+    filter: brightness(1.22) saturate(0.7);
+  }
+  58% {
+    filter: brightness(1.08) saturate(1.18);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
