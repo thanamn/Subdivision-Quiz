@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export function formatDuration(milliseconds: number) {
   const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
@@ -15,6 +15,8 @@ export function formatDuration(milliseconds: number) {
 
 export function useQuizTimer(complete: boolean) {
   const [startedAt, setStartedAt] = useState<number | null>(null);
+  // Time played in earlier sessions of the same quiz, restored from storage.
+  const [carriedMs, setCarriedMs] = useState(0);
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
@@ -26,24 +28,27 @@ export function useQuizTimer(complete: boolean) {
     return () => window.clearInterval(timer);
   }, [startedAt, complete]);
 
-  function startQuizTimer() {
-    if (!startedAt) {
-      setStartedAt(Date.now());
-    }
-  }
+  const startQuizTimer = useCallback(() => {
+    setStartedAt((current) => current ?? Date.now());
+  }, []);
 
-  function resetQuizTimer() {
+  const restoreQuizTimer = useCallback((elapsedMs: number, running: boolean) => {
+    const restoredAt = Date.now();
+    setCarriedMs(Math.max(0, elapsedMs));
+    setStartedAt(running ? restoredAt : null);
+    setNow(restoredAt);
+  }, []);
+
+  const resetQuizTimer = useCallback(() => {
     setStartedAt(null);
+    setCarriedMs(0);
     setNow(Date.now());
-  }
+  }, []);
 
   return {
-    elapsed: startedAt ? now - startedAt : 0,
-    now,
+    elapsed: carriedMs + (startedAt ? Math.max(0, now - startedAt) : 0),
     resetQuizTimer,
-    setNow,
-    setStartedAt,
-    startedAt,
+    restoreQuizTimer,
     startQuizTimer,
   };
 }

@@ -17,6 +17,7 @@ import {
   DATA_URL,
   SUBDIVISION_MEDIA_URL,
 } from "./dataUrls";
+import { readStorage, writeStorage } from "./safeStorage";
 import { loadSubdivisionData } from "../data/loadSubdivisionData";
 import { loadSubdivisionMedia } from "../data/loadSubdivisionMedia";
 import {
@@ -38,7 +39,14 @@ import { AmbiguousMatches } from "../quiz/type/AmbiguousMatches";
 import { TypeActions, TypeMatchModeSwitch } from "../quiz/type/TypeActions";
 import { TypeGuessForm } from "../quiz/type/TypeGuessForm";
 import { useTypeQuiz } from "../quiz/type/useTypeQuiz";
-import { loadProgress, progressStorageKey, saveProgress } from "../quiz/progressStorage";
+import {
+  clearProgress,
+  loadElapsed,
+  loadProgress,
+  progressStorageKey,
+  saveElapsed,
+  saveProgress,
+} from "../quiz/progressStorage";
 import { useQuizTimer } from "../quiz/useQuizTimer";
 import QuizMap from "../map/QuizMap";
 import {
@@ -178,7 +186,7 @@ export default function App() {
     if (typeof window === "undefined") {
       return "single";
     }
-    return window.localStorage.getItem(MATCH_MODE_KEY) === "all" ? "all" : "single";
+    return readStorage(MATCH_MODE_KEY) === "all" ? "all" : "single";
   });
   const [revealedIds, setRevealedIds] = useState<Set<string>>(new Set());
   const [progressReady, setProgressReady] = useState(false);
@@ -342,7 +350,7 @@ export default function App() {
     return [...countrySummaries.values()];
   }, [activeFeatures, completedIds]);
   const complete = total > 0 && completedIds.size >= total;
-  const { elapsed, resetQuizTimer, setStartedAt, startQuizTimer } =
+  const { elapsed, resetQuizTimer, restoreQuizTimer, startQuizTimer } =
     useQuizTimer(complete);
   const typeQuiz = useTypeQuiz({
     activeNameIndex,
@@ -392,7 +400,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    window.localStorage.setItem(LAST_SCOPE_KEY, JSON.stringify(scope));
+    writeStorage(LAST_SCOPE_KEY, JSON.stringify(scope));
   }, [scope]);
 
   useEffect(() => {
@@ -405,11 +413,11 @@ export default function App() {
   }, [quizMode, scope]);
 
   useEffect(() => {
-    window.localStorage.setItem(QUIZ_MODE_KEY, quizMode);
+    writeStorage(QUIZ_MODE_KEY, quizMode);
   }, [quizMode]);
 
   useEffect(() => {
-    window.localStorage.setItem(MATCH_MODE_KEY, matchMode);
+    writeStorage(MATCH_MODE_KEY, matchMode);
   }, [matchMode]);
 
   useEffect(() => {
@@ -513,17 +521,20 @@ export default function App() {
       setGuessed(loaded.guessed);
       setRevealedIds(loaded.revealedIds);
       findQuiz.setFindStats(loaded.findStats);
-      setStartedAt(loaded.hasStarted ? Date.now() : null);
+      restoreQuizTimer(
+        loaded.hasStarted ? loadElapsed(currentProgressKey) : 0,
+        loaded.hasStarted,
+      );
     } catch {
       setGuessed(new Set());
       setRevealedIds(new Set());
       findQuiz.setFindStats(EMPTY_FIND_STATS);
-      setStartedAt(null);
+      restoreQuizTimer(0, false);
     }
 
     setProgressKey(currentProgressKey);
     setProgressReady(true);
-  }, [currentProgressKey, findQuiz.resetFindQuiz, findQuiz.setFindStats, quizMode, setStartedAt, typeQuiz.resetTypeQuiz]);
+  }, [currentProgressKey, findQuiz.resetFindQuiz, findQuiz.setFindStats, quizMode, restoreQuizTimer, typeQuiz.resetTypeQuiz]);
 
   useEffect(() => {
     if (!progressReady || progressKey !== currentProgressKey) {
@@ -546,6 +557,14 @@ export default function App() {
     quizMode,
     revealedIds,
   ]);
+
+  useEffect(() => {
+    if (!progressReady || progressKey !== currentProgressKey) {
+      return;
+    }
+
+    saveElapsed(currentProgressKey, elapsed);
+  }, [currentProgressKey, elapsed, progressKey, progressReady]);
 
   useEffect(() => {
     if (!progressReady || progressKey !== currentProgressKey || !total) {
@@ -685,7 +704,7 @@ export default function App() {
       return;
     }
 
-    window.localStorage.removeItem(currentProgressKey);
+    clearProgress(currentProgressKey);
     setGuessed(new Set());
     setRevealedIds(new Set());
     findQuiz.resetFindQuiz();
@@ -699,7 +718,7 @@ export default function App() {
   }
 
   const dismissTutorial = useCallback(() => {
-    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    writeStorage(TUTORIAL_KEY, "1");
     setShowTutorial(false);
     if (quizMode === "type" && window.matchMedia("(min-width: 720px)").matches) {
       window.requestAnimationFrame(() => inputRef.current?.focus());

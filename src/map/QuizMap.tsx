@@ -15,6 +15,7 @@ import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
 import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
+import { readStorage, writeStorage } from "../app/safeStorage";
 import type { SubdivisionFeature } from "../domain/types";
 import { MapControls } from "./MapControls";
 import {
@@ -49,7 +50,7 @@ function initialTinyMarkersVisible() {
     return false;
   }
 
-  return window.localStorage.getItem(TINY_MARKERS_KEY) === "1";
+  return readStorage(TINY_MARKERS_KEY) === "1";
 }
 
 const BASE_INSET = 18;
@@ -276,10 +277,7 @@ function QuizMap({
   const scopeResetKey = `${scope.kind}:${scope.value}:${features.length}`;
 
   useEffect(() => {
-    window.localStorage.setItem(
-      TINY_MARKERS_KEY,
-      tinyMarkersVisible ? "1" : "0",
-    );
+    writeStorage(TINY_MARKERS_KEY, tinyMarkersVisible ? "1" : "0");
   }, [tinyMarkersVisible]);
 
   useEffect(() => {

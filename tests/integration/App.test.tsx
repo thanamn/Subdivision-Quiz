@@ -254,6 +254,50 @@ describe("App loading and shell", () => {
     expect(window.location.search).toBe("?country=JPN&mode=find");
   });
 
+  it("lets an explicit ?mode=type override a saved Click preference", async () => {
+    window.localStorage.setItem(QUIZ_MODE_KEY, "find");
+    await renderLoaded("/?country=JPN&mode=type");
+
+    await screen.findByRole("heading", { level: 2, name: "Japan" });
+    expect(screen.getByRole("button", { name: "Type" })).toHaveClass("is-active");
+    expect(screen.getByRole("button", { name: "Type" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Click" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(window.location.search).toBe("?country=JPN&mode=type");
+  });
+
+  it("opens the World scope from an explicit URL even with another scope saved", async () => {
+    window.localStorage.setItem(
+      "subdivision-quiz:last-scope",
+      JSON.stringify({ kind: "country", value: "JPN" }),
+    );
+    await renderLoaded("/?scope=world&mode=type");
+
+    await screen.findByRole("heading", { level: 2, name: "World" });
+    expect(window.location.search).toBe("?scope=world&mode=type");
+  });
+
+  it("keeps working when localStorage is blocked", async () => {
+    const blocked = () => {
+      throw new DOMException("blocked", "SecurityError");
+    };
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(blocked);
+
+    await renderLoaded("/?country=MEX&mode=type");
+
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Mexico" }),
+    ).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Type a subdivision")).toBeInTheDocument();
+  });
+
   it("switches quiz modes and persists the current mode", async () => {
     const user = userEvent.setup();
     await renderLoaded("/?country=JPN&mode=type");
@@ -409,6 +453,30 @@ describe("App Type mode", () => {
 
     expect(screen.getByText("No exact match in this quiz.")).toBeInTheDocument();
     expect(metricValue("found")).toBe("0");
+  });
+
+  it("restores elapsed time from the previous session and clears it on reset", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    window.localStorage.setItem(
+      "subdivision-quiz:progress:country:MEX",
+      JSON.stringify(["MEX-2727"]),
+    );
+    window.localStorage.setItem(
+      "subdivision-quiz:progress:country:MEX:elapsed",
+      "125000",
+    );
+    await renderLoaded("/?country=MEX&mode=type");
+
+    await waitFor(() => expect(metricValue("time")).toBe("2:05"));
+
+    await user.click(screen.getByText("Options"));
+    await user.click(screen.getByRole("button", { name: "Reset progress" }));
+
+    await waitFor(() => expect(metricValue("time")).toBe("0:00"));
+    expect(
+      window.localStorage.getItem("subdivision-quiz:progress:country:MEX:elapsed"),
+    ).toBeNull();
   });
 
   it("surfaces ambiguous world guesses without choosing one automatically", async () => {

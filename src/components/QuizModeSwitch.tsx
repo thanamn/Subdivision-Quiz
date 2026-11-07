@@ -14,6 +14,7 @@ export function QuizModeSwitch({
       <button
         type="button"
         className={quizMode === "type" ? "is-active" : ""}
+        aria-pressed={quizMode === "type"}
         onClick={() => setQuizMode("type")}
       >
         <Keyboard size={17} aria-hidden="true" />
@@ -22,6 +23,7 @@ export function QuizModeSwitch({
       <button
         type="button"
         className={quizMode === "find" ? "is-active" : ""}
+        aria-pressed={quizMode === "find"}
         onClick={() => setQuizMode("find")}
       >
         <MousePointer2 size={17} aria-hidden="true" />
