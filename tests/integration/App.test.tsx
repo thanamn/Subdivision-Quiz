@@ -455,6 +455,35 @@ describe("App Type mode", () => {
     expect(metricValue("found")).toBe("0");
   });
 
+  it("does not auto-add a short name while a longer name is still being typed", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    await renderLoaded("/?scope=world&mode=type");
+
+    const input = screen.getByPlaceholderText("Type a subdivision");
+    await user.type(input, "Mon");
+
+    expect(metricValue("found")).toBe("0");
+    expect(input).toHaveValue("Mon");
+    expect(screen.getByText(/Press Enter to add "Mon"/)).toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+
+    expect(metricValue("found")).toBe("1");
+    expect(screen.getByText("Added Mon State.")).toBeInTheDocument();
+  });
+
+  it("still completes a longer name that starts with a short one", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    await renderLoaded("/?scope=world&mode=type");
+
+    await user.type(screen.getByPlaceholderText("Type a subdivision"), "Monaghan");
+
+    await screen.findByText("Added Monaghan.");
+    expect(metricValue("found")).toBe("1");
+  });
+
   it("restores elapsed time from the previous session and clears it on reset", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(TUTORIAL_KEY, "1");

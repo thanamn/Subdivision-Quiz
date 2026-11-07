@@ -6,7 +6,13 @@ import type {
   SubdivisionFeature,
   SubdivisionProperties,
 } from "../domain/types";
-import { compactAliases, removeEnglishTypeWords, splitAliases } from "./aliases";
+import {
+  compactAliases,
+  filterAlternateNames,
+  isCodeLikeAbbreviation,
+  removeEnglishTypeWords,
+  splitAliases,
+} from "./aliases";
 import { normalizeGuess } from "./normalization";
 import {
   DISPLAY_NAME_OVERRIDES,
@@ -239,11 +245,18 @@ function toSubdivisionFeature(
       )
     : compactAliases([
         name,
-        raw.name,
+        // `name` is Natural Earth's own spelling, so only stored codes are dropped here.
+        ...splitAliases(raw.name).filter((alias) => !isCodeLikeAbbreviation(alias)),
         validNameEnAlias(raw, name),
-        raw.name_alt,
+        ...filterAlternateNames([raw.name_alt], {
+          corroboratingValues: [raw.name, raw.name_en, raw.gn_name, raw.name_local],
+          primaryName: name,
+        }),
         fallbackLocalNativeName?.name,
-        raw.gn_name,
+        ...filterAlternateNames([raw.gn_name], {
+          corroboratingValues: [raw.name, raw.name_en, raw.name_alt, raw.name_local],
+          primaryName: name,
+        }),
         ...(raw.adm1_code ? EXTRA_ALIAS_OVERRIDES[raw.adm1_code] || [] : []),
         ...nativeNames.map((nativeName) => nativeName.name),
       ]);

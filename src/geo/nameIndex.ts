@@ -37,6 +37,43 @@ export function buildNameIndex(features: SubdivisionFeature[]) {
   return index;
 }
 
+/**
+ * True when `normalizedQuery` exactly matches a not-yet-found subdivision but a
+ * longer accepted name starting with it would add a different, unfound one.
+ * Auto-accepting while typing would then steal the keystrokes, for example
+ * "Mon" (Mon State) while the player is still typing "Monaghan".
+ */
+export function hasCompetingLongerName(
+  index: Map<string, SubdivisionFeature[]>,
+  normalizedQuery: string,
+  guessed: Set<string>,
+) {
+  const exactUnseen = (index.get(normalizedQuery) || []).filter(
+    (feature) => !guessed.has(feature.properties.id),
+  );
+  if (!exactUnseen.length) {
+    return false;
+  }
+
+  const exactIds = new Set(exactUnseen.map((feature) => feature.properties.id));
+  for (const [key, features] of index) {
+    if (key.length <= normalizedQuery.length || !key.startsWith(normalizedQuery)) {
+      continue;
+    }
+
+    if (
+      features.some(
+        (feature) =>
+          !guessed.has(feature.properties.id) && !exactIds.has(feature.properties.id),
+      )
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 function compactNormalizedCode(value?: string) {
   return normalizeGuess(value || "").replace(/\s+/g, "");
 }

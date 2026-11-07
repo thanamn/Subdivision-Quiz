@@ -5,7 +5,7 @@ export {
   preferredCountryColorIndex,
 } from "./countryColors";
 export { normalizeGuess } from "./normalization";
-export { buildNameIndex } from "./nameIndex";
+export { buildNameIndex, hasCompetingLongerName } from "./nameIndex";
 export {
   buildCountrySummaries,
   buildRegionSummaries,

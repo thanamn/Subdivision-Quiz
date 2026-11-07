@@ -4,6 +4,7 @@ import subdivisionMedia from "../../../public/data/subdivision-media.json";
 import topology from "../../../public/data/admin1.topo.json";
 import {
   buildNameIndex,
+  hasCompetingLongerName,
   buildCountrySummaries,
   buildRegionSummaries,
   assignCountryColorIndices,
@@ -15,6 +16,7 @@ import {
   scopeKey,
   scopeLabel,
 } from "../../../src/geo/index";
+import { filterAlternateNames, isCodeLikeAbbreviation } from "../../../src/geo/aliases";
 import { mediaForFeature, mediaKindLabel } from "../../../src/domain/subdivisionMedia";
 import { visibleTinyMarkerItems } from "../../../src/map/QuizMap";
 import type { CountryRegionLookup } from "../../../src/geo/topologyTypes";
@@ -517,6 +519,55 @@ describe("mediaForFeature", () => {
   });
 });
 
+describe("alias admission", () => {
+  it("detects code-like Latin abbreviations without touching real names", () => {
+    for (const code of ["NTT", "NTB", "RM", "XIV", "K", "K.P.", "F.C.T."]) {
+      expect(isCodeLikeAbbreviation(code), code).toBe(true);
+    }
+
+    for (const name of ["Ain", "Oyo", "Edo", "Osh", "Mon", "Tak", "北海道", "ภูเก็ต", "Ohio"]) {
+      expect(isCodeLikeAbbreviation(name), name).toBe(false);
+    }
+  });
+
+  it("only trusts very short alternate names that a second field repeats", () => {
+    const admitted = (values: string[], corroboratingValues: string[] = []) =>
+      filterAlternateNames(values, { corroboratingValues, primaryName: "Example Province" });
+
+    expect(admitted(["Fly"])).toEqual([]);
+    expect(admitted(["Fly"], ["Fly"])).toEqual(["Fly"]);
+    expect(admitted(["K"], ["K"])).toEqual([]);
+    expect(admitted(["NTT|Nusa Tenggara"])).toEqual(["Nusa Tenggara"]);
+    expect(admitted(["Example"])).toEqual(["Example"]);
+    expect(admitted(["Longer Alternate Name"])).toEqual(["Longer Alternate Name"]);
+    expect(admitted(["北海道", "ภูเก็ต"])).toEqual(["北海道", "ภูเก็ต"]);
+  });
+
+  it("rejects stored codes and noisy short alternates across the real data", () => {
+    const worldIndex = buildNameIndex(allFeatures);
+
+    for (const noise of ["NTT", "NTB", "RM", "IX", "XIV", "K", "Fly", "Kut", "Ubs", "Nil"]) {
+      expect(namesFor(worldIndex, noise), noise).toEqual([]);
+    }
+  });
+
+  it("keeps genuine short place names playable", () => {
+    const worldIndex = buildNameIndex(allFeatures);
+
+    expect(namesFor(worldIndex, "Oyo")).toEqual(["Oyo State"]);
+    expect(namesFor(worldIndex, "Edo")).toEqual(["Edo State", "Tokyo"]);
+    expect(namesFor(worldIndex, "Ezo")).toEqual(["Hokkaidō"]);
+    expect(namesFor(worldIndex, "Mon")).toEqual(["Mon State"]);
+    expect(namesFor(worldIndex, "Baa")).toEqual(["Baa Atoll"]);
+    expect(namesFor(buildNameIndex(featuresFor("FRA")), "Ain")).toEqual(["Ain"]);
+    expect(namesFor(buildNameIndex(featuresFor("KGZ")), "Osh")).toContain("Osh");
+  });
+
+  it("explicit editorial aliases bypass the abbreviation filter", () => {
+    expect(namesFor(buildNameIndex(featuresFor("MEX")), "CDMX")).toEqual(["Mexico City"]);
+  });
+});
+
 describe("type labels", () => {
   it("never exposes the raw pipe-joined source type", () => {
     expect(
@@ -530,5 +581,36 @@ describe("type labels", () => {
       allFeatures.some((feature) => feature.properties.typeEn === "Commune / Municipality"),
     ).toBe(true);
     expect(allFeatures.every((feature) => feature.properties.typeEn.trim())).toBe(true);
+  });
+});
+
+describe("hasCompetingLongerName", () => {
+  const index = buildNameIndex([...featuresFor("MMR"), ...featuresFor("IRL")]);
+
+  it("waits when a longer name would add a different subdivision", () => {
+    expect(hasCompetingLongerName(index, normalizeGuess("Mon"), new Set())).toBe(true);
+  });
+
+  it("does not wait for longer names that belong to the same subdivision", () => {
+    expect(hasCompetingLongerName(index, normalizeGuess("Monaghan"), new Set())).toBe(false);
+  });
+
+  it("does not wait once the competing subdivisions are already found", () => {
+    const found = new Set(
+      [...index.entries()]
+        .filter(([key]) => key !== "mon" && key.startsWith("mon"))
+        .flatMap(([, features]) =>
+          features
+            .filter((feature) => feature.properties.name !== "Mon State")
+            .map((feature) => feature.properties.id),
+        ),
+    );
+
+    expect(hasCompetingLongerName(index, normalizeGuess("Mon"), found)).toBe(false);
+  });
+
+  it("never waits for names that do not match anything yet", () => {
+    expect(hasCompetingLongerName(index, normalizeGuess("Mo"), new Set())).toBe(false);
+    expect(hasCompetingLongerName(index, normalizeGuess("Atlantis"), new Set())).toBe(false);
   });
 });
