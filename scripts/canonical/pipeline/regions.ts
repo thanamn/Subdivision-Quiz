@@ -13,6 +13,16 @@ export type RegionOverride = {
 
 export const REGION_OVERRIDES = policy.overrides as RegionOverride[];
 
+/** The overrides that concern one country, for a topology that holds only that country. */
+export function overridesForCountry(legacyCountryCode: string): RegionOverride[] {
+  return REGION_OVERRIDES.map((override) => ({
+    ...override,
+    features: override.features.filter((feature) =>
+      feature.adm1Code.startsWith(`${legacyCountryCode}-`),
+    ),
+  })).filter((override) => override.features.length);
+}
+
 /**
  * Stamps geo_region / geo_subregion onto the subdivisions that follow their
  * physical region instead of their country's. Fails closed: an override that

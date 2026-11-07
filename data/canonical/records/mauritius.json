@@ -1,0 +1,3661 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-mu-ag",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "aecfa513-2d49-454c-9317-8aab74d188ae"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-AG"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q196042"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3691785"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5180"
+        }
+      ],
+      "names": [
+        {
+          "value": "Agaléga",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5180",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Agaléga",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-08-22T11:05:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Agalega Islands",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5180",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-08-22T11:05:20Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:6608cbf2-463f-404b-b119-e37648da60a7",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-22T11:05:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            56.3816032409668,
+            -10.694501876831055,
+            56.908531188964844,
+            -10.13524341583252
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 249,
+          "sha256": "161ab50d80b9d51ccea082fd3968b1fca57abb004ecdc714f4aad08dabcb129c"
+        },
+        {
+          "id": "overture-division-area:dceef7c2-aa3a-4b8c-89e1-a0545150d706",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-22T11:05:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            56.58525848388672,
+            -10.488875389099121,
+            56.7008056640625,
+            -10.339125633239746
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 15,
+          "sha256": "61452672ac25e11e84f8c2daa603e681e9fb8864837470331aaf49d57bf8c086"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5180",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5180",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+            "sourceTimestamp": "2025-08-22T11:05:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5180",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-08-22T11:05:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-08-22T11:05:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-22T11:05:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "aecfa513-2d49-454c-9317-8aab74d188ae",
+          "sourceTimestamp": "2025-08-22T11:05:20Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5180",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-bl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "161cdb0c-4829-48d8-a491-e18057ed0a80"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-BL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q873740"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488093"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5193"
+        }
+      ],
+      "names": [
+        {
+          "value": "Rivière Noire",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5193",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Black River",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Black River",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rivière Noire",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Black River District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5193",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rivière Noire District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5193",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "district de Rivière Noire",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5193",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "District de Rivière Noire",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Distrikt Rivière Noire",
+          "language": "de",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "ریویر نوار ضلع",
+          "language": "ur",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "District de Rivière Noire",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "ناحیه ریویر نوآیر",
+          "language": "fa",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "مقاطعة النهر الأسود",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-27T16:44:07Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:64631a5f-d907-40c0-81ac-0b4323a3248c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.30836486816406,
+            -20.488773345947266,
+            57.47098922729492,
+            -20.164155960083008
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 4417,
+          "sha256": "f516847186f1e80f0e77b45a30c8b1dff5c6cef655fb2d39461875eb97a82dd3"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5193",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5193",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5193",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "161cdb0c-4829-48d8-a491-e18057ed0a80",
+          "sourceTimestamp": "2026-07-27T16:44:07Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5193",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-cc",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-CC"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q511859"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3691786"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint Brandon",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2023-12-12T22:29:13Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Brandon",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2023-12-12T22:29:13Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2023-12-12T22:29:13Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:0d286bde-1201-44aa-a213-560165492203",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-12-12T22:29:13Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            59.26075744628906,
+            -17.03572654724121,
+            59.92702865600586,
+            -16.03464126586914
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 285,
+          "sha256": "f16ea7d7917f647a56084b892b50d15c4b52e80f8bca843e7411f7aa201c6363"
+        },
+        {
+          "id": "overture-division-area:ba2507c1-c6be-46e1-9948-23ee831469f2",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-12-12T22:29:13Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            59.501155853271484,
+            -16.81715965270996,
+            59.70592498779297,
+            -16.23710823059082
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 42,
+          "sha256": "a7300244d2881607a4de6b639689b8785c16c924e52ec66bc224335de183efa3"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+            "sourceTimestamp": "2023-12-12T22:29:13Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2023-12-12T22:29:13Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2023-12-12T22:29:13Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-12-12T22:29:13Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "3462759a-0fa1-4f7b-bcf2-fb2e73c64f15",
+          "sourceTimestamp": "2023-12-12T22:29:13Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-fl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "d55ab960-3413-4988-97fa-b4d9cb7ce856"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-FL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q911651"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488094"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5184"
+        }
+      ],
+      "names": [
+        {
+          "value": "Flacq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5184",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Flacq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-13T13:24:30Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-13T13:24:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Flacq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-13T13:24:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Flacq",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-06-13T13:24:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Flacq District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5184",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-06-13T13:24:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-13T13:24:30Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3f9005be-4b02-450a-9f80-fe2291d7f81b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-13T13:24:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.61516571044922,
+            -20.3348331451416,
+            57.810062408447266,
+            -20.10863494873047
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6753,
+          "sha256": "165c2ec9b8ba2c52422c13e3ee4a813f43b5bf4d91c987d50bac5a838aa59d2d"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5184",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5184",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+            "sourceTimestamp": "2026-06-13T13:24:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5184",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-13T13:24:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-13T13:24:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-13T13:24:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "d55ab960-3413-4988-97fa-b4d9cb7ce856",
+          "sourceTimestamp": "2026-06-13T13:24:30Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5184",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-gp",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "4ab64af4-b039-4b55-9dad-959f20ad8cff"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-GP"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q911635"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488095"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5185"
+        }
+      ],
+      "names": [
+        {
+          "value": "Grand Port",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5185",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Grand Port",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-28T07:16:09Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-28T07:16:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Grand Port",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-28T07:16:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Grand Port",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-01-28T07:16:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Grand Port District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5185",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-28T07:16:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-28T07:16:09Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:6ed8d4f2-7353-47a3-8fad-856f4f8c745f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-28T07:16:09Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.51952362060547,
+            -20.495330810546875,
+            57.7811393737793,
+            -20.2841739654541
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 5192,
+          "sha256": "63d3cdd3ff5ddb6b1609b0d99ea943be4ea1668a6c432d99d6d7a3c399f424ff"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5185",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5185",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+            "sourceTimestamp": "2026-01-28T07:16:09Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5185",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-28T07:16:09Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-28T07:16:09Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-28T07:16:09Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "4ab64af4-b039-4b55-9dad-959f20ad8cff",
+          "sourceTimestamp": "2026-01-28T07:16:09Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5185",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-mo",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "2c1f8009-ed97-4f0a-9c45-b0239292d099"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-MO"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q911643"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488096"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5186"
+        }
+      ],
+      "names": [
+        {
+          "value": "Moka",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5186",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Moka",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-06-13T04:23:42Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-06-13T04:23:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Moka",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-06-13T04:23:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Moka",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2025-06-13T04:23:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Moka District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5186",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-06-13T04:23:42Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:351f0a46-f54b-4a01-9ab5-f78d471e9fb0",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-06-13T04:23:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.4708137512207,
+            -20.337636947631836,
+            57.66845703125,
+            -20.16666603088379
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1356,
+          "sha256": "17812994dec4866431a04dc96a4056e31ca5cb73fa7c93a276dcb1a479b5db28"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5186",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5186",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+            "sourceTimestamp": "2025-06-13T04:23:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5186",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-06-13T04:23:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-06-13T04:23:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-06-13T04:23:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "2c1f8009-ed97-4f0a-9c45-b0239292d099",
+          "sourceTimestamp": "2025-06-13T04:23:42Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5186",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-pa",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e54875e0-57c4-4e29-81f4-1488c4453e56"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-PA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q934126"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488097"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5187"
+        }
+      ],
+      "names": [
+        {
+          "value": "Pamplemousses",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5187",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Pamplemousses",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-17T11:36:31Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Pamplemousses District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5187",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-17T11:36:31Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3350497c-bbd0-4af4-a566-a815815d4016",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-17T11:36:31Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.4958381652832,
+            -20.197769165039062,
+            57.64845275878906,
+            -19.999948501586914
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2181,
+          "sha256": "f44e37fe073110e2ee6d4e22223069cc0b6b1c1a7cb35b615438f748e91ac53b"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5187",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5187",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+            "sourceTimestamp": "2026-09-17T11:36:31Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5187",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-17T11:36:31Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-17T11:36:31Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-17T11:36:31Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e54875e0-57c4-4e29-81f4-1488c4453e56",
+          "sourceTimestamp": "2026-09-17T11:36:31Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5187",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-pl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "8ae24628-75ef-4227-a443-80e829e602b7"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-PL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q960645"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488099"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5189"
+        }
+      ],
+      "names": [
+        {
+          "value": "Port Louis",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5189",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Port Louis",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Port Louis",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Port-Louis",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Port Louis District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5189",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-27T16:44:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-27T16:44:07Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:604c4c55-5a6f-411f-a9f8-664fd26922a6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.46866989135742,
+            -20.19801902770996,
+            57.55656051635742,
+            -20.138446807861328
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1044,
+          "sha256": "a02f8ec2e443dc95f6532b8e1c952c8975d37bed55137e3d6b74ded2008672be"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5189",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5189",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5189",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-27T16:44:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "8ae24628-75ef-4227-a443-80e829e602b7",
+          "sourceTimestamp": "2026-07-27T16:44:07Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5189",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-pw",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-PW"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1053595"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488098"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5188"
+        }
+      ],
+      "names": [
+        {
+          "value": "Plaines Wilhems",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5188",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Plaines Wilhems",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Plaines Wilhems",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Plaines Wilhems",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Plaines Wilhems District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5188",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-13T13:10:05Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:be77099e-1834-49b5-bcb1-13b799ad3a38",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.43705368041992,
+            -20.421159744262695,
+            57.60188293457031,
+            -20.18633270263672
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1967,
+          "sha256": "cdcbda197298f062cccefa565ceded7dad990f3ebbf715f17b8cc4fc60a6cfd7"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5188",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5188",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5188",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "86e6e7d9-1091-429c-b8f7-bdd03d6e200c",
+          "sourceTimestamp": "2026-06-13T13:10:05Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5188",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-ro",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b0427ba4-96b8-477e-8a5f-b52406a2875d"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-RO"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q208668"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3691784"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5194"
+        }
+      ],
+      "names": [
+        {
+          "value": "Rodrigues",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5194",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rodrigues",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2024-05-28T07:07:29Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2024-05-28T07:07:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rodrigues",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-05-28T07:07:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "île Rodrigues",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2024-05-28T07:07:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-05-28T07:07:29Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:64a86342-7bc5-42a1-ad41-d3729738a92f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-28T07:07:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            63.07693099975586,
+            -20.035720825195312,
+            63.7158203125,
+            -19.452054977416992
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 261,
+          "sha256": "1484113fda309cffbd1f719cb33ba08a88af5eac1063c08ca5b0c664eb226daa"
+        },
+        {
+          "id": "overture-division-area:6c7510ec-cf9d-4127-bd24-c2d516d6997f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-28T07:07:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            63.29914855957031,
+            -19.779050827026367,
+            63.50087356567383,
+            -19.667707443237305
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 46,
+          "sha256": "aeca6d8b211f20f749d773dd8a5b668d15906f0744d0ba02e4282ee40fa3ee10"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5194",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5194",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+            "sourceTimestamp": "2024-05-28T07:07:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5194",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-05-28T07:07:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-05-28T07:07:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-28T07:07:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b0427ba4-96b8-477e-8a5f-b52406a2875d",
+          "sourceTimestamp": "2024-05-28T07:07:29Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5194",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-rr",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a4df0711-5609-45b6-a5fb-89f670b06b70"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-RR"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1053565"
+        },
+        {
+          "system": "osm-relation",
+          "value": "18509858"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5192"
+        }
+      ],
+      "names": [
+        {
+          "value": "Rivière du Rempart",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5192",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rivière du Rempart District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-12T15:54:46Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-12T15:54:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Riviere du Rempart",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-12T15:54:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rivière du Rempart",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-06-12T15:54:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-12T15:54:46Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:85ae6382-bbb5-4d37-803d-d54c0ad66fc6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-12T15:54:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.568809509277344,
+            -20.152408599853516,
+            57.80828857421875,
+            -19.816038131713867
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6758,
+          "sha256": "9079c138a124b90b9e2af4c50274f451ae5c2a71a63ccfd324d14b88f0c34bbf"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5192",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5192",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+            "sourceTimestamp": "2026-06-12T15:54:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5192",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-12T15:54:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-12T15:54:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-12T15:54:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a4df0711-5609-45b6-a5fb-89f670b06b70",
+          "sourceTimestamp": "2026-06-12T15:54:46Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5192",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mu-sa",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "65edd45c-358f-44fc-afd5-406df53601e8"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MU-SA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1053600"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3488101"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MUS-5195"
+        }
+      ],
+      "names": [
+        {
+          "value": "Savanne",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5195",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Savanne",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Savanne",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Savanne",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-06-13T13:10:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Savanne District",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MUS-5195",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MU"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a55b8fbd-d2f1-4f4f-ae1d-018c41c0aacc",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-13T13:10:05Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MU",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-eastern-africa"
+        ],
+        "quizCollections": [
+          "quiz-mauritius-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b2d44092-06b3-49e5-8129-1bbdcd480038",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            57.3709831237793,
+            -20.52553367614746,
+            57.62321472167969,
+            -20.391292572021484
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3487,
+          "sha256": "88f7789a10e3f24f5dd3e4aa1ca0e51600a15033a64ece3459cb1d7879d18f9c"
+        },
+        {
+          "id": "natural-earth-adm1:MUS-5195",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5195",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MUS-5195",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-13T13:10:05Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "65edd45c-358f-44fc-afd5-406df53601e8",
+          "sourceTimestamp": "2026-06-13T13:10:05Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MUS-5195",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

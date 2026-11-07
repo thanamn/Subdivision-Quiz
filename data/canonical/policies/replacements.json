@@ -5,6 +5,7 @@
   "extractPath": "data/canonical/extracts/overture-2026-10-21.0.json",
   "extractConfigPath": "data/canonical/bakeoff/replacement-config-2026-10-21.0.json",
   "geometryTier": "overture-detail",
+  "worldGeometryTier": "overture-balanced",
   "jobs": [
     {
       "slug": "indonesia",
@@ -210,6 +211,183 @@
       ],
       "reviewReason": "North Macedonia replacement slice: Natural Earth mixes statistical regions with municipalities, so the 80 current municipalities (70 outside Skopje plus the 10 that make up the City of Skopje) come from Overture. The City of Skopje itself is excluded to avoid overlapping its own municipalities.",
       "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 80 current municipalities"
+    },
+    {
+      "slug": "slovenia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SVN-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "slovenia",
+      "label": "Slovenia",
+      "unitLabel": "municipalities",
+      "legacyCountryCode": "SVN",
+      "countryCode": "SI",
+      "countryName": "Slovenia",
+      "expectedCount": 212,
+      "expectedLegacyCount": 193,
+      "localLanguages": [
+        "sl"
+      ],
+      "geographicRegions": [
+        "geo-central-europe"
+      ],
+      "quizCollections": [
+        "quiz-slovenia-first-level"
+      ],
+      "reviewReason": "Slovenia replacement slice: Natural Earth mixes 181 municipalities with 12 overlapping statistical regions, so the 212 current municipalities (the first administrative level) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 212 current municipalities"
+    },
+    {
+      "slug": "hungary",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "HUN-OV",
+      "defaultTypeEn": "County",
+      "id": "hungary",
+      "label": "Hungary",
+      "unitLabel": "counties and Budapest",
+      "legacyCountryCode": "HUN",
+      "countryCode": "HU",
+      "countryName": "Hungary",
+      "expectedCount": 20,
+      "expectedLegacyCount": 43,
+      "localLanguages": [
+        "hu"
+      ],
+      "geographicRegions": [
+        "geo-central-europe"
+      ],
+      "quizCollections": [
+        "quiz-hungary-first-level"
+      ],
+      "reviewReason": "Hungary replacement slice: Natural Earth mixes counties with the 23 cities with county rights, so the 19 counties plus Budapest (the first-level units) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 20 current counties and Budapest"
+    },
+    {
+      "slug": "mauritius",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MUS-OV",
+      "defaultTypeEn": "District",
+      "id": "mauritius",
+      "label": "Mauritius",
+      "unitLabel": "districts and outer islands",
+      "legacyCountryCode": "MUS",
+      "countryCode": "MU",
+      "countryName": "Mauritius",
+      "expectedCount": 12,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "en",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-eastern-africa"
+      ],
+      "quizCollections": [
+        "quiz-mauritius-first-level"
+      ],
+      "reviewReason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 12 current districts and outer islands"
+    },
+    {
+      "slug": "new-zealand",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NZL-OV",
+      "defaultTypeEn": "Region",
+      "id": "new-zealand",
+      "label": "New Zealand",
+      "unitLabel": "regions",
+      "legacyCountryCode": "NZL",
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "expectedCount": 17,
+      "expectedLegacyCount": 24,
+      "localLanguages": [
+        "en",
+        "mi"
+      ],
+      "geographicRegions": [
+        "geo-australia-and-new-zealand"
+      ],
+      "quizCollections": [
+        "quiz-new-zealand-first-level"
+      ],
+      "reviewReason": "New Zealand replacement slice: Natural Earth mixes councils, unitary authorities and sub-Antarctic islands, so the 17 regions (including the Chatham Islands) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 17 current regions"
+    },
+    {
+      "slug": "moldova",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MDA-OV",
+      "defaultTypeEn": "District",
+      "id": "moldova",
+      "label": "Moldova",
+      "unitLabel": "districts, municipalities and territorial units",
+      "legacyCountryCode": "MDA",
+      "countryCode": "MD",
+      "countryName": "Moldova",
+      "expectedCount": 37,
+      "expectedLegacyCount": 40,
+      "localLanguages": [
+        "ro"
+      ],
+      "geographicRegions": [
+        "geo-eastern-europe"
+      ],
+      "quizCollections": [
+        "quiz-moldova-first-level"
+      ],
+      "reviewReason": "Moldova replacement slice: Natural Earth mixes districts, cities and territorial units, so the 37 first-level units come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 37 current districts, municipalities and territorial units"
+    },
+    {
+      "slug": "uganda",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "UGA-OV",
+      "defaultTypeEn": "District",
+      "id": "uganda",
+      "label": "Uganda",
+      "unitLabel": "districts",
+      "legacyCountryCode": "UGA",
+      "countryCode": "UG",
+      "countryName": "Uganda",
+      "expectedCount": 146,
+      "expectedLegacyCount": 112,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-eastern-africa"
+      ],
+      "quizCollections": [
+        "quiz-uganda-first-level"
+      ],
+      "reviewReason": "Uganda replacement slice: Natural Earth mixes 88 districts with 24 counties, so the 146 current districts and cities (Overture second level) come from Overture. The four regions are not administrative and are not a list.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 146 current districts"
+    },
+    {
+      "slug": "bosnia-and-herzegovina",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BIH-OV",
+      "defaultTypeEn": "Entity",
+      "id": "bosnia-and-herzegovina",
+      "label": "Bosnia and Herzegovina",
+      "unitLabel": "entities",
+      "legacyCountryCode": "BIH",
+      "countryCode": "BA",
+      "countryName": "Bosnia and Herzegovina",
+      "expectedCount": 3,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "bs"
+      ],
+      "geographicRegions": [
+        "geo-southeast-europe"
+      ],
+      "quizCollections": [
+        "quiz-bosnia-and-herzegovina-first-level"
+      ],
+      "reviewReason": "Bosnia and Herzegovina replacement slice: Natural Earth mixes 10 cantons, 7 regions and the Brčko District, so the 3 first-level units (Federation, Republika Srpska, Brčko District) come from Overture. Cantons are a finer level and a candidate collection.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 3 current entities"
     }
   ]
 }

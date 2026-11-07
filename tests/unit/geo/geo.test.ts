@@ -113,7 +113,7 @@ describe("loadAdmin1Topology", () => {
     // 4,560 before the replacement slices: Indonesia 33->38, Kazakhstan 16->20,
     // Nepal 14->7, Myanmar 14->15, Latvia 119->42, Norway 21->15,
     // Philippines 118->83 and North Macedonia 84->80.
-    expect(allFeatures).toHaveLength(4441);
+    expect(allFeatures).toHaveLength(4442);
     expect(ids.size).toBe(allFeatures.length);
     expect(
       nullGeometryFeatures.map((feature) => feature.properties.id),

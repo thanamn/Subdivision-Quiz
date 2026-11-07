@@ -19,6 +19,7 @@ import {
   STANDARD_ANSWER_LIST_LIMIT,
   type CountryCompletionSummary,
 } from "./featureLists";
+import { useDetailGeometry } from "./useDetailGeometry";
 import { useCompletionEffects } from "./useCompletionEffects";
 import { useNativeNames } from "./useNativeNames";
 import { usePersistedPreferences } from "./usePersistedPreferences";
@@ -84,7 +85,18 @@ export default function App() {
     null,
   );
   const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
-  const { allFeatures, countryRegionLookup, loadingError } = useSubdivisionData(setNotice);
+  const {
+    allFeatures: worldFeatures,
+    countryRegionLookup,
+    detailChunks,
+    loadingError,
+  } = useSubdivisionData(setNotice);
+  const allFeatures = useDetailGeometry({
+    chunks: detailChunks,
+    countryRegionLookup,
+    features: worldFeatures,
+    scope,
+  });
   const shouldLoadSubdivisionMedia =
     quizMode === "find" ||
     guessed.size > 0 ||

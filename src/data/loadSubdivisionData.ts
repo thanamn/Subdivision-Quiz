@@ -1,9 +1,11 @@
 import { loadAdmin1Topology } from "../geo/topology";
+import { detailChunksFromTopology, type DetailChunkIndex } from "./detailGeometry";
 import type { CountryRegionLookup } from "../geo/topologyTypes";
 import type { SubdivisionFeature } from "../domain/types";
 
 export type LoadedSubdivisionData = {
   countryRegions: CountryRegionLookup;
+  detailChunks: DetailChunkIndex;
   features: SubdivisionFeature[];
 };
 
@@ -31,6 +33,7 @@ export async function loadSubdivisionData(
 
   return {
     countryRegions,
+    detailChunks: detailChunksFromTopology(topology),
     features: loadAdmin1Topology(topology, countryRegions),
   };
 }

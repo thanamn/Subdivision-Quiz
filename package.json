@@ -9,6 +9,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "check": "npm run data:validate && npm run test:run && npm run build",
+    "data:identities": "tsx scripts/canonical/identities.ts",
     "data:entities": "tsx scripts/canonical/entities.ts",
     "data:wikipedia": "tsx scripts/wikipedia/snapshot_continents.ts",
     "data:validate": "tsx scripts/canonical/validate.ts",

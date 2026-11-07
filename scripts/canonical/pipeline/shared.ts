@@ -71,6 +71,7 @@ export function recordMigration(
       : {};
 
   return {
+    ...metadata, // keeps unrelated keys such as detailChunks
     schemaVersion: "1.0.0",
     databaseLicense: "ODbL-1.0",
     licenseUrl: "https://opendatacommons.org/licenses/odbl/1-0/",

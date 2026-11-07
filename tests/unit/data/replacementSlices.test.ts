@@ -51,7 +51,8 @@ function computeRebuild() {
       bakeoff: read<OvertureBakeoff>(job.extractPath),
       release: read<ReleasePin>(job.releasePath),
       identityRegistry: read<IdentityRegistry>(job.identityPath),
-      geometrySnapshot: read<TopologyLike>(job.geometryPath),
+      // the checked-in world topology embeds the coarser world tier
+      geometrySnapshot: read<TopologyLike>(job.worldGeometryPath),
       legacySnapshot: read<LegacySnapshot>(job.legacyPath),
       supplement: job.supplementPath ? read<Supplement>(job.supplementPath) : undefined,
     });

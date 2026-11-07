@@ -10,7 +10,8 @@ import {
   type LegacySnapshot,
   type Supplement,
 } from "./pipeline/replacement";
-import { applyRegionOverrides } from "./pipeline/regions";
+import { buildDetailChunk, detailChunkPath } from "./pipeline/chunks";
+import { applyRegionOverrides, overridesForCountry } from "./pipeline/regions";
 import { REPLACEMENT_JOBS } from "./pipeline/replacements";
 import {
   renderReplacementReport,
@@ -114,6 +115,7 @@ export async function buildCanonicalRuntime() {
     }
     return retained.get(relativePath) as Promise<T>;
   };
+  const detailChunks: Array<{ adm0: string; topology: RuntimeTopology }> = [];
   const replacements: Array<{
     job: (typeof REPLACEMENT_JOBS)[number];
     slice: ReturnType<typeof buildReplacementSlice>;
@@ -124,6 +126,7 @@ export async function buildCanonicalRuntime() {
       jobExtract,
       identityRegistry,
       geometrySnapshot,
+      worldGeometrySnapshot,
       legacySnapshot,
       supplement,
     ] = await Promise.all([
@@ -131,23 +134,40 @@ export async function buildCanonicalRuntime() {
       readOnce<OvertureBakeoff>(job.extractPath),
       readJson<IdentityRegistry>(rootPath(job.identityPath)),
       readJson<TopologyLike>(rootPath(job.geometryPath)),
+      job.worldGeometryPath === job.geometryPath
+        ? Promise.resolve(undefined)
+        : readJson<TopologyLike>(rootPath(job.worldGeometryPath)),
       readJson<LegacySnapshot>(rootPath(job.legacyPath)),
       job.supplementPath
         ? readJson<Supplement>(rootPath(job.supplementPath))
         : Promise.resolve(undefined),
     ]);
-    const slice = buildReplacementSlice({
+    const sliceInput = {
       config: job.config,
       topology: replacedTopology,
       countryRegions,
       bakeoff: jobExtract,
       release: jobRelease,
       identityRegistry,
-      geometrySnapshot,
       legacySnapshot,
       supplement,
+    };
+    // The records and the country's own chunk use the detail geometry; the world
+    // topology gets the coarser tier, since a country is small there.
+    const slice = buildReplacementSlice({ ...sliceInput, geometrySnapshot });
+    replacedTopology = worldGeometrySnapshot
+      ? buildReplacementSlice({ ...sliceInput, geometrySnapshot: worldGeometrySnapshot }).topology
+      : slice.topology;
+    detailChunks.push({
+      adm0: job.config.legacyCountryCode,
+      topology: buildDetailChunk({
+        geometryPolicy: job.config.geometryPolicy,
+        items: slice.items,
+        legacyCountryCode: job.config.legacyCountryCode,
+        releaseId: jobRelease.releaseId,
+        source: geometrySnapshot,
+      }),
     });
-    replacedTopology = slice.topology;
     replacements.push({ job, slice });
   }
   const japan = buildJapanVerticalSlice({
@@ -169,6 +189,18 @@ export async function buildCanonicalRuntime() {
 
   // per-subdivision region overrides go last so no earlier slice can undo them.
   const regions = applyRegionOverrides(mexico.topology as TopologyLike);
+  for (const chunk of detailChunks) {
+    applyRegionOverrides(
+      chunk.topology as unknown as TopologyLike,
+      overridesForCountry(chunk.adm0),
+    );
+  }
+  mexico.topology.metadata = {
+    ...(mexico.topology.metadata || {}),
+    detailChunks: Object.fromEntries(
+      detailChunks.map((chunk) => [chunk.adm0, detailChunkPath(chunk.adm0)]),
+    ),
+  };
 
   // emit reviewed canonical records, optimized runtime metadata, attribution,
   // and a human-readable migration diff.
@@ -186,6 +218,9 @@ export async function buildCanonicalRuntime() {
       writeText(rootPath(job.reportPath), renderReplacementReport(slice.comparison)),
     ]),
     writeCompactJson(rootPath("public/data/admin1.topo.json"), mexico.topology),
+    ...detailChunks.map((chunk) =>
+      writeCompactJson(rootPath(`public/data/${detailChunkPath(chunk.adm0)}`), chunk.topology),
+    ),
     writeJson(
       rootPath("public/data/data-attribution.json"),
       attributionManifest(),

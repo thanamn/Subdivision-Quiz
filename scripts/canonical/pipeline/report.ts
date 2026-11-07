@@ -208,10 +208,12 @@ ${displayChanges}
 
 ## Geometry decision
 
-The runtime uses the balanced (1%) Overture land geometry retained in
-\`data/canonical/geometry/\`. It is re-quantized onto the runtime grid, so
-islands smaller than one grid cell are dropped. Borders with neighbouring
-countries still come from Natural Earth and will not line up exactly.
+Two tiers of the Overture land geometry retained in \`data/canonical/geometry/\`
+are used. The world topology embeds the balanced (1%) tier, re-quantized onto the
+shared runtime grid, so islands smaller than one grid cell are dropped there. The
+country on its own is drawn from a chunk (\`public/data/detail/\`) that holds the
+detail (2%) tier on a much finer grid. Borders with neighbouring countries in the
+world topology still come from Natural Earth and will not line up exactly.
 
 ## Rebuild
 

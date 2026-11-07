@@ -14,6 +14,8 @@ export type ReplacementJob = {
   releasePath: string;
   extractPath: string;
   geometryPath: string;
+  /** Geometry embedded in the world topology (the detail chunk uses geometryPath). */
+  worldGeometryPath: string;
   legacyPath: string;
   identityPath: string;
   recordsPath: string;
@@ -26,8 +28,14 @@ export const REPLACEMENT_RELEASE_PATH = policy.releasePath;
 export const REPLACEMENT_EXTRACT_PATH = policy.extractPath;
 export const REPLACEMENT_CONFIG_PATH = policy.extractConfigPath;
 
-/** Geometry tier embedded in the runtime topology (see extract_replacement_geometry.py). */
+/**
+ * Geometry tier for a country on its own: the canonical records and the per-country
+ * detail chunks use it (see extract_replacement_geometry.py).
+ */
 export const GEOMETRY_TIER = process.env.GEOMETRY_TIER || policy.geometryTier;
+
+/** Coarser tier embedded in the world topology, where a country is small on screen. */
+export const WORLD_GEOMETRY_TIER = process.env.WORLD_GEOMETRY_TIER || policy.worldGeometryTier;
 
 function job(
   config: ReplacementConfig,
@@ -41,6 +49,7 @@ function job(
     releasePath: REPLACEMENT_RELEASE_PATH,
     extractPath: REPLACEMENT_EXTRACT_PATH,
     geometryPath: `data/canonical/geometry/${adm0}.${GEOMETRY_TIER}.topo.json`,
+    worldGeometryPath: `data/canonical/geometry/${adm0}.${WORLD_GEOMETRY_TIER}.topo.json`,
     legacyPath: `data/canonical/legacy/${adm0}.natural-earth.json`,
     identityPath: `data/canonical/identities/${slug}.json`,
     recordsPath: `data/canonical/records/${slug}.json`,

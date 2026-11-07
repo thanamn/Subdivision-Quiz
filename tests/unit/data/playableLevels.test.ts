@@ -60,7 +60,8 @@ describe("playable-level ledger", () => {
 
     expect(statusOf("IDN")).toBe("official-first-level");
     expect(statusOf("GBR")).toBe("documented-exception");
-    expect(statusOf("SVN")).toBe("pending-mixed-levels");
+    expect(statusOf("SVN")).toBe("official-first-level");
+    expect(statusOf("AZE")).toBe("pending-mixed-levels");
     expect(statusOf("FRA")).toBe("pending-finer-level");
     expect(statusOf("TWN")).toBe("special-unaudited");
   });

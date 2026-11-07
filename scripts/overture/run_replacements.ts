@@ -32,11 +32,14 @@ const policy = JSON.parse(
 function pythonCommand() {
   const commands = process.platform === "win32" ? ["py", "python"] : ["python3", "python"];
   for (const command of commands) {
-    if (spawnSync(command, ["--version"], { cwd: root }).status === 0) {
+    // pick the interpreter that actually has DuckDB, not just the first one found
+    if (spawnSync(command, ["-c", "import duckdb"], { cwd: root }).status === 0) {
       return command;
     }
   }
-  throw new Error("Python 3 is required to refresh the Overture inputs.");
+  throw new Error(
+    "A Python 3 with DuckDB is required to refresh the Overture inputs. Run `python -m pip install -r scripts/overture/requirements.txt` (or `py -m pip ...` on Windows).",
+  );
 }
 
 function option(name: string) {

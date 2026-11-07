@@ -111,6 +111,8 @@ export type ReplacementComparison = {
 };
 
 export type ReplacementSlice = {
+  /** The merged geometries, so the same units can be re-emitted on another grid (country chunks). */
+  items: ReplacementItem[];
   canonicalDocument: CanonicalRecordDocument;
   comparison: ReplacementComparison;
   topology: RuntimeTopology;
@@ -465,7 +467,17 @@ function buildNames({
     });
   }
 
+  // A short real name ("Ig") must not be reclassified as a code just because the
+  // legacy row listed it; the display name and Overture primary already carry it.
+  const ownNames = new Set(
+    [displayName, unit.primary, unit.commonEnglish]
+      .filter((value): value is string => Boolean(value))
+      .map((value) => normalizeGuess(value)),
+  );
   for (const value of legacy?.acceptedAnswers || []) {
+    if (ownNames.has(normalizeGuess(value))) {
+      continue;
+    }
     add({
       value,
       language: "en",
@@ -498,6 +510,133 @@ function buildNames({
     throw new Error(`${unitLabel(unit)}: invalid canonical names: ${issues.join("; ")}`);
   }
   return result;
+}
+
+/**
+ * Proposes the project-owned identity registry for a country that has none yet.
+ * Each current unit gets a stable project ID and is cross-referenced to the
+ * Natural Earth row it replaces, matched by Wikidata, then ISO code, then an
+ * unambiguous name. Unmatched legacy rows are retired with a reason. The
+ * result is a starting point for review, never regenerated over an existing
+ * registry because project IDs must stay stable.
+ */
+export function bootstrapIdentityRegistry({
+  config,
+  bakeoff,
+  geometrySnapshot,
+  legacySnapshot,
+  supplement,
+  reviewedAt,
+}: {
+  config: ReplacementConfig;
+  bakeoff: OvertureBakeoff;
+  geometrySnapshot: TopologyLike;
+  legacySnapshot: LegacySnapshot;
+  supplement?: Supplement;
+  reviewedAt: string;
+}): IdentityRegistry {
+  const geometryObject = Object.values(geometrySnapshot.objects)[0];
+  const chosenAreaIds = new Map(
+    (geometryObject.geometries || []).map((geometry) => [
+      geometry.properties?.division_id as string,
+      geometry.properties?.id as string,
+    ]),
+  );
+  const units = applySupplement(unitsFromBakeoff(config, bakeoff, chosenAreaIds), supplement, config);
+  if (units.length !== config.expectedCount) {
+    throw new Error(
+      `${config.label} policy expects ${config.expectedCount} current units; the extract has ${units.length}.`,
+    );
+  }
+
+  const nameKey = (value: string) => normalizeGuess(value).replace(/[^\p{Letter}\p{Number}]+/gu, "");
+  const stripped = (name: string) =>
+    (config.displayNameStripPrefixes || []).reduce(
+      (current, prefix) => (current.startsWith(prefix) ? current.slice(prefix.length) : current),
+      name,
+    );
+  const legacyFor = new Map<string, LegacySnapshot["features"][number]>();
+  const taken = new Set<string>();
+  const claim = (unit: Unit, legacy: LegacySnapshot["features"][number] | undefined) => {
+    if (legacy && !taken.has(legacy.adm1Code) && !legacyFor.has(unit.overtureId)) {
+      taken.add(legacy.adm1Code);
+      legacyFor.set(unit.overtureId, legacy);
+    }
+  };
+
+  for (const unit of units) {
+    const hits = legacySnapshot.features.filter(
+      (legacy) => unit.wikidata && legacy.properties.wikidataid === unit.wikidata,
+    );
+    if (hits.length === 1) {
+      claim(unit, hits[0]);
+    }
+  }
+  for (const unit of units) {
+    const hits = legacySnapshot.features.filter(
+      (legacy) => unit.iso && legacy.properties.iso_3166_2 === unit.iso && !taken.has(legacy.adm1Code),
+    );
+    if (!legacyFor.has(unit.overtureId) && hits.length === 1) {
+      claim(unit, hits[0]);
+    }
+  }
+  for (const unit of units) {
+    if (legacyFor.has(unit.overtureId)) {
+      continue;
+    }
+    const keys = [unit.commonEnglish, unit.primary]
+      .filter((value): value is string => Boolean(value))
+      .map((value) => nameKey(stripped(value)));
+    const hits = legacySnapshot.features.filter(
+      (legacy) =>
+        !taken.has(legacy.adm1Code) &&
+        [legacy.displayName, legacy.properties.name_en, ...legacy.acceptedAnswers]
+          .filter((value): value is string => Boolean(value))
+          .some((value) => keys.includes(nameKey(value))),
+    );
+    if (hits.length === 1) {
+      claim(unit, hits[0]);
+    }
+  }
+
+  const cc = config.countryCode.toLowerCase();
+  const identities = units
+    .map((unit) => {
+      const legacy = legacyFor.get(unit.overtureId);
+      return {
+        projectId: `sq-subdivision-${cc}-${unitKey(unit).toLowerCase()}`,
+        matchIdentifiers: [
+          { system: "overture-gers" as const, value: unit.overtureId },
+          ...(unit.iso ? [{ system: "iso-3166-2" as const, value: unit.iso }] : []),
+          ...(unit.wikidata ? [{ system: "wikidata" as const, value: unit.wikidata }] : []),
+          ...(legacy ? [{ system: "natural-earth-adm1" as const, value: legacy.adm1Code }] : []),
+        ],
+      };
+    })
+    .sort((a, b) => a.projectId.localeCompare(b.projectId));
+  const duplicate = identities.find(
+    (identity, index) => identities.findIndex((other) => other.projectId === identity.projectId) !== index,
+  );
+  if (duplicate) {
+    throw new Error(`${config.label} would assign ${duplicate.projectId} twice.`);
+  }
+
+  const retiredLegacyRows = legacySnapshot.features
+    .filter((legacy) => !taken.has(legacy.adm1Code))
+    .map((legacy) => ({
+      adm1Code: legacy.adm1Code,
+      reason: `Natural Earth row is a different level or has no counterpart among the ${config.expectedCount} current ${config.unitLabel}. (legacy name: ${legacy.displayName})`,
+    }))
+    .sort((a, b) => a.adm1Code.localeCompare(b.adm1Code));
+
+  return {
+    schemaVersion: "1.0.0",
+    countryCode: config.countryCode,
+    reviewedAt,
+    reason: `Project-owned ${config.label} first-level identities from Overture ${bakeoff.source.releaseId}. Legacy Natural Earth rows are cross-referenced where the same Wikidata unit (or ISO code) survives; the rest are retired explicitly. Upstream refreshes must crosswalk to these IDs.`,
+    identities,
+    retiredLegacyRows,
+  } as IdentityRegistry;
 }
 
 export function buildReplacementSlice({
@@ -863,6 +1002,7 @@ export function buildReplacementSlice({
     .sort();
 
   return {
+    items,
     topology: replaced.topology,
     canonicalDocument: {
       schemaVersion: "1.0.0",

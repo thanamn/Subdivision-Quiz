@@ -119,8 +119,17 @@ npm run overture:replacements
 npm run data:canonical && npm run check
 ```
 
-`GEOMETRY_TIER=overture-balanced npm run data:canonical` embeds a different
-retained tier for a comparison without changing the policy.
+Two geometry tiers are used. The world topology embeds `worldGeometryTier`
+(balanced, 1%) on the shared coarse grid, where a country is small. Records and the
+per-country chunks in `public/data/detail/` use `geometryTier` (detail, 2%) on a grid as
+fine as the retained snapshot; the app swaps a chunk in when a country is opened on its
+own. `GEOMETRY_TIER` and `WORLD_GEOMETRY_TIER` override the tiers for a comparison.
+
+Adding a country: add it to the extract config and `policies/replacements.json`, run
+`npm run data:snapshot -- --country <ISO3>`, refresh the extract and both geometry tiers
+(`npm run overture:replacements`, or the Python scripts directly with `--tier balanced` and
+`--tier detail`), propose its identities with `npm run data:identities -- --slug <slug>`
+(review the retired rows), then `npm run data:canonical` and update the ledger.
 
 The current replacement release is `2026-10-21.0` (schema v2.0.0). Japan and Mexico
 still cite the original `2026-08-19.0` pin, which remains valid because its

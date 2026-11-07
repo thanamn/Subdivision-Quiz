@@ -92,9 +92,9 @@ change silently. A deliberate change updates the ledger in the same commit.
 
 | Status | Countries | Meaning |
 | --- | ---: | --- |
-| `official-first-level` | 9 | Current official first level (the eight replaced countries and Vietnam). |
+| `official-first-level` | 16 | Current official first level (the fifteen replaced countries and Vietnam). |
 | `documented-exception` | 1 | United Kingdom council areas, kept on purpose, official level named. |
-| `pending-mixed-levels` | 8 | Section B: one list mixes levels; migration pending. |
+| `pending-mixed-levels` | 1 | Section B: Azerbaijan still mixes rayons with overlapping city units; Overture needs hand curation. |
 | `pending-finer-level` | 9 | Section C (without the UK): finer than official; migration to a collection pending. |
 | `unaudited` | 202 | Not individually verified. Count matches or differs from the noisy reference. |
 | `special-unaudited` | 22 | Special codes outside the reference baseline; each needs its own policy. |
@@ -104,8 +104,10 @@ cite the source it was checked against.
 
 ## What is left
 
-1. Section B: choose one level per country (Slovenia, Hungary, Uganda, Bosnia and Herzegovina,
-   Mauritius, Azerbaijan, New Zealand, Moldova).
+1. Section B: Azerbaijan is the only mixed-level list left. Slovenia, Hungary, Uganda, Bosnia and
+   Herzegovina, Mauritius, New Zealand and Moldova were migrated on 2026-11-08 (reviewed choices:
+   Uganda districts rather than the four regions, Bosnia and Herzegovina the three entities with
+   cantons left for a collection, New Zealand without Tokelau and the sub-Antarctic islands).
 2. Section C: make the official level the default and move the finer level into a named
    collection (France, Italy, Spain, Belgium, Portugal, Sri Lanka, Malawi, Burkina Faso, Guinea).
 3. Audit the 202 `unaudited` countries, starting with those whose count differs from the
