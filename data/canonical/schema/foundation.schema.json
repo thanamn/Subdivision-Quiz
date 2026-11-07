@@ -821,6 +821,45 @@
         "focus": { "type": "string", "minLength": 8 }
       }
     },
+    "playableLevelsDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "rule", "countries"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "rule": { "type": "string", "minLength": 8 },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "name", "status", "level", "expectedCount", "reason", "reviewedAt"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "name": { "type": "string", "minLength": 1 },
+              "status": {
+                "enum": [
+                  "official-first-level",
+                  "documented-exception",
+                  "pending-mixed-levels",
+                  "pending-finer-level",
+                  "unaudited",
+                  "special-unaudited"
+                ]
+              },
+              "level": { "type": "string", "minLength": 1 },
+              "officialLevel": { "type": "string", "minLength": 1 },
+              "expectedCount": { "type": "integer", "minimum": 1 },
+              "referenceCount": { "type": "integer", "minimum": 1 },
+              "reason": { "type": "string", "minLength": 8 },
+              "reviewedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            }
+          }
+        }
+      }
+    },
     "regionPolicyDocument": {
       "type": "object",
       "additionalProperties": false,

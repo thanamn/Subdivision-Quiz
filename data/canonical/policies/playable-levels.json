@@ -1,0 +1,2456 @@
+{
+  "schemaVersion": "1.0.0",
+  "reason": "The playable level of every country's quiz list and the subdivision count it is expected to have. A count that changes without a ledger update fails validation, so lists cannot drift silently.",
+  "rule": "Default to the current official first-level division. A finer or different level is allowed only as a documented exception with a reason. One level per list.",
+  "countries": [
+    {
+      "code": "ABW",
+      "name": "Aruba",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AFG",
+      "name": "Afghanistan",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 34,
+      "referenceCount": 34,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AGO",
+      "name": "Angola",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 18,
+      "referenceCount": 18,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AIA",
+      "name": "Anguilla",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 14,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ALB",
+      "name": "Albania",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 12,
+      "referenceCount": 12,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ALD",
+      "name": "Aland",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 11,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AND",
+      "name": "Andorra",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 7,
+      "referenceCount": 7,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ARE",
+      "name": "United Arab Emirates",
+      "status": "unaudited",
+      "level": "emirate",
+      "expectedCount": 9,
+      "referenceCount": 7,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ARG",
+      "name": "Argentina",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 24,
+      "referenceCount": 23,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ARM",
+      "name": "Armenia",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 11,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ASM",
+      "name": "American Samoa",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 5,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ATA",
+      "name": "Antarctica",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ATC",
+      "name": "Ashmore and Cartier Islands",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ATF",
+      "name": "French Southern and Antarctic Lands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 4,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ATG",
+      "name": "Antigua and Barbuda",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 8,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AUS",
+      "name": "Australia",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 11,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AUT",
+      "name": "Austria",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 9,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "AZE",
+      "name": "Azerbaijan",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 78,
+      "reason": "One list mixes levels: 67 districts mixed with 11 municipalities. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BDI",
+      "name": "Burundi",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 17,
+      "referenceCount": 17,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BEL",
+      "name": "Belgium",
+      "status": "pending-finer-level",
+      "level": "provinces and Brussels",
+      "officialLevel": "3 regions",
+      "expectedCount": 11,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BEN",
+      "name": "Benin",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 12,
+      "referenceCount": 12,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BFA",
+      "name": "Burkina Faso",
+      "status": "pending-finer-level",
+      "level": "provinces",
+      "officialLevel": "13 regions",
+      "expectedCount": 45,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BGD",
+      "name": "Bangladesh",
+      "status": "unaudited",
+      "level": "division",
+      "expectedCount": 7,
+      "referenceCount": 64,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BGR",
+      "name": "Bulgaria",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 28,
+      "referenceCount": 28,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BHR",
+      "name": "Bahrain",
+      "status": "unaudited",
+      "level": "governorate",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BHS",
+      "name": "Bahamas",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 30,
+      "referenceCount": 32,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 18,
+      "reason": "One list mixes levels: 10 cantons, 7 regions and 1 condominium. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BLM",
+      "name": "Saint Barthélemy",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BLR",
+      "name": "Belarus",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 7,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BLZ",
+      "name": "Belize",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BMU",
+      "name": "Bermuda",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 11,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BOL",
+      "name": "Bolivia",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 9,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BRA",
+      "name": "Brazil",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 27,
+      "referenceCount": 27,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BRB",
+      "name": "Barbados",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 11,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BRN",
+      "name": "Brunei",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 4,
+      "referenceCount": 4,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BTN",
+      "name": "Bhutan",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 20,
+      "referenceCount": 20,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "BWA",
+      "name": "Botswana",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 15,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CAF",
+      "name": "Central African Republic",
+      "status": "unaudited",
+      "level": "prefecture",
+      "expectedCount": 17,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CAN",
+      "name": "Canada",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 13,
+      "referenceCount": 13,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CHE",
+      "name": "Switzerland",
+      "status": "unaudited",
+      "level": "canton",
+      "expectedCount": 26,
+      "referenceCount": 26,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CHL",
+      "name": "Chile",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 16,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CHN",
+      "name": "China",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 32,
+      "referenceCount": 33,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CIV",
+      "name": "Ivory Coast",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 19,
+      "referenceCount": 19,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CLP",
+      "name": "Clipperton Island",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CMR",
+      "name": "Cameroon",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "COD",
+      "name": "DR Congo",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 11,
+      "referenceCount": 26,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "COG",
+      "name": "Republic of the Congo",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 12,
+      "referenceCount": 15,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "COK",
+      "name": "Cook Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 11,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "COL",
+      "name": "Colombia",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 33,
+      "referenceCount": 33,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "COM",
+      "name": "Comoros",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 3,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CPV",
+      "name": "Cape Verde",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 22,
+      "referenceCount": 22,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CRI",
+      "name": "Costa Rica",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 7,
+      "referenceCount": 7,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CSI",
+      "name": "Coral Sea Islands",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CUB",
+      "name": "Cuba",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 16,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CUW",
+      "name": "Curaçao",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CYM",
+      "name": "Cayman Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CYN",
+      "name": "Northern Cyprus",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CYP",
+      "name": "Cyprus",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 5,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "CZE",
+      "name": "Czechia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "DEU",
+      "name": "Germany",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 16,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "DJI",
+      "name": "Djibouti",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "DMA",
+      "name": "Dominica",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "DNK",
+      "name": "Denmark",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 5,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "DOM",
+      "name": "Dominican Republic",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 32,
+      "referenceCount": 32,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "DZA",
+      "name": "Algeria",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 48,
+      "referenceCount": 69,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ECU",
+      "name": "Ecuador",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 24,
+      "referenceCount": 24,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "EGY",
+      "name": "Egypt",
+      "status": "unaudited",
+      "level": "governorate",
+      "expectedCount": 27,
+      "referenceCount": 28,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ERI",
+      "name": "Eritrea",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ESB",
+      "name": "Dhekelia Sovereign Base Area",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ESP",
+      "name": "Spain",
+      "status": "pending-finer-level",
+      "level": "provinces and 2 autonomous cities",
+      "officialLevel": "17 autonomous communities and 2 autonomous cities",
+      "expectedCount": 52,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "EST",
+      "name": "Estonia",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 15,
+      "referenceCount": 78,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ETH",
+      "name": "Ethiopia",
+      "status": "unaudited",
+      "level": "administrative state",
+      "expectedCount": 11,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "FIN",
+      "name": "Finland",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 18,
+      "referenceCount": 19,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "FJI",
+      "name": "Fiji",
+      "status": "unaudited",
+      "level": "division",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "FLK",
+      "name": "Falkland Islands",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "FRA",
+      "name": "France",
+      "status": "pending-finer-level",
+      "level": "departments",
+      "officialLevel": "18 regions (13 metropolitan)",
+      "expectedCount": 101,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "FRO",
+      "name": "Faroe Islands",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "FSM",
+      "name": "Micronesia",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 4,
+      "referenceCount": 4,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GAB",
+      "name": "Gabon",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 9,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GBR",
+      "name": "United Kingdom",
+      "status": "documented-exception",
+      "level": "council areas",
+      "officialLevel": "4 constituent countries",
+      "expectedCount": 232,
+      "reason": "Council areas are kept on purpose because they make a more playable quiz; the constituent countries stay as the official level.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GEO",
+      "name": "Georgia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 12,
+      "referenceCount": 12,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GGY",
+      "name": "Guernsey",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GHA",
+      "name": "Ghana",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 10,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GIB",
+      "name": "Gibraltar",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GIN",
+      "name": "Guinea",
+      "status": "pending-finer-level",
+      "level": "prefectures",
+      "officialLevel": "8 regions and Conakry",
+      "expectedCount": 34,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GMB",
+      "name": "Gambia",
+      "status": "unaudited",
+      "level": "division",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GNB",
+      "name": "Guinea-Bissau",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 9,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GNQ",
+      "name": "Equatorial Guinea",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 7,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GRC",
+      "name": "Greece",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GRD",
+      "name": "Grenada",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 7,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GRL",
+      "name": "Greenland",
+      "status": "unaudited",
+      "level": "lansdele",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GTM",
+      "name": "Guatemala",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 22,
+      "referenceCount": 22,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GUM",
+      "name": "Guam",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "referenceCount": 27,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "GUY",
+      "name": "Guyana",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 10,
+      "referenceCount": 23,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "HKG",
+      "name": "Hong Kong",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 18,
+      "referenceCount": 18,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "HMD",
+      "name": "Heard Island and McDonald Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "HND",
+      "name": "Honduras",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 18,
+      "referenceCount": 18,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "HRV",
+      "name": "Croatia",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 21,
+      "referenceCount": 20,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "HTI",
+      "name": "Haiti",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "HUN",
+      "name": "Hungary",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 43,
+      "reason": "One list mixes levels: 19 counties, 23 urban counties and Budapest. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IDN",
+      "name": "Indonesia",
+      "status": "official-first-level",
+      "level": "provinces",
+      "expectedCount": 38,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IMN",
+      "name": "Isle of Man",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IND",
+      "name": "India",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 36,
+      "referenceCount": 28,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IOA",
+      "name": "Indian Ocean Territories",
+      "status": "special-unaudited",
+      "level": "province",
+      "expectedCount": 2,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IOT",
+      "name": "British Indian Ocean Territory",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IRL",
+      "name": "Ireland",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 34,
+      "referenceCount": 30,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IRN",
+      "name": "Iran",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 31,
+      "referenceCount": 31,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "IRQ",
+      "name": "Iraq",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 18,
+      "referenceCount": 18,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ISL",
+      "name": "Iceland",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 9,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ISR",
+      "name": "Israel",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 6,
+      "referenceCount": 47,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ITA",
+      "name": "Italy",
+      "status": "pending-finer-level",
+      "level": "provinces",
+      "officialLevel": "20 regions",
+      "expectedCount": 110,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "JAM",
+      "name": "Jamaica",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 14,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "JEY",
+      "name": "Jersey",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "referenceCount": 12,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "JOR",
+      "name": "Jordan",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 12,
+      "referenceCount": 12,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "JPN",
+      "name": "Japan",
+      "status": "unaudited",
+      "level": "prefecture",
+      "expectedCount": 47,
+      "referenceCount": 47,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KAB",
+      "name": "Baikonur",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KAS",
+      "name": "Siachen Glacier",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KAZ",
+      "name": "Kazakhstan",
+      "status": "official-first-level",
+      "level": "regions and the three cities of republican significance",
+      "expectedCount": 20,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KEN",
+      "name": "Kenya",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 8,
+      "referenceCount": 7,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KGZ",
+      "name": "Kyrgyzstan",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 8,
+      "referenceCount": 1,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KHM",
+      "name": "Cambodia",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 24,
+      "referenceCount": 24,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KIR",
+      "name": "Kiribati",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KNA",
+      "name": "Saint Kitts and Nevis",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KOR",
+      "name": "South Korea",
+      "status": "unaudited",
+      "level": "metropolitan city",
+      "expectedCount": 17,
+      "referenceCount": 17,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KOS",
+      "name": "Kosovo",
+      "status": "special-unaudited",
+      "level": "district",
+      "expectedCount": 30,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "KWT",
+      "name": "Kuwait",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LAO",
+      "name": "Laos",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 17,
+      "referenceCount": 17,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LBN",
+      "name": "Lebanon",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LBR",
+      "name": "Liberia",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 15,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LBY",
+      "name": "Libya",
+      "status": "unaudited",
+      "level": "municipality / governarate",
+      "expectedCount": 22,
+      "referenceCount": 27,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LCA",
+      "name": "Saint Lucia",
+      "status": "unaudited",
+      "level": "quarter",
+      "expectedCount": 11,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LIE",
+      "name": "Liechtenstein",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 11,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LKA",
+      "name": "Sri Lanka",
+      "status": "pending-finer-level",
+      "level": "districts",
+      "officialLevel": "9 provinces",
+      "expectedCount": 25,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LSO",
+      "name": "Lesotho",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LTU",
+      "name": "Lithuania",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 10,
+      "referenceCount": 59,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LUX",
+      "name": "Luxembourg",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 3,
+      "referenceCount": 15,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "LVA",
+      "name": "Latvia",
+      "status": "official-first-level",
+      "level": "municipalities and state cities",
+      "expectedCount": 42,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MAC",
+      "name": "Macau",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MAF",
+      "name": "Saint Martin",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MAR",
+      "name": "Morocco",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 16,
+      "referenceCount": 12,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MCO",
+      "name": "Monaco",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "referenceCount": 1,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MDA",
+      "name": "Moldova",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 40,
+      "reason": "One list mixes levels: 35 districts, 3 cities and 1 territorial unit. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MDG",
+      "name": "Madagascar",
+      "status": "unaudited",
+      "level": "autonomous province",
+      "expectedCount": 22,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MDV",
+      "name": "Maldives",
+      "status": "unaudited",
+      "level": "atoll",
+      "expectedCount": 21,
+      "referenceCount": 189,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MEX",
+      "name": "Mexico",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 32,
+      "referenceCount": 32,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MHL",
+      "name": "Marshall Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 2,
+      "referenceCount": 33,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MKD",
+      "name": "North Macedonia",
+      "status": "official-first-level",
+      "level": "municipalities",
+      "expectedCount": 80,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MLI",
+      "name": "Mali",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 9,
+      "referenceCount": 20,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MLT",
+      "name": "Malta",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 68,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MMR",
+      "name": "Myanmar",
+      "status": "official-first-level",
+      "level": "states, regions and the union territory",
+      "expectedCount": 15,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MNE",
+      "name": "Montenegro",
+      "status": "unaudited",
+      "level": "municipality",
+      "expectedCount": 21,
+      "referenceCount": 25,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MNG",
+      "name": "Mongolia",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 22,
+      "referenceCount": 22,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MNP",
+      "name": "Northern Mariana Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 4,
+      "referenceCount": 4,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MOZ",
+      "name": "Mozambique",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 11,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MRT",
+      "name": "Mauritania",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 13,
+      "referenceCount": 13,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MSR",
+      "name": "Montserrat",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 3,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MUS",
+      "name": "Mauritius",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 16,
+      "reason": "One list mixes levels: 8 districts, 6 cities and 2 dependencies. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MWI",
+      "name": "Malawi",
+      "status": "pending-finer-level",
+      "level": "districts",
+      "officialLevel": "3 regions",
+      "expectedCount": 28,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "MYS",
+      "name": "Malaysia",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 16,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NAM",
+      "name": "Namibia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 13,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NCL",
+      "name": "New Caledonia",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 3,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NER",
+      "name": "Niger",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 8,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NFK",
+      "name": "Norfolk Island",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NGA",
+      "name": "Nigeria",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 37,
+      "referenceCount": 37,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NIC",
+      "name": "Nicaragua",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 17,
+      "referenceCount": 17,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NIU",
+      "name": "Niue",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NLD",
+      "name": "Netherlands",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 15,
+      "referenceCount": 4,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NOR",
+      "name": "Norway",
+      "status": "official-first-level",
+      "level": "counties",
+      "expectedCount": 15,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NPL",
+      "name": "Nepal",
+      "status": "official-first-level",
+      "level": "provinces",
+      "expectedCount": 7,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NRU",
+      "name": "Nauru",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "NZL",
+      "name": "New Zealand",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 24,
+      "reason": "One list mixes levels: regional councils, unitary authorities and sub-Antarctic islands. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "OMN",
+      "name": "Oman",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 11,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PAK",
+      "name": "Pakistan",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 8,
+      "referenceCount": 4,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PAN",
+      "name": "Panama",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 12,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PCN",
+      "name": "Pitcairn Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PER",
+      "name": "Peru",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 26,
+      "referenceCount": 25,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PGA",
+      "name": "Spratly Islands",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PHL",
+      "name": "Philippines",
+      "status": "official-first-level",
+      "level": "provinces and the National Capital Region",
+      "expectedCount": 83,
+      "reason": "Replaced with current Overture 2026-10-21.0 units; see the replacement slice report for the country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PLW",
+      "name": "Palau",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 16,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PNG",
+      "name": "Papua New Guinea",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 20,
+      "referenceCount": 22,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "POL",
+      "name": "Poland",
+      "status": "unaudited",
+      "level": "voivodeship / province",
+      "expectedCount": 16,
+      "referenceCount": 16,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PRI",
+      "name": "Puerto Rico",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "referenceCount": 78,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PRK",
+      "name": "North Korea",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 11,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PRT",
+      "name": "Portugal",
+      "status": "pending-finer-level",
+      "level": "18 districts and 2 autonomous regions",
+      "officialLevel": "18 districts and 2 autonomous regions",
+      "expectedCount": 20,
+      "reason": "The list is finer than the official first level. Make the official level the default and offer this one as a quiz collection.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PRY",
+      "name": "Paraguay",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 18,
+      "referenceCount": 18,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PSX",
+      "name": "Palestine",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 2,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "PYF",
+      "name": "French Polynesia",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 5,
+      "referenceCount": 62,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "QAT",
+      "name": "Qatar",
+      "status": "unaudited",
+      "level": "municipality",
+      "expectedCount": 7,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ROU",
+      "name": "Romania",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 42,
+      "referenceCount": 41,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "RUS",
+      "name": "Russia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 85,
+      "referenceCount": 85,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "RWA",
+      "name": "Rwanda",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SAH",
+      "name": "Western Sahara",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SAU",
+      "name": "Saudi Arabia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 13,
+      "referenceCount": 1,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SDN",
+      "name": "Sudan",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 17,
+      "referenceCount": 15,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SDS",
+      "name": "South Sudan",
+      "status": "special-unaudited",
+      "level": "state",
+      "expectedCount": 10,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SEN",
+      "name": "Senegal",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SGP",
+      "name": "Singapore",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SGS",
+      "name": "South Georgia",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SHN",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 3,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SLB",
+      "name": "Solomon Islands",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SLE",
+      "name": "Sierra Leone",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 4,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SLV",
+      "name": "El Salvador",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SMR",
+      "name": "San Marino",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 9,
+      "referenceCount": 9,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SOL",
+      "name": "Somaliland",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SOM",
+      "name": "Somalia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 13,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SPM",
+      "name": "Saint Pierre and Miquelon",
+      "status": "unaudited",
+      "level": "commune",
+      "expectedCount": 2,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SRB",
+      "name": "Serbia",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 25,
+      "referenceCount": 30,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "STP",
+      "name": "São Tomé and Príncipe",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 2,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SUR",
+      "name": "Suriname",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SVK",
+      "name": "Slovakia",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 8,
+      "referenceCount": 8,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SVN",
+      "name": "Slovenia",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 193,
+      "reason": "One list mixes levels: 181 municipalities mixed with 12 statistical regions that overlap them. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SWE",
+      "name": "Sweden",
+      "status": "unaudited",
+      "level": "county",
+      "expectedCount": 21,
+      "referenceCount": 21,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SWZ",
+      "name": "Eswatini",
+      "status": "unaudited",
+      "level": "district",
+      "expectedCount": 4,
+      "referenceCount": 4,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SXM",
+      "name": "Sint Maarten",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SYC",
+      "name": "Seychelles",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 26,
+      "referenceCount": 26,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "SYR",
+      "name": "Syria",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 15,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TCA",
+      "name": "Turks and Caicos Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 6,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TCD",
+      "name": "Chad",
+      "status": "unaudited",
+      "level": "prefecture",
+      "expectedCount": 22,
+      "referenceCount": 23,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TGO",
+      "name": "Togo",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "THA",
+      "name": "Thailand",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 77,
+      "referenceCount": 77,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TJK",
+      "name": "Tajikistan",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TKM",
+      "name": "Turkmenistan",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 5,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TLS",
+      "name": "Timor-Leste",
+      "status": "unaudited",
+      "level": "district / regencies",
+      "expectedCount": 13,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TON",
+      "name": "Tonga",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 5,
+      "referenceCount": 5,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TTO",
+      "name": "Trinidad and Tobago",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 16,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TUN",
+      "name": "Tunisia",
+      "status": "unaudited",
+      "level": "governorate",
+      "expectedCount": 23,
+      "referenceCount": 24,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TUR",
+      "name": "Türkiye",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 81,
+      "referenceCount": 81,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TUV",
+      "name": "Tuvalu",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TWN",
+      "name": "Taiwan",
+      "status": "special-unaudited",
+      "level": "county",
+      "expectedCount": 21,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "TZA",
+      "name": "Tanzania",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 30,
+      "referenceCount": 37,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "UGA",
+      "name": "Uganda",
+      "status": "pending-mixed-levels",
+      "level": "mixed",
+      "expectedCount": 112,
+      "reason": "One list mixes levels: 88 districts mixed with 24 counties. Choose one level per list.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "UKR",
+      "name": "Ukraine",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 25,
+      "referenceCount": 27,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "UMI",
+      "name": "United States Minor Outlying Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 8,
+      "referenceCount": 11,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "URY",
+      "name": "Uruguay",
+      "status": "unaudited",
+      "level": "department",
+      "expectedCount": 19,
+      "referenceCount": 19,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "USA",
+      "name": "United States",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 51,
+      "referenceCount": 21,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "USG",
+      "name": "Guantanamo Bay Naval Base",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "UZB",
+      "name": "Uzbekistan",
+      "status": "unaudited",
+      "level": "region",
+      "expectedCount": 14,
+      "referenceCount": 14,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VAT",
+      "name": "Vatican City",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VCT",
+      "name": "Saint Vincent and the Grenadines",
+      "status": "unaudited",
+      "level": "parish",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VEN",
+      "name": "Venezuela",
+      "status": "unaudited",
+      "level": "state",
+      "expectedCount": 25,
+      "referenceCount": 23,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VGB",
+      "name": "British Virgin Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VIR",
+      "name": "United States Virgin Islands",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 3,
+      "reason": "Not individually verified; the reference baseline has no usable count for this country.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VNM",
+      "name": "Vietnam",
+      "status": "official-first-level",
+      "level": "provincial-level units",
+      "expectedCount": 34,
+      "reason": "Vietnam's 2025 reorganisation into 34 provincial-level units, applied at load time in vietnam2025.ts.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "VUT",
+      "name": "Vanuatu",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 6,
+      "referenceCount": 6,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "WLF",
+      "name": "Wallis and Futuna",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 3,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "WSB",
+      "name": "Akrotiri Sovereign Base Area",
+      "status": "special-unaudited",
+      "level": "subdivision",
+      "expectedCount": 1,
+      "reason": "Special code outside the reference baseline; needs its own policy.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "WSM",
+      "name": "Samoa",
+      "status": "unaudited",
+      "level": "subdivision",
+      "expectedCount": 11,
+      "referenceCount": 3,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "YEM",
+      "name": "Yemen",
+      "status": "unaudited",
+      "level": "governorate",
+      "expectedCount": 21,
+      "referenceCount": 333,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ZAF",
+      "name": "South Africa",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 9,
+      "referenceCount": 52,
+      "reason": "Not individually verified; the count differs from the noisy Wikidata/Wikipedia reference, which is not proof of an error.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ZMB",
+      "name": "Zambia",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    },
+    {
+      "code": "ZWE",
+      "name": "Zimbabwe",
+      "status": "unaudited",
+      "level": "province",
+      "expectedCount": 10,
+      "referenceCount": 10,
+      "reason": "Not individually verified; the count matches the noisy Wikidata/Wikipedia reference.",
+      "reviewedAt": "2026-11-08"
+    }
+  ]
+}

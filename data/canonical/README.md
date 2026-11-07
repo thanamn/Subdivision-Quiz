@@ -14,6 +14,15 @@ not be edited to make a lasting correction.
 - `sources.json` is the machine-readable data and licensing ledger.
 - `policies/jurisdictions.json` chooses playable levels and keeps sovereign,
   administrative, geographic, collection, and perspective policy separate.
+- `policies/replacements.json` lists the countries whose Natural Earth rows are
+  replaced by current Overture units and the retained inputs each is built from.
+- `policies/regions.json` defines the quiz regions, the subdivisions that follow
+  their physical region instead of their country's, and the political
+  collections.
+- `policies/playable-levels.json` is the per-country ledger of the level each
+  list uses, its status, and its expected count. Validation fails when a list's
+  count drifts from its entry, so change the ledger in the same commit as a
+  deliberate list change.
 - `editorial/overlays.json` stores additions, field/name/media overrides,
   exclusions, merges, and splits. Every decision requires review metadata.
 - `media.json` is the manual flag/emblem/coat-of-arms ledger. Assets retain
@@ -51,7 +60,8 @@ npm run data:validate
 `npm run check` includes this command before the Vitest and production build
 steps. Validation covers JSON Schema structure plus cross-document source IDs,
 duplicate IDs, typed-name semantics, overlay action requirements, the explicit
-release pin, and local media references.
+release pin, local media references, region overrides, and the playable-level
+ledger against the lists the app serves.
 
 Remote media availability is intentionally not required for an offline build.
 The later enrichment/report phase will perform network-aware broken-reference

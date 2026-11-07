@@ -2,6 +2,8 @@ import Ajv2020, { type ErrorObject } from "ajv/dist/2020.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadAdmin1Topology } from "../../src/geo/topology";
+import type { CountryRegionLookup } from "../../src/geo/topologyTypes";
 import {
   validateTypedNames,
   type TypedNameCandidate,
@@ -15,6 +17,8 @@ import {
   type ReplacementJob,
 } from "./pipeline/replacements";
 import { REGION_POLICY_PATH } from "./pipeline/regions";
+
+const PLAYABLE_LEVELS_PATH = "data/canonical/policies/playable-levels.json";
 
 type ValidationIssue = {
   file: string;
@@ -94,6 +98,7 @@ const documents = [
   },
   { file: REPLACEMENT_POLICY_PATH, definition: "replacementPolicyDocument" },
   { file: REGION_POLICY_PATH, definition: "regionPolicyDocument" },
+  { file: PLAYABLE_LEVELS_PATH, definition: "playableLevelsDocument" },
   { file: REPLACEMENT_RELEASE_PATH, definition: "releasePin" },
   { file: REPLACEMENT_CONFIG_PATH, definition: "bakeoffConfigDocument" },
   { file: REPLACEMENT_EXTRACT_PATH, definition: "overtureBakeoffDocument" },
@@ -136,6 +141,59 @@ function uniqueIds(
       issues.push({ file, message: `Duplicate ${label} ID: ${id}` });
     }
     seen.add(id);
+  }
+}
+
+/**
+ * The ledger has to describe exactly the lists the app serves: every country
+ * once, with the count it is expected to have. A list that grows or shrinks
+ * without a ledger update fails here instead of drifting silently.
+ */
+export function validatePlayableLevels(
+  root: string,
+  document: JsonRecord | undefined,
+  issues: ValidationIssue[],
+) {
+  if (!document) {
+    return;
+  }
+  const entries = Array.isArray(document.countries) ? (document.countries as JsonRecord[]) : [];
+  uniqueFieldValues(PLAYABLE_LEVELS_PATH, "playable-level country", entries, "code", issues);
+
+  const features = loadAdmin1Topology(
+    readJson(path.join(root, "public/data/admin1.topo.json")),
+    readJson(path.join(root, "public/data/country-regions.json")) as unknown as CountryRegionLookup,
+  );
+  const actual = new Map<string, number>();
+  for (const feature of features) {
+    const code = feature.properties.countryCode;
+    actual.set(code, (actual.get(code) || 0) + 1);
+  }
+
+  const listed = new Set<string>();
+  for (const entry of entries) {
+    const code = String(entry.code);
+    listed.add(code);
+    const count = actual.get(code);
+    if (count === undefined) {
+      issues.push({ file: PLAYABLE_LEVELS_PATH, message: `${code} is in the ledger but the app has no list for it.` });
+    } else if (count !== entry.expectedCount) {
+      issues.push({
+        file: PLAYABLE_LEVELS_PATH,
+        message: `${code} (${entry.name}) has ${count} subdivisions but the ledger expects ${entry.expectedCount}. Update the ledger with the reason, or fix the data.`,
+      });
+    }
+    if (entry.status === "documented-exception" && !entry.officialLevel) {
+      issues.push({ file: PLAYABLE_LEVELS_PATH, message: `${code} is a documented exception but names no officialLevel.` });
+    }
+    if (entry.status === "pending-finer-level" && !entry.officialLevel) {
+      issues.push({ file: PLAYABLE_LEVELS_PATH, message: `${code} is a finer-level list but names no officialLevel.` });
+    }
+  }
+  for (const code of actual.keys()) {
+    if (!listed.has(code)) {
+      issues.push({ file: PLAYABLE_LEVELS_PATH, message: `${code} has a list in the app but no ledger entry.` });
+    }
   }
 }
 
@@ -957,6 +1015,7 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     issues,
   );
   validateRegionSemantics(loaded.get(REGION_POLICY_PATH), issues);
+  validatePlayableLevels(root, loaded.get(PLAYABLE_LEVELS_PATH), issues);
   const policyJobs = Array.isArray(loaded.get(REPLACEMENT_POLICY_PATH)?.jobs)
     ? (loaded.get(REPLACEMENT_POLICY_PATH)?.jobs as JsonRecord[])
     : [];
