@@ -28,8 +28,12 @@ export function buildNameIndex(features: SubdivisionFeature[]) {
         continue;
       }
 
+      // Two accepted names that normalize alike must not list one feature twice,
+      // or typing it would look like an ambiguous answer.
       const matches = index.get(normalized) || [];
-      matches.push(feature);
+      if (!matches.includes(feature)) {
+        matches.push(feature);
+      }
       index.set(normalized, matches);
     }
   }
