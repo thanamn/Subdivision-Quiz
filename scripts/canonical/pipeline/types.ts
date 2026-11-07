@@ -102,8 +102,12 @@ export type OvertureBakeoff = {
   jurisdictions: Array<{
     id: string;
     selection: {
+      countryCodes: string[];
       playableSubtypes: string[];
       adminLevels: number[];
+      playable?: Array<{ subtype: string; adminLevel: number; regionCodes?: string[] }>;
+      requireRegionCode?: boolean;
+      excludeWikidataIds?: string[];
     };
     divisions: OvertureDivision[];
   }>;
@@ -159,6 +163,8 @@ export type IdentityRegistry = {
     }>;
     notes?: string;
   }>;
+  /** Natural Earth rows that no longer correspond to any current unit. */
+  retiredLegacyRows?: Array<{ adm1Code: string; reason: string }>;
 };
 
 export type RuntimeAttributionManifest = {

@@ -1,3 +1,4 @@
+import type { ReplacementComparison } from "./replacement";
 import type { CountryComparison, JapanComparison } from "./types";
 
 function valueOrNone(values: string[]) {
@@ -131,4 +132,92 @@ export function renderMexicoMigrationReport(comparison: CountryComparison) {
     "Mexico City is deliberately resolved through shared Wikidata identity and the Natural Earth ADM1 cross-reference. The project ID remains `sq-subdivision-mx-cmx`; neither the retired `MX-DIF` code nor Overture's current `MX-CMX` code is the primary identity.",
     "## Mexico City name and code policy\n\nThe editorial overlay accepts `CDMX` as a genuine, widely used abbreviation. It explicitly rejects `MX-CMX`, `CMX`, and `DF` as quiz answers because they are ISO, administrative, or postal codes. These codes remain represented separately from names. `Ciudad de México`, `Distrito Federal`, `Mexico City`, and `Mexico D.F.` retain their existing runtime behavior.",
   );
+}
+
+export function renderReplacementReport(comparison: ReplacementComparison) {
+  const table = (rows: string[], empty: string) => (rows.length ? rows.join("\n") : empty);
+  const newUnits = table(
+    comparison.newUnits.map(
+      (unit) => `| ${unit.projectId} | ${unit.runtimeId} | ${unit.iso} | ${unit.name} |`,
+    ),
+    "| — | — | — | None |",
+  );
+  const retired = table(
+    comparison.retiredLegacy.map(
+      (row) => `| ${row.adm1Code} | ${row.displayName} | ${row.reason} |`,
+    ),
+    "| — | — | None |",
+  );
+  const displayChanges = table(
+    comparison.displayNameChanges.map(
+      (change) => `| ${change.runtimeId} | ${change.before} | ${change.after} |`,
+    ),
+    "| — | — | — |",
+  );
+  const source = "identity, names and geometry from the retained Overture extract and geometry snapshot";
+
+  return `# ${comparison.countryLabel} replacement slice
+
+Generated from the explicitly pinned Overture Divisions release
+\`${comparison.releaseId}\` using retained snapshots only (no network access):
+${source}.
+
+Natural Earth 5.1.1 is out of date for ${comparison.countryLabel}, so unlike the
+Japan and Mexico slices this one **replaces** the legacy geometry instead of
+keeping it.
+
+## Result
+
+| Check | Result |
+| --- | ---: |
+| Legacy Natural Earth rows | ${comparison.legacyCount} |
+| Current canonical ${comparison.unitLabel} | ${comparison.canonicalCount} |
+| Legacy runtime IDs kept (saved progress survives) | ${comparison.preservedRuntimeIds} |
+| New units | ${comparison.newUnits.length} |
+| Legacy rows retired | ${comparison.retiredLegacy.length} |
+| Legacy rows removed from the runtime topology | ${comparison.removedLegacyFeatures} |
+| Display-name changes for surviving units | ${comparison.displayNameChanges.length} |
+| Previously accepted answers lost (excluding retired rows) | ${comparison.acceptedAnswersRemoved.length} |
+| Newly accepted answers | ${comparison.acceptedAnswersAdded} |
+| Overture arcs added to the runtime topology | ${comparison.addedArcs} |
+| Sub-grid island rings dropped while re-quantizing | ${comparison.droppedRings} |
+
+Overture source timestamps range from
+\`${comparison.sourceTimestampRange.earliest || "not retained"}\` to
+\`${comparison.sourceTimestampRange.latest || "not retained"}\`.
+
+## New units
+
+| Project ID | Runtime ID | ISO 3166-2 | Display name |
+| --- | --- | --- | --- |
+${newUnits}
+
+## Retired legacy rows
+
+| Legacy row | Display name | Reason |
+| --- | --- | --- |
+${retired}
+
+## Display-name changes
+
+Editorial corrections to surviving units (stale or ambiguous names).
+
+| Runtime ID | Before | After |
+| --- | --- | --- |
+${displayChanges}
+
+## Geometry decision
+
+The runtime uses the balanced (1%) Overture land geometry retained in
+\`data/canonical/geometry/\`. It is re-quantized onto the runtime grid, so
+islands smaller than one grid cell are dropped. Borders with neighbouring
+countries still come from Natural Earth and will not line up exactly.
+
+## Rebuild
+
+Run \`npm run data:canonical\` or the full \`npm run data\`. The stage fails
+closed unless all ${comparison.canonicalCount} project identities resolve once, every
+legacy row is matched or explicitly retired, and no previously accepted answer
+disappears.
+`;
 }

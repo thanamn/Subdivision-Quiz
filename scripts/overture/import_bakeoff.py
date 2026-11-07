@@ -60,9 +60,6 @@ def fetch_json(url: str) -> dict[str, Any]:
 def validate_inputs(config: dict[str, Any], release: dict[str, Any]) -> None:
     if config.get("releaseId") != release.get("releaseId"):
         raise ValueError("Bake-off config and release pin do not match")
-    if release.get("releaseId") != "2026-08-19.0":
-        raise ValueError("The proof of concept must remain pinned to 2026-08-19.0")
-
     for jurisdiction in config.get("jurisdictions", []):
         for code in jurisdiction.get("countryCodes", []):
             if not COUNTRY_CODE.fullmatch(code):
@@ -107,7 +104,10 @@ def source_summary(sources: Any) -> dict[str, Any]:
     }
 
 
-def compact_names(names: Any) -> dict[str, Any]:
+DEFAULT_NAME_LANGUAGES = ("en", "es", "fr", "ja", "vi", "id")
+
+
+def compact_names(names: Any, languages: tuple[str, ...] = DEFAULT_NAME_LANGUAGES) -> dict[str, Any]:
     names = names if isinstance(names, dict) else {}
     common = names.get("common") if isinstance(names.get("common"), dict) else {}
     rules = names.get("rules") if isinstance(names.get("rules"), list) else []
@@ -133,7 +133,7 @@ def compact_names(names: Any) -> dict[str, Any]:
         "primary": names.get("primary"),
         "common": {
             language: common[language]
-            for language in ("en", "es", "fr", "ja", "vi", "id")
+            for language in languages
             if common.get(language)
         },
         "rules": kept_rules[:12],
@@ -142,11 +142,13 @@ def compact_names(names: Any) -> dict[str, Any]:
     }
 
 
-def division_candidate(row: dict[str, Any]) -> dict[str, Any]:
+def division_candidate(
+    row: dict[str, Any], languages: tuple[str, ...] = DEFAULT_NAME_LANGUAGES
+) -> dict[str, Any]:
     return {
         "overtureId": row["id"],
         "version": row["version"],
-        "names": compact_names(row.get("names")),
+        "names": compact_names(row.get("names"), languages),
         "subtype": row["subtype"],
         "country": row["country"],
         "region": row.get("region"),
@@ -212,6 +214,24 @@ def selected_for_jurisdiction(candidate: dict[str, Any], jurisdiction: dict[str,
 
 
 def playable_for_jurisdiction(candidate: dict[str, Any], jurisdiction: dict[str, Any]) -> bool:
+    if candidate.get("wikidata") in set(jurisdiction.get("excludeWikidataIds", [])):
+        return False
+    if jurisdiction.get("requireRegionCode") and not candidate.get("region"):
+        return False
+
+    pairs = jurisdiction.get("playable")
+    if pairs:
+        for pair in pairs:
+            if candidate.get("subtype") != pair["subtype"]:
+                continue
+            if candidate.get("adminLevel") != pair["adminLevel"]:
+                continue
+            region_codes = pair.get("regionCodes")
+            if region_codes and candidate.get("region") not in region_codes:
+                continue
+            return True
+        return False
+
     return (
         candidate.get("subtype") in set(jurisdiction["playableSubtypes"])
         and candidate.get("adminLevel") in set(jurisdiction["adminLevels"])
@@ -240,10 +260,12 @@ def level_summary(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--config", type=Path, default=CONFIG_PATH)
+    parser.add_argument("--release", type=Path, default=RELEASE_PATH)
     args = parser.parse_args()
 
-    config = read_json(CONFIG_PATH)
-    release = read_json(RELEASE_PATH)
+    config = read_json(args.config)
+    release = read_json(args.release)
     validate_inputs(config, release)
 
     stac = fetch_json(release["stacCatalogUrl"])
@@ -282,7 +304,8 @@ def main() -> None:
         ORDER BY country, subtype, id
         """,
     )
-    candidates = [division_candidate(row) for row in division_rows]
+    languages = tuple(config.get("nameLanguages") or DEFAULT_NAME_LANGUAGES)
+    candidates = [division_candidate(row, languages) for row in division_rows]
 
     retained_ids = {
         candidate["overtureId"]
@@ -305,6 +328,7 @@ def main() -> None:
         FROM read_parquet('{area_uri}', hive_partitioning=1)
         WHERE country IN ({country_filter})
           AND subtype IN ({subtype_filter})
+          AND division_id IN ({sql_strings(sorted(retained_ids))})
         ORDER BY country, subtype, division_id, id
         """,
     )
@@ -357,6 +381,9 @@ def main() -> None:
                     "legacyCountryCodes": jurisdiction.get("legacyCountryCodes", []),
                     "playableSubtypes": jurisdiction["playableSubtypes"],
                     "adminLevels": jurisdiction["adminLevels"],
+                    "playable": jurisdiction.get("playable", []),
+                    "requireRegionCode": bool(jurisdiction.get("requireRegionCode")),
+                    "excludeWikidataIds": jurisdiction.get("excludeWikidataIds", []),
                 },
                 "focus": jurisdiction["focus"],
                 "levelSummary": level_summary(all_selected),

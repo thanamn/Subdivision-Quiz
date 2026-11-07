@@ -171,6 +171,7 @@
             "land",
             "territorial",
             "land-and-territorial",
+            "unrecorded",
             "boundary",
             "point",
             "legacy"
@@ -422,6 +423,18 @@
                 "items": { "$ref": "#/$defs/externalIdentifier" }
               },
               "notes": { "type": "string" }
+            }
+          }
+        },
+        "retiredLegacyRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["adm1Code", "reason"],
+            "properties": {
+              "adm1Code": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 8 }
             }
           }
         }
@@ -797,7 +810,28 @@
           "items": { "type": "integer", "minimum": 0 },
           "uniqueItems": true
         },
+        "adm0Code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "playable": { "$ref": "#/$defs/playablePairs" },
+        "requireRegionCode": { "type": "boolean" },
+        "excludeWikidataIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^Q[0-9]+$" },
+          "uniqueItems": true
+        },
         "focus": { "type": "string", "minLength": 8 }
+      }
+    },
+    "playablePairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subtype", "adminLevel"],
+        "properties": {
+          "subtype": { "type": "string" },
+          "adminLevel": { "type": "integer", "minimum": 0 },
+          "regionCodes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        }
       }
     },
     "bakeoffConfigDocument": {
@@ -806,7 +840,8 @@
       "required": ["schemaVersion", "releaseId", "querySubtypes", "jurisdictions"],
       "properties": {
         "schemaVersion": { "const": "1.0.0" },
-        "releaseId": { "const": "2026-08-19.0" },
+        "releaseId": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$" },
+        "nameLanguages": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "querySubtypes": {
           "type": "array",
           "minItems": 1,
@@ -995,7 +1030,7 @@
           "required": ["name", "releaseId", "calendarSchemaVersion", "stacSchemaVersion", "queriedAt", "duckdbVersion", "license", "stacUrl"],
           "properties": {
             "name": { "const": "Overture Maps Divisions" },
-            "releaseId": { "const": "2026-08-19.0" },
+            "releaseId": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$" },
             "calendarSchemaVersion": { "type": "string" },
             "stacSchemaVersion": { "type": ["string", "null"] },
             "queriedAt": { "$ref": "#/$defs/date" },
@@ -1034,7 +1069,10 @@
                   "matchWikidataIds": { "type": "array", "items": { "type": "string" } },
                   "legacyCountryCodes": { "type": "array", "items": { "type": "string" } },
                   "playableSubtypes": { "type": "array", "items": { "type": "string" } },
-                  "adminLevels": { "type": "array", "items": { "type": "integer" } }
+                  "adminLevels": { "type": "array", "items": { "type": "integer" } },
+                  "playable": { "$ref": "#/$defs/playablePairs" },
+                  "requireRegionCode": { "type": "boolean" },
+                  "excludeWikidataIds": { "type": "array", "items": { "type": "string" } }
                 }
               },
               "focus": { "type": "string" },

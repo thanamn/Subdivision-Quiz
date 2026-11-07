@@ -4,7 +4,15 @@ import type { CountryRegionLookup } from "../../src/geo/topologyTypes";
 import { readJson, writeCompactJson, writeJson, writeText } from "./pipeline/io";
 import { buildJapanVerticalSlice } from "./pipeline/japan";
 import { buildMexicoVerticalSlice } from "./pipeline/mexico";
+import type { TopologyLike } from "./pipeline/geometry";
 import {
+  buildReplacementSlice,
+  type LegacySnapshot,
+  type Supplement,
+} from "./pipeline/replacement";
+import { REPLACEMENT_JOBS } from "./pipeline/replacements";
+import {
+  renderReplacementReport,
   renderJapanMigrationReport,
   renderMexicoMigrationReport,
 } from "./pipeline/report";
@@ -41,7 +49,7 @@ function attributionManifest(): RuntimeAttributionManifest {
         attribution:
           "Overture Maps Foundation and contributors; Natural Earth; Wikidata; Subdivision Quiz editorial data",
         notes:
-          "Japan and Mexico use canonical Overture identity/name metadata with Natural Earth runtime geometry; other jurisdictions remain legacy fallbacks.",
+          "Japan and Mexico use canonical Overture identity/name metadata with Natural Earth runtime geometry; Indonesia, Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North Macedonia use Overture 2026-10-21.0 balanced land geometry with canonical identity and names; other jurisdictions remain legacy fallbacks.",
       },
       {
         path: "data/country-regions.json",
@@ -94,8 +102,55 @@ export async function buildCanonicalRuntime() {
 
   // normalize -> crosswalk identities -> apply jurisdiction policy -> enrich
   // -> validate -> compare with legacy runtime
+  // Replacement slices swap stale Natural Earth rows for current units, so they
+  // run first and the equivalence-gated Japan and Mexico slices then build on
+  // the resulting topology.
+  let replacedTopology = topology;
+  const retained = new Map<string, Promise<unknown>>();
+  const readOnce = <T>(relativePath: string) => {
+    if (!retained.has(relativePath)) {
+      retained.set(relativePath, readJson<T>(rootPath(relativePath)));
+    }
+    return retained.get(relativePath) as Promise<T>;
+  };
+  const replacements: Array<{
+    job: (typeof REPLACEMENT_JOBS)[number];
+    slice: ReturnType<typeof buildReplacementSlice>;
+  }> = [];
+  for (const job of REPLACEMENT_JOBS) {
+    const [
+      jobRelease,
+      jobExtract,
+      identityRegistry,
+      geometrySnapshot,
+      legacySnapshot,
+      supplement,
+    ] = await Promise.all([
+      readOnce<ReleasePin>(job.releasePath),
+      readOnce<OvertureBakeoff>(job.extractPath),
+      readJson<IdentityRegistry>(rootPath(job.identityPath)),
+      readJson<TopologyLike>(rootPath(job.geometryPath)),
+      readJson<LegacySnapshot>(rootPath(job.legacyPath)),
+      job.supplementPath
+        ? readJson<Supplement>(rootPath(job.supplementPath))
+        : Promise.resolve(undefined),
+    ]);
+    const slice = buildReplacementSlice({
+      config: job.config,
+      topology: replacedTopology,
+      countryRegions,
+      bakeoff: jobExtract,
+      release: jobRelease,
+      identityRegistry,
+      geometrySnapshot,
+      legacySnapshot,
+      supplement,
+    });
+    replacedTopology = slice.topology;
+    replacements.push({ job, slice });
+  }
   const japan = buildJapanVerticalSlice({
-    topology,
+    topology: replacedTopology,
     countryRegions,
     bakeoff,
     release,
@@ -122,6 +177,10 @@ export async function buildCanonicalRuntime() {
       rootPath("data/canonical/records/mexico.json"),
       mexico.canonicalDocument,
     ),
+    ...replacements.flatMap(({ job, slice }) => [
+      writeJson(rootPath(job.recordsPath), slice.canonicalDocument),
+      writeText(rootPath(job.reportPath), renderReplacementReport(slice.comparison)),
+    ]),
     writeCompactJson(rootPath("public/data/admin1.topo.json"), mexico.topology),
     writeJson(
       rootPath("public/data/data-attribution.json"),
@@ -147,8 +206,16 @@ export async function buildCanonicalRuntime() {
       `${mexico.comparison.isoCrosswalkCount} project identity crosswalks, ` +
       `${mexico.comparison.overtureGeometryReferenceCount} Overture geometry references`,
   );
+  for (const { slice } of replacements) {
+    const { comparison } = slice;
+    console.log(
+      `Canonical ${comparison.countryLabel} replacement: ${comparison.canonicalCount} ${comparison.unitLabel} ` +
+        `(${comparison.preservedRuntimeIds} legacy runtime IDs kept, ` +
+        `${comparison.newUnits.length} new, ${comparison.retiredLegacy.length} legacy retired)`,
+    );
+  }
   console.log(
-    "Runtime compatibility: 0 ID changes, 0 display changes, 0 answer changes, unchanged geometry arcs",
+    "Japan and Mexico compatibility: 0 ID changes, 0 display changes, 0 answer changes, unchanged geometry arcs",
   );
 }
 

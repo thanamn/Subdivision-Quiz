@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -403,6 +403,51 @@ function nameOverlayEvidence(
   };
 }
 
+/**
+ * Countries whose Natural Earth rows were replaced keep a retained legacy
+ * snapshot. The bake-off compares Overture against that legacy source, not
+ * against the already-replaced runtime.
+ */
+function withLegacySnapshots(
+  root: string,
+  features: SubdivisionFeature[],
+  countryRegions: CountryRegionLookup,
+) {
+  const directory = path.join(root, "data/canonical/legacy");
+  if (!existsSync(directory)) {
+    return features;
+  }
+
+  let result = features;
+  for (const file of readdirSync(directory).filter((name) =>
+    name.endsWith(".natural-earth.json"),
+  )) {
+    const snapshot = readJson<{
+      countryCode: string;
+      features: Array<{ properties: Record<string, unknown> }>;
+    }>(path.join(directory, file));
+    const legacyTopology = {
+      type: "Topology",
+      arcs: [],
+      objects: {
+        legacy: {
+          type: "GeometryCollection",
+          geometries: snapshot.features.map((feature) => ({
+            type: null,
+            properties: feature.properties,
+          })),
+        },
+      },
+    };
+    result = [
+      ...result.filter((feature) => feature.properties.countryCode !== snapshot.countryCode),
+      ...loadAdmin1Topology(legacyTopology, countryRegions),
+    ];
+  }
+
+  return result;
+}
+
 export function buildBakeoffReport(root = defaultRoot) {
   const bakeoff = readJson<BakeoffDocument>(
     path.join(
@@ -416,7 +461,11 @@ export function buildBakeoffReport(root = defaultRoot) {
   const countryRegions = readJson<CountryRegionLookup>(
     path.join(root, "public/data/country-regions.json"),
   );
-  const allFeatures = loadAdmin1Topology(topology, countryRegions);
+  const allFeatures = withLegacySnapshots(
+    root,
+    loadAdmin1Topology(topology, countryRegions),
+    countryRegions,
+  );
   const totalCandidates = bakeoff.jurisdictions.reduce(
     (sum, jurisdiction) => sum + jurisdiction.divisions.length,
     0,

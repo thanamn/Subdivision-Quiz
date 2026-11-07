@@ -6,6 +6,13 @@ import {
   validateTypedNames,
   type TypedNameCandidate,
 } from "../../src/domain/canonical";
+import {
+  REPLACEMENT_CONFIG_PATH,
+  REPLACEMENT_EXTRACT_PATH,
+  REPLACEMENT_JOBS,
+  REPLACEMENT_RELEASE_PATH,
+  type ReplacementJob,
+} from "./pipeline/replacements";
 
 type ValidationIssue = {
   file: string;
@@ -83,7 +90,14 @@ const documents = [
     file: "public/data/data-attribution.json",
     definition: "attributionManifestDocument",
   },
-] as const;
+  { file: REPLACEMENT_RELEASE_PATH, definition: "releasePin" },
+  { file: REPLACEMENT_CONFIG_PATH, definition: "bakeoffConfigDocument" },
+  { file: REPLACEMENT_EXTRACT_PATH, definition: "overtureBakeoffDocument" },
+  ...REPLACEMENT_JOBS.flatMap((job) => [
+    { file: job.recordsPath, definition: "canonicalRecordDocument" },
+    { file: job.identityPath, definition: "identityRegistryDocument" },
+  ]),
+] satisfies Array<{ file: string; definition: string }>;
 
 function readJson(filePath: string) {
   return JSON.parse(readFileSync(filePath, "utf8")) as JsonRecord;
@@ -677,6 +691,148 @@ function validateMexicoMigrationSemantics(
   }
 }
 
+function validateReplacementSemantics(
+  root: string,
+  job: ReplacementJob,
+  releaseId: string,
+  payload: JsonRecord,
+  identityRegistry: JsonRecord,
+  issues: ValidationIssue[],
+) {
+  const { config } = job;
+  const file = job.recordsPath;
+  const records = Array.isArray(payload.records) ? (payload.records as JsonRecord[]) : [];
+  if (records.length !== config.expectedCount) {
+    issues.push({
+      file,
+      message: `${config.label} policy requires ${config.expectedCount} records, found ${records.length}`,
+    });
+  }
+
+  const identities = Array.isArray(identityRegistry.identities)
+    ? (identityRegistry.identities as JsonRecord[])
+    : [];
+  uniqueFieldValues(
+    job.identityPath,
+    `${config.label} project identity`,
+    identities,
+    "projectId",
+    issues,
+  );
+  if (identities.length !== config.expectedCount) {
+    issues.push({
+      file: job.identityPath,
+      message: `${config.label} registry requires ${config.expectedCount} identities, found ${identities.length}`,
+    });
+  }
+
+  const retired = Array.isArray(identityRegistry.retiredLegacyRows)
+    ? (identityRegistry.retiredLegacyRows as JsonRecord[])
+    : [];
+  const matchedLegacy = identities.flatMap((identity) =>
+    (Array.isArray(identity.matchIdentifiers) ? (identity.matchIdentifiers as JsonRecord[]) : [])
+      .filter((identifier) => identifier.system === "natural-earth-adm1")
+      .map((identifier) => String(identifier.value)),
+  );
+  if (matchedLegacy.length + retired.length !== config.expectedLegacyCount) {
+    issues.push({
+      file: job.identityPath,
+      message: `${config.label}: ${matchedLegacy.length} matched + ${retired.length} retired legacy rows do not account for all ${config.expectedLegacyCount}`,
+    });
+  }
+  if (new Set([...matchedLegacy, ...retired.map((row) => String(row.adm1Code))]).size !==
+    matchedLegacy.length + retired.length) {
+    issues.push({ file: job.identityPath, message: `${config.label}: a legacy row is both matched and retired, or repeated` });
+  }
+
+  const projectIds = new Set(identities.map((identity) => String(identity.projectId)));
+  const overtureIds = new Set<string>();
+  for (const record of records) {
+    if (!projectIds.has(String(record.id))) {
+      issues.push({ file, message: `${record.id}: missing project identity registry entry` });
+    }
+    const identifiers = Array.isArray(record.identifiers)
+      ? (record.identifiers as JsonRecord[])
+      : [];
+    const overture = identifiers.find((identifier) => identifier.system === "overture-gers")?.value;
+    if (typeof overture !== "string" || !overture) {
+      issues.push({ file, message: `${record.id}: missing Overture GERS cross-reference` });
+    } else {
+      overtureIds.add(overture);
+    }
+    const geometryReferences = Array.isArray(record.geometryReferences)
+      ? (record.geometryReferences as JsonRecord[])
+      : [];
+    if (
+      !geometryReferences.some(
+        (reference) =>
+          reference.availability === "embedded-runtime" &&
+          String(reference.id).startsWith("overture-division-area:"),
+      )
+    ) {
+      issues.push({ file, message: `${record.id}: no embedded Overture geometry reference` });
+    }
+  }
+  if (overtureIds.size !== records.length) {
+    issues.push({ file, message: `${config.label} Overture cross-references are not unique` });
+  }
+
+  if (job.supplementPath) {
+    const supplement = readJson(path.join(root, job.supplementPath));
+    const units = Array.isArray(supplement.units) ? (supplement.units as JsonRecord[]) : [];
+    uniqueFieldValues(job.supplementPath, `${config.label} supplement Wikidata ID`, units, "wikidata", issues);
+    const recordWikidata = new Set(
+      records.flatMap((record) =>
+        (Array.isArray(record.identifiers) ? (record.identifiers as JsonRecord[]) : [])
+          .filter((identifier) => identifier.system === "wikidata")
+          .map((identifier) => String(identifier.value)),
+      ),
+    );
+    for (const unit of units) {
+      if (!/^Q[0-9]+$/.test(String(unit.wikidata)) || !String(unit.labelEn || "").trim()) {
+        issues.push({
+          file: job.supplementPath,
+          message: `${unit.wikidata}: needs a Wikidata ID and an English label`,
+        });
+      } else if (!recordWikidata.has(String(unit.wikidata))) {
+        issues.push({
+          file: job.supplementPath,
+          message: `${unit.wikidata}: supplement entry matches no ${config.label} record`,
+        });
+      }
+    }
+  }
+
+  const topology = readJson(path.join(root, "public/data/admin1.topo.json"));
+  const objects = topology.objects as JsonRecord | undefined;
+  const geometries = objects
+    ? Object.values(objects).flatMap((object) =>
+        object && typeof object === "object" && Array.isArray((object as JsonRecord).geometries)
+          ? ((object as JsonRecord).geometries as JsonRecord[])
+          : [],
+      )
+    : [];
+  const country = geometries.filter(
+    (geometry) =>
+      (geometry.properties as JsonRecord | undefined)?.adm0_a3 === config.legacyCountryCode,
+  );
+  const migrated = country.filter((geometry) => {
+    const properties = geometry.properties as JsonRecord;
+    return (
+      typeof properties.canonical_id === "string" &&
+      typeof properties.overture_id === "string" &&
+      properties.canonical_source_release === releaseId &&
+      Array.isArray(properties.canonical_names)
+    );
+  });
+  if (country.length !== config.expectedCount || migrated.length !== config.expectedCount) {
+    issues.push({
+      file: "public/data/admin1.topo.json",
+      message: `Expected ${config.expectedCount} canonical ${config.label} geometries, found ${migrated.length}/${country.length}`,
+    });
+  }
+}
+
 export function validateFoundationDocuments(root = defaultRoot): ValidationResult {
   const issues: ValidationIssue[] = [];
   const schemaPath = path.join(
@@ -710,10 +866,15 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
   const exampleRecords = loaded.get("data/canonical/examples/mexico-city.json")?.records;
   const japanRecords = loaded.get("data/canonical/records/japan.json")?.records;
   const mexicoRecords = loaded.get("data/canonical/records/mexico.json")?.records;
+  const replacementRecords = REPLACEMENT_JOBS.flatMap((job) => {
+    const value = loaded.get(job.recordsPath)?.records;
+    return Array.isArray(value) ? value : [];
+  });
   const records = [
     ...(Array.isArray(exampleRecords) ? exampleRecords : []),
     ...(Array.isArray(japanRecords) ? japanRecords : []),
     ...(Array.isArray(mexicoRecords) ? mexicoRecords : []),
+    ...replacementRecords,
   ];
   const bakeoffConfig = loaded.get("data/canonical/bakeoff/config.json") || {};
   const bakeoffOutput =
@@ -746,12 +907,16 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     loaded.get("data/canonical/records/mexico.json") || {},
     issues,
   );
+  for (const job of REPLACEMENT_JOBS) {
+    validateCanonicalSemantics(job.recordsPath, loaded.get(job.recordsPath) || {}, issues);
+  }
   uniqueIds(
     "production canonical record documents",
     "canonical record",
     [
       ...(Array.isArray(japanRecords) ? japanRecords : []),
       ...(Array.isArray(mexicoRecords) ? mexicoRecords : []),
+      ...replacementRecords,
     ],
     issues,
   );
@@ -823,6 +988,25 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     loaded.get("data/canonical/identities/mexico.json") || {},
     issues,
   );
+
+  validateBakeoffSemantics(
+    REPLACEMENT_CONFIG_PATH,
+    loaded.get(REPLACEMENT_CONFIG_PATH) || {},
+    REPLACEMENT_EXTRACT_PATH,
+    loaded.get(REPLACEMENT_EXTRACT_PATH) || {},
+    loaded.get(REPLACEMENT_RELEASE_PATH) || {},
+    issues,
+  );
+  for (const job of REPLACEMENT_JOBS) {
+    validateReplacementSemantics(
+      root,
+      job,
+      String(loaded.get(job.releasePath)?.releaseId || ""),
+      loaded.get(job.recordsPath) || {},
+      loaded.get(job.identityPath) || {},
+      issues,
+    );
+  }
 
   const bakeoffJurisdictions = Array.isArray(bakeoffOutput.jurisdictions)
     ? bakeoffOutput.jurisdictions

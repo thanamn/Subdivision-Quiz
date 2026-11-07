@@ -96,6 +96,7 @@ export type CanonicalGeometryReference = {
     | "land"
     | "territorial"
     | "land-and-territorial"
+    | "unrecorded"
     | "boundary"
     | "point"
     | "legacy";

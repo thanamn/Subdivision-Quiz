@@ -78,3 +78,27 @@ runtime IDs, or topology arcs change unexpectedly.
 
 The complete `npm run data` sequence builds the legacy fallback first, applies
 the canonical slices second, then builds independently licensed media metadata.
+
+## Replacement slices and re-pinning
+
+Countries whose Natural Earth rows are out of date are replaced by current units
+(`scripts/canonical/pipeline/replacements.ts` lists them). Each one is built only
+from retained inputs: the reviewed extract, a balanced geometry snapshot, the
+legacy Natural Earth rows being replaced, and a small editorial supplement.
+
+Overture keeps public releases for roughly 60 days, so a pinned release stops
+being queryable. Moving to a newer release is an explicit step:
+
+```sh
+# 1. add data/canonical/releases/<id>.json and a replacement config for it
+python scripts/overture/import_bakeoff.py --config <config> --release <pin> --output <extract>
+python scripts/overture/extract_replacement_geometry.py --config <config> --release <pin> --extract <extract>
+# 2. retain the Natural Earth rows before replacing them
+npx tsx scripts/canonical/snapshot.ts --country <ISO3>
+# 3. rebuild and validate
+npm run data:canonical && npm run check
+```
+
+The current replacement release is `2026-10-21.0` (schema v2.0.0). Japan and Mexico
+still cite the original `2026-08-19.0` pin, which remains valid because its
+extract is retained.
