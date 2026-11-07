@@ -1,5 +1,5 @@
 import { Flag, MoreHorizontal, RotateCcw } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function SessionMenu({
   canEnd,
@@ -13,14 +13,46 @@ export function SessionMenu({
   restartQuiz: () => void;
 }) {
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !detailsRef.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        detailsRef.current?.querySelector("summary")?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
 
   function runAction(action: () => void) {
-    detailsRef.current?.removeAttribute("open");
+    setOpen(false);
     action();
   }
 
   return (
-    <details className="session-menu" ref={detailsRef}>
+    <details
+      className="session-menu"
+      ref={detailsRef}
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
       <summary aria-label="Quiz options" title="Quiz options">
         <MoreHorizontal size={18} aria-hidden="true" />
         <span>Options</span>

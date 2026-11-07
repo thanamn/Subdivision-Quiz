@@ -1,4 +1,4 @@
-import { Timer, X } from "lucide-react";
+import { Info, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { QuizMode } from "../quiz/quizTypes";
 import type { SubdivisionFeature, SubdivisionMediaLookup } from "../domain/types";
@@ -150,7 +150,7 @@ export function SidePanel({
         </div>
 
         <div className="data-credit">
-          <Timer size={15} aria-hidden="true" />
+          <Info size={15} aria-hidden="true" />
           <span>
             Map data: {" "}
             <a

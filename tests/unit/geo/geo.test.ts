@@ -516,3 +516,19 @@ describe("mediaForFeature", () => {
     expect(media?.file).toBe("Flag of Hokkaido Prefecture.svg");
   });
 });
+
+describe("type labels", () => {
+  it("never exposes the raw pipe-joined source type", () => {
+    expect(
+      allFeatures.some(
+        (feature) =>
+          feature.properties.type.includes("|") ||
+          feature.properties.typeEn.includes("|"),
+      ),
+    ).toBe(false);
+    expect(
+      allFeatures.some((feature) => feature.properties.typeEn === "Commune / Municipality"),
+    ).toBe(true);
+    expect(allFeatures.every((feature) => feature.properties.typeEn.trim())).toBe(true);
+  });
+});

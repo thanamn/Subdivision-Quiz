@@ -666,6 +666,10 @@ export default function App() {
   }, [key, quizMode]);
 
   function giveUpQuiz() {
+    if (!window.confirm(`End the ${label} quiz and reveal the remaining answers?`)) {
+      return;
+    }
+
     setGaveUp(true);
     setActivityOpen(true);
     if (quizMode === "find") {

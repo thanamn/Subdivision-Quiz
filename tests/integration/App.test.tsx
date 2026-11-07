@@ -479,6 +479,24 @@ describe("App Type mode", () => {
     ).toBeNull();
   });
 
+  it("closes the Options menu with Escape and outside clicks", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    await renderLoaded("/?country=MEX&mode=type");
+
+    const menu = document.querySelector("details.session-menu") as HTMLDetailsElement;
+    await user.click(screen.getByText("Options"));
+    await waitFor(() => expect(menu.open).toBe(true));
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(menu.open).toBe(false));
+
+    await user.click(screen.getByText("Options"));
+    await waitFor(() => expect(menu.open).toBe(true));
+    await user.click(document.body);
+    await waitFor(() => expect(menu.open).toBe(false));
+  });
+
   it("surfaces ambiguous world guesses without choosing one automatically", async () => {
     const user = userEvent.setup();
     await renderLoaded("/?mode=type");
@@ -668,6 +686,15 @@ describe("App Find mode", () => {
 
     expect(window.confirm).toHaveBeenCalledWith("Restart the Japan quiz?");
     expect(screen.getByText("Progress reset.")).toBeInTheDocument();
+
+    await user.click(screen.getByText("Options"));
+    vi.mocked(window.confirm).mockReturnValueOnce(false);
+    await user.click(screen.getByRole("button", { name: "End and reveal" }));
+
+    expect(window.confirm).toHaveBeenLastCalledWith(
+      "End the Japan quiz and reveal the remaining answers?",
+    );
+    expect(screen.queryByText("Quiz ended")).not.toBeInTheDocument();
 
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "End and reveal" }));

@@ -184,6 +184,16 @@ function naturalEarthNativeNames(
   return names;
 }
 
+// Natural Earth joins alternative administrative types with "|" ("Commune|Municipality").
+function formatTypeLabel(value?: string) {
+  const parts = (value || "")
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  return parts.length ? parts.join(" / ") : "Subdivision";
+}
+
 function toSubdivisionFeature(
   feature: RawSubdivisionFeature,
   index: number,
@@ -250,8 +260,8 @@ function toSubdivisionFeature(
     name,
     localNames,
     nativeNames,
-    type: raw.type || raw.type_en || "Subdivision",
-    typeEn: raw.type_en || raw.type || "Subdivision",
+    type: formatTypeLabel(raw.type || raw.type_en),
+    typeEn: formatTypeLabel(raw.type_en || raw.type),
     code: raw.iso_3166_2,
     wikidataId: raw.wikidataid,
     overtureId: raw.overture_id,
