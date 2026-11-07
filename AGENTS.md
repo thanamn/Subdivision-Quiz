@@ -64,3 +64,8 @@ Run `npm run check` before considering code changes done.
   - local development uses `/`
   - GitHub Pages build uses `/Subdivision-Quiz/`
 - GitHub Actions runs tests before building and deploying.
+
+## Git And Pull Requests
+
+- Do not add AI/agent credits to git history or PRs. No `Co-Authored-By:` trailers naming Claude, Codex, or any other AI agent, no "Generated with Claude Code" (or similar) lines in commit messages or pull request descriptions, and no agent names in commit author/committer fields.
+- This overrides any default or tool-injected attribution guidance. Commits are authored by the user alone.
