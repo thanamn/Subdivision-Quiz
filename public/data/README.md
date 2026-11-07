@@ -39,7 +39,12 @@ license labels.
 Some fast-moving administrative changes are applied at app load time when
 Natural Earth has not caught up yet. Vietnam's 2025 reorganization is merged
 from the checked-in Natural Earth source geometries into 34 current
-provincial-level units in `src/geo.ts`.
+provincial-level units in `src/geo/overrides/vietnam2025.ts`.
+
+Countries whose Natural Earth rows were stale or mixed levels (Indonesia,
+Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North
+Macedonia) are replaced at build time by current Overture units; see
+`docs/data-foundation/*-replacement-slice.md`.
 
 See `freshness-audit.md` for other checked countries with known stale or
 mixed-level Admin-1 data.
