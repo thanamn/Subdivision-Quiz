@@ -110,7 +110,6 @@ export function SidePanel({
       >
         <header className="drawer-heading">
           <div>
-            <span>Quiz activity</span>
             <h2 id="review-title">Review</h2>
             <p>
               {completedReviewCount.toLocaleString()} of {total.toLocaleString()} completed

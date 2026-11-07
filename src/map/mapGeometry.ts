@@ -341,7 +341,10 @@ export function hintBoxForFeature(
   };
 }
 
-export function focusTransformForItem(item: PathDatum) {
+export function focusTransformForItem(
+  item: PathDatum,
+  viewport: { height: number; width: number } = { height: HEIGHT, width: WIDTH },
+) {
   const bounds = item.bounds;
   const width = Math.max(bounds[1][0] - bounds[0][0], 1);
   const height = Math.max(bounds[1][1] - bounds[0][1], 1);
@@ -352,8 +355,8 @@ export function focusTransformForItem(item: PathDatum) {
     ? item.tinyMarker.y
     : (bounds[0][1] + bounds[1][1]) / 2;
   const fitScale = Math.min(
-    (WIDTH - FOCUS_PADDING_X * 2) / width,
-    (HEIGHT - FOCUS_PADDING_Y * 2) / height,
+    (viewport.width - FOCUS_PADDING_X * 2) / width,
+    (viewport.height - FOCUS_PADDING_Y * 2) / height,
   );
   const scale = clamp(
     item.tinyMarker
@@ -362,8 +365,8 @@ export function focusTransformForItem(item: PathDatum) {
     FOCUS_MIN_ZOOM,
     FOCUS_MAX_ZOOM,
   );
-  const x = WIDTH / 2 - centerX * scale;
-  const y = HEIGHT / 2 - centerY * scale;
+  const x = viewport.width / 2 - centerX * scale;
+  const y = viewport.height / 2 - centerY * scale;
 
   return zoomIdentity.translate(x, y).scale(scale);
 }

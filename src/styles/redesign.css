@@ -33,8 +33,12 @@
   --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
   --duration-fast: 120ms;
   --duration-base: 200ms;
+  --hit: 44px;
   color: var(--ink);
   background: var(--paper);
+  color-scheme: light;
+  accent-color: var(--sea);
+  caret-color: var(--sea);
   font-family: "Space Grotesk Variable", "Noto Sans Thai", "Noto Sans JP", ui-sans-serif,
     system-ui, sans-serif;
 }
@@ -42,6 +46,16 @@
 body {
   background: var(--paper);
   color: var(--ink);
+}
+
+::selection {
+  background: rgba(11, 118, 110, 0.22);
+  color: var(--ink);
+}
+
+* {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
 }
 
 button,
@@ -644,7 +658,7 @@ summary:active {
 }
 
 .guess-form input::placeholder {
-  color: #697a7c;
+  color: var(--ink-muted);
 }
 
 .guess-form button,
@@ -662,15 +676,20 @@ summary:active {
 }
 
 .mode-row {
-  width: 188px;
+  width: auto;
+  min-width: 188px;
   min-height: 42px;
+}
+
+.mode-row button {
+  padding: 0 var(--space-3);
+  white-space: nowrap;
 }
 
 .notice {
   height: 42px;
   min-height: 42px;
   border: 0;
-  border-left: 3px solid var(--sea);
   border-radius: 0;
   background: transparent;
   color: var(--ink-soft);
@@ -901,15 +920,15 @@ summary:active {
   fill: var(--land);
 }
 
+/* State changes the fill only. Neighbouring regions paint over each other's shared
+   edge, so a per-state border colour makes that edge break up (a white wrong-click
+   border used to erase the line between it and its neighbours). */
 .subdivision.is-missed {
   fill: var(--coral-pale);
-  stroke: #985444;
 }
 
 .subdivision.is-wrong {
   fill: #f2c1b3;
-  stroke: rgba(255, 255, 255, 0.84);
-  stroke-width: 0.9;
 }
 
 .subdivision.is-found {
@@ -1032,14 +1051,6 @@ summary:active {
   display: grid;
 }
 
-.drawer-heading > div > span {
-  color: var(--sea-dark);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .drawer-heading h2 {
   margin: var(--space-1) 0 0;
   font-size: 1.55rem;
@@ -1134,13 +1145,6 @@ summary:active {
   box-shadow: var(--shadow-lg);
 }
 
-.tutorial-kicker {
-  border-color: #b9d8d1;
-  border-radius: 999px;
-  background: var(--sea-pale);
-  color: var(--sea-dark);
-}
-
 .tutorial-card h2 {
   font-size: clamp(2rem, 5vw, 2.65rem);
   letter-spacing: -0.045em;
@@ -1158,14 +1162,32 @@ summary:active {
   text-align: center;
 }
 
+.tutorial-steps {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+
 .tutorial-steps div {
-  border-color: var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  row-gap: 2px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .tutorial-steps svg {
+  grid-row: 1 / span 2;
+  margin-top: 2px;
   color: var(--sea);
+}
+
+.tutorial-steps strong,
+.tutorial-steps span {
+  grid-column: 2;
 }
 
 .tutorial-start {
@@ -1328,10 +1350,28 @@ summary:active {
     border-bottom: 1px solid var(--line);
   }
 
-  .map-shell {
+  /* Stacked layout: controls take their natural height, the map fills the rest. */
+  .app {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  .workspace,
+  .play-area,
+  .map-stage {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .map-shell,
+  .map-stage.is-find-stage .map-shell {
+    flex: 1 1 auto;
     height: auto;
-    min-height: 440px;
-    aspect-ratio: 16 / 10;
+    min-height: 420px;
+    aspect-ratio: auto;
   }
 
   .find-map-hud {
@@ -1339,12 +1379,6 @@ summary:active {
     width: 100%;
     margin: var(--space-2) 0 var(--space-1);
     box-shadow: none;
-  }
-
-  .map-stage.is-find-stage .map-shell {
-    height: auto;
-    min-height: 440px;
-    aspect-ratio: 16 / 10;
   }
 }
 
@@ -1404,10 +1438,23 @@ summary:active {
     left: 0;
   }
 
+  /* The map picker already names the scope, so the title block yields its space
+     to the controls and the map. */
   .map-heading {
+    min-height: 0;
     align-items: stretch;
     flex-direction: column;
     gap: var(--space-2);
+  }
+
+  .map-heading > div:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 
   .map-heading-actions {
@@ -1418,6 +1465,30 @@ summary:active {
   .map-heading-actions > .panel-actions {
     width: 100%;
     order: 2;
+  }
+
+  .map-heading-actions:has(> .type-actions) {
+    flex-wrap: nowrap;
+  }
+
+  .map-heading-actions > .type-actions {
+    width: auto;
+    order: 3;
+  }
+
+  .icon-button,
+  .zoom-controls button,
+  .drawer-close {
+    width: var(--hit);
+    height: var(--hit);
+  }
+
+  .map-picker-trigger {
+    min-height: var(--hit);
+  }
+
+  .session-menu > summary {
+    min-height: var(--hit);
   }
 
   .map-heading-actions > .metric-row,
@@ -1442,28 +1513,45 @@ summary:active {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
+  /* Type mode: toggle and status share one line, the answer field sits directly
+     above the map. */
+  .quiz-bar:not(.is-find-mode) {
+    grid-template-columns: auto minmax(0, 1fr);
+    border-bottom: 0;
+    padding: 0;
+  }
+
   .quiz-bar:not(.is-find-mode) .mode-row {
     grid-column: 1;
     order: 1;
   }
 
-  .quiz-bar:not(.is-find-mode) .panel-actions {
-    grid-column: 2;
-    order: 1;
-  }
-
   .quiz-bar:not(.is-find-mode) .notice {
-    grid-column: 1 / -1;
-    order: 2;
+    display: flex;
+    height: auto;
+    min-height: 0;
+    grid-column: 2;
+    align-items: center;
+    padding: 0 var(--space-1);
+    overflow: visible;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    white-space: normal;
+    order: 1;
   }
 
   .quiz-bar:not(.is-find-mode) .guess-form {
     grid-column: 1 / -1;
-    order: 3;
+    order: 2;
   }
 
   .quiz-bar .mode-row {
     width: auto;
+    min-width: 0;
+  }
+
+  .quiz-bar .mode-row button {
+    padding: 0 12px;
   }
 
   .quiz-bar .notice {
@@ -1507,9 +1595,9 @@ summary:active {
     grid-column: 1 / -1;
   }
 
-  .map-shell {
-    min-height: 340px;
-    aspect-ratio: 4 / 3;
+  .map-shell,
+  .map-stage.is-find-stage .map-shell {
+    min-height: 360px;
   }
 
   .drawer-scrim {
@@ -1564,13 +1652,19 @@ summary:active {
   }
 
   .quiz-mode-switch button {
-    width: 42px;
-    font-size: 0;
+    padding: 0 var(--space-2);
   }
 
-  .quiz-mode-switch button svg {
-    width: 17px;
-    height: 17px;
+  .guess-form {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .guess-form button {
+    grid-column: auto;
+  }
+
+  .metric-row {
+    grid-template-columns: repeat(3, minmax(52px, 1fr));
   }
 
   .metric-row.is-find-mode {
@@ -1581,7 +1675,12 @@ summary:active {
     padding: var(--space-2) var(--space-1);
   }
 
+  .metric-row div:first-child {
+    padding-left: var(--space-2);
+  }
+
   .review-toggle {
+    padding: 0 var(--space-2);
     font-size: 0;
   }
 
@@ -1589,13 +1688,22 @@ summary:active {
     font-size: 0.7rem;
   }
 
+  /* Hint, skip, reveal and options share one row instead of stacking. */
   .panel-actions.find-actions {
     align-items: stretch;
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .panel-actions.find-actions .quiz-action-group {
-    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: var(--space-2);
+  }
+
+  .panel-actions.find-actions .quiz-action-group button {
+    grid-column: auto;
+    gap: var(--space-1);
   }
 
   .panel-actions.find-actions .quiz-action-group button {
@@ -1742,7 +1850,7 @@ summary:active {
   }
 
   .type-map-hud .quiz-bar {
-    grid-template-columns: 160px minmax(280px, 1fr);
+    grid-template-columns: auto minmax(280px, 1fr);
     min-height: 0;
     gap: var(--space-2);
     margin: 0;
@@ -1823,5 +1931,13 @@ summary:active {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Very narrow phones: labels give way to icons only when there is truly no room. */
+@media (max-width: 359px) {
+  .quiz-mode-switch button {
+    width: 42px;
+    font-size: 0;
   }
 }

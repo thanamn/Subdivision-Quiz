@@ -349,7 +349,6 @@ describe("App loading and shell", () => {
       name: "First-level divisions around the world",
     });
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText("How to play")).toBeInTheDocument();
     expect(
       within(dialog).getByText(
         "Many names can work for the same place, like Hokkaidō, Hokkaido, or 北海道.",
