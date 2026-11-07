@@ -20,6 +20,13 @@ import { normalizeGuess } from "../../../src/geo/normalization";
 import { loadAdmin1Topology } from "../../../src/geo/topology";
 import type { CountryRegionLookup } from "../../../src/geo/topologyTypes";
 import { sha256 } from "./io";
+import {
+  NATURAL_EARTH_RELEASE,
+  naturalEarthSourceReference,
+  projectReference as sharedProjectReference,
+  recordMigration,
+  scriptFor,
+} from "./shared";
 import type {
   CountryComparison,
   CountryMigrationConfig,
@@ -33,7 +40,6 @@ import type {
 } from "./types";
 
 const REVIEWED_AT = "2026-08-22";
-const NATURAL_EARTH_RELEASE = "5.1.1";
 
 function sourceReferenceKey(reference: SourceReference) {
   return [
@@ -78,13 +84,7 @@ function naturalEarthReference(
   feature: SubdivisionFeature,
   propertyPath?: string,
 ): SourceReference {
-  return {
-    sourceId: "natural-earth-admin1",
-    release: NATURAL_EARTH_RELEASE,
-    recordId: feature.properties.adm1Code,
-    propertyPath,
-    retrievedAt: REVIEWED_AT,
-  };
+  return naturalEarthSourceReference(feature.properties.adm1Code, propertyPath, REVIEWED_AT);
 }
 
 function overtureReference(
@@ -105,21 +105,7 @@ function overtureReference(
 }
 
 function projectReference(propertyPath?: string): SourceReference {
-  return {
-    sourceId: "project-editorial",
-    propertyPath,
-    retrievedAt: REVIEWED_AT,
-  };
-}
-
-function scriptFor(value: string) {
-  if (/\p{Script=Han}/u.test(value)) {
-    return "Jpan";
-  }
-  if (/\p{Script=Latin}/u.test(value)) {
-    return "Latn";
-  }
-  return undefined;
+  return sharedProjectReference(propertyPath, REVIEWED_AT);
 }
 
 function overtureRuleKind(variant: string | null): NameKind {
@@ -943,32 +929,11 @@ export function buildCountryVerticalSlice({
       properties.canonical_names = runtimeNameCandidates;
     }
   }
-  const existingMetadata = migratedTopology.metadata || {};
-  const existingMigrations = Array.isArray(existingMetadata.canonicalMigrations)
-    ? existingMetadata.canonicalMigrations.filter(
-        (value): value is string => typeof value === "string",
-      )
-    : [];
-  const existingGeometryPolicy =
-    existingMetadata.geometryPolicy &&
-    typeof existingMetadata.geometryPolicy === "object"
-      ? (existingMetadata.geometryPolicy as Record<string, string>)
-      : {};
-  migratedTopology.metadata = {
-    schemaVersion: "1.0.0",
-    databaseLicense: "ODbL-1.0",
-    licenseUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
-    attribution:
-      "Overture Maps Foundation and contributors; Natural Earth; Wikidata; mledoze/countries; Subdivision Quiz editorial data",
-    overtureRelease: release.releaseId,
-    canonicalMigrations: [
-      ...new Set([...existingMigrations, config.legacyCountryCode]),
-    ].sort(),
-    geometryPolicy: {
-      ...existingGeometryPolicy,
-      [config.legacyCountryCode]: config.geometryPolicy,
-    },
-  };
+  migratedTopology.metadata = recordMigration(migratedTopology.metadata, {
+    countryCode: config.legacyCountryCode,
+    geometryPolicy: config.geometryPolicy,
+    releaseId: release.releaseId,
+  });
 
   const migrated = countryFeatures(migratedTopology, countryRegions, config);
   const legacyByCode = featureByCode(legacy);

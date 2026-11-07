@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "reason": "Playable-level policy for countries whose Natural Earth rows are replaced by current units. Each entry names the units to expect, the languages whose names are kept, display rules, and why the country is replaced. Edit this file, not TypeScript, to change a country's policy.",
+  "releasePath": "data/canonical/releases/2026-10-21.0.json",
+  "extractPath": "data/canonical/extracts/overture-2026-10-21.0.json",
+  "extractConfigPath": "data/canonical/bakeoff/replacement-config-2026-10-21.0.json",
+  "geometryTier": "overture-detail",
+  "jobs": [
+    {
+      "slug": "indonesia",
+      "editorialSupplement": false,
+      "id": "indonesia",
+      "label": "Indonesia",
+      "unitLabel": "provinces",
+      "legacyCountryCode": "IDN",
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "expectedCount": 38,
+      "expectedLegacyCount": 33,
+      "localLanguages": [
+        "id"
+      ],
+      "geographicRegions": [
+        "geo-southeast-asia"
+      ],
+      "quizCollections": [
+        "quiz-indonesia-provinces"
+      ],
+      "defaultTypeEn": "Province",
+      "runtimeIdPrefix": "IDN-OV",
+      "reviewReason": "Indonesia replacement slice: Natural Earth predates the 2022-2024 Papua province creations and North Kalimantan, so the 38 current provinces come from Overture identity, names and land geometry. The 33 surviving provinces keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 38 current provinces"
+    },
+    {
+      "slug": "kazakhstan",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "KAZ-OV",
+      "defaultTypeEn": "Region",
+      "id": "kazakhstan",
+      "label": "Kazakhstan",
+      "unitLabel": "regions and cities",
+      "legacyCountryCode": "KAZ",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "expectedCount": 20,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "kk"
+      ],
+      "geographicRegions": [
+        "geo-central-asia"
+      ],
+      "quizCollections": [
+        "quiz-kazakhstan-regions"
+      ],
+      "reviewReason": "Kazakhstan replacement slice: Natural Earth predates the 2022 creation of Abai, Jetisu and Ulytau and the city status of Shymkent, so the 20 current units come from Overture. The 16 surviving units keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 20 current regions and cities"
+    },
+    {
+      "slug": "nepal",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "NPL-OV",
+      "defaultTypeEn": "Province",
+      "id": "nepal",
+      "label": "Nepal",
+      "unitLabel": "provinces",
+      "legacyCountryCode": "NPL",
+      "countryCode": "NP",
+      "countryName": "Nepal",
+      "expectedCount": 7,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "ne"
+      ],
+      "geographicRegions": [
+        "geo-south-asia"
+      ],
+      "quizCollections": [
+        "quiz-nepal-provinces"
+      ],
+      "reviewReason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the seven current provinces"
+    },
+    {
+      "slug": "myanmar",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "MMR-OV",
+      "defaultTypeEn": "Region",
+      "id": "myanmar",
+      "label": "Myanmar",
+      "unitLabel": "states, regions and the union territory",
+      "legacyCountryCode": "MMR",
+      "countryCode": "MM",
+      "countryName": "Myanmar",
+      "expectedCount": 15,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "my"
+      ],
+      "geographicRegions": [
+        "geo-southeast-asia"
+      ],
+      "quizCollections": [
+        "quiz-myanmar-states-and-regions"
+      ],
+      "reviewReason": "Myanmar replacement slice: Natural Earth lacks the Naypyidaw Union Territory, so the 15 current first-level units come from Overture. The 14 existing units keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 15 current first-level units"
+    },
+    {
+      "slug": "latvia",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "LVA-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "latvia",
+      "label": "Latvia",
+      "unitLabel": "municipalities and state cities",
+      "legacyCountryCode": "LVA",
+      "countryCode": "LV",
+      "countryName": "Latvia",
+      "expectedCount": 42,
+      "expectedLegacyCount": 119,
+      "localLanguages": [
+        "lv"
+      ],
+      "geographicRegions": [
+        "geo-northern-europe"
+      ],
+      "quizCollections": [
+        "quiz-latvia-municipalities"
+      ],
+      "preferSourceDisplayName": true,
+      "reviewReason": "Latvia replacement slice: Natural Earth still has the 119 local authorities that the 2021 reform replaced, so the 42 current units (35 municipalities and 7 state cities) come from Overture. The seven state cities keep their legacy runtime IDs; the other legacy rows are retired.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 42 current municipalities and state cities"
+    },
+    {
+      "slug": "norway",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NOR-OV",
+      "defaultTypeEn": "County",
+      "id": "norway",
+      "label": "Norway",
+      "unitLabel": "counties",
+      "legacyCountryCode": "NOR",
+      "countryCode": "NO",
+      "countryName": "Norway",
+      "expectedCount": 15,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "nb"
+      ],
+      "geographicRegions": [
+        "geo-northern-europe"
+      ],
+      "quizCollections": [
+        "quiz-norway-counties"
+      ],
+      "reviewReason": "Norway replacement slice: Natural Earth predates the 2018 county mergers and the 2024 reversal, so the 15 current counties come from Overture. Counties that kept their name and Wikidata identity keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 15 current counties"
+    },
+    {
+      "slug": "philippines",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "PHL-OV",
+      "defaultTypeEn": "Province",
+      "id": "philippines",
+      "label": "Philippines",
+      "unitLabel": "provinces and the National Capital Region",
+      "legacyCountryCode": "PHL",
+      "countryCode": "PH",
+      "countryName": "Philippines",
+      "expectedCount": 83,
+      "expectedLegacyCount": 118,
+      "localLanguages": [
+        "tl"
+      ],
+      "geographicRegions": [
+        "geo-southeast-asia"
+      ],
+      "quizCollections": [
+        "quiz-philippines-provinces"
+      ],
+      "preferSourceType": true,
+      "reviewReason": "Philippines replacement slice: Natural Earth mixes provinces with 37 independent and highly urbanized cities and still has the old Maguindanao, so the 82 current provinces plus the province-less National Capital Region come from Overture. Cities are retired because their territory lies inside the province geometry.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 82 provinces and the National Capital Region"
+    },
+    {
+      "slug": "north-macedonia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MKD-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "north-macedonia",
+      "label": "North Macedonia",
+      "unitLabel": "municipalities",
+      "legacyCountryCode": "MKD",
+      "countryCode": "MK",
+      "countryName": "North Macedonia",
+      "expectedCount": 80,
+      "expectedLegacyCount": 84,
+      "localLanguages": [
+        "mk"
+      ],
+      "geographicRegions": [
+        "geo-southeast-europe"
+      ],
+      "quizCollections": [
+        "quiz-north-macedonia-municipalities"
+      ],
+      "displayNameStripPrefixes": [
+        "Municipality of "
+      ],
+      "reviewReason": "North Macedonia replacement slice: Natural Earth mixes statistical regions with municipalities, so the 80 current municipalities (70 outside Skopje plus the 10 that make up the City of Skopje) come from Overture. The City of Skopje itself is excluded to avoid overlapping its own municipalities.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 80 current municipalities"
+    }
+  ]
+}

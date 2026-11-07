@@ -81,23 +81,29 @@ the canonical slices second, then builds independently licensed media metadata.
 
 ## Replacement slices and re-pinning
 
-Countries whose Natural Earth rows are out of date are replaced by current units
-(`scripts/canonical/pipeline/replacements.ts` lists them). Each one is built only
-from retained inputs: the reviewed extract, a balanced geometry snapshot, the
-legacy Natural Earth rows being replaced, and a small editorial supplement.
+Countries whose Natural Earth rows are out of date are replaced by current units.
+Their policy (expected counts, languages, display rules and the reason) lives in
+`policies/replacements.json`, which is validated against the schema; edit that
+file rather than code. Each country is built only from retained inputs: the
+reviewed extract, a geometry snapshot per tier, the legacy Natural Earth rows
+being replaced, an identity registry, and an optional editorial supplement.
 
 Overture keeps public releases for roughly 60 days, so a pinned release stops
 being queryable. Moving to a newer release is an explicit step:
 
 ```sh
-# 1. add data/canonical/releases/<id>.json and a replacement config for it
-python scripts/overture/import_bakeoff.py --config <config> --release <pin> --output <extract>
-python scripts/overture/extract_replacement_geometry.py --config <config> --release <pin> --extract <extract>
-# 2. retain the Natural Earth rows before replacing them
-npx tsx scripts/canonical/snapshot.ts --country <ISO3>
-# 3. rebuild and validate
+# 1. add data/canonical/releases/<id>.json and an extract config for it, then
+#    point policies/replacements.json at them
+# 2. retain the Natural Earth rows before replacing them (once per new country)
+npm run data:snapshot -- --country <ISO3>
+# 3. refresh the extract and geometry from the pinned release
+npm run overture:replacements
+# 4. rebuild offline and validate
 npm run data:canonical && npm run check
 ```
+
+`GEOMETRY_TIER=overture-balanced npm run data:canonical` embeds a different
+retained tier for a comparison without changing the policy.
 
 The current replacement release is `2026-10-21.0` (schema v2.0.0). Japan and Mexico
 still cite the original `2026-08-19.0` pin, which remains valid because its

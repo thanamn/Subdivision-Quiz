@@ -12,6 +12,8 @@
     "data:validate": "tsx scripts/canonical/validate.ts",
     "data:canonical": "tsx scripts/canonical/build.ts",
     "overture:bakeoff": "tsx scripts/overture/run.ts",
+    "overture:replacements": "tsx scripts/overture/run_replacements.ts",
+    "data:snapshot": "tsx scripts/canonical/snapshot.ts",
     "overture:geometry-bakeoff": "tsx scripts/overture/run_geometry_bakeoff.ts --scope japan",
     "overture:geometry-bakeoff:asia": "tsx scripts/overture/run_geometry_bakeoff.ts --scope asia",
     "audit:short-latin": "node scripts/audit-short-latin-matches.mjs",

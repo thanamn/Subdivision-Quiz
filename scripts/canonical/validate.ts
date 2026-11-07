@@ -10,6 +10,7 @@ import {
   REPLACEMENT_CONFIG_PATH,
   REPLACEMENT_EXTRACT_PATH,
   REPLACEMENT_JOBS,
+  REPLACEMENT_POLICY_PATH,
   REPLACEMENT_RELEASE_PATH,
   type ReplacementJob,
 } from "./pipeline/replacements";
@@ -90,6 +91,7 @@ const documents = [
     file: "public/data/data-attribution.json",
     definition: "attributionManifestDocument",
   },
+  { file: REPLACEMENT_POLICY_PATH, definition: "replacementPolicyDocument" },
   { file: REPLACEMENT_RELEASE_PATH, definition: "releasePin" },
   { file: REPLACEMENT_CONFIG_PATH, definition: "bakeoffConfigDocument" },
   { file: REPLACEMENT_EXTRACT_PATH, definition: "overtureBakeoffDocument" },
@@ -905,6 +907,18 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
   validateCanonicalSemantics(
     "data/canonical/records/mexico.json",
     loaded.get("data/canonical/records/mexico.json") || {},
+    issues,
+  );
+  const policyJobs = Array.isArray(loaded.get(REPLACEMENT_POLICY_PATH)?.jobs)
+    ? (loaded.get(REPLACEMENT_POLICY_PATH)?.jobs as JsonRecord[])
+    : [];
+  uniqueFieldValues(REPLACEMENT_POLICY_PATH, "replacement slug", policyJobs, "slug", issues);
+  uniqueFieldValues(REPLACEMENT_POLICY_PATH, "replacement jurisdiction", policyJobs, "id", issues);
+  uniqueFieldValues(
+    REPLACEMENT_POLICY_PATH,
+    "replaced Natural Earth country",
+    policyJobs,
+    "legacyCountryCode",
     issues,
   );
   for (const job of REPLACEMENT_JOBS) {

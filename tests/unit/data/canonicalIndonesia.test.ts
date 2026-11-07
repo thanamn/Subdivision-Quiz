@@ -11,7 +11,8 @@ import countryRegions from "../../../public/data/country-regions.json";
 import { buildNameIndex } from "../../../src/geo/nameIndex";
 import { normalizeGuess } from "../../../src/geo/normalization";
 import { loadAdmin1Topology } from "../../../src/geo/topology";
-import { buildIndonesiaReplacementSlice } from "../../../scripts/canonical/pipeline/indonesia";
+import { buildReplacementSlice } from "../../../scripts/canonical/pipeline/replacement";
+import { REPLACEMENT_JOBS } from "../../../scripts/canonical/pipeline/replacements";
 import type { LegacySnapshot } from "../../../scripts/canonical/pipeline/replacement";
 import type {
   IdentityRegistry,
@@ -24,10 +25,12 @@ import type { TopologyLike } from "../../../scripts/canonical/pipeline/geometry"
 const runtime = loadAdmin1Topology(topology, countryRegions);
 const indonesia = runtime.filter((feature) => feature.properties.countryCode === "IDN");
 const legacy = (legacySnapshot as unknown as LegacySnapshot).features;
+const INDONESIA = REPLACEMENT_JOBS.find((job) => job.slug === "indonesia")!.config;
 const NEW_PROVINCES = ["ID-KU", "ID-PD", "ID-PE", "ID-PS", "ID-PT"];
 
 function rebuild() {
-  return buildIndonesiaReplacementSlice({
+  return buildReplacementSlice({
+    config: INDONESIA,
     topology: topology as unknown as RuntimeTopology,
     countryRegions,
     bakeoff: bakeoff as unknown as OvertureBakeoff,
@@ -192,7 +195,8 @@ describe("Indonesia replacement slice", () => {
     };
 
     expect(() =>
-      buildIndonesiaReplacementSlice({
+      buildReplacementSlice({
+    config: INDONESIA,
         topology: topology as unknown as RuntimeTopology,
         countryRegions,
         bakeoff: bakeoff as unknown as OvertureBakeoff,

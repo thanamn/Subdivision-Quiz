@@ -19,6 +19,12 @@ import {
   type ReplacementItem,
   type TopologyLike,
 } from "./geometry";
+import {
+  naturalEarthSourceReference,
+  projectReference as sharedProjectReference,
+  recordMigration,
+  scriptFor,
+} from "./shared";
 import type {
   IdentityRegistry,
   OvertureBakeoff,
@@ -28,7 +34,6 @@ import type {
 } from "./types";
 
 const REVIEWED_AT = "2026-11-08";
-const NATURAL_EARTH_RELEASE = "5.1.1";
 
 export type ReplacementConfig = {
   id: string;
@@ -165,36 +170,11 @@ function wikidataReference(
 }
 
 function naturalEarthReference(adm1Code: string, propertyPath?: string): SourceReference {
-  return {
-    sourceId: "natural-earth-admin1",
-    release: NATURAL_EARTH_RELEASE,
-    recordId: adm1Code,
-    propertyPath,
-    retrievedAt: REVIEWED_AT,
-  };
+  return naturalEarthSourceReference(adm1Code, propertyPath, REVIEWED_AT);
 }
 
 function projectReference(propertyPath?: string): SourceReference {
-  return { sourceId: "project-editorial", propertyPath, retrievedAt: REVIEWED_AT };
-}
-
-function scriptFor(value: string) {
-  if (/\p{Script=Han}/u.test(value)) {
-    return "Jpan";
-  }
-  if (/\p{Script=Cyrillic}/u.test(value)) {
-    return "Cyrl";
-  }
-  if (/\p{Script=Devanagari}/u.test(value)) {
-    return "Deva";
-  }
-  if (/\p{Script=Myanmar}/u.test(value)) {
-    return "Mymr";
-  }
-  if (/\p{Script=Latin}/u.test(value)) {
-    return "Latn";
-  }
-  return undefined;
+  return sharedProjectReference(propertyPath, REVIEWED_AT);
 }
 
 function isoTail(iso: string) {
@@ -849,22 +829,11 @@ export function buildReplacementSlice({
     source: geometrySnapshot,
     items,
   });
-  const existingMetadata = replaced.topology.metadata || {};
-  const existingMigrations = Array.isArray(existingMetadata.canonicalMigrations)
-    ? existingMetadata.canonicalMigrations.filter((value): value is string => typeof value === "string")
-    : [];
-  const existingGeometryPolicy =
-    existingMetadata.geometryPolicy && typeof existingMetadata.geometryPolicy === "object"
-      ? (existingMetadata.geometryPolicy as Record<string, string>)
-      : {};
-  replaced.topology.metadata = {
-    ...existingMetadata,
-    canonicalMigrations: [...new Set([...existingMigrations, config.legacyCountryCode])].sort(),
-    geometryPolicy: {
-      ...existingGeometryPolicy,
-      [config.legacyCountryCode]: config.geometryPolicy,
-    },
-  };
+  replaced.topology.metadata = recordMigration(replaced.topology.metadata, {
+    countryCode: config.legacyCountryCode,
+    geometryPolicy: config.geometryPolicy,
+    releaseId: release.releaseId,
+  });
 
   const features = loadAdmin1Topology(replaced.topology, countryRegions).filter(
     (feature) => feature.properties.countryCode === config.legacyCountryCode,
