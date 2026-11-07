@@ -27,6 +27,7 @@ import {
 } from "../domain/nativeNames";
 import { wikidataIdForFeature } from "../domain/identifiers";
 import { CompletionConfetti } from "../components/CompletionConfetti";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { NoticeBar } from "../components/NoticeBar";
 import { ProgressStats } from "../components/ProgressStats";
 import { SidePanel } from "../components/SidePanel";
@@ -192,6 +193,10 @@ export default function App() {
   const [progressReady, setProgressReady] = useState(false);
   const [progressKey, setProgressKey] = useState<string | null>(null);
   const [showTutorial, setShowTutorial] = useState(initialTutorialOpen);
+  const [pendingConfirm, setPendingConfirm] = useState<"giveUp" | "restart" | null>(
+    null,
+  );
+  const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
   const [loadingError, setLoadingError] = useState<string | null>(null);
   const [confettiRun, setConfettiRun] = useState(0);
   const [completedCountryGlow, setCompletedCountryGlow] = useState({
@@ -666,10 +671,10 @@ export default function App() {
   }, [key, quizMode]);
 
   function giveUpQuiz() {
-    if (!window.confirm(`End the ${label} quiz and reveal the remaining answers?`)) {
-      return;
-    }
+    setPendingConfirm("giveUp");
+  }
 
+  function performGiveUp() {
     setGaveUp(true);
     setActivityOpen(true);
     if (quizMode === "find") {
@@ -704,10 +709,15 @@ export default function App() {
           findQuiz.findStats.skips
         : guessed.size;
 
-    if (hasProgress && !window.confirm(`Restart the ${label} quiz?`)) {
+    if (hasProgress) {
+      setPendingConfirm("restart");
       return;
     }
 
+    performRestart();
+  }
+
+  function performRestart() {
     clearProgress(currentProgressKey);
     setGuessed(new Set());
     setRevealedIds(new Set());
@@ -736,6 +746,32 @@ export default function App() {
       </a>
       <CompletionConfetti run={confettiRun} />
       {showTutorial ? <TutorialOverlay dismissTutorial={dismissTutorial} /> : null}
+      {pendingConfirm === "giveUp" ? (
+        <ConfirmDialog
+          title="End this quiz?"
+          message={`End the ${label} quiz and reveal the remaining answers?`}
+          confirmLabel="End and reveal"
+          cancelLabel="Keep playing"
+          onCancel={cancelPendingConfirm}
+          onConfirm={() => {
+            setPendingConfirm(null);
+            performGiveUp();
+          }}
+        />
+      ) : null}
+      {pendingConfirm === "restart" ? (
+        <ConfirmDialog
+          title="Reset progress?"
+          message={`Restart the ${label} quiz? Your progress in this map will be cleared.`}
+          confirmLabel="Reset progress"
+          cancelLabel="Keep progress"
+          onCancel={cancelPendingConfirm}
+          onConfirm={() => {
+            setPendingConfirm(null);
+            performRestart();
+          }}
+        />
+      ) : null}
 
       <TopBar
         countries={countries}

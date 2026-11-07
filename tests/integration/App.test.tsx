@@ -194,7 +194,7 @@ beforeEach(() => {
   window.localStorage.clear();
   window.history.pushState(null, "", "/");
   installFetchMock();
-  vi.spyOn(window, "confirm").mockReturnValue(true);
+  vi.spyOn(window, "confirm");
   vi.spyOn(Math, "random").mockReturnValue(0);
 });
 
@@ -501,6 +501,9 @@ describe("App Type mode", () => {
 
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "Reset progress" }),
+    );
 
     await waitFor(() => expect(metricValue("time")).toBe("0:00"));
     expect(
@@ -554,7 +557,10 @@ describe("App Type mode", () => {
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
 
-    expect(window.confirm).toHaveBeenCalledWith("Restart the Mexico quiz?");
+    expect(screen.getByRole("alertdialog")).toHaveTextContent("Restart the Mexico quiz?");
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "Reset progress" }),
+    );
     await waitFor(() => expect(window.localStorage.getItem(activeKey)).toBe("[]"));
     expect(window.localStorage.getItem(otherKey)).toBe(JSON.stringify(["keep-me"]));
     expect(screen.getByText("Progress reset.")).toBeInTheDocument();
@@ -713,20 +719,27 @@ describe("App Find mode", () => {
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
 
-    expect(window.confirm).toHaveBeenCalledWith("Restart the Japan quiz?");
+    let dialog = screen.getByRole("alertdialog");
+    expect(dialog).toHaveTextContent("Restart the Japan quiz?");
+    await user.click(within(dialog).getByRole("button", { name: "Reset progress" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(screen.getByText("Progress reset.")).toBeInTheDocument();
 
     await user.click(screen.getByText("Options"));
-    vi.mocked(window.confirm).mockReturnValueOnce(false);
     await user.click(screen.getByRole("button", { name: "End and reveal" }));
 
-    expect(window.confirm).toHaveBeenLastCalledWith(
-      "End the Japan quiz and reveal the remaining answers?",
-    );
+    dialog = screen.getByRole("alertdialog");
+    expect(dialog).toHaveTextContent("End the Japan quiz and reveal the remaining answers?");
+    await user.click(within(dialog).getByRole("button", { name: "Keep playing" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(screen.queryByText("Quiz ended")).not.toBeInTheDocument();
 
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "End and reveal" }));
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "End and reveal" }),
+    );
+    expect(window.confirm).not.toHaveBeenCalled();
 
     expect(screen.getByText("Quiz ended. The remaining subdivisions are revealed.")).toBeInTheDocument();
     expect(screen.getAllByText("Quiz ended").length).toBeGreaterThan(0);
