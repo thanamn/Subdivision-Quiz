@@ -1,0 +1,1763 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-gl-av",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "860b54ba-1b01-4227-90a1-db2c0cf11857"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GL-AV"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q44593409"
+        },
+        {
+          "system": "osm-relation",
+          "value": "8514493"
+        }
+      ],
+      "names": [
+        {
+          "value": "Avannaata",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-05T20:20:17Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Avannaata",
+          "language": "kl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-05T20:20:17Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Avannaata Kommunia",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-02-05T20:20:17Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:3299e155-a679-4baa-acbd-8e42624af862",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-05T20:20:17Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-greenland-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:26333bd4-e52c-4340-a998-21507be75dfc",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -74.12505340576172,
+            68.79877471923828,
+            -43.999996185302734,
+            81.45498657226562
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 897,
+          "sha256": "0fea65cbf95be8261203d625c245b98cee18081c1f7c74ab22a2ba3a98cf871e"
+        },
+        {
+          "id": "overture-division-area:f42b381c-375d-4adf-8940-a8d11ffd9cb3",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -73.25115203857422,
+            68.79877471923828,
+            -43.999996185302734,
+            81.25633239746094
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 9646,
+          "sha256": "c1359a18f6af1c639cf6e4c1b2ba90ca2a2192edac00c55d703b900d805d58db"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "860b54ba-1b01-4227-90a1-db2c0cf11857",
+          "sourceTimestamp": "2026-02-05T20:20:17Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gl-ku",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "2cd2950d-0842-4eae-b76f-64d71b540cff"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GL-KU"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q478813"
+        },
+        {
+          "system": "osm-relation",
+          "value": "8512366"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GRL-2740"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "VG",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GRL-2740",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Kujalleq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2740",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kujalleq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-06T23:32:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kujalleq",
+          "language": "kl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-06T23:32:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kommune Kujalleq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2740",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kujalleq Kommunia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2740",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kommune Kujalleq",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-06T23:32:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:3299e155-a679-4baa-acbd-8e42624af862",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-06T23:32:36Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-greenland-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:045f6c25-9a04-4c7d-91cf-480788488b41",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T23:32:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -48.4616813659668,
+            59.74573516845703,
+            -42.04934310913086,
+            62.75324249267578
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 7316,
+          "sha256": "deb304cf6b3d7d4e70bfa0205b2c41718747a51cf680980e28e52d845a1a96a4"
+        },
+        {
+          "id": "overture-division-area:a1b51afd-dea5-4726-966e-5d18b5589d51",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T23:32:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -49.0314826965332,
+            59.515380859375,
+            -41.25331115722656,
+            62.75806427001953
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 136,
+          "sha256": "c9c78bda93a8aa10e278ebc0f363a1502f29995a7bcd9300ffa64fce1ad1b163"
+        },
+        {
+          "id": "natural-earth-adm1:GRL-2740",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2740",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+            "sourceTimestamp": "2026-01-06T23:32:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2740",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-06T23:32:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-06T23:32:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T23:32:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "2cd2950d-0842-4eae-b76f-64d71b540cff",
+          "sourceTimestamp": "2026-01-06T23:32:36Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GRL-2740",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gl-q1991632",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "871955a6-13cb-4911-8957-a86f56119f78"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1991632"
+        },
+        {
+          "system": "osm-relation",
+          "value": "11878829"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GRL-2738"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "VG",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GRL-2738",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Pituffik",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2738",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Pituffik",
+          "language": "kl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-05T20:20:17Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Thule Air Base",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2738",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:3299e155-a679-4baa-acbd-8e42624af862",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-05T20:20:17Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-greenland-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:43beacc0-335c-4b6c-b390-343cef111bd7",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -69.05693817138672,
+            76.30004119873047,
+            -67.66345977783203,
+            76.60020446777344
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 358,
+          "sha256": "999ce36198930b1483882578ab43cff86a35931e48e36e2a852bcc0a84e328b8"
+        },
+        {
+          "id": "natural-earth-adm1:GRL-2738",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2738",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2738",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-05T20:20:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "871955a6-13cb-4911-8957-a86f56119f78",
+          "sourceTimestamp": "2026-02-05T20:20:17Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GRL-2738",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gl-qe",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "5913b5d1-2c2a-49a0-9f99-d297514e4445"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GL-QE"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q476233"
+        },
+        {
+          "system": "osm-relation",
+          "value": "8514368"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GRL-2741"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "VG",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GRL-2741",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Qeqqata",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2741",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Qeqqata",
+          "language": "kl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-11-09T12:18:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Qeqqata Kommunia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2741",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Qeqqata Kommunia",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2024-11-09T12:18:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:3299e155-a679-4baa-acbd-8e42624af862",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-11-09T12:18:25Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-greenland-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1653869e-3f0c-40a4-aa22-eb25b6d54c4a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-09T12:18:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -54.63986587524414,
+            64.3701171875,
+            -43.999996185302734,
+            67.78579711914062
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 276,
+          "sha256": "52b85ade379cdf040e1e294db5177fdb7bb7c4997d85ad132131b00e8c3daea2"
+        },
+        {
+          "id": "overture-division-area:fb5ee0b2-29ed-45c0-9340-3b36de6c2c07",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-09T12:18:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -54.05813217163086,
+            64.56410217285156,
+            -43.999996185302734,
+            67.77225494384766
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 5593,
+          "sha256": "f9a4603711e74440a6eaeace5c17c6c3e53e10399adef98886aebb121fca5e14"
+        },
+        {
+          "id": "natural-earth-adm1:GRL-2741",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2741",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+            "sourceTimestamp": "2024-11-09T12:18:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2741",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-11-09T12:18:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-11-09T12:18:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-09T12:18:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "5913b5d1-2c2a-49a0-9f99-d297514e4445",
+          "sourceTimestamp": "2024-11-09T12:18:25Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GRL-2741",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gl-qt",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "3b319366-bcd5-4258-9333-3765918d4f13"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GL-QT"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q44593337"
+        },
+        {
+          "system": "osm-relation",
+          "value": "8514395"
+        }
+      ],
+      "names": [
+        {
+          "value": "Qeqertalik",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-07-04T20:49:04Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Qeqertalik",
+          "language": "kl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-07-04T20:49:04Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kommune Qeqertalik",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-07-04T20:49:04Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:3299e155-a679-4baa-acbd-8e42624af862",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-07-04T20:49:04Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-greenland-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3e56c94a-b788-4892-9a81-1575cb035f1a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-04T20:49:04Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -54.97604751586914,
+            67.46768951416016,
+            -43.999996185302734,
+            70.33031463623047
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 5451,
+          "sha256": "bfec5e412d559a315ae32828ed091a0284e64f170f2c139a764fd0ef113ed72e"
+        },
+        {
+          "id": "overture-division-area:4e944144-4b87-44a8-a589-23b24eb03399",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-04T20:49:04Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -55.61334228515625,
+            67.3633041381836,
+            -43.999996185302734,
+            70.3741683959961
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 209,
+          "sha256": "b0542aeefd5d345232962f9509797f3242c83f347b4693e49eb1423097671523"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+            "sourceTimestamp": "2025-07-04T20:49:04Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-07-04T20:49:04Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-07-04T20:49:04Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-04T20:49:04Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "3b319366-bcd5-4258-9333-3765918d4f13",
+          "sourceTimestamp": "2025-07-04T20:49:04Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gl-sm",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "bbc61392-d4db-4b62-917d-c3929f388e2a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GL-SM"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q695387"
+        },
+        {
+          "system": "osm-relation",
+          "value": "8515166"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GRL-2739"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "VG",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GRL-2739",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Sermersooq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2739",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sermersooq",
+          "language": "kl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-05-29T15:04:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kommuneqarfik Sermersooq",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GRL-2739",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kommuneqarfik Sermersooq",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-05-29T15:04:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:3299e155-a679-4baa-acbd-8e42624af862",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-05-29T15:04:42Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-greenland-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:01fa1777-d28a-4a3d-8a88-b13091f58c9a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-29T15:04:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -52.24948501586914,
+            60.95429992675781,
+            -21.38397979736328,
+            71.94284057617188
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 15968,
+          "sha256": "a754a849d14b398f6767d95c6f8a75e36cc33703378f9033045a910c36c89019"
+        },
+        {
+          "id": "overture-division-area:310c9958-0410-4f26-8b15-c8e015544601",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-29T15:04:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -52.790096282958984,
+            60.850181579589844,
+            -20.78093910217285,
+            71.94284057617188
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1110,
+          "sha256": "2034fa65334c7d40b0a4b8af9bb245bf577bf0843a5652ac2a8520741898a534"
+        },
+        {
+          "id": "natural-earth-adm1:GRL-2739",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2739",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+            "sourceTimestamp": "2025-05-29T15:04:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GRL-2739",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-05-29T15:04:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-05-29T15:04:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-29T15:04:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "bbc61392-d4db-4b62-917d-c3929f388e2a",
+          "sourceTimestamp": "2025-05-29T15:04:42Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GRL-2739",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

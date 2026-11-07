@@ -1,0 +1,3409 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-mz-a",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b0387992-54b6-412a-9ccf-846f56d6690e"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-A"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q622799"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908366"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1199"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NS",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1199",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Niassa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1199",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Niassa Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-13T09:57:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Niassa",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-13T09:57:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Niassa",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-09-13T09:57:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província do Niassa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1199",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-13T09:57:47Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:082366de-1f2b-48b3-8b3d-81a60e86bc94",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            34.37822723388672,
+            -15.480220794677734,
+            38.48690414428711,
+            -11.258686065673828
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 13708,
+          "sha256": "55aebe95d00bfa2a1c7d7d58ac336b3ad6fcd10b25986666efd02c2f2f29007f"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1199",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1199",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1199",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b0387992-54b6-412a-9ccf-846f56d6690e",
+          "sourceTimestamp": "2026-09-13T09:57:47Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1199",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-b",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "11b96f26-01f8-430e-84fb-15d0bac69638"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-B"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q622792"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908440"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1192"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "MN",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1192",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Manica",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1192",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Manica Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-18T10:01:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Manica",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-18T10:01:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Manica",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-06-18T10:01:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Manica",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1192",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-18T10:01:39Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:510d1700-fc7f-46e9-91cf-e0a78015ec90",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-18T10:01:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            32.362735748291016,
+            -21.585166931152344,
+            34.53966522216797,
+            -16.389055252075195
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 12085,
+          "sha256": "ad23a3e70c699733f35438d9671156acb66af46a0fa03ccd6088d458707a56a4"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1192",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1192",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+            "sourceTimestamp": "2026-06-18T10:01:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1192",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-18T10:01:39Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-18T10:01:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-18T10:01:39Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "11b96f26-01f8-430e-84fb-15d0bac69638",
+          "sourceTimestamp": "2026-06-18T10:01:39Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1192",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-g",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e391bbfe-cfe0-49bf-91dd-9bc93981b563"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-G"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q466526"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908438"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1207"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "GA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1207",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Gaza",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1207",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gaza Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-26T11:30:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gaza",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-26T11:30:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gaza",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-08-26T11:30:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Gaza",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1207",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-26T11:30:49Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:80030737-ff8f-4457-95f8-53c5f30f7063",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            31.307376861572266,
+            -25.38265609741211,
+            34.47319030761719,
+            -21.310455322265625
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 15713,
+          "sha256": "b65bce8bdd7e7145cdcd8492eeb5f74958fc5560475f91d2397886c4dc9027b4"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1207",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1207",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1207",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e391bbfe-cfe0-49bf-91dd-9bc93981b563",
+          "sourceTimestamp": "2026-08-26T11:30:49Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1207",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-i",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "247d10a8-56eb-41c1-b602-cbba3c0f5e84"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-I"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q466547"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908439"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1925"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "IN",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1925",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Inhambane",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1925",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Inhambane Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-26T11:30:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Inhambane",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-26T11:30:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Inhambane",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-08-26T11:30:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Inhambane",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1925",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-26T11:30:49Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:2c16286e-c438-4114-9578-8f8e81846e88",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            33.161155700683594,
+            -24.86292839050293,
+            35.6032829284668,
+            -20.885089874267578
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 23640,
+          "sha256": "1654760a5fc2faed8831b6d4e6723cb8682060897e9287399e7b22e8b1eedc4c"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1925",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1925",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1925",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T11:30:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "247d10a8-56eb-41c1-b602-cbba3c0f5e84",
+          "sourceTimestamp": "2026-08-26T11:30:49Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1925",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-l",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ab6e5d34-075f-42ef-b33b-cc055249415d"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-L"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q379658"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908441"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1927"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "MP",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1927",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Maputo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1927",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Maputo Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-07-29T18:24:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Maputo",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-29T18:24:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Maputo",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-07-29T18:24:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Maputo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1927",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-29T18:24:49Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:e93d7baf-bdc6-4182-8b2b-1ef8a9b21a34",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-29T18:24:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            31.93054962158203,
+            -26.868127822875977,
+            33.13692092895508,
+            -24.20527458190918
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 10737,
+          "sha256": "43adff2b5608c095a72605c25222a1c1123905e3fc4788b0db0bee0c1fde22e1"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1927",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1927",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+            "sourceTimestamp": "2026-07-29T18:24:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1927",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-29T18:24:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-29T18:24:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-29T18:24:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ab6e5d34-075f-42ef-b33b-cc055249415d",
+          "sourceTimestamp": "2026-07-29T18:24:49Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1927",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-mpm",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "111af59c-1ec4-45ba-ae21-08fd052db3ec"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-MPM"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q3889"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3348644"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-5854"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "MP",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-5854",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Maputo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-5854",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cidade de Maputo",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-23T17:30:22Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Maputo",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-06-23T17:30:22Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-23T17:30:22Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:c4d7ff5e-9890-4314-82d0-6fcc23311e80",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-23T17:30:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            32.43996810913086,
+            -26.090024948120117,
+            32.993675231933594,
+            -25.811702728271484
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2808,
+          "sha256": "c7411e1bde5c2c0eb1fa04eecc5ae107ec64eb5c775fdf7eabe0289e7448944d"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-5854",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-5854",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+            "sourceTimestamp": "2026-06-23T17:30:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-5854",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-23T17:30:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-23T17:30:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-23T17:30:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "111af59c-1ec4-45ba-ae21-08fd052db3ec",
+          "sourceTimestamp": "2026-06-23T17:30:22Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-5854",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-n",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "62b18ab1-5e31-4020-b579-67746eb221a9"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-N"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q622794"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908365"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1200"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NM",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1200",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Nampula",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1200",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nampula Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-07T08:22:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nampula",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-07T08:22:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nampula",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-08-07T08:22:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Moçambique",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1200",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Nampula",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1200",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-07T08:22:00Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9332ef72-88e9-4406-9c60-61c34a264a34",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-07T08:22:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            36.69550323486328,
+            -16.89888572692871,
+            40.83930969238281,
+            -13.444923400878906
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 35601,
+          "sha256": "9c190bd4320b34a7af42b5ffb90edcf353c5927f20cbf6ebb83f64482b488ed1"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1200",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1200",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+            "sourceTimestamp": "2026-08-07T08:22:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1200",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-07T08:22:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-07T08:22:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-07T08:22:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "62b18ab1-5e31-4020-b579-67746eb221a9",
+          "sourceTimestamp": "2026-08-07T08:22:00Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1200",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-p",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "9d10e53b-2d87-4c97-9fbb-c10a5d181735"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-P"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q466538"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908364"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1198"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CD",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1198",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Cabo Delgado",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1198",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cabo Delgado Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-14T20:13:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cabo Delgado",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-14T20:13:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cabo Delgado",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-08-14T20:13:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Cabo Delgado",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1198",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-14T20:13:47Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b72f41de-c53b-4c88-af7e-1e6efe05e06f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-14T20:13:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            37.93805694580078,
+            -14.16530990600586,
+            40.7161750793457,
+            -10.470808982849121
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 29916,
+          "sha256": "4f48c4ba513e36c5619a10e5a09dc29461c7d8fc6ee25339f5fe11eaefdc11e9"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1198",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1198",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+            "sourceTimestamp": "2026-08-14T20:13:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1198",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-14T20:13:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-14T20:13:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-14T20:13:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "9d10e53b-2d87-4c97-9fbb-c10a5d181735",
+          "sourceTimestamp": "2026-08-14T20:13:47Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1198",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-q",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-Q"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q622803"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2997943"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1906"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "ZA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1906",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Zambezia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1906",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Zambezia Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-19T20:55:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Zambézia",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-19T20:55:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Zambézia",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-02-19T20:55:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Provincia de Zambezia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1906",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-19T20:55:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:2d2df0b2-d203-4a04-8142-96bb6925a734",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-19T20:55:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            35.143245697021484,
+            -18.901519775390625,
+            39.14481735229492,
+            -15.001193046569824
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 19833,
+          "sha256": "702c4a8eed0ccc65a23774c5c6fced1ed9bc1a0bb323746c9ecf7c1d1be0f44a"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1906",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1906",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+            "sourceTimestamp": "2026-02-19T20:55:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1906",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-19T20:55:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-19T20:55:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-19T20:55:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a0d675a3-e13b-47f6-9c7c-882b2cc1c64c",
+          "sourceTimestamp": "2026-02-19T20:55:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1906",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-s",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "55143eae-1d4d-44fc-a108-e889ec1d754c"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-S"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q622801"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908442"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1905"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1905",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Sofala",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1905",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sofala Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-25T08:19:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sofala",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-25T08:19:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sofala",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-01-25T08:19:09Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Sofala",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1905",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-25T08:19:09Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:505960f4-bbd4-4489-83e2-116b6d8bbd6c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-25T08:19:09Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            33.38136672973633,
+            -21.316843032836914,
+            36.19341278076172,
+            -16.801355361938477
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 12512,
+          "sha256": "f57cbc9e36ec4e955e33ec2537e009d469d8380b93d8cabd8587b393728cb07b"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1905",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1905",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+            "sourceTimestamp": "2026-01-25T08:19:09Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1905",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-25T08:19:09Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-25T08:19:09Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-25T08:19:09Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "55143eae-1d4d-44fc-a108-e889ec1d754c",
+          "sourceTimestamp": "2026-01-25T08:19:09Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1905",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mz-t",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "MZ-T"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q605787"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2908443"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MOZ-1190"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MOZ-1190",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Tete",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1190",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tete Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-13T09:57:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tete",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-13T09:57:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tete",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+              "propertyPath": "/names/common/pt",
+              "sourceTimestamp": "2026-09-13T09:57:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Província de Tete",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MOZ-1190",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MZ"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0eaa295d-ea26-4860-8751-af41d3c75748",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-13T09:57:47Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MZ",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-mozambique-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:6ef5cfcc-66b9-42ad-84c1-f91c278d8410",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            30.21216583251953,
+            -17.6981201171875,
+            35.34531021118164,
+            -13.998766899108887
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 13515,
+          "sha256": "77a188f22790c981d7ca17ba6e5b879c8cc258a05a672e4cc23c5a88ec7a5a6b"
+        },
+        {
+          "id": "natural-earth-adm1:MOZ-1190",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1190",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MOZ-1190",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T09:57:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "d42dc5d4-7f52-47e2-84c9-c698208a8f5f",
+          "sourceTimestamp": "2026-09-13T09:57:47Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MOZ-1190",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

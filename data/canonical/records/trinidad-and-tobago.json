@@ -1,0 +1,4014 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-tt-ari",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-ARI"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q661405"
+        },
+        {
+          "system": "osm-relation",
+          "value": "11146288"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-53"
+        }
+      ],
+      "names": [
+        {
+          "value": "Arima",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-53",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Arima",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-11-21T18:28:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-11-21T18:28:26Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:50c12b7a-2878-4fe2-b3d7-4f0aaaae2a1a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-21T18:28:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.297550201416016,
+            10.60515308380127,
+            -61.262603759765625,
+            10.655257225036621
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 76,
+          "sha256": "426b5f80c09694bf3f8662403dbaae03d633e68b4e37626336300057f146ded1"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-53",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-53",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+            "sourceTimestamp": "2024-11-21T18:28:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-53",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-11-21T18:28:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-11-21T18:28:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-21T18:28:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "d6da229d-5faa-4210-9e61-2c8b2dc3c2d9",
+          "sourceTimestamp": "2024-11-21T18:28:26Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-53",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-cha",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "6a6a7a1b-9701-4454-abd5-45262f66b105"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-CHA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1444575"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363641"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-63"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-63",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Chaguanas",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-63",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chaguanas",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2020-11-02T09:47:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2020-11-02T09:47:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:39f1f8fc-4e2d-4f14-80a4-79b28c6d6641",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2020-11-02T09:47:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.46829605102539,
+            10.503130912780762,
+            -61.3644905090332,
+            10.56628131866455
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 216,
+          "sha256": "7d92744a25177b7b7ab8b4b1a7ba027c3a5a39f52bbb9c242e26375185543bea"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-63",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-63",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+            "sourceTimestamp": "2020-11-02T09:47:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-63",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2020-11-02T09:47:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2020-11-02T09:47:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2020-11-02T09:47:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "6a6a7a1b-9701-4454-abd5-45262f66b105",
+          "sourceTimestamp": "2020-11-02T09:47:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-63",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-ctt",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-CTT"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2679127"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363415"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-58"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CT",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-58",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Couva-Tabaquite-Talparo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-58",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Couva-Tabaquite-Talparo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-23T00:40:01Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Couva",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-58",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-23T00:40:01Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ca495aaf-f39e-42e2-81b4-0fdea7644599",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-23T00:40:01Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.50201416015625,
+            10.307771682739258,
+            -61.1989631652832,
+            10.591446876525879
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1709,
+          "sha256": "709554fa8157c605986426d9f7015738b84a8a4edeb58c1c8055df52bb2c675a"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-58",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-58",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+            "sourceTimestamp": "2026-07-23T00:40:01Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-58",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-23T00:40:01Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-23T00:40:01Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-23T00:40:01Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "1d02b5fa-c23d-42fb-85a3-5cb3072a9c9c",
+          "sourceTimestamp": "2026-07-23T00:40:01Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-58",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-dmn",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-DMN"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2679107"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363636"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-51"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "DM",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-51",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Diego Martin Regional Corporation",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-51",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Diego Martin",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-03T22:22:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Petit Valley",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-51",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-03T22:22:07Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:52c3cfbc-0c4c-4cdc-8ead-974204992e4b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.76478576660156,
+            10.65728759765625,
+            -61.4956169128418,
+            10.77213191986084
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 7568,
+          "sha256": "76a9370a8854b2a7e0cb5a18e522029ab3c74334d15e99facb1de5fed284c555"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-51",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-51",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-51",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "5e635ebd-a30c-42aa-9572-f5bb8dc434d7",
+          "sourceTimestamp": "2026-10-03T22:22:07Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-51",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-mrc",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "eb917439-8737-4da6-99ee-0fae69648cc5"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-MRC"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2487249"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7361804"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-55"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "MR",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-55",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Mayaro-Rio Claro",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-55",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mayaro-Rio Claro",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-14T21:52:24Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rio Claro-Mayaro",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-55",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mayaro",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-55",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rio Claro",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-55",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-14T21:52:24Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:7d99bc72-640b-434a-9ec3-d1aee3ecc10e",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-14T21:52:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.24551773071289,
+            10.075050354003906,
+            -60.96553421020508,
+            10.444653511047363
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1555,
+          "sha256": "febabcd3bea93dfab3cc11b36b54f5ca2252277d7ec883dd8dba0f04541fa4a8"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-55",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-55",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+            "sourceTimestamp": "2026-06-14T21:52:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-55",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-14T21:52:24Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-14T21:52:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-14T21:52:24Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "eb917439-8737-4da6-99ee-0fae69648cc5",
+          "sourceTimestamp": "2026-06-14T21:52:24Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-55",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-ped",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ce2583d3-97b2-474a-aeea-784e5e17bf6a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-PED"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2056273"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363419"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-59"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PD",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-59",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Penal-Debe Regional Corporation",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-59",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Penal-Debe",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-10T02:10:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Penal",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-59",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-10T02:10:07Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:98b541cb-7947-4ca7-90b9-4d09600bef5a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-10T02:10:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.52437210083008,
+            10.067455291748047,
+            -61.37211990356445,
+            10.262985229492188
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 805,
+          "sha256": "c9f195863c0603c5e1be0cc190e51512e0109bc60407fd2f649d618691b281b6"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-59",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-59",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+            "sourceTimestamp": "2026-02-10T02:10:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-59",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-10T02:10:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-10T02:10:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-10T02:10:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ce2583d3-97b2-474a-aeea-784e5e17bf6a",
+          "sourceTimestamp": "2026-02-10T02:10:07Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-59",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-pos",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "6ac4a920-edc5-41d6-bd53-f37c9f859422"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-POS"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q39178"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363637"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-64"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PS",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-64",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Port of Spain",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-64",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Port of Spain",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-11-24T22:13:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Puer",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-64",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "City of Port of Spain",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-64",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-11-24T22:13:03Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:a27b11f3-94e6-4177-b7b9-6c22a2558b4d",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-24T22:13:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.54813766479492,
+            10.635394096374512,
+            -61.494144439697266,
+            10.681052207946777
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 480,
+          "sha256": "2f29ce93f9a1b7104a32d1e32a2489b5a39fdfd44acefd5fdf8535ce0341f26c"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-64",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-64",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+            "sourceTimestamp": "2025-11-24T22:13:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-64",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-11-24T22:13:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-11-24T22:13:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-24T22:13:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "6ac4a920-edc5-41d6-bd53-f37c9f859422",
+          "sourceTimestamp": "2025-11-24T22:13:03Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-64",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-prt",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-PRT"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2228167"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7361803"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-57"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PT",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-57",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Princes Town",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-57",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Princes Town",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-08T03:29:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-08T03:29:25Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:0c4bfa83-6dd2-463e-9547-da4835fb484c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.446311950683594,
+            10.069388389587402,
+            -61.18276596069336,
+            10.340947151184082
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 900,
+          "sha256": "8a5baf7cb04880f0fe420ec3332b559ebfeb518da62cff0e5f0bc4c92321bbc1"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-57",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-57",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-57",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "9427d9b6-34fe-40eb-b31b-0e402eddc4c1",
+          "sourceTimestamp": "2026-08-08T03:29:25Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-57",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-ptf",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-PTF"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q786957"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363418"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-60"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PF",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-60",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Point Fortin",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-60",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Point Fortin",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-10T03:25:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-10T03:25:30Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:a613d45d-93ba-4432-af3e-f51b85fac001",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-10T03:25:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.7076416015625,
+            10.141000747680664,
+            -61.63279342651367,
+            10.206555366516113
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 406,
+          "sha256": "607e0bc27040a1737601511d4c28c3ae2277d71ec4e74ce1a426dfbcd43d1c8c"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-60",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-60",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+            "sourceTimestamp": "2026-02-10T03:25:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-60",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-10T03:25:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-10T03:25:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-10T03:25:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "95cc9c56-6487-4bc9-b317-2b7dbb75e6ac",
+          "sourceTimestamp": "2026-02-10T03:25:30Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-60",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-sfo",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "92a0b7de-5765-4e75-86f1-783b8637fe48"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-SFO"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1023712"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363416"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-62"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SF",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-62",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "San Fernando",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-62",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Fernando",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-09-18T12:51:32Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-09-18T12:51:32Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:823cff7b-b08e-411f-9854-72738a65a726",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-09-18T12:51:32Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.50181579589844,
+            10.245888710021973,
+            -61.432796478271484,
+            10.314652442932129
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 691,
+          "sha256": "6d2e8b34baa24521f7f55cb3f6c3ce7121d80a3b21db5a01d831db819a359655"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-62",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-62",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+            "sourceTimestamp": "2024-09-18T12:51:32Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-62",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-09-18T12:51:32Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-09-18T12:51:32Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-09-18T12:51:32Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "92a0b7de-5765-4e75-86f1-783b8637fe48",
+          "sourceTimestamp": "2024-09-18T12:51:32Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-62",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-sge",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-SGE"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q290292"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363640"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-54"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SN",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-54",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Sangre Grande Regional Corporation",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-54",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sangre Grande",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-08T03:29:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-08T03:29:25Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:c50decaf-cc7b-4410-b0fd-2a1286e041e0",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.2452507019043,
+            10.430615425109863,
+            -60.90705108642578,
+            10.843856811523438
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 4192,
+          "sha256": "bc38cde82585f912ff17d97f36ba831cab5ca9bda10fc9aa423fa50f248da6e9"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-54",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-54",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-54",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-08T03:29:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "f63896bb-e0b8-4b06-ae2d-6b45eddf18e0",
+          "sourceTimestamp": "2026-08-08T03:29:25Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-54",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-sip",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-SIP"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2679119"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363417"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-52"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-52",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Siparia Regional Corporation",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-52",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Siparia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-03T01:32:57Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-03T01:32:57Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:72aabcbe-2c9f-478f-88e2-31135e055d19",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-03T01:32:57Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -62.015445709228516,
+            10.042841911315918,
+            -61.471717834472656,
+            10.2515230178833
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2156,
+          "sha256": "df0b94b49ab3b2da158e25d613c6ecad5149003af29510606eb80a27c81ac3b0"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-52",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-52",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+            "sourceTimestamp": "2026-10-03T01:32:57Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-52",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-03T01:32:57Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-03T01:32:57Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-03T01:32:57Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "82e00a1d-7f02-49d8-8a59-5cb2dac1b302",
+          "sourceTimestamp": "2026-10-03T01:32:57Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-52",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-sjl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "c3b5371f-1bae-4102-9f14-ba54504fb48a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-SJL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q979608"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363638"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-56"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SL",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-56",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "San Juan–Laventille",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-56",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Juan-Laventille",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-03T22:22:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Laventille",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-56",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-03T22:22:07Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:40a1f6fb-bf7e-4ecf-a72d-80bfd9fc0f8f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.51713562011719,
+            10.538107872009277,
+            -61.345481872558594,
+            10.813352584838867
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2830,
+          "sha256": "77b236e1cee63fbbd511e8f6f9516d666d18d51aee157af0e5cb19deb758504d"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-56",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-56",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-56",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-03T22:22:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "c3b5371f-1bae-4102-9f14-ba54504fb48a",
+          "sourceTimestamp": "2026-10-03T22:22:07Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-56",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-tob",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0271f290-a2ff-41fc-8008-0433cad0e056"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-TOB"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q185111"
+        },
+        {
+          "system": "osm-relation",
+          "value": "5176041"
+        }
+      ],
+      "names": [
+        {
+          "value": "Tobago",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-09T19:44:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tobago",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-09T19:44:44Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-09T19:44:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tobago",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-09T19:44:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-09T19:44:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:10d11d63-d6cf-4168-b09a-9bd8ba294e2f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-09T19:44:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -60.845703125,
+            11.134115219116211,
+            -60.51759719848633,
+            11.34672737121582
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 6997,
+          "sha256": "8e98bdc4724ce1577ef99cacd1f8e90abdc9d341673fd1e9297e3b4b9e0b0b1c"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+            "sourceTimestamp": "2026-08-09T19:44:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-09T19:44:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-09T19:44:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-09T19:44:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0271f290-a2ff-41fc-8008-0433cad0e056",
+          "sourceTimestamp": "2026-08-09T19:44:44Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tt-tup",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e077df7b-f846-4fdc-b1c3-da2778b6efce"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "TT-TUP"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1899163"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7363639"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TTO-61"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TP",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "TTO-61",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Tunapuna-Piarco Regional Corporation",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-61",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tunapuna-Piarco",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-26T20:08:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tunapuna",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TTO-61",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:5ac18bbb-9f14-4cf3-a507-f2fb610c8856",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-26T20:08:29Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-trinidad-and-tobago-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:13d37ffd-1215-40fd-9552-bdacf5672a74",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-26T20:08:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.43973159790039,
+            10.565505027770996,
+            -61.15485763549805,
+            10.807856559753418
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1676,
+          "sha256": "f19dd32d6a6e80c07beec73aa7073ad40d78b9db85e45c1b1dba86d9c48ec895"
+        },
+        {
+          "id": "natural-earth-adm1:TTO-61",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-61",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+            "sourceTimestamp": "2026-07-26T20:08:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TTO-61",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-26T20:08:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-26T20:08:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-26T20:08:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e077df7b-f846-4fdc-b1c3-da2778b6efce",
+          "sourceTimestamp": "2026-07-26T20:08:29Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TTO-61",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

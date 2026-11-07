@@ -23,6 +23,7 @@ keeping it.
 | Newly accepted answers | 8 |
 | Overture arcs added to the runtime topology | 259 |
 | Sub-grid island rings dropped while re-quantizing | 0 |
+| Units smaller than a grid cell, kept as marker squares in the world map | 0 |
 
 Overture source timestamps range from
 `2025-11-16T12:11:44Z` to

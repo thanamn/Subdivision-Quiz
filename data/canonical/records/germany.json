@@ -1,0 +1,6020 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-de-bb",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b1758af9-74d8-42a6-a1c7-726195112cdd"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-BB"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1208"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62504"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-3487"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-3487",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Brandenburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-3487",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Brandenburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Brandenburg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Brandenburg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Brandenburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-3487",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Brandenburg",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-11T14:18:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:bde5e2df-ed48-415b-8e98-52c0231fa583",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            11.26577091217041,
+            51.35900115966797,
+            14.765817642211914,
+            53.55906295776367
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 25979,
+          "sha256": "08a8de090ab64e241c45ab994de609725e74ac8eab60c1b24f7031613ac36b0e"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-3487",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-3487",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-3487",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b1758af9-74d8-42a6-a1c7-726195112cdd",
+          "sourceTimestamp": "2026-10-11T14:18:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-3487",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-be",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-BE"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q64"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62422"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1599"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1599",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Berlin",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1599",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Berlin",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-13T08:22:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Berlin",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-13T08:22:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Berlin",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-09-13T08:22:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Berlin",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1599",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Berlin",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-13T08:22:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-13T08:22:58Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:5d231bd3-41ee-4aed-84b2-e3c609063672",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T08:22:58Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            13.08834457397461,
+            52.33823776245117,
+            13.761162757873535,
+            52.67551040649414
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6015,
+          "sha256": "e1e53d78dc9acb5a68ed8beb3bd6e9843bc6b014372a1e2fba91c4679d3d2fea"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1599",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1599",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+            "sourceTimestamp": "2026-09-13T08:22:58Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1599",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-13T08:22:58Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-13T08:22:58Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T08:22:58Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "59f212f3-4e73-45d4-aca6-a8c5cb0c2bfd",
+          "sourceTimestamp": "2026-09-13T08:22:58Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1599",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-bw",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-BW"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q985"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62611"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1573"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BW",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1573",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Baden-Württemberg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1573",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Baden-Württemberg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-07T12:20:08Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Baden-Württemberg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-07T12:20:08Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Baden-Württemberg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-07T12:20:08Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Baden-Wuerttemberg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1573",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Baden-Württemberg",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-07T12:20:08Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-07T12:20:08Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:a7b10057-5e31-4ab7-9daf-c52c708fc18d",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T12:20:08Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            7.511745929718018,
+            47.53239440917969,
+            10.495628356933594,
+            49.79130172729492
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 30485,
+          "sha256": "7163724fbeb367b3c5f28ca12730ff775668993607dfc5f9dfe9b485e8e4dcef"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1573",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1573",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+            "sourceTimestamp": "2026-10-07T12:20:08Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1573",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-07T12:20:08Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-07T12:20:08Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T12:20:08Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "1513c96f-ac49-48ff-8f8c-fb0a566c5fa5",
+          "sourceTimestamp": "2026-10-07T12:20:08Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1573",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-by",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "83df49db-87df-4925-80fb-1fbb9cc9802b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-BY"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q980"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2145268"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1591"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BY",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1591",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Bavaria",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1591",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bavaria",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bayern",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bayern",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Bayern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1591",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bavaria",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Bayern",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Free State of Bavaria",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Slobodný štát Bavorsko",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Слободна Држава Баварска",
+          "language": "sr-Cyrl",
+          "script": "Cyrl",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Stad Dieub Bavaria",
+          "language": "br",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Svobodný stát Bavorsko",
+          "language": "cs",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "ولاية بفاريا الحرة",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-12T21:55:03Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:055748a3-027c-4007-8c03-9429b97a7bf8",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            8.976365089416504,
+            47.270111083984375,
+            13.839651107788086,
+            50.564720153808594
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 118309,
+          "sha256": "2955ea321c43265eddb12069471bcf87926fafbefbc34010faf3cf80b67de124"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1591",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1591",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1591",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "83df49db-87df-4925-80fb-1fbb9cc9802b",
+          "sourceTimestamp": "2026-10-12T21:55:03Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1591",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-hb",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "19df434f-cb19-43d7-95e4-4af77f29f605"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-HB"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1209"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62718"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1575"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "HB",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1575",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Free Hanseatic Bremen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1575",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bremen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bremen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bremen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie Hansestadt Bremen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1575",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Urbs Hanseatica Brema",
+          "language": "la",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bréma Szabad Hanzaváros",
+          "language": "hu",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Libera hansa urbo Bremeno",
+          "language": "eo",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie Hansestadt Bremen",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Free Hanseatic City of Bremen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Вольный ганзейский город Бремен",
+          "language": "ru",
+          "script": "Cyrl",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie Hansestadt Bremen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Wolne Hanzeatyckie Miasto Brema",
+          "language": "pl",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ville hanséatique libre de Brême",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Frije Hânzestêd Bremen",
+          "language": "fy",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "HB",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Friee Hansestadt Bremen",
+          "language": "nds",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:20:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-09T13:20:03Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:5d37e458-fd18-4d34-a56e-1873706b365b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T13:20:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            8.481592178344727,
+            53.01115798950195,
+            8.990830421447754,
+            53.61020278930664
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 3785,
+          "sha256": "f2f3f88cb8d2972b10b83b9f7a1a219f3d5b14051767b6e4767e3b5d4725b956"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1575",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1575",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+            "sourceTimestamp": "2026-10-09T13:20:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1575",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-09T13:20:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-09T13:20:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T13:20:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "19df434f-cb19-43d7-95e4-4af77f29f605",
+          "sourceTimestamp": "2026-10-09T13:20:03Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1575",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-he",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-HE"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1199"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62650"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1574"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "HE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1574",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Hesse",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1574",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hesse",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-11T09:26:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hessen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-11T09:26:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hessen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-11T09:26:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Hessen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1574",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-11T09:26:00Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:a5608c45-4b67-4060-a3e1-9e231c361cf4",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T09:26:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            7.772467136383057,
+            49.39527130126953,
+            10.23641586303711,
+            51.65779495239258
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 22952,
+          "sha256": "e184d7e271f4ecb3baa1a8222789b565da5a76e4faa0cf00753f5789499743d2"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1574",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1574",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+            "sourceTimestamp": "2026-10-11T09:26:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1574",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-11T09:26:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-11T09:26:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T09:26:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0fb59a86-de4f-4dea-b574-ac1d89e16f9d",
+          "sourceTimestamp": "2026-10-11T09:26:00Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1574",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-hh",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "4c1ca808-40a6-4573-aed0-cec8ca74cc41"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-HH"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1055"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62782"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1578"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "HH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1578",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Hamburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1578",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamburg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamburg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie und Hansestadt Hamburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1578",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie und Hansestadt Hamburg",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Free and Hanseatic City of Hamburg",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cidade Livre e Hanseática de Hamburgo",
+          "language": "pt",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie und Hansestadt Hamburg",
+          "language": "de",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "HH",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Friee un Hansestadt Hamborg",
+          "language": "nds",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ελεύθερη και Χανσεατική Πόλη του Αμβούργου",
+          "language": "el",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Free and Hanseatic City",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "مدينة هامبورغ الحرة الهانزية",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freie und Hansestadt",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-10T13:37:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-10T13:37:12Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9bb24708-5951-4eba-af6b-dfd4a971e9bd",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-10T13:37:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            8.104498863220215,
+            53.395111083984375,
+            10.325282096862793,
+            54.02765655517578
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 3662,
+          "sha256": "c576569b650591772ba1496a824b59e19d00d3341848a85e3f81e6da7c7b42d8"
+        },
+        {
+          "id": "overture-division-area:a628681a-02ff-4902-8869-9c55a4e6feb8",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-10T13:37:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            8.420623779296875,
+            53.395111083984375,
+            10.325282096862793,
+            53.964599609375
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 3656,
+          "sha256": "3dc5d3c9976d7c321c174d65ab1745577a15d56ce9276086557f4fcdabea96e0"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1578",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1578",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+            "sourceTimestamp": "2026-10-10T13:37:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1578",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-10T13:37:12Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-10T13:37:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-10T13:37:12Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "4c1ca808-40a6-4573-aed0-cec8ca74cc41",
+          "sourceTimestamp": "2026-10-10T13:37:12Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1578",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-mv",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-MV"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1196"
+        },
+        {
+          "system": "osm-relation",
+          "value": "28322"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-3488"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "MV",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-3488",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Mecklenburg-Western Pomerania",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-3488",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mecklenburg-Vorpommern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-07T00:33:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mecklenburg-Vorpommern",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-07T00:33:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mecklenburg-Vorpommern",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-07T00:33:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mecklenburg-West Pomerania",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-3488",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Mecklenburg-Vorpommern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-3488",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Mecklenburg-Vorpommern",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-07T00:33:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "ولاية مكلنبورغ فوربمرن",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-07T00:33:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-07T00:33:25Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:10e78d20-bc5d-4bc4-8117-97fe0a942286",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T00:33:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            10.593611717224121,
+            53.1103515625,
+            14.41222095489502,
+            54.68507766723633
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 13382,
+          "sha256": "e22aaa6b20a3947c2e6cf47fabfd447b1b5ff24f1bf0b98359017a5f0b075c41"
+        },
+        {
+          "id": "overture-division-area:1e1135e2-11c2-4523-9407-de8e7a196cb1",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T00:33:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            10.593611717224121,
+            53.1103515625,
+            14.41222095489502,
+            54.88496780395508
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 12672,
+          "sha256": "bccb7eb5cf0cac61e09fb48109d065b79d32e625b365b81ef3fc463fc2c8656d"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-3488",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-3488",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+            "sourceTimestamp": "2026-10-07T00:33:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-3488",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-07T00:33:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-07T00:33:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T00:33:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "c4669c5e-f44d-4805-ac78-bbc95a7f05f1",
+          "sourceTimestamp": "2026-10-07T00:33:25Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-3488",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-ni",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "968663d1-e16d-4444-aab8-f458482c5d2a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-NI"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1197"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62771"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1576"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1576",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Lower Saxony",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1576",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Lower Saxony",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Niedersachsen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Niedersachsen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Niedersachsen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1576",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-11T14:18:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:022292a0-f619-4a7c-ab85-5353a133316a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            6.345912933349609,
+            51.29506301879883,
+            11.598274230957031,
+            54.137847900390625
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 41340,
+          "sha256": "49dae592ee92266a36f8371761c978fdbd3c762002cc39d95badb287628b0e44"
+        },
+        {
+          "id": "overture-division-area:d44fc1dc-5cb6-4d88-b831-2bc5fad769da",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            6.64349889755249,
+            51.29506301879883,
+            11.598274230957031,
+            53.892181396484375
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 41089,
+          "sha256": "486d6de934766f17cafd28a3520133ab0f427bbea4eaa41762ea83d8a05609bc"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1576",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1576",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1576",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "968663d1-e16d-4444-aab8-f458482c5d2a",
+          "sourceTimestamp": "2026-10-11T14:18:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1576",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-nw",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-NW"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1198"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62761"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1572"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NW",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1572",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "North Rhine-Westphalia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1572",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "North Rhine-Westphalia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-28T12:15:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nordrhein-Westfalen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-28T12:15:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nordrhein-Westfalen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-09-28T12:15:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Nordrhein-Westfalen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1572",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "NRW",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-28T12:15:05Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-28T12:15:05Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:989567ea-5200-48aa-86e1-502eeee3a515",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-28T12:15:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            5.86631441116333,
+            50.322689056396484,
+            9.461742401123047,
+            52.531494140625
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 48213,
+          "sha256": "c31f3a2f91af174933016f781f47390601d0b9ea7bb4f4b3aaa8ec1b317943e2"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1572",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1572",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+            "sourceTimestamp": "2026-09-28T12:15:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1572",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-28T12:15:05Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-28T12:15:05Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-28T12:15:05Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b05dccde-9d9b-4179-b466-2d9c64d2e4a0",
+          "sourceTimestamp": "2026-09-28T12:15:05Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1572",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-rp",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-RP"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1200"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62341"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1580"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "RP",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1580",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Rhineland-Palatinate",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1580",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rhineland-Palatinate",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-16T19:41:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rheinland-Pfalz",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-16T19:41:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rheinland-Pfalz",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-09-16T19:41:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "RLP",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-16T19:41:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-16T19:41:54Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:53b703bb-ed9c-465e-9a21-7509e9aa3f8b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-16T19:41:54Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            6.1122589111328125,
+            48.96644592285156,
+            8.50831413269043,
+            50.94230651855469
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 26880,
+          "sha256": "dd595f0c7d7283b22f311968f2eb19e38a9b8a02f4fbfe19501d1b6ef22c8106"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1580",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1580",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+            "sourceTimestamp": "2026-09-16T19:41:54Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1580",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-16T19:41:54Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-16T19:41:54Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-16T19:41:54Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "fe87cffd-bfcd-47b2-b6cc-c4b483e1c287",
+          "sourceTimestamp": "2026-09-16T19:41:54Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1580",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-sh",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-SH"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1194"
+        },
+        {
+          "system": "osm-relation",
+          "value": "51529"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1579"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1579",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Schleswig-Holstein",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1579",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Schleswig-Holstein",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-09T21:33:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Schleswig-Holstein",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-09T21:33:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Schleswig-Holstein",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-09T21:33:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Schleswig-Holstein",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1579",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Schleswig Holstein",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T21:33:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-09T21:33:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:421c127c-470f-488f-8058-807592a54a4e",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T21:33:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            7.864843368530273,
+            53.35980987548828,
+            11.312658309936523,
+            55.05854797363281
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6913,
+          "sha256": "4c4a5bc6c63f77e65a520f2a60550ab3da14116f1e34a9c7e07952b3c17ffee0"
+        },
+        {
+          "id": "overture-division-area:c7c3c9cf-edb2-440f-8628-8da89eabb03c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T21:33:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            7.52116060256958,
+            53.35980987548828,
+            11.672386169433594,
+            55.09916687011719
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6695,
+          "sha256": "910db4b9fb20e0f88e054fae2b644ebb3e5d7c051e15b81134430325c75ace12"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1579",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1579",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+            "sourceTimestamp": "2026-10-09T21:33:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1579",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-09T21:33:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-09T21:33:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T21:33:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "dd779b54-ab37-4fa1-ade8-7b4d8cd5b157",
+          "sourceTimestamp": "2026-10-09T21:33:44Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1579",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-sl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-SL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1201"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62372"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1581"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SL",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1581",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Saarland",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1581",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saarland",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-27T15:09:24Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saarland",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-27T15:09:24Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saarland",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-08-27T15:09:24Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-27T15:09:24Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:f97e3bf1-a48f-4210-9380-fa5f1a1ad96a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-27T15:09:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            6.355790615081787,
+            49.1119499206543,
+            7.4048309326171875,
+            49.639427185058594
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 6335,
+          "sha256": "2fd84f4c248dcc0c2ee082827665ab4c6cfec9f3cf4e435022a73e7fcdac9b3a"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1581",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1581",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+            "sourceTimestamp": "2026-08-27T15:09:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1581",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-27T15:09:24Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-27T15:09:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-27T15:09:24Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "67d6a83b-f76c-4a93-ad96-ab884ebc4cc8",
+          "sourceTimestamp": "2026-08-27T15:09:24Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1581",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-sn",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-SN"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1202"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62467"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1601"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SN",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1601",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Saxony",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1601",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saxony",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sachsen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sachsen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Sachsen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1601",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Sachsen",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Free State of Saxony",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Sachsen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ελεύθερο Κρατίδιο της Σαξονίας",
+          "language": "el",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "وﻻية سكسونيا الحرة",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Свабодная дзяржава Саксонія",
+          "language": "be",
+          "script": "Cyrl",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T10:55:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-12T10:55:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:e56777f6-0ace-4a75-a79c-13f30f6b8672",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T10:55:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            11.871481895446777,
+            50.17132568359375,
+            15.04193115234375,
+            51.68497085571289
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 59541,
+          "sha256": "025826874e4e18d26c46edb8c3b27e769fefc6188b78f0bd9308b0d37a126b92"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1601",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1601",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+            "sourceTimestamp": "2026-10-12T10:55:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1601",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-12T10:55:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-12T10:55:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T10:55:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "3e1aa55a-1b9b-4d9b-8072-38ba413f6d2b",
+          "sourceTimestamp": "2026-10-12T10:55:44Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1601",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-st",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a36e56da-bdb7-4a55-9234-aab6144a7ab4"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-ST"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1206"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62607"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1600"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "ST",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1600",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Saxony-Anhalt",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1600",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saxony-Anhalt",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sachsen-Anhalt",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sachsen-Anhalt",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-11T14:18:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Land Sachsen-Anhalt",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1600",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-11T14:18:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3588c940-dab2-4f05-91e4-df96e23f052b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            10.560839653015137,
+            50.93783950805664,
+            13.18679428100586,
+            53.041786193847656
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 23468,
+          "sha256": "b9d6f13f845ee28d7c816ef0c714166a67416cca46269b77780a9586a8785c04"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1600",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1600",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1600",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-11T14:18:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a36e56da-bdb7-4a55-9234-aab6144a7ab4",
+          "sourceTimestamp": "2026-10-11T14:18:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1600",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-de-th",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e0ff5492-5758-4335-aabd-af1747925cd1"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DE-TH"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1205"
+        },
+        {
+          "system": "osm-relation",
+          "value": "62366"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DEU-1577"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "DEU-1577",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Thuringia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1577",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Thuringia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Thüringen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Thüringen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/common/de",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Thuringen",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DEU-1577",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Liberŝtato Turingio",
+          "language": "eo",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Thüringen",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Free State of Thuringia",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Freistaat Thüringen",
+          "language": "de",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Slobodný štát Durínsko",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Слободна држава Тирингија",
+          "language": "sr-Cyrl",
+          "script": "Cyrl",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Svobodný stát Durynsko",
+          "language": "cs",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "ولاية تورنغن الحرة",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Свабодная дзяржава Цюрынгія",
+          "language": "be",
+          "script": "Cyrl",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "TH",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Swobodny stat Durinska",
+          "language": "hsb",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T21:55:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DE"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:567d1698-7209-4b94-b7b8-0bc71bde0104",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-12T21:55:03Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DE",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-germany-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:e794b1cb-56ae-4791-9790-6b59cf686343",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            9.876960754394531,
+            50.204345703125,
+            12.653938293457031,
+            51.64928436279297
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 42259,
+          "sha256": "a775bc32e725a83e0be0f18d13ebcebc8c0ab5477e0d48adf6b357566ea784fe"
+        },
+        {
+          "id": "natural-earth-adm1:DEU-1577",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1577",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DEU-1577",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T21:55:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e0ff5492-5758-4335-aabd-af1747925cd1",
+          "sourceTimestamp": "2026-10-12T21:55:03Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DEU-1577",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

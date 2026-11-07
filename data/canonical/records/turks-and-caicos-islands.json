@@ -1,0 +1,1369 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-tc-0ba9037d",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7"
+        },
+        {
+          "system": "osm-relation",
+          "value": "4022017"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TCA-5008"
+        }
+      ],
+      "names": [
+        {
+          "value": "Salt Cay",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TCA-5008",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Salt Cay",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-20T12:02:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:6b050a63-82ab-40bc-85f6-dd3db7d01f2e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-20T12:02:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-turks-and-caicos-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ecf4ab25-75d8-4387-8a3f-cddb69ccd063",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-20T12:02:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -71.25139617919922,
+            21.17072296142578,
+            -71.08284759521484,
+            21.378704071044922
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2333,
+          "sha256": "d902b3a0e1e44f8601edcfc277e7e5f03cfdf6d328c059ce5916d27deb2b030c"
+        },
+        {
+          "id": "natural-earth-adm1:TCA-5008",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5008",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+            "sourceTimestamp": "2026-08-20T12:02:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5008",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-20T12:02:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-20T12:02:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-20T12:02:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0ba9037d-3b64-4afb-bae5-5e4d9ddb97b7",
+          "sourceTimestamp": "2026-08-20T12:02:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TCA-5008",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tc-eb4492ba",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "eb4492ba-7e45-4824-8bcd-3ca735047bc1"
+        },
+        {
+          "system": "osm-relation",
+          "value": "4027467"
+        }
+      ],
+      "names": [
+        {
+          "value": "Providenciales",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-05-18T17:50:08Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Providenciales",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-05-18T17:50:08Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:6b050a63-82ab-40bc-85f6-dd3db7d01f2e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-05-18T17:50:08Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-turks-and-caicos-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:516f9500-e680-42d4-9cca-26c72de52e6e",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-05-18T17:50:08Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -72.48282623291016,
+            21.62242889404297,
+            -72.12889862060547,
+            21.865478515625
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 3362,
+          "sha256": "58001f272101eede0bb0487cdd9d9075518842f634e81f501f73dac39d91b4b2"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+            "sourceTimestamp": "2026-05-18T17:50:08Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-05-18T17:50:08Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-05-18T17:50:08Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-05-18T17:50:08Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "eb4492ba-7e45-4824-8bcd-3ca735047bc1",
+          "sourceTimestamp": "2026-05-18T17:50:08Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tc-fbd5ec0a",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "fbd5ec0a-2f98-436e-8ad9-742188f55049"
+        },
+        {
+          "system": "osm-relation",
+          "value": "4022022"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TCA-5007"
+        }
+      ],
+      "names": [
+        {
+          "value": "Grand Turk",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TCA-5007",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Grand Turk",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-12-10T22:57:04Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:6b050a63-82ab-40bc-85f6-dd3db7d01f2e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-12-10T22:57:04Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-turks-and-caicos-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:0c9abca6-2b03-4174-9a6d-29fc49102020",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T22:57:04Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -71.15363311767578,
+            21.40969467163086,
+            -71.09261322021484,
+            21.513504028320312
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1858,
+          "sha256": "0621e79cf3cc39688d2b10055d86a266a5d1da22394af7aa06c33535e5101e54"
+        },
+        {
+          "id": "natural-earth-adm1:TCA-5007",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5007",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+            "sourceTimestamp": "2024-12-10T22:57:04Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5007",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-12-10T22:57:04Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-12-10T22:57:04Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T22:57:04Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "fbd5ec0a-2f98-436e-8ad9-742188f55049",
+          "sourceTimestamp": "2024-12-10T22:57:04Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TCA-5007",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tc-q1475037",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "70f1841d-dba5-4603-a8c7-e7347c8a9a11"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1475037"
+        },
+        {
+          "system": "osm-relation",
+          "value": "4024933"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TCA-5003"
+        }
+      ],
+      "names": [
+        {
+          "value": "Middle Caicos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TCA-5003",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Middle Caicos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-12-10T23:01:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:6b050a63-82ab-40bc-85f6-dd3db7d01f2e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-12-10T23:01:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-turks-and-caicos-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:c21b7051-7ce3-4494-9fc6-501c17bd11f5",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T23:01:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -71.85376739501953,
+            21.73304557800293,
+            -71.6373062133789,
+            21.85910987854004
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 957,
+          "sha256": "a3fe5ffc403c291666c2dbb961318a3e39f7343fad55a3b467facf0f634ce18d"
+        },
+        {
+          "id": "natural-earth-adm1:TCA-5003",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5003",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+            "sourceTimestamp": "2024-12-10T23:01:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5003",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-12-10T23:01:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-12-10T23:01:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T23:01:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "70f1841d-dba5-4603-a8c7-e7347c8a9a11",
+          "sourceTimestamp": "2024-12-10T23:01:44Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TCA-5003",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tc-q174861",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "553d496b-6cfb-4fc1-953b-54474d634b30"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q174861"
+        },
+        {
+          "system": "osm-relation",
+          "value": "4027454"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "TCA-5004"
+        }
+      ],
+      "names": [
+        {
+          "value": "North Caicos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "TCA-5004",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "North Caicos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-12-10T23:02:27Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:6b050a63-82ab-40bc-85f6-dd3db7d01f2e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-12-10T23:02:27Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-turks-and-caicos-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:c97a97de-dd31-48f5-8ba4-5b1ef27977a5",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T23:02:27Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -72.13742065429688,
+            21.818254470825195,
+            -71.85304260253906,
+            21.962451934814453
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2089,
+          "sha256": "74cdc688d078946cbb12a188c896e50152e1bfac5c25cafd1b241e5e1ea61b64"
+        },
+        {
+          "id": "natural-earth-adm1:TCA-5004",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5004",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+            "sourceTimestamp": "2024-12-10T23:02:27Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "TCA-5004",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-12-10T23:02:27Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-12-10T23:02:27Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T23:02:27Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "553d496b-6cfb-4fc1-953b-54474d634b30",
+          "sourceTimestamp": "2024-12-10T23:02:27Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "TCA-5004",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-tc-q921616",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "7db8d268-c660-4a81-b7eb-86330a8b6180"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q921616"
+        },
+        {
+          "system": "osm-relation",
+          "value": "4022028"
+        }
+      ],
+      "names": [
+        {
+          "value": "East Caicos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2023-01-24T00:39:17Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "East Caicos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2023-01-24T00:39:17Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "TC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:6b050a63-82ab-40bc-85f6-dd3db7d01f2e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2023-01-24T00:39:17Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:TC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-turks-and-caicos-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:c3d8f7c9-f359-4a46-a16d-4f8afa96de9e",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-01-24T00:39:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -71.72600555419922,
+            21.280437469482422,
+            -71.46116638183594,
+            21.772560119628906
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2784,
+          "sha256": "b1c0b7a6395d8669b1f0e880f53413fca1f761e942295d2b46f166787af69cbd"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+            "sourceTimestamp": "2023-01-24T00:39:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2023-01-24T00:39:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2023-01-24T00:39:17Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-01-24T00:39:17Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "7db8d268-c660-4a81-b7eb-86330a8b6180",
+          "sourceTimestamp": "2023-01-24T00:39:17Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

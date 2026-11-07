@@ -1,0 +1,2478 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-sk-bc",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "979a4e83-ebda-4886-95b3-3cf0ad34b687"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-BC"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q183640"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388270"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1052"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BC",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1052",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Banská Bystrica",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1052",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Banská Bystrica",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-13T08:12:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Banskobystrický kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-13T08:12:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Banskobystrický kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-10-13T08:12:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Banskobystrický",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1052",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-13T08:12:35Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:088c3025-24b4-46cf-889c-18cb1adbb2f4",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T08:12:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            18.478670120239258,
+            48.05363845825195,
+            20.46994972229004,
+            48.9472541809082
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 19836,
+          "sha256": "1168c5d7c01b0bcd1a526b1b589b5f0ab18d294991ffa09cc5adf91a4d74693e"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1052",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1052",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+            "sourceTimestamp": "2026-10-13T08:12:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1052",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-13T08:12:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-13T08:12:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T08:12:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "979a4e83-ebda-4886-95b3-3cf0ad34b687",
+          "sourceTimestamp": "2026-10-13T08:12:35Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1052",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-bl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "1e1710b7-6eab-48d7-b94d-9c823819a4eb"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-BL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q183498"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388265"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1051"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BL",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1051",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Bratislava",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1051",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Bratislava",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-29T17:23:06Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bratislavský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-29T17:23:06Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bratislavský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-09-29T17:23:06Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bratislavský",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1051",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-29T17:23:06Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:748f7472-dc9b-4eee-9c9e-85eca7769290",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-29T17:23:06Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            16.833189010620117,
+            48.00666427612305,
+            17.529199600219727,
+            48.65403366088867
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 7271,
+          "sha256": "dd245af89a4c05f529bb30acc3ecc4ca31d1563cc2f7410430213ed22857103a"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1051",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1051",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+            "sourceTimestamp": "2026-09-29T17:23:06Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1051",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-29T17:23:06Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-29T17:23:06Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-29T17:23:06Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "1e1710b7-6eab-48d7-b94d-9c823819a4eb",
+          "sourceTimestamp": "2026-09-29T17:23:06Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1051",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-ki",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "2e55218d-7327-4518-914b-4b4c955adf4e"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-KI"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q186295"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388272"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1057"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "KI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1057",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Košice",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1057",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Košice",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-27T19:21:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Košický kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-27T19:21:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Košický kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-09-27T19:21:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Košický",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1057",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-27T19:21:34Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:d2bb8371-212b-4f6f-a468-f4296242b414",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            20.18121910095215,
+            48.33258056640625,
+            22.387651443481445,
+            49.01988983154297
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 18211,
+          "sha256": "0df276798f5ab662f80c490219ae641ba79b2713ca01cfefb9645c6a19bc53f6"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1057",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1057",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1057",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "2e55218d-7327-4518-914b-4b4c955adf4e",
+          "sourceTimestamp": "2026-09-27T19:21:34Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1057",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-ni",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "cf6203f9-3e99-40f5-b031-93375e194ea7"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-NI"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q184548"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388268"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1054"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1054",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Nitra",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1054",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Nitra",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-05T18:53:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nitriansky kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-05T18:53:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nitriansky kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-10-05T18:53:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nitriansky",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1054",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-05T18:53:49Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3e600f8e-23a6-4c38-8ca6-c0b4913d679c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-05T18:53:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            17.70541763305664,
+            47.731178283691406,
+            19.072132110595703,
+            48.71443176269531
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 14390,
+          "sha256": "28d362696c7170b20952edff16b36fc3f56f4a189a5f13d404ba74e0962a458d"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1054",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1054",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+            "sourceTimestamp": "2026-10-05T18:53:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1054",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-05T18:53:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-05T18:53:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-05T18:53:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "cf6203f9-3e99-40f5-b031-93375e194ea7",
+          "sourceTimestamp": "2026-10-05T18:53:49Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1054",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-pv",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "8029fce8-94e3-46ef-939a-22b12fa3a4f1"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-PV"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q189001"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388271"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1058"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PV",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1058",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Prešov",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1058",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Prešov",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-27T19:21:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Prešovský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-27T19:21:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Prešovský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-09-27T19:21:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-27T19:21:34Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:70fcd435-055e-4ff2-aa5a-0efc2d059ce2",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            19.883926391601562,
+            48.76255416870117,
+            22.56571388244629,
+            49.460941314697266
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 21729,
+          "sha256": "7fc50d0d431d12d88bcca9e2afbaf26f026af03988e3d770863f2d5e0fa6223c"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1058",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1058",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1058",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-27T19:21:34Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "8029fce8-94e3-46ef-939a-22b12fa3a4f1",
+          "sourceTimestamp": "2026-09-27T19:21:34Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1058",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-ta",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-TA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q181342"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388266"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1056"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1056",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Trnava",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1056",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Trnava",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-10T15:22:52Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Trnavský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-10T15:22:52Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Trnavský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-09-10T15:22:52Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Trnavský",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1056",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-10T15:22:52Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:5dcf6ece-0ca6-4614-88a3-edce0c9f674d",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-10T15:22:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            16.93359375,
+            47.75898361206055,
+            17.985477447509766,
+            48.87815475463867
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 16983,
+          "sha256": "8ffc1692e392ee4d30837acf0b696ef4e83a418af9562a087f014e6a12be5462"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1056",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1056",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+            "sourceTimestamp": "2026-09-10T15:22:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1056",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-10T15:22:52Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-10T15:22:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-10T15:22:52Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ebbb2389-2d66-49f7-bfdb-ffb2a7937887",
+          "sourceTimestamp": "2026-09-10T15:22:52Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1056",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-tc",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "f130247c-bdcf-4376-a38b-f77cd408cfba"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-TC"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q183139"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388267"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1055"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TC",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1055",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Trenčín",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1055",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Trenčín",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-05-23T13:13:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Trenčiansky kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-05-23T13:13:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Trenčiansky kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-05-23T13:13:58Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Trenciansky",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1055",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-05-23T13:13:58Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9211f0e9-c292-461a-828d-f5cf5104a55b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-05-23T13:13:58Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            17.35303497314453,
+            48.48567581176758,
+            18.826868057250977,
+            49.319705963134766
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 14726,
+          "sha256": "f7a75c9f13f8512e749c3b48a6b38ef2a3632192d1ddef5661987a6ae8882321"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1055",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1055",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+            "sourceTimestamp": "2026-05-23T13:13:58Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1055",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-05-23T13:13:58Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-05-23T13:13:58Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-05-23T13:13:58Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "f130247c-bdcf-4376-a38b-f77cd408cfba",
+          "sourceTimestamp": "2026-05-23T13:13:58Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1055",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sk-zi",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "7e8d69af-3da0-434d-94a5-448916a1cf53"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SK-ZI"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q184228"
+        },
+        {
+          "system": "osm-relation",
+          "value": "388269"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SVK-1053"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "ZI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SVK-1053",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Žilina",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1053",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Žilina",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-15T18:34:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Žilinský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-15T18:34:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Žilinský kraj",
+          "language": "sk",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+              "propertyPath": "/names/common/sk",
+              "sourceTimestamp": "2026-09-15T18:34:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Žilinský",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SVK-1053",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:484850bb-5eaa-4b61-9e74-908f2a11628a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-15T18:34:56Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-slovakia-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:43845298-132b-483a-b787-d0f006dd11f7",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-15T18:34:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            18.322603225708008,
+            48.741153717041016,
+            20.06043815612793,
+            49.61382293701172
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 13675,
+          "sha256": "df2cd6acf5f66b9bfa9cae5c333edcbaf71690e396780dbf9dec2b83a1be7a7c"
+        },
+        {
+          "id": "natural-earth-adm1:SVK-1053",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1053",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+            "sourceTimestamp": "2026-09-15T18:34:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SVK-1053",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-15T18:34:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-15T18:34:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-15T18:34:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "7e8d69af-3da0-434d-94a5-448916a1cf53",
+          "sourceTimestamp": "2026-09-15T18:34:56Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SVK-1053",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

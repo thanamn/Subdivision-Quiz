@@ -1,0 +1,1419 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-sl-e",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "481a6c85-0d44-49f1-bca8-1a1d1162b00a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SL-E"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1050497"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3230988"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLE-790"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "EA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLE-790",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Eastern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLE-790",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Eastern Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-09-02T09:39:23Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-09-02T09:39:23Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Eastern Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-09-02T09:39:23Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Eastern Province, Sierra Leone",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-09-02T09:39:23Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:64efc183-ea96-44e3-8efe-2f929dd48046",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-09-02T09:39:23Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-sierra-leone-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3f92fd3e-5d10-4021-8daa-f1896b3b0145",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-02T09:39:23Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -11.602477073669434,
+            7.338712215423584,
+            -10.271682739257812,
+            9.072304725646973
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 4064,
+          "sha256": "e93dd42342d3a8edf4fe0da5ccae97c2b13c800339b50f9ea03aa959d50da370"
+        },
+        {
+          "id": "natural-earth-adm1:SLE-790",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-790",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+            "sourceTimestamp": "2025-09-02T09:39:23Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-790",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-09-02T09:39:23Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-09-02T09:39:23Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-02T09:39:23Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "481a6c85-0d44-49f1-bca8-1a1d1162b00a",
+          "sourceTimestamp": "2025-09-02T09:39:23Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLE-790",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Sierra Leone replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sl-n",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "6f267c2f-2581-418f-9b69-3e4023d4987b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SL-N"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q912359"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3230989"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLE-762"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLE-762",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Northern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLE-762",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Northern Province, Sierra Leone",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-11T20:25:28Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-11T20:25:28Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Northern Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-11T20:25:28Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:64efc183-ea96-44e3-8efe-2f929dd48046",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-11T20:25:28Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-sierra-leone-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:8140193d-ec8a-4c38-9114-52e5afdbe7f6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-11T20:25:28Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -12.647947311401367,
+            8.236836433410645,
+            -10.573469161987305,
+            9.99997329711914
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3618,
+          "sha256": "21ce2b74e8e240d15bfed45444615ef7c77755ec8ec9e24e334e6d1247591165"
+        },
+        {
+          "id": "natural-earth-adm1:SLE-762",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-762",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+            "sourceTimestamp": "2026-09-11T20:25:28Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-762",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-11T20:25:28Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-11T20:25:28Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-11T20:25:28Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "6f267c2f-2581-418f-9b69-3e4023d4987b",
+          "sourceTimestamp": "2026-09-11T20:25:28Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLE-762",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Sierra Leone replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sl-nw",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SL-NW"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q43371075"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9636490"
+        }
+      ],
+      "names": [
+        {
+          "value": "North West Province, Sierra Leone",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-23T16:39:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "North West Province, Sierra Leone",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-23T16:39:46Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-23T16:39:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "North Western Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-23T16:39:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:64efc183-ea96-44e3-8efe-2f929dd48046",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-23T16:39:46Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-sierra-leone-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:bc73add7-8128-4e4a-a8b2-32fff7a23846",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-23T16:39:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -13.30207347869873,
+            8.259788513183594,
+            -11.87306022644043,
+            9.94018268585205
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6653,
+          "sha256": "6f0d9fc745cbb15b681cc410ccabbdbdb1ba4e2486536e6b66f28bc7dc5f7ade"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+            "sourceTimestamp": "2026-08-23T16:39:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-23T16:39:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-23T16:39:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-23T16:39:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "d81abf67-031c-46fc-b2c2-96fc8e13cfbf",
+          "sourceTimestamp": "2026-08-23T16:39:46Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Sierra Leone replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sl-s",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "388bea32-aec7-4eea-a766-869e6cc36666"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SL-S"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q772185"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3230990"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLE-760"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLE-760",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Southern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLE-760",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southern Province, Sierra Leone",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-23T09:21:10Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-23T09:21:10Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southern Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-23T09:21:10Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:64efc183-ea96-44e3-8efe-2f929dd48046",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-23T09:21:10Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-sierra-leone-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9fccd99b-bea5-4dc4-b6c0-5f30b9489422",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-23T09:21:10Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -13.069830894470215,
+            6.92158842086792,
+            -11.141185760498047,
+            8.498330116271973
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 8095,
+          "sha256": "395ab48d4e9776084c8b2f2beb49e6dd5ebf8b665f5e248b215046165abda453"
+        },
+        {
+          "id": "natural-earth-adm1:SLE-760",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-760",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+            "sourceTimestamp": "2026-08-23T09:21:10Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-760",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-23T09:21:10Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-23T09:21:10Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-23T09:21:10Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "388bea32-aec7-4eea-a766-869e6cc36666",
+          "sourceTimestamp": "2026-08-23T09:21:10Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLE-760",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Sierra Leone replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sl-w",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "50a44e5e-03ef-489d-a358-12180d6c68ac"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SL-W"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1050475"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3242455"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLE-761"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "WE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLE-761",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Western Area",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLE-761",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Western Area",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-16T06:12:01Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-16T06:12:01Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Western Area",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-16T06:12:01Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Western",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLE-761",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SL"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:64efc183-ea96-44e3-8efe-2f929dd48046",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-16T06:12:01Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SL",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-sierra-leone-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1dab9805-105d-475a-a709-07c7f003d55d",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-16T06:12:01Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -13.298505783081055,
+            8.093029975891113,
+            -12.913684844970703,
+            8.499624252319336
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 5289,
+          "sha256": "7df5f2c65ac09a83a5c4fc79a3ea63975cc94e99fba0562350973671f86cb9ee"
+        },
+        {
+          "id": "natural-earth-adm1:SLE-761",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-761",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+            "sourceTimestamp": "2026-09-16T06:12:01Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLE-761",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-16T06:12:01Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-16T06:12:01Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-16T06:12:01Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "50a44e5e-03ef-489d-a358-12180d6c68ac",
+          "sourceTimestamp": "2026-09-16T06:12:01Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLE-761",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Sierra Leone replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

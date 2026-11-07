@@ -1,0 +1,2253 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-ag-03",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "1ff6e625-5b22-48dc-9f20-d2dd72960487"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-03"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1770796"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604933"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5093"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5093",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2023-11-05T11:55:25Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2023-11-05T11:55:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2023-11-05T11:55:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Parish of Saint George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5093",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2023-11-05T11:55:25Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1ae5f372-05d4-46cd-94db-58066c222390",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-11-05T11:55:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.81049346923828,
+            17.082820892333984,
+            -61.729923248291016,
+            17.169607162475586
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1180,
+          "sha256": "c1ff3c4cbdfbdf6217ab11b58f74974f9e85f3c135b9a5386fb87f18017ec80d"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5093",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5093",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+            "sourceTimestamp": "2023-11-05T11:55:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5093",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2023-11-05T11:55:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2023-11-05T11:55:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2023-11-05T11:55:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "1ff6e625-5b22-48dc-9f20-d2dd72960487",
+          "sourceTimestamp": "2023-11-05T11:55:25Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5093",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-04",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "374cea23-756c-4ef8-a894-7a2ee06d8bdc"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-04"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q548816"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604932"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5098"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint John",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5098",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint John",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-08T21:56:27Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-08T21:56:27Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint John",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-08T21:56:27Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Parish of Saint John",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5098",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-08T21:56:27Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:12a6c8c9-2826-4e0d-9166-d3589ea0f1c3",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-08T21:56:27Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.93047332763672,
+            17.053388595581055,
+            -61.78672790527344,
+            17.176504135131836
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1490,
+          "sha256": "f7bb0bc8aefa658b009b5f87a4bd42cc30eddf0aad5a2839f5f29a9beecf2007"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5098",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5098",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+            "sourceTimestamp": "2026-04-08T21:56:27Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5098",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-08T21:56:27Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-08T21:56:27Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-08T21:56:27Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "374cea23-756c-4ef8-a894-7a2ee06d8bdc",
+          "sourceTimestamp": "2026-04-08T21:56:27Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5098",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-05",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "61deb05e-4a8c-4de5-8911-32839d17bcda"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-05"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1999872"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604457"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5097"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint Mary",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5097",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Mary",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-08T02:04:34Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-08T02:04:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Mary",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-08T02:04:34Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Parish of Saint Mary",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5097",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-08T02:04:34Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:7fb477de-9fde-40b8-bf14-94013324a070",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-08T02:04:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.914920806884766,
+            17.00409698486328,
+            -61.80544662475586,
+            17.105281829833984
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2363,
+          "sha256": "c398b2d45423828ebbdddf67561a32835ce3db867d225f944e47febb5412f76a"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5097",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5097",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+            "sourceTimestamp": "2026-04-08T02:04:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5097",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-08T02:04:34Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-08T02:04:34Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-08T02:04:34Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "61deb05e-4a8c-4de5-8911-32839d17bcda",
+          "sourceTimestamp": "2026-04-08T02:04:34Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5097",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-06",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b4a1895c-379f-4ec1-841b-7e0338490837"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-06"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q386093"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604629"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5096"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint Paul",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5096",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Paul",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-04-25T14:38:25Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-04-25T14:38:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Paul",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-04-25T14:38:25Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Parish of Saint Paul",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5096",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-04-25T14:38:25Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:67b8d726-4875-4486-ac98-415847c98cfd",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-04-25T14:38:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.812950134277344,
+            16.99739646911621,
+            -61.7302131652832,
+            17.06593894958496
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1154,
+          "sha256": "14a13a317f95fd7e5dbab926181aeb19851154db97095999dd8083a84f43c3a8"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5096",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5096",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+            "sourceTimestamp": "2025-04-25T14:38:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5096",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-04-25T14:38:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-04-25T14:38:25Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-04-25T14:38:25Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b4a1895c-379f-4ec1-841b-7e0338490837",
+          "sourceTimestamp": "2025-04-25T14:38:25Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5096",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-07",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "30301632-c5f1-46bd-a908-8ff26c1e25f8"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-07"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1952603"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604794"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5094"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint Peter",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5094",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Peter",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2024-07-23T21:48:45Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2024-07-23T21:48:45Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Peter",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-07-23T21:48:45Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Parish of Saint Peter",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5094",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-07-23T21:48:45Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:39c5a2b9-dc64-4b37-8ce5-468113580ad1",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-07-23T21:48:45Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.787628173828125,
+            17.062076568603516,
+            -61.71285629272461,
+            17.151744842529297
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1486,
+          "sha256": "ee794a232a28530fb476cccdd321db180f51688e3bf6e34e03674056701f3e5a"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5094",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5094",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+            "sourceTimestamp": "2024-07-23T21:48:45Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5094",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-07-23T21:48:45Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-07-23T21:48:45Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-07-23T21:48:45Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "30301632-c5f1-46bd-a908-8ff26c1e25f8",
+          "sourceTimestamp": "2024-07-23T21:48:45Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5094",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-08",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "5be80ae7-447f-489e-b2c8-e5bd23418a58"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-08"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1996895"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604456"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5095"
+        }
+      ],
+      "names": [
+        {
+          "value": "Saint Philip",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5095",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Philip",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-05-11T16:21:00Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-05-11T16:21:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Philip",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-05-11T16:21:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Parish of Saint Philip",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5095",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-05-11T16:21:00Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:f3e1271b-a316-456e-bf65-6bef2289b91d",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-11T16:21:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.74474334716797,
+            17.03087615966797,
+            -61.657127380371094,
+            17.108234405517578
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1769,
+          "sha256": "4b0f56e315d92346fe7109544dec06aa72ce071036295c4aeb9cb15a9be1baa8"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5095",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5095",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+            "sourceTimestamp": "2025-05-11T16:21:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5095",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-05-11T16:21:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-05-11T16:21:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-11T16:21:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "5be80ae7-447f-489e-b2c8-e5bd23418a58",
+          "sourceTimestamp": "2025-05-11T16:21:00Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5095",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-10",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "48283709-6285-404c-a3a1-57c6dc1f9f8a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-10"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q238752"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604459"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5091"
+        }
+      ],
+      "names": [
+        {
+          "value": "Barbuda",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5091",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Barbuda",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-04T06:31:15Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-04T06:31:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Barbuda",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-04T06:31:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-04T06:31:15Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:41996f36-d613-4ce0-b666-1fb6b93c4bba",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -61.88713073730469,
+            17.542951583862305,
+            -61.73138427734375,
+            17.729110717773438
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 12567,
+          "sha256": "01b8eb9cc58af1f9f417534eddc8828ad16de0fa4258f6338fdf855f5fbd7751"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5091",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5091",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5091",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "48283709-6285-404c-a3a1-57c6dc1f9f8a",
+          "sourceTimestamp": "2026-02-04T06:31:15Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5091",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-ag-11",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "AG-11"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q457261"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9604136"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ATG-5092"
+        }
+      ],
+      "names": [
+        {
+          "value": "Redonda",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ATG-5092",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Redonda",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-04T06:31:15Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-04T06:31:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Redonda",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-04T06:31:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AG"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:483c0c25-bec0-475b-94b2-0eceb39c58f7",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-04T06:31:15Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AG",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-antigua-and-barbuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9672ef94-105f-4ec8-9ed4-66868ef763a2",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -62.348236083984375,
+            16.932294845581055,
+            -62.341400146484375,
+            16.9446964263916
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 272,
+          "sha256": "96f8451e4b0e23d08d9868feecf674e139f5019f24a096ce1e3c2262b578f68a"
+        },
+        {
+          "id": "natural-earth-adm1:ATG-5092",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5092",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ATG-5092",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-04T06:31:15Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "c271f8d8-bb60-4b19-83da-b3cffe14cf6e",
+          "sourceTimestamp": "2026-02-04T06:31:15Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ATG-5092",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

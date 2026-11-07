@@ -1,0 +1,836 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-wf-al",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e9123349-fea1-4750-a510-eba457bd86c5"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "WF-AL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2734700"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10988090"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "WLF-4997"
+        }
+      ],
+      "names": [
+        {
+          "value": "Alo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4997",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Alo",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-25T13:32:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Circonscription d'Alo",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4997",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "WF"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a9c1665b-00c0-49bb-b9d2-07162c3a6b1f",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-25T13:32:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:WF",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-wallis-and-futuna-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:4bc69d72-fd1c-4c5f-ba98-d525cc3de9d6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-25T13:32:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -178.15745544433594,
+            -14.362186431884766,
+            -178.00010681152344,
+            -14.24618911743164
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 961,
+          "sha256": "6b6d82ede42fbacc1a347641410b7881d1c9385fbe2b9b5713669c352439c6cc"
+        },
+        {
+          "id": "natural-earth-adm1:WLF-4997",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "WLF-4997",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+            "sourceTimestamp": "2026-08-25T13:32:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "WLF-4997",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-25T13:32:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-25T13:32:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-25T13:32:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e9123349-fea1-4750-a510-eba457bd86c5",
+          "sourceTimestamp": "2026-08-25T13:32:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "WLF-4997",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Wallis and Futuna replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-wf-sg",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "c1cb3a34-c227-4872-83d7-5cdeda9166be"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "WF-SG"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2554877"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10988012"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "WLF-4995"
+        }
+      ],
+      "names": [
+        {
+          "value": "Sigave",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4995",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sigave",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-12-11T14:47:47Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Singave",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4995",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Circonscription de Sigave",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4995",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "WF"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a9c1665b-00c0-49bb-b9d2-07162c3a6b1f",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-12-11T14:47:47Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:WF",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-wallis-and-futuna-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ebbc5807-cb6b-4b06-afd3-ebf6a3553c1a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-11T14:47:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -178.18177795410156,
+            -14.307968139648438,
+            -178.13497924804688,
+            -14.240720748901367
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 382,
+          "sha256": "ba6e52b991db21757b1c55a70a15c8afbd524854d39fc9390a0ab0b3bd551d1d"
+        },
+        {
+          "id": "natural-earth-adm1:WLF-4995",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "WLF-4995",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+            "sourceTimestamp": "2024-12-11T14:47:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "WLF-4995",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-12-11T14:47:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-12-11T14:47:47Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-11T14:47:47Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "c1cb3a34-c227-4872-83d7-5cdeda9166be",
+          "sourceTimestamp": "2024-12-11T14:47:47Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "WLF-4995",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Wallis and Futuna replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-wf-uv",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "15186d53-5c6c-44ce-b084-a4faae39b362"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "WF-UV"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q7903676"
+        },
+        {
+          "system": "osm-relation",
+          "value": "13087971"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "WLF-4996"
+        }
+      ],
+      "names": [
+        {
+          "value": "Uvea",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4996",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Uvea",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-07T18:29:59Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Uvea",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-08-07T18:29:59Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Wallis",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4996",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Circonscription d'Uvea",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "WLF-4996",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "WF"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:a9c1665b-00c0-49bb-b9d2-07162c3a6b1f",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-07T18:29:59Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:WF",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-wallis-and-futuna-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:884d75e3-bf29-43b1-a20b-b62d06137e80",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-07T18:29:59Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -176.25103759765625,
+            -13.35221004486084,
+            -176.16221618652344,
+            -13.217071533203125
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1128,
+          "sha256": "528961f4df911e5648b19018028d157a7a38ce911f87cc25918ed85c594bf80c"
+        },
+        {
+          "id": "natural-earth-adm1:WLF-4996",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "WLF-4996",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+            "sourceTimestamp": "2026-08-07T18:29:59Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "WLF-4996",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-07T18:29:59Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-07T18:29:59Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-07T18:29:59Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "15186d53-5c6c-44ce-b084-a4faae39b362",
+          "sourceTimestamp": "2026-08-07T18:29:59Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "WLF-4996",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Wallis and Futuna replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

@@ -23,8 +23,8 @@ The slice is runtime-equivalent by construction:
 - Display-name changes: 0.
 - Accepted normalized answers added: None.
 - Accepted normalized answers removed: None.
-- Topology arc hash before: `07c2078976f556f430515574634808e47c71e4b54efcaded15eba0b4ca7260d5`.
-- Topology arc hash after: `07c2078976f556f430515574634808e47c71e4b54efcaded15eba0b4ca7260d5`.
+- Topology arc hash before: `6eb3bd84823ebb54c3db9d415ea50d58c06686678bee838643dbe8711a28e350`.
+- Topology arc hash after: `6eb3bd84823ebb54c3db9d415ea50d58c06686678bee838643dbe8711a28e350`.
 
 Legacy runtime IDs remain in place so existing localStorage progress survives.
 Each migrated feature also carries a project-owned canonical ID, its Overture

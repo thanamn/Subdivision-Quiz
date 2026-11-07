@@ -20,9 +20,10 @@ keeping it.
 | Legacy rows removed from the runtime topology | 15 |
 | Display-name changes for surviving units | 0 |
 | Previously accepted answers lost (excluding retired rows) | 0 |
-| Newly accepted answers | 11 |
+| Newly accepted answers | 12 |
 | Overture arcs added to the runtime topology | 84 |
-| Sub-grid island rings dropped while re-quantizing | 0 |
+| Sub-grid island rings dropped while re-quantizing | 5 |
+| Units smaller than a grid cell, kept as marker squares in the world map | 0 |
 
 Overture source timestamps range from
 `2026-04-09T09:08:00Z` to

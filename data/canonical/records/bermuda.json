@@ -1,0 +1,3189 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-bm-q1207018",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b44e0b3d-3e69-4e4f-b79f-09baa3517555"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1207018"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644268"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5136"
+        }
+      ],
+      "names": [
+        {
+          "value": "Devonshire",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5136",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Devonshire",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Devonshire",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Devonshire Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5136",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Devonshire Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-11T21:37:46Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:fbfa9195-17af-4608-92b5-3246b0dc03b7",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.77566528320312,
+            32.29161071777344,
+            -64.74066162109375,
+            32.31607437133789
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 259,
+          "sha256": "e9e13cec646384a24989279deb0677a93d296cae3729fca43ca3aeb0cf129e4b"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5136",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5136",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5136",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b44e0b3d-3e69-4e4f-b79f-09baa3517555",
+          "sourceTimestamp": "2026-01-11T21:37:46Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5136",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q121782",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0dada794-7587-474e-b122-4c86cb640d69"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q121782"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644223"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5141"
+        }
+      ],
+      "names": [
+        {
+          "value": "Sandys Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5141",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sandys",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-13T05:36:18Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-13T05:36:18Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sandys",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-13T05:36:18Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sandys Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-13T05:36:18Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-13T05:36:18Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:6f2e6e6d-3a26-41c8-9012-fd2edd4f8325",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T05:36:18Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.88751983642578,
+            32.265316009521484,
+            -64.83021545410156,
+            32.330162048339844
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 2717,
+          "sha256": "36d9eb935f8c18597758adb207451b45b096a6b59cd8acf35c0909520b0b01ee"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5141",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5141",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+            "sourceTimestamp": "2026-09-13T05:36:18Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5141",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-13T05:36:18Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-13T05:36:18Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-13T05:36:18Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0dada794-7587-474e-b122-4c86cb640d69",
+          "sourceTimestamp": "2026-09-13T05:36:18Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5141",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q1323054",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "76da1073-9309-4541-b30b-7b727c7740b7"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1323054"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644271"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5143"
+        }
+      ],
+      "names": [
+        {
+          "value": "Southampton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5143",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southampton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-25T20:28:43Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-25T20:28:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southampton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-25T20:28:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southampton Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5143",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southampton Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-25T20:28:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-25T20:28:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:79f978e2-094b-4832-a95a-001341a5cd29",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-25T20:28:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.87967681884766,
+            32.24694061279297,
+            -64.8144760131836,
+            32.27077102661133
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1062,
+          "sha256": "391868883b5bc8db21dfb0f5dd7ced725011e94822ade1877af2c1958ae958d0"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5143",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5143",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+            "sourceTimestamp": "2026-08-25T20:28:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5143",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-25T20:28:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-25T20:28:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-25T20:28:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "76da1073-9309-4541-b30b-7b727c7740b7",
+          "sourceTimestamp": "2026-08-25T20:28:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5143",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q1468860",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e677ea48-9e5a-4457-a989-62542ea27ce1"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1468860"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644272"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5144"
+        }
+      ],
+      "names": [
+        {
+          "value": "Warwick",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5144",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Warwick",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-05-31T15:02:40Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-05-31T15:02:40Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Warwick",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-05-31T15:02:40Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Warwick Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5144",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Warwick Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-05-31T15:02:40Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-05-31T15:02:40Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:a4491a35-fcd1-458f-a775-b8854e05bad6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-05-31T15:02:40Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.83744812011719,
+            32.25452423095703,
+            -64.78619384765625,
+            32.29194259643555
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1392,
+          "sha256": "aa7f67408c5736ff1d9212d1f64aa6160a62629ff1f24c72d76b77c077d1b5b8"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5144",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5144",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+            "sourceTimestamp": "2026-05-31T15:02:40Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5144",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-05-31T15:02:40Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-05-31T15:02:40Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-05-31T15:02:40Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e677ea48-9e5a-4457-a989-62542ea27ce1",
+          "sourceTimestamp": "2026-05-31T15:02:40Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5144",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q1521745",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "10d7fb24-f953-45dd-a308-bc681739b987"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1521745"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644285"
+        }
+      ],
+      "names": [
+        {
+          "value": "St. George's",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "St. George's",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "St. George's",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "St. George's Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint George's Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "St. George's",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "St. George's Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-10T20:52:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-10T20:52:36Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:caf53d25-48b9-4ee3-bd14-af73bd9a02f0",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-10T20:52:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.717041015625,
+            32.328365325927734,
+            -64.64723205566406,
+            32.38264083862305
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 3672,
+          "sha256": "b3dbe11070ceaecdeae0e532f19baa730c302180d98ed61d325762f0f32a5712"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+            "sourceTimestamp": "2026-08-10T20:52:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-10T20:52:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-10T20:52:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-10T20:52:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "10d7fb24-f953-45dd-a308-bc681739b987",
+          "sourceTimestamp": "2026-08-10T20:52:36Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q1735847",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1735847"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644270"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5142"
+        }
+      ],
+      "names": [
+        {
+          "value": "Smith's Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5142",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Smith's",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-10T20:56:15Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-10T20:56:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Smith's",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-10T20:56:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Smith's Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-10T20:56:15Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-10T20:56:15Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1cb626b3-bf98-4a10-98f5-5ce28d85ca3c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-10T20:56:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.75039672851562,
+            32.30193328857422,
+            -64.7083511352539,
+            32.32915496826172
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 411,
+          "sha256": "2286c9a5634f966a49b63c5354ce2f0ed841fe1d56f356d9d0823d6250635527"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5142",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5142",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+            "sourceTimestamp": "2026-08-10T20:56:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5142",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-10T20:56:15Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-10T20:56:15Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-10T20:56:15Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "43f24e2e-22e6-4bcf-bcd4-da0a2cd243ee",
+          "sourceTimestamp": "2026-08-10T20:56:15Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5142",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q1756036",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "613f1ac9-4380-4bcd-b164-cf772aaad37f"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1756036"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2833627"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5139"
+        }
+      ],
+      "names": [
+        {
+          "value": "Pembroke Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5139",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Pembroke",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-03-26T05:07:56Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-03-26T05:07:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Pembroke",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-03-26T05:07:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Pembroke Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-03-26T05:07:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-03-26T05:07:56Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:f56d088a-b01a-4091-8744-fe7df383a452",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-03-26T05:07:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.82061767578125,
+            32.28929901123047,
+            -64.77068328857422,
+            32.308929443359375
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1747,
+          "sha256": "c99f9541c6ee2134f18d5f7722ed6dbae78dcf6b683fcd94a2810053721115a4"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5139",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5139",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+            "sourceTimestamp": "2026-03-26T05:07:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5139",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-03-26T05:07:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-03-26T05:07:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-03-26T05:07:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "613f1ac9-4380-4bcd-b164-cf772aaad37f",
+          "sourceTimestamp": "2026-03-26T05:07:56Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5139",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q2046204",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "3d24965d-b471-4153-8a58-f962d36dfa45"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q2046204"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644269"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5138"
+        }
+      ],
+      "names": [
+        {
+          "value": "Paget Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5138",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Paget",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Paget",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Paget Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-11T21:37:46Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-11T21:37:46Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:85c2735f-5f03-4eec-b768-c6895386fa04",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.80612182617188,
+            32.2680778503418,
+            -64.75565338134766,
+            32.29849624633789
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 802,
+          "sha256": "e84fb67364141a7c3f62d11c00d03207a64d201e15e04a95b2be804902a8d72f"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5138",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5138",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5138",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-11T21:37:46Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "3d24965d-b471-4153-8a58-f962d36dfa45",
+          "sourceTimestamp": "2026-01-11T21:37:46Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5138",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q28063",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q28063"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3247239"
+        }
+      ],
+      "names": [
+        {
+          "value": "Town of St. George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-31T13:18:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Town of St. George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-31T13:18:02Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-31T13:18:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Town of St. George",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-31T13:18:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Town of Saint George",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-31T13:18:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "St. George's",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-31T13:18:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-31T13:18:02Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:dd9d2905-6285-4e87-96d6-13ce788ccb0c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-31T13:18:02Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.68753814697266,
+            32.37772750854492,
+            -64.66709899902344,
+            32.3909912109375
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 467,
+          "sha256": "7ad83e4b61150e7f04e4e641b674f2eaec0f914885aca013785d83e1fb74ed8e"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+            "sourceTimestamp": "2026-08-31T13:18:02Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-31T13:18:02Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-31T13:18:02Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-31T13:18:02Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "cd3bc4ab-ea4f-450b-8a6b-4a161e5d40a8",
+          "sourceTimestamp": "2026-08-31T13:18:02Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q289876",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "29755a80-652b-4a32-b0aa-9abf80832eaa"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q289876"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3644277"
+        }
+      ],
+      "names": [
+        {
+          "value": "Hamilton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamilton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamilton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamilton Parish",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Harrington Tribe",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamilton",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamilton Parish",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-09-11T15:59:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-09-11T15:59:29Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:01237fd0-7229-455c-80ff-3e6fb6814ca7",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-11T15:59:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.7431640625,
+            32.319786071777344,
+            -64.69756317138672,
+            32.357181549072266
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 1234,
+          "sha256": "3aa995d1d85723ed048e247f8745a404b372015fa61a1bafc23f31fdb12edb6e"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+            "sourceTimestamp": "2025-09-11T15:59:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-09-11T15:59:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-09-11T15:59:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-11T15:59:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "29755a80-652b-4a32-b0aa-9abf80832eaa",
+          "sourceTimestamp": "2025-09-11T15:59:29Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-bm-q30985",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "821bf9bb-b060-459d-953b-21fd59a45644"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q30985"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2833628"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "BMU-5134"
+        }
+      ],
+      "names": [
+        {
+          "value": "Hamilton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "BMU-5134",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "City of Hamilton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-14T19:40:44Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-14T19:40:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "City of Hamilton",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-14T19:40:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hamilton",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-04-14T19:40:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "BM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:0d6c2cc9-3b8e-44ba-95a6-954d24914431",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-14T19:40:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:BM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-bermuda-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:e49d86c6-84c5-4e12-ae6d-bacfd916f4bd",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-14T19:40:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -64.78893280029297,
+            32.29050827026367,
+            -64.77748107910156,
+            32.29973602294922
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 95,
+          "sha256": "569a5f02aa6df1d79635b7635eedc950db46ae3d08ddf6480d34673a751e4a77"
+        },
+        {
+          "id": "natural-earth-adm1:BMU-5134",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5134",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+            "sourceTimestamp": "2026-04-14T19:40:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "BMU-5134",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-14T19:40:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-14T19:40:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-14T19:40:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "821bf9bb-b060-459d-953b-21fd59a45644",
+          "sourceTimestamp": "2026-04-14T19:40:44Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "BMU-5134",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

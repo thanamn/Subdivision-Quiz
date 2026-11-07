@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-io-q43448",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a292554b-c5c4-4a7e-862c-ecac1543155d"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q43448"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1993867"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "IOT+00?"
+        }
+      ],
+      "names": [
+        {
+          "value": "British Indian Ocean Territory",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "IOT+00?",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "British Indian Ocean Territory",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-24T21:45:39Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-24T21:45:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "British Indian Ocean Territory",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-24T21:45:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "British Indian Ocean Territory (general)",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "IOT+00?",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "BIOT",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-24T21:45:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chagos Islands",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-24T21:45:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "IO"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:ce3429b1-d5c6-4763-91e7-0107e26d613e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-24T21:45:39Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:IO",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-british-indian-ocean-territory-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1adabd00-68bc-4372-b031-f75dada220de",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-24T21:45:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            71.23828887939453,
+            -7.4438910484313965,
+            72.49472045898438,
+            -5.236450672149658
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 179,
+          "sha256": "c97887fde2acc4462a70242d76a72409570191d74d772205c3aa4b84df51f16f"
+        },
+        {
+          "id": "overture-division-area:d90e8d83-cd47-4ae8-b5f6-cc5aadf2d25c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-24T21:45:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            71.18728637695312,
+            -7.494109630584717,
+            72.5450210571289,
+            -5.185706615447998
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 6131,
+          "sha256": "ef154128aedf7d42cb7a6f9225f3437f2d70dcb8e6ac12c5f231a00989ca3a75"
+        },
+        {
+          "id": "natural-earth-adm1:IOT+00?",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "IOT+00?",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+            "sourceTimestamp": "2026-08-24T21:45:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "IOT+00?",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-24T21:45:39Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-24T21:45:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-24T21:45:39Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a292554b-c5c4-4a7e-862c-ecac1543155d",
+          "sourceTimestamp": "2026-08-24T21:45:39Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "IOT+00?",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "British Indian Ocean Territory replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}
