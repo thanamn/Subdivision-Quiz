@@ -13,6 +13,7 @@ import {
   removeEnglishTypeWords,
   splitAliases,
 } from "./aliases";
+import { entityFor } from "./entities";
 import { normalizeGuess } from "./normalization";
 import {
   DISPLAY_NAME_OVERRIDES,
@@ -208,6 +209,7 @@ function toSubdivisionFeature(
   const raw = feature.properties;
   const countryCode = raw.adm0_a3 || "UNK";
   const countryInfo = countryRegions[countryCode];
+  const entity = entityFor(countryCode);
   const country = countryInfo?.name || raw.admin || raw.geonunit || countryCode;
   const name = bestEnglishName(raw);
 
@@ -268,9 +270,10 @@ function toSubdivisionFeature(
     countryCode,
     countryIso2: raw.iso_a2,
     country,
-    region: raw.geo_region || countryInfo?.region || "Other",
+    region: raw.geo_region || entity?.continent || countryInfo?.region || "Other",
     subregion: raw.geo_subregion || countryInfo?.subregion || "Other",
-    countryRegion: countryInfo?.region || "Other",
+    countryRegion: entity?.continent || countryInfo?.region || "Other",
+    entityType: entity?.entityType,
     countrySubregion: countryInfo?.subregion || "Other",
     name,
     localNames,

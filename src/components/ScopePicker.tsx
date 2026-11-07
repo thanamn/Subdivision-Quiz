@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useId,
   useMemo,
@@ -8,7 +9,7 @@ import {
 } from "react";
 import { Check, ChevronDown, Globe2, MapPinned, Search } from "lucide-react";
 import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
-import { normalizeGuess } from "../geo";
+import { isTerritoryType, normalizeGuess } from "../geo";
 import type { QuizMode } from "../quiz/quizTypes";
 import { QuizModeSwitch } from "./QuizModeSwitch";
 
@@ -43,6 +44,7 @@ export function ScopePicker({
   );
   const [query, setQuery] = useState("");
   const [highlightIndex, setHighlightIndex] = useState(0);
+  const [showTerritories, setShowTerritories] = useState(false);
 
   const currentLabel = useMemo(() => {
     if (scope.kind === "country") {
@@ -57,7 +59,7 @@ export function ScopePicker({
   }, [collections, countries, scope]);
 
   const normalizedQuery = normalizeGuess(query);
-  const options = useMemo(() => {
+  const matches = useMemo(() => {
     if (category === "region") {
       return regions.filter((region) =>
         normalizeGuess(region.name).includes(normalizedQuery),
@@ -70,12 +72,29 @@ export function ScopePicker({
       );
     }
 
-    return countries.filter((country) => {
+    // countries first, territories and special areas after them
+    const found = countries.filter((country) => {
       const name = normalizeGuess(country.name);
       const code = normalizeGuess(country.code);
       return name.includes(normalizedQuery) || code === normalizedQuery;
     });
+    return [
+      ...found.filter((country) => !isTerritoryType(country.entityType)),
+      ...found.filter((country) => isTerritoryType(country.entityType)),
+    ];
   }, [category, collections, countries, normalizedQuery, regions]);
+
+  // Territories stay folded away until searched for, opened, or already selected.
+  const mainCount =
+    category === "country"
+      ? matches.filter((option) => !isTerritoryType((option as CountrySummary).entityType)).length
+      : matches.length;
+  const territoryCount = matches.length - mainCount;
+  const selectedIsTerritory =
+    scope.kind === "country" &&
+    isTerritoryType(countries.find((country) => country.code === scope.value)?.entityType);
+  const territoriesVisible = showTerritories || Boolean(normalizedQuery) || selectedIsTerritory;
+  const options = territoriesVisible ? matches : matches.slice(0, mainCount);
 
   useEffect(() => {
     setHighlightIndex(0);
@@ -125,7 +144,8 @@ export function ScopePicker({
   function describe(option: ScopeOption) {
     if (category === "country") {
       const country = option as CountrySummary;
-      return `${country.region} · ${country.count.toLocaleString()} ${country.count === 1 ? "subdivision" : "subdivisions"}`;
+      const note = country.entityType === "limited-recognition" ? " · limited recognition" : "";
+      return `${country.region} · ${country.count.toLocaleString()} ${country.count === 1 ? "subdivision" : "subdivisions"}${note}`;
     }
     const group = option as RegionSummary | CollectionSummary;
     return `${group.countries.toLocaleString()} ${group.countries === 1 ? "country" : "countries"} · ${group.count.toLocaleString()} ${group.count === 1 ? "subdivision" : "subdivisions"}`;
@@ -255,8 +275,13 @@ export function ScopePicker({
                     scope.kind === optionScope.kind && scope.value === optionScope.value;
 
                   return (
+                    <Fragment key={optionScope.value}>
+                      {index === mainCount && territoryCount ? (
+                        <div className="map-picker-group" role="presentation">
+                          Territories and special areas
+                        </div>
+                      ) : null}
                     <button
-                      key={optionScope.value}
                       id={`${listboxId}-option-${index}`}
                       type="button"
                       role="option"
@@ -271,12 +296,24 @@ export function ScopePicker({
                       </span>
                       {selected ? <Check size={16} aria-hidden="true" /> : null}
                     </button>
+                    </Fragment>
                   );
                 })
               ) : (
                 <p className="map-picker-empty">No matching maps.</p>
               )}
             </div>
+
+            {category === "country" && territoryCount && !normalizedQuery && !selectedIsTerritory ? (
+              <button
+                type="button"
+                className="map-picker-fold"
+                aria-expanded={showTerritories}
+                onClick={() => setShowTerritories((current) => !current)}
+              >
+                {showTerritories ? "Hide" : "Show"} territories and special areas ({territoryCount})
+              </button>
+            ) : null}
           </section>
         ) : null}
       </div>

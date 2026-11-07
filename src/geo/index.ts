@@ -6,6 +6,7 @@ export {
 } from "./countryColors";
 export { normalizeGuess } from "./normalization";
 export { buildNameIndex, hasCompetingLongerName } from "./nameIndex";
+export { entityFor, isTerritoryType, type EntityType } from "./entities";
 export {
   buildCollectionSummaries,
   buildCountrySummaries,

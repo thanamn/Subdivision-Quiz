@@ -17,6 +17,7 @@ type RegionCountry = {
 type RegionMatch = {
   countryCodes?: string[];
   region?: string;
+  regions?: string[];
   subregion?: string;
 };
 
@@ -29,9 +30,12 @@ const REGION_DEFINITIONS: RegionDefinition[] = regionPolicy.definitions.map(
   (definition: { name: string; match: RegionMatch }) => ({
     name: definition.name,
     matches: (country) => {
-      const { countryCodes, region, subregion } = definition.match;
+      const { countryCodes, region, regions, subregion } = definition.match;
       if (countryCodes) {
         return countryCodes.includes(country.countryCode || country.code || "");
+      }
+      if (regions) {
+        return regions.includes(country.region);
       }
       if (region) {
         return country.region === region;
@@ -76,6 +80,7 @@ export function buildCountrySummaries(features: SubdivisionFeature[]) {
         name: country,
         region,
         subregion,
+        entityType: feature.properties.entityType,
         count: 1,
       });
     }

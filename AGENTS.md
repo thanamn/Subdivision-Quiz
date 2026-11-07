@@ -42,6 +42,7 @@ Run `npm run check` before considering code changes done.
 - Latin-script diacritics may be folded for easier typing, but non-Latin combining marks should generally be preserved.
 - US state two-letter postal abbreviations should not count as answers.
 - Every country list has an entry in `data/canonical/policies/playable-levels.json` (level, status, expected count, reason). Validation fails when a count drifts, so update the ledger in the same commit as any deliberate list change.
+- Continents and entity types (country vs territory) come from the retained Wikipedia snapshot via `data/canonical/policies/entities.json`; regenerate with `npm run data:entities` instead of editing it. The Countries tab lists sovereign and limited-recognition states; territories sit folded below.
 - Regions, overseas overrides, and collections live in `data/canonical/policies/regions.json`; a subdivision follows its physical region, and collections never change a region.
 - Be careful with source rows where the subdivision display name equals the country name. Some are valid one-subdivision places; some need overrides.
 

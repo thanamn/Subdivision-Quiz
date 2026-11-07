@@ -16,6 +16,7 @@ import {
   REPLACEMENT_RELEASE_PATH,
   type ReplacementJob,
 } from "./pipeline/replacements";
+import { buildEntitiesDocument, CONTINENTS_SNAPSHOT_PATH, ENTITIES_PATH } from "./entities";
 import { REGION_POLICY_PATH } from "./pipeline/regions";
 
 const PLAYABLE_LEVELS_PATH = "data/canonical/policies/playable-levels.json";
@@ -99,6 +100,8 @@ const documents = [
   { file: REPLACEMENT_POLICY_PATH, definition: "replacementPolicyDocument" },
   { file: REGION_POLICY_PATH, definition: "regionPolicyDocument" },
   { file: PLAYABLE_LEVELS_PATH, definition: "playableLevelsDocument" },
+  { file: ENTITIES_PATH, definition: "entitiesDocument" },
+  { file: CONTINENTS_SNAPSHOT_PATH, definition: "continentSnapshotDocument" },
   { file: REPLACEMENT_RELEASE_PATH, definition: "releasePin" },
   { file: REPLACEMENT_CONFIG_PATH, definition: "bakeoffConfigDocument" },
   { file: REPLACEMENT_EXTRACT_PATH, definition: "overtureBakeoffDocument" },
@@ -197,7 +200,38 @@ export function validatePlayableLevels(
   }
 }
 
-function validateRegionSemantics(document: JsonRecord | undefined, issues: ValidationIssue[]) {
+/**
+ * The entity table is derived from the retained Wikipedia snapshot, so it must
+ * equal a fresh derivation. Editing it by hand, or changing the snapshot or the
+ * mapping without regenerating, fails here.
+ */
+export function validateEntities(
+  root: string,
+  document: JsonRecord | undefined,
+  issues: ValidationIssue[],
+) {
+  if (!document) {
+    return;
+  }
+  const { document: derived, unmatched } = buildEntitiesDocument(root);
+  for (const entry of unmatched) {
+    issues.push({ file: ENTITIES_PATH, message: `Wikipedia entry has no runtime code: ${entry}.` });
+  }
+  if (JSON.stringify(derived) !== JSON.stringify(document)) {
+    const stored = new Map(
+      ((document.entities || []) as JsonRecord[]).map((entity) => [String(entity.code), JSON.stringify(entity)]),
+    );
+    const stale = derived.entities
+      .filter((entity) => stored.get(entity.code) !== JSON.stringify(entity))
+      .map((entity) => entity.code);
+    issues.push({
+      file: ENTITIES_PATH,
+      message: `Entity table is out of date with the Wikipedia snapshot${stale.length ? ` (${stale.slice(0, 8).join(", ")})` : ""}. Run npm run data:entities.`,
+    });
+  }
+}
+
+function validateRegionSemantics(root: string, document: JsonRecord | undefined, issues: ValidationIssue[]) {
   if (!document) {
     return;
   }
@@ -218,8 +252,22 @@ function validateRegionSemantics(document: JsonRecord | undefined, issues: Valid
     if (typeof match.region === "string") {
       regions.add(match.region);
     }
+    if (Array.isArray(match.regions)) {
+      for (const region of match.regions) {
+        if (!definitions.some((other) => (other.match as JsonRecord | undefined)?.region === region)) {
+          issues.push({ file: REGION_POLICY_PATH, message: `${definition.name} lists unknown region ${region}.` });
+        }
+      }
+    }
     if (typeof match.subregion === "string") {
       subregions.add(match.subregion);
+    }
+  }
+  // UN subregions the country data already uses are valid override targets too
+  const lookup = readJson(path.join(root, "public/data/country-regions.json")) as Record<string, JsonRecord>;
+  for (const info of Object.values(lookup)) {
+    if (typeof info.subregion === "string") {
+      subregions.add(info.subregion);
     }
   }
   const claimed = new Map<string, string>();
@@ -1014,7 +1062,8 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     loaded.get("data/canonical/records/mexico.json") || {},
     issues,
   );
-  validateRegionSemantics(loaded.get(REGION_POLICY_PATH), issues);
+  validateRegionSemantics(root, loaded.get(REGION_POLICY_PATH), issues);
+  validateEntities(root, loaded.get(ENTITIES_PATH), issues);
   validatePlayableLevels(root, loaded.get(PLAYABLE_LEVELS_PATH), issues);
   const policyJobs = Array.isArray(loaded.get(REPLACEMENT_POLICY_PATH)?.jobs)
     ? (loaded.get(REPLACEMENT_POLICY_PATH)?.jobs as JsonRecord[])

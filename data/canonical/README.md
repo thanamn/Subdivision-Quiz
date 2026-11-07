@@ -19,6 +19,13 @@ not be edited to make a lasting correction.
 - `policies/regions.json` defines the quiz regions, the subdivisions that follow
   their physical region instead of their country's, and the political
   collections.
+- `wikipedia/continents.json` retains Wikipedia's continent lists at pinned
+  revisions (`npm run data:wikipedia`, needs the network). `policies/entities.json`
+  is derived from it offline (`npm run data:entities`): what each runtime code is
+  (sovereign, limited-recognition, territory, other) and its continent. Validation
+  fails when the table drifts from the snapshot. The UN geoscheme only fills codes
+  Wikipedia does not list, and subdivisions that sit far from their country follow
+  the overrides in `policies/regions.json`.
 - `policies/playable-levels.json` is the per-country ledger of the level each
   list uses, its status, and its expected count. Validation fails when a list's
   count drifts from its entry, so change the ledger in the same commit as a

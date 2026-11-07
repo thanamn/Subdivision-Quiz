@@ -821,6 +821,74 @@
         "focus": { "type": "string", "minLength": 8 }
       }
     },
+    "entitiesDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "wikipediaRetrievedAt", "entities"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "wikipediaRetrievedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "name", "entityType", "continent", "continentSource"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "name": { "type": "string", "minLength": 1 },
+              "entityType": { "enum": ["sovereign", "limited-recognition", "territory", "other"] },
+              "continent": { "enum": ["Africa", "Antarctic", "Asia", "Europe", "North America", "Oceania", "South America"] },
+              "continentSource": { "type": "string", "pattern": "^(wikipedia:[0-9]+|un-geoscheme|manual)$" },
+              "alsoIn": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "continentSnapshotDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "source", "license", "licenseUrl", "retrievedAt", "reason", "pages"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "source": { "const": "Wikipedia" },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "pattern": "^https://" },
+        "retrievedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "reason": { "type": "string", "minLength": 8 },
+        "pages": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["continent", "title", "revisionId", "revisionTimestamp", "entries"],
+            "properties": {
+              "continent": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "revisionId": { "type": "integer", "minimum": 1 },
+              "revisionTimestamp": { "type": "string", "minLength": 10 },
+              "entries": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["title", "rank"],
+                  "properties": {
+                    "title": { "type": "string", "minLength": 1 },
+                    "rank": { "type": ["integer", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "playableLevelsDocument": {
       "type": "object",
       "additionalProperties": false,
@@ -883,6 +951,7 @@
                 "maxProperties": 1,
                 "properties": {
                   "region": { "type": "string", "minLength": 1 },
+                  "regions": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
                   "subregion": { "type": "string", "minLength": 1 },
                   "countryCodes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{3}$" } }
                 }

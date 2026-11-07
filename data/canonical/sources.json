@@ -79,6 +79,19 @@
       },
       "compatibilityStatus": "accepted",
       "reviewedAt": "2026-08-22"
+    },
+    {
+      "id": "wikipedia-continent-lists",
+      "name": "Wikipedia continent lists",
+      "role": "Which continent each country or territory belongs to",
+      "sourceUrl": "https://en.wikipedia.org/wiki/List_of_North_American_countries_by_area",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "compatibilityStatus": "review-required",
+      "reviewedAt": "2026-11-08",
+      "notes": "Only the list membership (entity names per continent) is retained, at pinned revisions in data/canonical/wikipedia/continents.json. No prose or tables are copied. CC BY-SA is not ODbL-compatible by default, so keep this limited to membership facts."
     }
   ]
 }

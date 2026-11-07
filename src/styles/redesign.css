@@ -423,6 +423,34 @@ summary:active {
   font-size: 0.9rem;
 }
 
+.map-picker-group {
+  position: sticky;
+  top: 0;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.map-picker-fold {
+  min-height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 620;
+  text-align: left;
+}
+
+.map-picker-fold:hover {
+  background: var(--sea-pale);
+  color: var(--ink);
+}
+
 .map-picker-results small,
 .map-picker-empty {
   color: var(--ink-muted);

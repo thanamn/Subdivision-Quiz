@@ -97,6 +97,8 @@ export type SubdivisionProperties = {
   /** The country's own region, unaffected by per-unit overrides. */
   countryRegion?: string;
   countrySubregion?: string;
+  /** Sovereign state, limited-recognition state, territory, or other special area. */
+  entityType?: "sovereign" | "limited-recognition" | "territory" | "other";
   name: string;
   localNames: string[];
   nativeNames: NativeName[];
@@ -128,6 +130,7 @@ export type CountrySummary = {
   name: string;
   region: string;
   subregion: string;
+  entityType?: "sovereign" | "limited-recognition" | "territory" | "other";
   count: number;
 };
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "reason": "Which countries and subdivisions belong to which quiz region, and which political collections exist. Regions are geographic: a subdivision defaults to its country's region but follows its physical region when listed in an override. Collections are political groupings and never change a subdivision's region.",
+  "reason": "Which countries and subdivisions belong to which quiz region (continents follow Wikipedia via entities.json), and which political collections exist. Regions are geographic: a subdivision defaults to its country's region but follows its physical region when listed in an override. Collections are political groupings and never change a subdivision's region.",
   "definitions": [
     {
       "name": "Africa",
@@ -41,13 +41,16 @@
     {
       "name": "Americas",
       "match": {
-        "region": "Americas"
+        "regions": [
+          "North America",
+          "South America"
+        ]
       }
     },
     {
       "name": "North America",
       "match": {
-        "subregion": "North America"
+        "region": "North America"
       }
     },
     {
@@ -65,7 +68,7 @@
     {
       "name": "South America",
       "match": {
-        "subregion": "South America"
+        "region": "South America"
       }
     },
     {
@@ -237,7 +240,7 @@
     },
     {
       "id": "france-overseas-caribbean",
-      "region": "Americas",
+      "region": "North America",
       "subregion": "Caribbean",
       "reason": "Martinique and Guadeloupe are Caribbean islands.",
       "features": [
@@ -253,7 +256,7 @@
     },
     {
       "id": "france-overseas-south-america",
-      "region": "Americas",
+      "region": "South America",
       "subregion": "South America",
       "reason": "French Guiana is on the South American mainland.",
       "features": [
@@ -265,7 +268,7 @@
     },
     {
       "id": "netherlands-caribbean",
-      "region": "Americas",
+      "region": "North America",
       "subregion": "Caribbean",
       "reason": "Bonaire, Sint Eustatius and Saba are Caribbean islands, not part of Western Europe.",
       "features": [
@@ -333,7 +336,7 @@
     },
     {
       "id": "united-states-navassa",
-      "region": "Americas",
+      "region": "North America",
       "subregion": "Caribbean",
       "reason": "Navassa Island is in the Caribbean.",
       "features": [
@@ -473,6 +476,15 @@
     }
   ],
   "collections": [
+    {
+      "id": "canada-united-states-mexico",
+      "name": "Canada, United States and Mexico",
+      "countryCodes": [
+        "CAN",
+        "USA",
+        "MEX"
+      ]
+    },
     {
       "id": "united-states-and-territories",
       "name": "United States and territories",

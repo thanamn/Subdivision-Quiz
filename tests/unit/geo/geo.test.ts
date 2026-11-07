@@ -8,6 +8,7 @@ import {
   buildCollectionSummaries,
   buildCountrySummaries,
   buildRegionSummaries,
+  isTerritoryType,
   assignCountryColorIndices,
   byCountryThenName,
   featureInScope,
@@ -426,9 +427,9 @@ describe("country, region, and scope helpers", () => {
       featuresFor(code).find((feature) => feature.properties.name === name)?.properties;
 
     expect(unit("FRA", "Réunion")).toMatchObject({ region: "Africa", subregion: "Eastern Africa" });
-    expect(unit("FRA", "French Guiana")).toMatchObject({ region: "Americas", subregion: "South America" });
-    expect(unit("FRA", "Guadeloupe")).toMatchObject({ region: "Americas", subregion: "Caribbean" });
-    expect(unit("NLD", "Bonaire")).toMatchObject({ region: "Americas", subregion: "Caribbean" });
+    expect(unit("FRA", "French Guiana")).toMatchObject({ region: "South America", subregion: "South America" });
+    expect(unit("FRA", "Guadeloupe")).toMatchObject({ region: "North America", subregion: "Caribbean" });
+    expect(unit("NLD", "Bonaire")).toMatchObject({ region: "North America", subregion: "Caribbean" });
     expect(unit("USA", "Hawaii")).toMatchObject({ region: "Oceania", subregion: "Polynesia" });
     // the country itself is unchanged, so country summaries and its own region stay put
     expect(unit("FRA", "Réunion")).toMatchObject({ countryRegion: "Europe" });
@@ -436,7 +437,46 @@ describe("country, region, and scope helpers", () => {
 
     const countries = buildCountrySummaries(allFeatures);
     expect(countries.find((country) => country.code === "FRA")?.region).toBe("Europe");
-    expect(countries.find((country) => country.code === "USA")?.region).toBe("Americas");
+    expect(countries.find((country) => country.code === "USA")?.region).toBe("North America");
+  });
+
+  it("follows Wikipedia's continents, so North America includes the Caribbean and Central America", () => {
+    const inNorthAmerica = (code: string) =>
+      featuresFor(code).some((feature) =>
+        featureInScope(feature, { kind: "region", value: "North America" }),
+      );
+
+    for (const code of ["CAN", "USA", "MEX", "GRL", "BHS", "CUB", "JAM", "GTM", "PAN", "BMU"]) {
+      expect(inNorthAmerica(code), code).toBe(true);
+    }
+    expect(inNorthAmerica("BRA")).toBe(false);
+    expect(
+      featuresFor("BRA").every((feature) =>
+        featureInScope(feature, { kind: "region", value: "South America" }),
+      ),
+    ).toBe(true);
+    // the Americas region is both continents
+    expect(featureInScope(featuresFor("BRA")[0], { kind: "region", value: "Americas" })).toBe(true);
+    expect(featureInScope(featuresFor("BHS")[0], { kind: "region", value: "Americas" })).toBe(true);
+    expect(featureInScope(featuresFor("BHS")[0], { kind: "region", value: "Caribbean" })).toBe(true);
+  });
+
+  it("separates countries from territories and special areas", () => {
+    const countries = buildCountrySummaries(allFeatures);
+    const type = (code: string) => countries.find((country) => country.code === code)?.entityType;
+
+    expect(type("JPN")).toBe("sovereign");
+    expect(type("VAT")).toBe("sovereign");
+    expect(type("TWN")).toBe("limited-recognition");
+    expect(type("KOS")).toBe("limited-recognition");
+    expect(type("PRI")).toBe("territory");
+    expect(type("WSB")).toBe("territory");
+    expect(type("ESB")).toBe("territory");
+    expect(type("ATA")).toBe("other");
+    expect(countries.filter((country) => country.entityType === "sovereign")).toHaveLength(194);
+    expect(countries.every((country) => country.entityType)).toBe(true);
+    expect(isTerritoryType("territory")).toBe(true);
+    expect(isTerritoryType("limited-recognition")).toBe(false);
   });
 
   it("keeps overseas units out of the wrong region quiz", () => {
