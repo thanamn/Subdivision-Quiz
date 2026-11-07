@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "releaseId": "2026-10-21.0",
+  "nameLanguages": [
+    "en",
+    "id",
+    "kk",
+    "ru",
+    "ne",
+    "my",
+    "lv",
+    "nb",
+    "nn",
+    "tl",
+    "fil",
+    "mk",
+    "sq"
+  ],
+  "querySubtypes": [
+    "country",
+    "dependency",
+    "region",
+    "county"
+  ],
+  "jurisdictions": [
+    {
+      "id": "indonesia",
+      "label": "Indonesia",
+      "countryCodes": [
+        "ID"
+      ],
+      "adm0Code": "IDN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Province list that predates the 2022-2024 Papua splits."
+    },
+    {
+      "id": "kazakhstan",
+      "label": "Kazakhstan",
+      "countryCodes": [
+        "KZ"
+      ],
+      "adm0Code": "KAZ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Regions created in 2022 plus Astana, Almaty and Shymkent."
+    },
+    {
+      "id": "nepal",
+      "label": "Nepal",
+      "countryCodes": [
+        "NP"
+      ],
+      "adm0Code": "NPL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Seven provinces replacing the pre-2015 zones."
+    },
+    {
+      "id": "myanmar",
+      "label": "Myanmar",
+      "countryCodes": [
+        "MM"
+      ],
+      "adm0Code": "MMR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Fifteen first-level units, excluding rows without an ISO code.",
+      "requireRegionCode": true
+    },
+    {
+      "id": "latvia",
+      "label": "Latvia",
+      "countryCodes": [
+        "LV"
+      ],
+      "adm0Code": "LVA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Municipalities and state cities after the 2021 reform."
+    },
+    {
+      "id": "norway",
+      "label": "Norway",
+      "countryCodes": [
+        "NO"
+      ],
+      "adm0Code": "NOR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Fifteen counties after the 2024 split of Viken, Vestfold og Telemark and Troms og Finnmark."
+    },
+    {
+      "id": "philippines",
+      "label": "Philippines",
+      "countryCodes": [
+        "PH"
+      ],
+      "adm0Code": "PHL",
+      "playableSubtypes": [
+        "county",
+        "region"
+      ],
+      "adminLevels": [
+        1,
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "county",
+          "adminLevel": 2
+        },
+        {
+          "subtype": "region",
+          "adminLevel": 1,
+          "regionCodes": [
+            "PH-00"
+          ]
+        }
+      ],
+      "focus": "Eighty-two provinces at administrative level 2, plus the province-less National Capital Region."
+    },
+    {
+      "id": "north-macedonia",
+      "label": "North Macedonia",
+      "countryCodes": [
+        "MK"
+      ],
+      "adm0Code": "MKD",
+      "playableSubtypes": [
+        "region",
+        "county"
+      ],
+      "adminLevels": [
+        1,
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        },
+        {
+          "subtype": "county",
+          "adminLevel": 2
+        }
+      ],
+      "excludeWikidataIds": [
+        "Q2575820"
+      ],
+      "focus": "Eighty municipalities: seventy outside Skopje plus the ten that make up the City of Skopje."
+    }
+  ]
+}
