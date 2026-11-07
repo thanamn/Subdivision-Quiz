@@ -46,6 +46,14 @@ Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North
 Macedonia) are replaced at build time by current Overture units; see
 `docs/data-foundation/*-replacement-slice.md`.
 
+`country-regions.json` gives each country its default region. Which regions the
+quiz offers, which subdivisions follow their physical region instead of their
+country's (Réunion, French Guiana, Hawaii, Russia east of the Urals, ...), and
+the political collections (United States and territories, France and overseas,
+...) are data in `data/canonical/policies/regions.json`. The build bakes the
+overrides into the topology as `geo_region`/`geo_subregion`. Collections never
+change a subdivision's region.
+
 See `freshness-audit.md` for other checked countries with known stale or
 mixed-level Admin-1 data.
 

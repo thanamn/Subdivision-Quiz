@@ -7,6 +7,7 @@ export {
 export { normalizeGuess } from "./normalization";
 export { buildNameIndex, hasCompetingLongerName } from "./nameIndex";
 export {
+  buildCollectionSummaries,
   buildCountrySummaries,
   buildRegionSummaries,
   byCountryThenName,

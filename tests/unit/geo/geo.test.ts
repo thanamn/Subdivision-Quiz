@@ -5,6 +5,7 @@ import topology from "../../../public/data/admin1.topo.json";
 import {
   buildNameIndex,
   hasCompetingLongerName,
+  buildCollectionSummaries,
   buildCountrySummaries,
   buildRegionSummaries,
   assignCountryColorIndices,
@@ -378,8 +379,7 @@ describe("country, region, and scope helpers", () => {
   });
 
   it("rolls countries into region summaries", () => {
-    const countries = buildCountrySummaries(allFeatures);
-    const regions = buildRegionSummaries(countries);
+    const regions = buildRegionSummaries(allFeatures);
     const asia = regions.find((region) => region.name === "Asia");
     const eastAsia = regions.find((region) => region.name === "East Asia");
     const southeastAsia = regions.find(
@@ -411,22 +411,86 @@ describe("country, region, and scope helpers", () => {
       "Antarctic",
     ]));
     expect(asia?.countries).toBeGreaterThan(40);
-    expect(asia?.count).toBe(
-      countries
-        .filter((country) => country.region === "Asia")
-        .reduce((sum, country) => sum + country.count, 0),
-    );
-    expect(eastAsia?.count).toBe(
-      countries
-        .filter((country) => country.subregion === "Eastern Asia")
-        .reduce((sum, country) => sum + country.count, 0),
-    );
-    expect(southeastAsia?.count).toBe(
-      countries
-        .filter((country) => country.subregion === "South-Eastern Asia")
-        .reduce((sum, country) => sum + country.count, 0),
-    );
+    const inRegion = (region: string) =>
+      allFeatures.filter((feature) => feature.properties.region === region).length;
+    const inSubregion = (subregion: string) =>
+      allFeatures.filter((feature) => feature.properties.subregion === subregion).length;
+    expect(asia?.count).toBe(inRegion("Asia"));
+    expect(eastAsia?.count).toBe(inSubregion("Eastern Asia"));
+    expect(southeastAsia?.count).toBe(inSubregion("South-Eastern Asia"));
     expect(arabWorld?.countries).toBeGreaterThan(10);
+  });
+
+  it("puts overseas subdivisions in the region they physically belong to", () => {
+    const unit = (code: string, name: string) =>
+      featuresFor(code).find((feature) => feature.properties.name === name)?.properties;
+
+    expect(unit("FRA", "Réunion")).toMatchObject({ region: "Africa", subregion: "Eastern Africa" });
+    expect(unit("FRA", "French Guiana")).toMatchObject({ region: "Americas", subregion: "South America" });
+    expect(unit("FRA", "Guadeloupe")).toMatchObject({ region: "Americas", subregion: "Caribbean" });
+    expect(unit("NLD", "Bonaire")).toMatchObject({ region: "Americas", subregion: "Caribbean" });
+    expect(unit("USA", "Hawaii")).toMatchObject({ region: "Oceania", subregion: "Polynesia" });
+    // the country itself is unchanged, so country summaries and its own region stay put
+    expect(unit("FRA", "Réunion")).toMatchObject({ countryRegion: "Europe" });
+    expect(unit("FRA", "Nord")?.region).toBe("Europe");
+
+    const countries = buildCountrySummaries(allFeatures);
+    expect(countries.find((country) => country.code === "FRA")?.region).toBe("Europe");
+    expect(countries.find((country) => country.code === "USA")?.region).toBe("Americas");
+  });
+
+  it("keeps overseas units out of the wrong region quiz", () => {
+    const frenchInEurope = allFeatures.filter(
+      (feature) =>
+        feature.properties.countryCode === "FRA" &&
+        featureInScope(feature, { kind: "region", value: "Europe" }),
+    );
+    const frenchNames = frenchInEurope.map((feature) => feature.properties.name);
+
+    expect(frenchNames).not.toEqual(expect.arrayContaining(["Réunion"]));
+    expect(frenchNames).not.toEqual(expect.arrayContaining(["French Guiana"]));
+    expect(frenchNames.length).toBeGreaterThan(10);
+
+    const africa = allFeatures.filter((feature) =>
+      featureInScope(feature, { kind: "region", value: "Africa" }),
+    );
+    expect(africa.some((feature) => feature.properties.name === "Réunion")).toBe(true);
+
+    const russianRegions = featuresFor("RUS");
+    const inEurope = russianRegions.filter((feature) => feature.properties.region === "Europe");
+    const inAsia = russianRegions.filter((feature) => feature.properties.region === "Asia");
+    expect(inEurope.length).toBeGreaterThan(30);
+    expect(inAsia.length).toBeGreaterThan(15);
+    expect(inEurope.length + inAsia.length).toBe(russianRegions.length);
+  });
+
+  it("builds political collections without changing regions", () => {
+    const collections = buildCollectionSummaries(allFeatures);
+    const names = collections.map((collection) => collection.id);
+    expect(names).toEqual(
+      expect.arrayContaining(["united-states-and-territories", "france-and-overseas"]),
+    );
+
+    const france = collections.find((collection) => collection.id === "france-and-overseas");
+    const members = allFeatures.filter((feature) =>
+      featureInScope(feature, { kind: "collection", value: "france-and-overseas" }),
+    );
+    expect(members.length).toBe(france?.count);
+    expect(france?.countries).toBeGreaterThan(3);
+    expect(members.some((feature) => feature.properties.name === "Réunion")).toBe(true);
+    // being in a collection does not move a unit's region
+    expect(
+      members.find((feature) => feature.properties.name === "Réunion")?.properties.region,
+    ).toBe("Africa");
+    expect(
+      featureInScope(featuresFor("JPN")[0], { kind: "collection", value: "france-and-overseas" }),
+    ).toBe(false);
+    expect(scopeLabel(
+        { kind: "collection", value: "france-and-overseas" },
+        buildCountrySummaries(allFeatures),
+      )).toBe(
+      "France and overseas",
+    );
   });
 
   it("checks feature scope membership and labels", () => {

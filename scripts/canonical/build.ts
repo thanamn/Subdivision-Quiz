@@ -10,6 +10,7 @@ import {
   type LegacySnapshot,
   type Supplement,
 } from "./pipeline/replacement";
+import { applyRegionOverrides } from "./pipeline/regions";
 import { REPLACEMENT_JOBS } from "./pipeline/replacements";
 import {
   renderReplacementReport,
@@ -166,6 +167,9 @@ export async function buildCanonicalRuntime() {
     identityRegistry: mexicoIdentityRegistry,
   });
 
+  // per-subdivision region overrides go last so no earlier slice can undo them.
+  const regions = applyRegionOverrides(mexico.topology as TopologyLike);
+
   // emit reviewed canonical records, optimized runtime metadata, attribution,
   // and a human-readable migration diff.
   await Promise.all([
@@ -206,6 +210,7 @@ export async function buildCanonicalRuntime() {
       `${mexico.comparison.isoCrosswalkCount} project identity crosswalks, ` +
       `${mexico.comparison.overtureGeometryReferenceCount} Overture geometry references`,
   );
+  console.log(`Region overrides applied to ${regions.applied} subdivisions`);
   for (const { slice } of replacements) {
     const { comparison } = slice;
     console.log(

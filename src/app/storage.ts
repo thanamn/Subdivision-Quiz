@@ -17,6 +17,7 @@ export function initialScope(): Scope {
   const params = new URLSearchParams(window.location.search);
   const country = params.get("country");
   const region = params.get("region");
+  const collection = params.get("collection");
 
   if (country) {
     return { kind: "country", value: country.toUpperCase() };
@@ -24,6 +25,10 @@ export function initialScope(): Scope {
 
   if (region) {
     return { kind: "region", value: region };
+  }
+
+  if (collection) {
+    return { kind: "collection", value: collection };
   }
 
   // An explicit scope in the URL always wins over the remembered one.
@@ -64,6 +69,8 @@ export function urlForScopeAndMode(scope: Scope, mode: QuizMode) {
     params.set("country", scope.value);
   } else if (scope.kind === "region") {
     params.set("region", scope.value);
+  } else if (scope.kind === "collection") {
+    params.set("collection", scope.value);
   } else {
     params.set("scope", "world");
   }

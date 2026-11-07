@@ -14,6 +14,7 @@ import {
   REPLACEMENT_RELEASE_PATH,
   type ReplacementJob,
 } from "./pipeline/replacements";
+import { REGION_POLICY_PATH } from "./pipeline/regions";
 
 type ValidationIssue = {
   file: string;
@@ -92,6 +93,7 @@ const documents = [
     definition: "attributionManifestDocument",
   },
   { file: REPLACEMENT_POLICY_PATH, definition: "replacementPolicyDocument" },
+  { file: REGION_POLICY_PATH, definition: "regionPolicyDocument" },
   { file: REPLACEMENT_RELEASE_PATH, definition: "releasePin" },
   { file: REPLACEMENT_CONFIG_PATH, definition: "bakeoffConfigDocument" },
   { file: REPLACEMENT_EXTRACT_PATH, definition: "overtureBakeoffDocument" },
@@ -134,6 +136,51 @@ function uniqueIds(
       issues.push({ file, message: `Duplicate ${label} ID: ${id}` });
     }
     seen.add(id);
+  }
+}
+
+function validateRegionSemantics(document: JsonRecord | undefined, issues: ValidationIssue[]) {
+  if (!document) {
+    return;
+  }
+  const definitions = Array.isArray(document.definitions) ? (document.definitions as JsonRecord[]) : [];
+  const overrides = Array.isArray(document.overrides) ? (document.overrides as JsonRecord[]) : [];
+  const collections = Array.isArray(document.collections) ? (document.collections as JsonRecord[]) : [];
+
+  uniqueFieldValues(REGION_POLICY_PATH, "region name", definitions, "name", issues);
+  uniqueFieldValues(REGION_POLICY_PATH, "region override", overrides, "id", issues);
+  uniqueFieldValues(REGION_POLICY_PATH, "collection id", collections, "id", issues);
+  uniqueFieldValues(REGION_POLICY_PATH, "collection name", collections, "name", issues);
+
+  // an override has to land in a region the quiz actually offers
+  const regions = new Set<string>();
+  const subregions = new Set<string>();
+  for (const definition of definitions) {
+    const match = (definition.match || {}) as JsonRecord;
+    if (typeof match.region === "string") {
+      regions.add(match.region);
+    }
+    if (typeof match.subregion === "string") {
+      subregions.add(match.subregion);
+    }
+  }
+  const claimed = new Map<string, string>();
+  for (const override of overrides) {
+    const id = String(override.id);
+    if (!regions.has(String(override.region))) {
+      issues.push({ file: REGION_POLICY_PATH, message: `Override ${id} uses unknown region ${override.region}.` });
+    }
+    if (!subregions.has(String(override.subregion))) {
+      issues.push({ file: REGION_POLICY_PATH, message: `Override ${id} uses unknown subregion ${override.subregion}.` });
+    }
+    for (const feature of (override.features || []) as JsonRecord[]) {
+      const code = String(feature.adm1Code);
+      const previous = claimed.get(code);
+      if (previous) {
+        issues.push({ file: REGION_POLICY_PATH, message: `${code} is claimed by both ${previous} and ${id}.` });
+      }
+      claimed.set(code, id);
+    }
   }
 }
 
@@ -909,6 +956,7 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     loaded.get("data/canonical/records/mexico.json") || {},
     issues,
   );
+  validateRegionSemantics(loaded.get(REGION_POLICY_PATH), issues);
   const policyJobs = Array.isArray(loaded.get(REPLACEMENT_POLICY_PATH)?.jobs)
     ? (loaded.get(REPLACEMENT_POLICY_PATH)?.jobs as JsonRecord[])
     : [];

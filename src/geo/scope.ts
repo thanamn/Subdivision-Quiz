@@ -1,4 +1,6 @@
+import regionPolicy from "../../data/canonical/policies/regions.json";
 import type {
+  CollectionSummary,
   CountrySummary,
   RegionSummary,
   Scope,
@@ -12,86 +14,39 @@ type RegionCountry = {
   subregion: string;
 };
 
+type RegionMatch = {
+  countryCodes?: string[];
+  region?: string;
+  subregion?: string;
+};
+
 type RegionDefinition = {
   name: string;
   matches: (country: RegionCountry) => boolean;
 };
 
-const ARAB_WORLD_COUNTRY_CODES = new Set([
-  "DZA",
-  "BHR",
-  "COM",
-  "DJI",
-  "EGY",
-  "IRQ",
-  "JOR",
-  "KWT",
-  "LBN",
-  "LBY",
-  "MRT",
-  "MAR",
-  "OMN",
-  "PSE",
-  "QAT",
-  "SAU",
-  "SOM",
-  "SDN",
-  "SYR",
-  "TUN",
-  "ARE",
-  "YEM",
-]);
+const REGION_DEFINITIONS: RegionDefinition[] = regionPolicy.definitions.map(
+  (definition: { name: string; match: RegionMatch }) => ({
+    name: definition.name,
+    matches: (country) => {
+      const { countryCodes, region, subregion } = definition.match;
+      if (countryCodes) {
+        return countryCodes.includes(country.countryCode || country.code || "");
+      }
+      if (region) {
+        return country.region === region;
+      }
+      return country.subregion === subregion;
+    },
+  }),
+);
 
-const subregion =
-  (value: string) =>
-  (country: RegionCountry) =>
-    country.subregion === value;
-
-const broadRegion =
-  (value: string) =>
-  (country: RegionCountry) =>
-    country.region === value;
-
-const REGION_DEFINITIONS: RegionDefinition[] = [
-  { name: "Africa", matches: broadRegion("Africa") },
-  { name: "Northern Africa", matches: subregion("Northern Africa") },
-  { name: "Western Africa", matches: subregion("Western Africa") },
-  { name: "Central Africa", matches: subregion("Middle Africa") },
-  { name: "Eastern Africa", matches: subregion("Eastern Africa") },
-  { name: "Southern Africa", matches: subregion("Southern Africa") },
-  { name: "Americas", matches: broadRegion("Americas") },
-  { name: "North America", matches: subregion("North America") },
-  { name: "Caribbean", matches: subregion("Caribbean") },
-  { name: "Central America", matches: subregion("Central America") },
-  { name: "South America", matches: subregion("South America") },
-  { name: "Asia", matches: broadRegion("Asia") },
-  { name: "East Asia", matches: subregion("Eastern Asia") },
-  { name: "Southeast Asia", matches: subregion("South-Eastern Asia") },
-  { name: "South Asia", matches: subregion("Southern Asia") },
-  { name: "Central Asia", matches: subregion("Central Asia") },
-  { name: "Western Asia", matches: subregion("Western Asia") },
-  {
-    name: "Arab World",
-    matches: (country) =>
-      ARAB_WORLD_COUNTRY_CODES.has(country.countryCode || country.code || ""),
-  },
-  { name: "Europe", matches: broadRegion("Europe") },
-  { name: "Northern Europe", matches: subregion("Northern Europe") },
-  { name: "Western Europe", matches: subregion("Western Europe") },
-  { name: "Central Europe", matches: subregion("Central Europe") },
-  { name: "Southern Europe", matches: subregion("Southern Europe") },
-  { name: "Southeast Europe", matches: subregion("Southeast Europe") },
-  { name: "Eastern Europe", matches: subregion("Eastern Europe") },
-  { name: "Oceania", matches: broadRegion("Oceania") },
-  {
-    name: "Australia and New Zealand",
-    matches: subregion("Australia and New Zealand"),
-  },
-  { name: "Melanesia", matches: subregion("Melanesia") },
-  { name: "Micronesia", matches: subregion("Micronesia") },
-  { name: "Polynesia", matches: subregion("Polynesia") },
-  { name: "Antarctic", matches: broadRegion("Antarctic") },
-];
+const COLLECTIONS: Array<{ id: string; name: string; countryCodes: Set<string> }> =
+  regionPolicy.collections.map((collection) => ({
+    id: collection.id,
+    name: collection.name,
+    countryCodes: new Set(collection.countryCodes),
+  }));
 
 function matchesRegion(regionName: string, country: RegionCountry) {
   const definition = REGION_DEFINITIONS.find(
@@ -109,7 +64,9 @@ export function buildCountrySummaries(features: SubdivisionFeature[]) {
   const countries = new Map<string, CountrySummary>();
 
   for (const feature of features) {
-    const { countryCode, country, region, subregion } = feature.properties;
+    const { countryCode, country, countryRegion, countrySubregion } = feature.properties;
+    const region = countryRegion ?? feature.properties.region;
+    const subregion = countrySubregion ?? feature.properties.subregion;
     const current = countries.get(countryCode);
     if (current) {
       current.count += 1;
@@ -127,17 +84,33 @@ export function buildCountrySummaries(features: SubdivisionFeature[]) {
   return [...countries.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function buildRegionSummaries(countries: CountrySummary[]) {
-  const summaries = REGION_DEFINITIONS.map((region) => {
-    const regionCountries = countries.filter(region.matches);
+/**
+ * Region summaries count each subdivision where it physically belongs, so an
+ * overseas unit follows its own region rather than its country's.
+ */
+export function buildRegionSummaries(features: SubdivisionFeature[]) {
+  return REGION_DEFINITIONS.map((definition) => {
+    const members = features.filter((feature) => definition.matches(feature.properties));
     return {
-      name: region.name,
-      count: regionCountries.reduce((sum, country) => sum + country.count, 0),
-      countries: regionCountries.length,
+      name: definition.name,
+      count: members.length,
+      countries: new Set(members.map((feature) => feature.properties.countryCode)).size,
     };
-  });
+  }).filter((region) => region.count > 0);
+}
 
-  return summaries.filter((region) => region.count > 0);
+export function buildCollectionSummaries(features: SubdivisionFeature[]): CollectionSummary[] {
+  return COLLECTIONS.map((collection) => {
+    const members = features.filter((feature) =>
+      collection.countryCodes.has(feature.properties.countryCode),
+    );
+    return {
+      id: collection.id,
+      name: collection.name,
+      count: members.length,
+      countries: new Set(members.map((feature) => feature.properties.countryCode)).size,
+    };
+  }).filter((collection) => collection.count > 0);
 }
 
 export function featureInScope(feature: SubdivisionFeature, scope: Scope) {
@@ -147,6 +120,14 @@ export function featureInScope(feature: SubdivisionFeature, scope: Scope) {
 
   if (scope.kind === "country") {
     return feature.properties.countryCode === scope.value;
+  }
+
+  if (scope.kind === "collection") {
+    return Boolean(
+      COLLECTIONS.find((collection) => collection.id === scope.value)?.countryCodes.has(
+        feature.properties.countryCode,
+      ),
+    );
   }
 
   return matchesRegion(scope.value, feature.properties);
@@ -163,6 +144,10 @@ export function scopeLabel(scope: Scope, countries: CountrySummary[]) {
 
   if (scope.kind === "region") {
     return scope.value;
+  }
+
+  if (scope.kind === "collection") {
+    return COLLECTIONS.find((collection) => collection.id === scope.value)?.name || scope.value;
   }
 
   return countries.find((country) => country.code === scope.value)?.name || scope.value;

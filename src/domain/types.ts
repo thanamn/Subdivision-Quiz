@@ -55,6 +55,9 @@ export type RawAdmin1Properties = {
   canonical_source_release?: string;
   canonical_wikidata_id?: string;
   canonical_names?: RuntimeNameCandidate[];
+  /** Region overrides baked in by the build for units that follow their physical region. */
+  geo_region?: string;
+  geo_subregion?: string;
 };
 
 export type NativeName = {
@@ -91,6 +94,9 @@ export type SubdivisionProperties = {
   country: string;
   region: string;
   subregion: string;
+  /** The country's own region, unaffected by per-unit overrides. */
+  countryRegion?: string;
+  countrySubregion?: string;
   name: string;
   localNames: string[];
   nativeNames: NativeName[];
@@ -114,6 +120,7 @@ export type SubdivisionFeature = Feature<Geometry, SubdivisionProperties>;
 export type Scope =
   | { kind: "world"; value: "world" }
   | { kind: "region"; value: string }
+  | { kind: "collection"; value: string }
   | { kind: "country"; value: string };
 
 export type CountrySummary = {
@@ -122,6 +129,13 @@ export type CountrySummary = {
   region: string;
   subregion: string;
   count: number;
+};
+
+export type CollectionSummary = {
+  id: string;
+  name: string;
+  count: number;
+  countries: number;
 };
 
 export type RegionSummary = {

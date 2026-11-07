@@ -821,6 +821,78 @@
         "focus": { "type": "string", "minLength": 8 }
       }
     },
+    "regionPolicyDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "definitions", "overrides", "collections"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "definitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "match"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "match": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "maxProperties": 1,
+                "properties": {
+                  "region": { "type": "string", "minLength": 1 },
+                  "subregion": { "type": "string", "minLength": 1 },
+                  "countryCodes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{3}$" } }
+                }
+              }
+            }
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "region", "subregion", "reason", "features"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "region": { "type": "string", "minLength": 1 },
+              "subregion": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 8 },
+              "features": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["adm1Code", "name"],
+                  "properties": {
+                    "adm1Code": { "type": "string", "minLength": 1 },
+                    "name": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "countryCodes"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "name": { "type": "string", "minLength": 1 },
+              "countryCodes": { "type": "array", "minItems": 2, "items": { "type": "string", "pattern": "^[A-Z]{3}$" } }
+            }
+          }
+        }
+      }
+    },
     "replacementPolicyDocument": {
       "type": "object",
       "additionalProperties": false,

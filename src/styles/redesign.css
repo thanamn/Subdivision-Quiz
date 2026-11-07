@@ -308,10 +308,13 @@ summary:active {
   background: var(--surface-muted);
 }
 
-.map-picker-tabs,
 .quiz-mode-switch,
 .mode-row {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.map-picker-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .map-picker-tabs button,

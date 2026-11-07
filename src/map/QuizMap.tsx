@@ -155,7 +155,7 @@ function QuizMap({
 
   const path = useMemo(() => {
     const projection =
-      scope.kind === "world" ? geoEqualEarth() : geoMercator();
+      scope.kind === "world" || scope.kind === "collection" ? geoEqualEarth() : geoMercator();
 
     projection.fitExtent(
       [

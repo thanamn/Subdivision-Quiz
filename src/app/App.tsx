@@ -53,6 +53,7 @@ import QuizMap from "../map/QuizMap";
 import {
   buildCountrySummaries,
   buildNameIndex,
+  buildCollectionSummaries,
   buildRegionSummaries,
   byCountryThenName,
   featureInScope,
@@ -266,7 +267,8 @@ export default function App() {
   }, [shouldLoadSubdivisionMedia]);
 
   const countries = useMemo(() => buildCountrySummaries(allFeatures), [allFeatures]);
-  const regions = useMemo(() => buildRegionSummaries(countries), [countries]);
+  const regions = useMemo(() => buildRegionSummaries(allFeatures), [allFeatures]);
+  const collections = useMemo(() => buildCollectionSummaries(allFeatures), [allFeatures]);
   const scopedFeatures = useMemo(
     () => allFeatures.filter((feature) => featureInScope(feature, scope)),
     [allFeatures, scope],
@@ -774,6 +776,7 @@ export default function App() {
       ) : null}
 
       <TopBar
+        collections={collections}
         countries={countries}
         openTutorial={() => setShowTutorial(true)}
         quizMode={quizMode}
@@ -801,6 +804,7 @@ export default function App() {
                   countries={countries}
                   elapsed={elapsed}
                   findStats={findQuiz.findStats}
+                  collections={collections}
                   label={label}
                   missingCount={missingCount}
                   percent={percent}

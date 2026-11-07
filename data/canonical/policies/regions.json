@@ -1,0 +1,556 @@
+{
+  "schemaVersion": "1.0.0",
+  "reason": "Which countries and subdivisions belong to which quiz region, and which political collections exist. Regions are geographic: a subdivision defaults to its country's region but follows its physical region when listed in an override. Collections are political groupings and never change a subdivision's region.",
+  "definitions": [
+    {
+      "name": "Africa",
+      "match": {
+        "region": "Africa"
+      }
+    },
+    {
+      "name": "Northern Africa",
+      "match": {
+        "subregion": "Northern Africa"
+      }
+    },
+    {
+      "name": "Western Africa",
+      "match": {
+        "subregion": "Western Africa"
+      }
+    },
+    {
+      "name": "Central Africa",
+      "match": {
+        "subregion": "Middle Africa"
+      }
+    },
+    {
+      "name": "Eastern Africa",
+      "match": {
+        "subregion": "Eastern Africa"
+      }
+    },
+    {
+      "name": "Southern Africa",
+      "match": {
+        "subregion": "Southern Africa"
+      }
+    },
+    {
+      "name": "Americas",
+      "match": {
+        "region": "Americas"
+      }
+    },
+    {
+      "name": "North America",
+      "match": {
+        "subregion": "North America"
+      }
+    },
+    {
+      "name": "Caribbean",
+      "match": {
+        "subregion": "Caribbean"
+      }
+    },
+    {
+      "name": "Central America",
+      "match": {
+        "subregion": "Central America"
+      }
+    },
+    {
+      "name": "South America",
+      "match": {
+        "subregion": "South America"
+      }
+    },
+    {
+      "name": "Asia",
+      "match": {
+        "region": "Asia"
+      }
+    },
+    {
+      "name": "East Asia",
+      "match": {
+        "subregion": "Eastern Asia"
+      }
+    },
+    {
+      "name": "Southeast Asia",
+      "match": {
+        "subregion": "South-Eastern Asia"
+      }
+    },
+    {
+      "name": "South Asia",
+      "match": {
+        "subregion": "Southern Asia"
+      }
+    },
+    {
+      "name": "Central Asia",
+      "match": {
+        "subregion": "Central Asia"
+      }
+    },
+    {
+      "name": "Western Asia",
+      "match": {
+        "subregion": "Western Asia"
+      }
+    },
+    {
+      "name": "Northern Asia",
+      "match": {
+        "subregion": "Northern Asia"
+      }
+    },
+    {
+      "name": "Arab World",
+      "match": {
+        "countryCodes": [
+          "DZA",
+          "BHR",
+          "COM",
+          "DJI",
+          "EGY",
+          "IRQ",
+          "JOR",
+          "KWT",
+          "LBN",
+          "LBY",
+          "MRT",
+          "MAR",
+          "OMN",
+          "PSE",
+          "QAT",
+          "SAU",
+          "SOM",
+          "SDN",
+          "SYR",
+          "TUN",
+          "ARE",
+          "YEM"
+        ]
+      }
+    },
+    {
+      "name": "Europe",
+      "match": {
+        "region": "Europe"
+      }
+    },
+    {
+      "name": "Northern Europe",
+      "match": {
+        "subregion": "Northern Europe"
+      }
+    },
+    {
+      "name": "Western Europe",
+      "match": {
+        "subregion": "Western Europe"
+      }
+    },
+    {
+      "name": "Central Europe",
+      "match": {
+        "subregion": "Central Europe"
+      }
+    },
+    {
+      "name": "Southern Europe",
+      "match": {
+        "subregion": "Southern Europe"
+      }
+    },
+    {
+      "name": "Southeast Europe",
+      "match": {
+        "subregion": "Southeast Europe"
+      }
+    },
+    {
+      "name": "Eastern Europe",
+      "match": {
+        "subregion": "Eastern Europe"
+      }
+    },
+    {
+      "name": "Oceania",
+      "match": {
+        "region": "Oceania"
+      }
+    },
+    {
+      "name": "Australia and New Zealand",
+      "match": {
+        "subregion": "Australia and New Zealand"
+      }
+    },
+    {
+      "name": "Melanesia",
+      "match": {
+        "subregion": "Melanesia"
+      }
+    },
+    {
+      "name": "Micronesia",
+      "match": {
+        "subregion": "Micronesia"
+      }
+    },
+    {
+      "name": "Polynesia",
+      "match": {
+        "subregion": "Polynesia"
+      }
+    },
+    {
+      "name": "Antarctic",
+      "match": {
+        "region": "Antarctic"
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "id": "france-overseas-departments",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "reason": "Réunion and Mayotte are in the Indian Ocean; they follow their physical region, not France's.",
+      "features": [
+        {
+          "adm1Code": "FRA-4601",
+          "name": "Réunion"
+        },
+        {
+          "adm1Code": "FRA-4602",
+          "name": "Mayotte"
+        }
+      ]
+    },
+    {
+      "id": "france-overseas-caribbean",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "reason": "Martinique and Guadeloupe are Caribbean islands.",
+      "features": [
+        {
+          "adm1Code": "FRA-1442",
+          "name": "Martinique"
+        },
+        {
+          "adm1Code": "FRA-4603",
+          "name": "Guadeloupe"
+        }
+      ]
+    },
+    {
+      "id": "france-overseas-south-america",
+      "region": "Americas",
+      "subregion": "South America",
+      "reason": "French Guiana is on the South American mainland.",
+      "features": [
+        {
+          "adm1Code": "FRA-2000",
+          "name": "French Guiana"
+        }
+      ]
+    },
+    {
+      "id": "netherlands-caribbean",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "reason": "Bonaire, Sint Eustatius and Saba are Caribbean islands, not part of Western Europe.",
+      "features": [
+        {
+          "adm1Code": "NLD-5149",
+          "name": "Bonaire"
+        },
+        {
+          "adm1Code": "NLD-5148",
+          "name": "Sint Eustatius"
+        },
+        {
+          "adm1Code": "NLD-5147",
+          "name": "Saba"
+        }
+      ]
+    },
+    {
+      "id": "united-states-pacific",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "reason": "Hawaii and the central Pacific minor outlying islands are physically in Polynesia. Defaults to review: Hawaii follows the physical-region rule even though it is a US state.",
+      "features": [
+        {
+          "adm1Code": "USA-3517",
+          "name": "Hawaii"
+        },
+        {
+          "adm1Code": "UMI-5174",
+          "name": "Johnston Atoll"
+        },
+        {
+          "adm1Code": "UMI-5173",
+          "name": "Jarvis Island"
+        },
+        {
+          "adm1Code": "UMI-5171",
+          "name": "Baker Island"
+        },
+        {
+          "adm1Code": "UMI-5172",
+          "name": "Howland Island"
+        },
+        {
+          "adm1Code": "UMI-5176",
+          "name": "Midway Atoll"
+        },
+        {
+          "adm1Code": "UMI-5178",
+          "name": "Palmyra Atoll"
+        }
+      ]
+    },
+    {
+      "id": "united-states-wake",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "reason": "Wake Island lies in Micronesia.",
+      "features": [
+        {
+          "adm1Code": "UMI-5179",
+          "name": "Wake Island"
+        }
+      ]
+    },
+    {
+      "id": "united-states-navassa",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "reason": "Navassa Island is in the Caribbean.",
+      "features": [
+        {
+          "adm1Code": "UMI-5177",
+          "name": "Navassa Island"
+        }
+      ]
+    },
+    {
+      "id": "new-zealand-tokelau",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "reason": "Tokelau is in Polynesia, far from the New Zealand mainland.",
+      "features": [
+        {
+          "adm1Code": "NZL-5472",
+          "name": "Tokelau"
+        }
+      ]
+    },
+    {
+      "id": "russia-east-of-the-urals",
+      "region": "Asia",
+      "subregion": "Northern Asia",
+      "reason": "Federal subjects whose centre lies east of 60 degrees east are in Asia. Default to review: the rest of Russia stays in Eastern Europe.",
+      "features": [
+        {
+          "adm1Code": "RUS-2400",
+          "name": "Altai Republic"
+        },
+        {
+          "adm1Code": "RUS-2399",
+          "name": "Altai Republic"
+        },
+        {
+          "adm1Code": "RUS-2609",
+          "name": "Amur"
+        },
+        {
+          "adm1Code": "RUS-2379",
+          "name": "Chelyabinsk"
+        },
+        {
+          "adm1Code": "RUS-2321",
+          "name": "Chukotka Autonomous Okrug"
+        },
+        {
+          "adm1Code": "RUS-2602",
+          "name": "Irkutsk"
+        },
+        {
+          "adm1Code": "RUS-2613",
+          "name": "Jewish"
+        },
+        {
+          "adm1Code": "RUS-3468",
+          "name": "Kamchatka Krai"
+        },
+        {
+          "adm1Code": "RUS-2401",
+          "name": "Kemerovo"
+        },
+        {
+          "adm1Code": "RUS-2614",
+          "name": "Khabarovsk Krai"
+        },
+        {
+          "adm1Code": "RUS-2396",
+          "name": "Khanty-Mansi Autonomous Okrug"
+        },
+        {
+          "adm1Code": "RUS-2603",
+          "name": "Krasnoyarsk Krai"
+        },
+        {
+          "adm1Code": "RUS-2380",
+          "name": "Kurgan"
+        },
+        {
+          "adm1Code": "RUS-2615",
+          "name": "Magadan"
+        },
+        {
+          "adm1Code": "RUS-2403",
+          "name": "Novosibirsk"
+        },
+        {
+          "adm1Code": "RUS-2397",
+          "name": "Omsk"
+        },
+        {
+          "adm1Code": "RUS-2611",
+          "name": "Primorsky Krai"
+        },
+        {
+          "adm1Code": "RUS-2606",
+          "name": "Republic of Buryatia"
+        },
+        {
+          "adm1Code": "RUS-2402",
+          "name": "Republic of Khakassia"
+        },
+        {
+          "adm1Code": "RUS-2612",
+          "name": "Sakha Republic"
+        },
+        {
+          "adm1Code": "RUS-2616",
+          "name": "Sakhalin"
+        },
+        {
+          "adm1Code": "RUS-2386",
+          "name": "Sverdlovsk"
+        },
+        {
+          "adm1Code": "RUS-2167",
+          "name": "Tomsk"
+        },
+        {
+          "adm1Code": "RUS-2605",
+          "name": "Tuva Republic"
+        },
+        {
+          "adm1Code": "RUS-2398",
+          "name": "Tyumen"
+        },
+        {
+          "adm1Code": "RUS-2382",
+          "name": "Yamalo-Nenets Autonomous Okrug"
+        },
+        {
+          "adm1Code": "RUS-2610",
+          "name": "Zabaykalsky Krai"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "united-states-and-territories",
+      "name": "United States and territories",
+      "countryCodes": [
+        "USA",
+        "ASM",
+        "GUM",
+        "MNP",
+        "PRI",
+        "UMI",
+        "VIR"
+      ]
+    },
+    {
+      "id": "france-and-overseas",
+      "name": "France and overseas",
+      "countryCodes": [
+        "FRA",
+        "BLM",
+        "MAF",
+        "NCL",
+        "PYF",
+        "SPM",
+        "WLF",
+        "ATF"
+      ]
+    },
+    {
+      "id": "united-kingdom-and-overseas",
+      "name": "United Kingdom and overseas territories",
+      "countryCodes": [
+        "GBR",
+        "AIA",
+        "BMU",
+        "CYM",
+        "FLK",
+        "GGY",
+        "GIB",
+        "IMN",
+        "IOT",
+        "JEY",
+        "MSR",
+        "PCN",
+        "SGS",
+        "SHN",
+        "TCA",
+        "VGB"
+      ]
+    },
+    {
+      "id": "kingdom-of-the-netherlands",
+      "name": "Kingdom of the Netherlands",
+      "countryCodes": [
+        "NLD",
+        "ABW",
+        "CUW",
+        "SXM"
+      ]
+    },
+    {
+      "id": "kingdom-of-denmark",
+      "name": "Kingdom of Denmark",
+      "countryCodes": [
+        "DNK",
+        "GRL",
+        "FRO"
+      ]
+    },
+    {
+      "id": "australia-and-territories",
+      "name": "Australia and territories",
+      "countryCodes": [
+        "AUS",
+        "ATC",
+        "CSI",
+        "HMD",
+        "NFK"
+      ]
+    }
+  ]
+}
