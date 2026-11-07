@@ -39,10 +39,14 @@ from import_bakeoff import playable_for_jurisdiction, read_json, sql_strings  # 
 ROOT = Path(__file__).resolve().parents[2]
 MAPSHAPER = ROOT / "node_modules/mapshaper/bin/mapshaper"
 OUTPUT_DIR = ROOT / "data/canonical/geometry"
-TIER = ("overture-balanced", "1%")
+TIERS = {
+    "detail": ("overture-detail", "2%"),
+    "balanced": ("overture-balanced", "1%"),
+    "compact": ("overture-compact", "0.5%"),
+}
 
 
-def run_mapshaper(source: Path, destination: Path) -> str:
+def run_mapshaper(source: Path, destination: Path, simplification: str) -> str:
     node = shutil.which("node")
     if not node:
         raise RuntimeError("Node.js is required to run mapshaper.")
@@ -50,7 +54,7 @@ def run_mapshaper(source: Path, destination: Path) -> str:
         [
             node, str(MAPSHAPER), str(source),
             "-filter-fields", "id,division_id,country,region,name",
-            "-simplify", TIER[1], "keep-shapes",
+            "-simplify", simplification, "keep-shapes",
             "-o", "format=topojson", "quantization=1000000", "force", str(destination),
         ],
         cwd=ROOT, text=True, capture_output=True,
@@ -67,7 +71,14 @@ def main() -> None:
     parser.add_argument("--extract", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--only", help="Comma-separated jurisdiction ids to extract")
+    parser.add_argument(
+        "--tier",
+        choices=sorted(TIERS),
+        default="balanced",
+        help="Simplification tier to cut (default: balanced).",
+    )
     args = parser.parse_args()
+    tier_id, simplification = TIERS[args.tier]
 
     config = read_json(args.config)
     release = read_json(args.release)
@@ -131,7 +142,7 @@ def main() -> None:
                 )
 
             output_path = temp_dir / f"{jurisdiction['id']}.topo.json"
-            log = run_mapshaper(source_path, output_path)
+            log = run_mapshaper(source_path, output_path, simplification)
             unrepaired = re.search(r"(\d+) intersections could not be repaired", log)
             topology = read_json(output_path)
             geometries = next(iter(topology["objects"].values()))["geometries"]
@@ -144,8 +155,8 @@ def main() -> None:
                 "release": release["releaseId"],
                 "license": "ODbL-1.0",
                 "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
-                "tier": TIER[0],
-                "simplification": TIER[1],
+                "tier": tier_id,
+                "simplification": simplification,
                 "variantPolicy": "prefer land; fall back to combined land-and-territorial",
                 "derivedFrom": f"overture {release['releaseId']} division_area",
                 "featureCount": len(geometries),
@@ -154,7 +165,7 @@ def main() -> None:
                     json.dumps(topology["arcs"], separators=(",", ":")).encode()
                 ).hexdigest(),
             }
-            destination = args.out_dir / f"{job['adm0Code']}.overture-balanced.topo.json"
+            destination = args.out_dir / f"{job['adm0Code']}.{tier_id}.topo.json"
             destination.write_text(
                 json.dumps(topology, ensure_ascii=False, separators=(",", ":")) + "\n",
                 encoding="utf-8",

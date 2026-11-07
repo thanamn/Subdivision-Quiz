@@ -1,7 +1,7 @@
 import { geoCentroid } from "d3-geo";
 import { describe, expect, it } from "vitest";
 import bakeoff from "../../../data/canonical/extracts/overture-2026-10-21.0.json";
-import geometrySnapshot from "../../../data/canonical/geometry/IDN.overture-balanced.topo.json";
+import geometrySnapshot from "../../../data/canonical/geometry/IDN.overture-detail.topo.json";
 import identityRegistry from "../../../data/canonical/identities/indonesia.json";
 import legacySnapshot from "../../../data/canonical/legacy/IDN.natural-earth.json";
 import release from "../../../data/canonical/releases/2026-10-21.0.json";

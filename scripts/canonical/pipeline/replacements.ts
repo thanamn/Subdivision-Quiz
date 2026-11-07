@@ -20,6 +20,9 @@ export type ReplacementJob = {
   supplementPath?: string;
 };
 
+/** Geometry tier embedded in the runtime topology (see extract_replacement_geometry.py). */
+export const GEOMETRY_TIER = process.env.GEOMETRY_TIER || "overture-detail";
+
 export const REPLACEMENT_RELEASE_PATH = "data/canonical/releases/2026-10-21.0.json";
 export const REPLACEMENT_EXTRACT_PATH = "data/canonical/extracts/overture-2026-10-21.0.json";
 export const REPLACEMENT_CONFIG_PATH =
@@ -32,7 +35,7 @@ function job(config: ReplacementConfig, slug: string, supplement = false): Repla
     slug,
     releasePath: REPLACEMENT_RELEASE_PATH,
     extractPath: REPLACEMENT_EXTRACT_PATH,
-    geometryPath: `data/canonical/geometry/${adm0}.overture-balanced.topo.json`,
+    geometryPath: `data/canonical/geometry/${adm0}.${GEOMETRY_TIER}.topo.json`,
     legacyPath: `data/canonical/legacy/${adm0}.natural-earth.json`,
     identityPath: `data/canonical/identities/${slug}.json`,
     recordsPath: `data/canonical/records/${slug}.json`,

@@ -21,7 +21,7 @@ keeping it.
 | Display-name changes for surviving units | 0 |
 | Previously accepted answers lost (excluding retired rows) | 0 |
 | Newly accepted answers | 12 |
-| Overture arcs added to the runtime topology | 197 |
+| Overture arcs added to the runtime topology | 252 |
 | Sub-grid island rings dropped while re-quantizing | 0 |
 
 Overture source timestamps range from
