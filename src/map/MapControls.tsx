@@ -1,10 +1,13 @@
-import { MapPin, Maximize2, Minus, Plus } from "lucide-react";
+import { Globe2, MapPin, Maximize2, Minus, Plus } from "lucide-react";
+import type { MapProjection } from "./mapTypes";
 
 export function MapControls({
   effectiveTinyMarkersVisible,
   forceTinyMarkers,
   hasOptionalTinyMarkers,
+  projection,
   resetZoom,
+  setProjection,
   setTinyMarkersVisible,
   tinyMarkerToggleLabel,
   zoomBy,
@@ -12,7 +15,9 @@ export function MapControls({
   effectiveTinyMarkersVisible: boolean;
   forceTinyMarkers: boolean;
   hasOptionalTinyMarkers: boolean;
+  projection: MapProjection;
   resetZoom: () => void;
+  setProjection: (projection: MapProjection) => void;
   setTinyMarkersVisible: (updater: (current: boolean) => boolean) => void;
   tinyMarkerToggleLabel: string;
   zoomBy: (factor: number) => void;
@@ -42,6 +47,14 @@ export function MapControls({
         onClick={resetZoom}
       >
         <Maximize2 size={17} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        title={projection === "mercator" ? "Switch to Equal Earth projection" : "Switch to Mercator projection"}
+        aria-label={projection === "mercator" ? "Switch to Equal Earth projection" : "Switch to Mercator projection"}
+        onClick={() => setProjection(projection === "mercator" ? "equal-earth" : "mercator")}
+      >
+        <Globe2 size={17} aria-hidden="true" />
       </button>
       <button
         type="button"

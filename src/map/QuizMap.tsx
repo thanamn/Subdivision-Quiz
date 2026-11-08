@@ -11,7 +11,8 @@ import type {
   CSSProperties,
   MouseEvent,
 } from "react";
-import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
+import { geoEqualEarth, geoMercator, geoPath, geoTransform } from "d3-geo";
+
 import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
@@ -29,6 +30,7 @@ import {
   HEIGHT,
   MAP_COLORS,
   MAP_MAX_ZOOM,
+  PROJECTION_KEY,
   TINY_MARKERS_KEY,
   WIDTH,
 } from "./mapConstants";
@@ -38,10 +40,11 @@ import {
   focusTransformForItem,
   hintBoxForFeature,
   nativeNameText,
+  centralLongitude,
   tinyMarkerForFeature,
   visibleTinyMarkerItems,
 } from "./mapGeometry";
-import type { PathDatum, QuizMapProps, TooltipState } from "./mapTypes";
+import type { MapProjection, PathDatum, QuizMapProps, TooltipState } from "./mapTypes";
 
 export { visibleTinyMarkerItems } from "./mapGeometry";
 
@@ -52,6 +55,35 @@ function initialTinyMarkersVisible() {
 
   return readStorage(TINY_MARKERS_KEY) === "1";
 }
+
+function initialProjection(): MapProjection {
+  // Mercator is the default; Equal Earth is the opt-in alternative.
+  return readStorage(PROJECTION_KEY) === "equal-earth" ? "equal-earth" : "mercator";
+}
+
+/** The world in Mercator reaches infinity at the poles, so it is framed between these latitudes. */
+const WORLD_MERCATOR_FRAME = {
+  type: "MultiPoint" as const,
+  coordinates: [
+    [-180, -58],
+    [180, 82],
+  ],
+};
+
+/**
+ * Mercator stretches without limit towards the poles, which turns Antarctica (whose outline
+ * runs to the pole) into a rectangle covering the whole map. Latitudes are held inside
+ * these bounds before projecting, so the continent is simply cut off at the bottom edge.
+ */
+const MERCATOR_LATITUDE_BOUNDS = { max: 85, min: -82 };
+const clampLatitude = geoTransform({
+  point(longitude: number, latitude: number) {
+    this.stream.point(
+      longitude,
+      Math.max(MERCATOR_LATITUDE_BOUNDS.min, Math.min(MERCATOR_LATITUDE_BOUNDS.max, latitude)),
+    );
+  },
+});
 
 const BASE_INSET = 18;
 const DEFAULT_VIEWPORT = {
@@ -153,20 +185,34 @@ function QuizMap({
     initialTinyMarkersVisible,
   );
 
+  const [projectionKind, setProjectionKind] = useState<MapProjection>(initialProjection);
+
   const path = useMemo(() => {
-    const projection =
-      scope.kind === "world" || scope.kind === "collection" ? geoEqualEarth() : geoMercator();
+    const projection = projectionKind === "equal-earth" ? geoEqualEarth() : geoMercator();
+    if (scope.kind !== "world") {
+      projection.rotate([-centralLongitude(features), 0]);
+    }
+    const frame =
+      projectionKind === "mercator" && scope.kind === "world"
+        ? WORLD_MERCATOR_FRAME
+        : featureCollection(features);
 
     projection.fitExtent(
       [
         [size.insets.left, size.insets.top],
         [size.width - size.insets.right, size.height - size.insets.bottom],
       ],
-      featureCollection(features),
+      frame as never,
     );
 
+    if (projectionKind === "mercator") {
+      return geoPath({
+        stream: (sink: never) => clampLatitude.stream(projection.stream(sink)),
+      } as never);
+    }
+
     return geoPath(projection);
-  }, [features, scope.kind, size]);
+  }, [features, projectionKind, scope.kind, size]);
 
   const pathData = useMemo<PathDatum[]>(
     () =>
@@ -274,7 +320,11 @@ function QuizMap({
     [focusFeatureId, pathData],
   );
 
-  const scopeResetKey = `${scope.kind}:${scope.value}:${features.length}`;
+  const scopeResetKey = `${scope.kind}:${scope.value}:${features.length}:${projectionKind}`;
+
+  useEffect(() => {
+    writeStorage(PROJECTION_KEY, projectionKind);
+  }, [projectionKind]);
 
   useEffect(() => {
     writeStorage(TINY_MARKERS_KEY, tinyMarkersVisible ? "1" : "0");
@@ -667,6 +717,8 @@ function QuizMap({
         effectiveTinyMarkersVisible={effectiveTinyMarkersVisible}
         forceTinyMarkers={forceTinyMarkers}
         hasOptionalTinyMarkers={hasOptionalTinyMarkers}
+        projection={projectionKind}
+        setProjection={setProjectionKind}
         resetZoom={resetZoom}
         setTinyMarkersVisible={setTinyMarkersVisible}
         tinyMarkerToggleLabel={tinyMarkerToggleLabel}

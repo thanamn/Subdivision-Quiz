@@ -1,4 +1,4 @@
-import { geoArea, geoPath } from "d3-geo";
+import { geoArea, geoCentroid, geoPath } from "d3-geo";
 import { zoomIdentity } from "d3-zoom";
 import type {
   FeatureCollection,
@@ -30,6 +30,38 @@ import {
   WIDTH,
 } from "./mapConstants";
 import type { HintBox, PathDatum, TinyMarkerVisibilityItem } from "./mapTypes";
+
+/**
+ * The longitude to put in the middle of the map. The antimeridian cut goes through the
+ * widest empty stretch of longitude between the features, so a region that spans it
+ * (Oceania, the Pacific territories, Russia's far east) stays in one piece instead of
+ * landing at both edges of the map.
+ */
+export function centralLongitude(features: SubdivisionFeature[]) {
+  const longitudes = features
+    .map((feature) => geoCentroid(feature)[0])
+    .filter((longitude) => Number.isFinite(longitude))
+    .sort((a, b) => a - b);
+  if (longitudes.length < 2) {
+    return longitudes[0] ?? 0;
+  }
+
+  let widestGap = -1;
+  let cutLongitude = 180;
+  longitudes.forEach((longitude, index) => {
+    const next = index + 1 < longitudes.length ? longitudes[index + 1] : longitudes[0] + 360;
+    const gap = next - longitude;
+    if (gap > widestGap) {
+      widestGap = gap;
+      cutLongitude = longitude + gap / 2;
+    }
+  });
+  let center = cutLongitude + 180;
+  while (center > 180) {
+    center -= 360;
+  }
+  return center;
+}
 
 export function featureCollection(features: SubdivisionFeature[]): FeatureCollection {
   return {

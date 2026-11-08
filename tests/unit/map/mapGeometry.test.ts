@@ -7,6 +7,7 @@ import countryRegions from "../../../public/data/country-regions.json";
 import { loadAdmin1Topology } from "../../../src/geo/topology";
 import type { CountryRegionLookup } from "../../../src/geo/topologyTypes";
 import {
+  centralLongitude,
   countryOutlinePathForFeatures,
   featureCollection,
   focusTransformForItem,
@@ -243,5 +244,48 @@ describe("country outline geometry", () => {
     expect(countryOutlinePathForFeatures([nullGeometry, valid], geoPath())).toBe(
       "M0,0L1,0M1,0L1,1M1,1L0,1M0,1L0,0",
     );
+  });
+});
+
+// d3 reads a ring as the area on its right, so spherical tests need clockwise rings
+function clockwise(left: number, bottom: number, size: number): Geometry {
+  return {
+    type: "Polygon",
+    coordinates: [
+      [
+        [left, bottom],
+        [left, bottom + size],
+        [left + size, bottom + size],
+        [left + size, bottom],
+        [left, bottom],
+      ],
+    ],
+  };
+}
+
+describe("centralLongitude", () => {
+  it("puts the antimeridian cut in the widest empty stretch of longitude", () => {
+    // Fiji-like spread: islands both sides of 180 degrees, nothing near 0
+    const pacific = [
+      makeFeature("a", clockwise(170, -20, 2)),
+      makeFeature("b", clockwise(178, -18, 2)),
+      makeFeature("c", clockwise(-178, -15, 2)),
+      makeFeature("d", clockwise(-170, -14, 2)),
+    ];
+    const center = centralLongitude(pacific);
+
+    // around 180 degrees, whichever side of the cut it is written on
+    const wrapped = (center + 360) % 360;
+    expect(wrapped).toBeGreaterThan(170);
+    expect(wrapped).toBeLessThan(190);
+    expect(centralLongitude([makeFeature("e", clockwise(10, 40, 4))])).toBeCloseTo(12, 0);
+  });
+
+  it("is zero for the world's usual spread and safe for an empty list", () => {
+    expect(centralLongitude([])).toBe(0);
+    const spread = [-150, -60, 0, 60, 150].map((left, index) =>
+      makeFeature(`w${index}`, clockwise(left, 0, 4)),
+    );
+    expect(Math.abs(centralLongitude(spread))).toBeLessThan(90);
   });
 });
