@@ -287,10 +287,13 @@ export function tinyMarkerForFeature(
   const collapsedGeometry =
     geographicArea < COLLAPSED_GEOGRAPHIC_AREA && (width === 0 || height === 0);
   const geographicallyTiny = geographicArea < TINY_GEOGRAPHIC_AREA;
-  const projectedTiny =
-    scope.kind === "country" && tinyProjectedSize(bounds);
+  // How small a unit looks decides whether it needs a helper dot, in every scope but the
+  // world (where thousands of small units would all become candidates). A real island
+  // group like Heard Island is far bigger than the "geographically tiny" cut-off yet only
+  // a few pixels wide in a map of Australia and its territories.
+  const projectedTiny = scope.kind !== "world" && tinyProjectedSize(bounds);
 
-  return projectedTiny || (scope.kind !== "country" && geographicallyTiny)
+  return projectedTiny || geographicallyTiny
     ? {
         alwaysVisible: collapsedGeometry,
         height,

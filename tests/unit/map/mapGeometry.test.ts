@@ -289,3 +289,40 @@ describe("centralLongitude", () => {
     expect(Math.abs(centralLongitude(spread))).toBeLessThan(90);
   });
 });
+
+describe("helper dots for small units in wider scopes", () => {
+  it("marks a unit that is tiny on screen even though it is not geographically tiny", () => {
+    const continent = makeFeature("continent", clockwise(110, -40, 45), "AAA");
+    const islands = makeFeature("islands", clockwise(73, -54, 0.5), "BBB");
+    const path = geoPath(
+      geoMercator().fitExtent(
+        [
+          [18, 18],
+          [WIDTH - 18, HEIGHT - 18],
+        ],
+        featureCollection([continent, islands]),
+      ),
+    );
+    const scope: Scope = { kind: "collection", value: "australia-and-territories" };
+
+    expect(tinyMarkerForFeature(continent, path, scope)).toBeNull();
+    expect(tinyMarkerForFeature(islands, path, scope)).toEqual(
+      expect.objectContaining({ alwaysVisible: false }),
+    );
+  });
+
+  it("leaves the world map to the geographic cut-off", () => {
+    const small = makeFeature("small", clockwise(10, 40, 0.5));
+    const path = geoPath(
+      geoMercator().fitExtent(
+        [
+          [18, 18],
+          [WIDTH - 18, HEIGHT - 18],
+        ],
+        featureCollection([makeFeature("wide", clockwise(-170, -50, 300), "BBB"), small]),
+      ),
+    );
+
+    expect(tinyMarkerForFeature(small, path, { kind: "world", value: "world" })).toBeNull();
+  });
+});
