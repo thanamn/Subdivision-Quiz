@@ -13,6 +13,7 @@ export const DISPLAY_NAME_OVERRIDES: Record<string, string> = {
 // are also how genuine short historical names (Edo, Ezo) stay playable.
 export const EXTRA_ALIAS_OVERRIDES: Record<string, string[]> = {
   "DNK-3419": ["Capital Region", "Hovedstaden", "Region Hovedstaden"],
+  "IOA-1928": ["Cocos Islands", "Keeling Islands", "Cocos Keeling Islands"],
   "JPN-1847": ["Ezo"],
   "JPN-1860": ["Edo"],
   "MEX-2727": ["Distrito Federal", "Ciudad de México", "CDMX", "Mexico D.F."],

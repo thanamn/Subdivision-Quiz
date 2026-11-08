@@ -505,6 +505,30 @@ describe("country, region, and scope helpers", () => {
     expect(inEurope.length + inAsia.length).toBe(russianRegions.length);
   });
 
+  it("puts every administered territory in its sovereign's collection", () => {
+    const inCollection = (id: string, code: string) =>
+      featuresFor(code).every((feature) =>
+        featureInScope(feature, { kind: "collection", value: id }),
+      ) && featuresFor(code).length > 0;
+
+    // Christmas and Cocos Islands share the code IOA ("Indian Ocean Territories")
+    expect(inCollection("australia-and-territories", "IOA")).toBe(true);
+    expect(inCollection("australia-and-territories", "HMD")).toBe(true);
+    expect(inCollection("france-and-overseas", "CLP")).toBe(true);
+    expect(inCollection("united-kingdom-and-overseas", "ESB")).toBe(true);
+    expect(inCollection("united-kingdom-and-overseas", "WSB")).toBe(true);
+    expect(inCollection("united-states-and-territories", "USG")).toBe(true);
+  });
+
+  it("accepts the usual names of the Cocos and Christmas Islands", () => {
+    const index = buildNameIndex(featuresFor("IOA"));
+
+    expect(namesFor(index, "Christmas Island")).toEqual(["Christmas Island"]);
+    expect(namesFor(index, "Cocos Islands")).toEqual(["Cocos"]);
+    expect(namesFor(index, "Keeling Islands")).toEqual(["Cocos"]);
+    expect(namesFor(index, "Cocos (Keeling) Islands")).toEqual(["Cocos"]);
+  });
+
   it("builds political collections without changing regions", () => {
     const collections = buildCollectionSummaries(allFeatures);
     const names = collections.map((collection) => collection.id);
