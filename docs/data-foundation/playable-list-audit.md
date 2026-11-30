@@ -92,12 +92,12 @@ change silently. A deliberate change updates the ledger in the same commit.
 
 | Status | Countries | Meaning |
 | --- | ---: | --- |
-| `official-first-level` | 16 | Current official first level (the fifteen replaced countries and Vietnam). |
+| `official-first-level` | 196 | Current official first level, including the Overture replacement slices. |
 | `documented-exception` | 1 | United Kingdom council areas, kept on purpose, official level named. |
 | `pending-mixed-levels` | 1 | Section B: Azerbaijan still mixes rayons with overlapping city units; Overture needs hand curation. |
-| `pending-finer-level` | 9 | Section C (without the UK): finer than official; migration to a collection pending. |
-| `unaudited` | 202 | Not individually verified. Count matches or differs from the noisy reference. |
-| `special-unaudited` | 22 | Special codes outside the reference baseline; each needs its own policy. |
+| `pending-finer-level` | 8 | Section C (without the UK and Portugal): finer than official; migration to a collection pending. |
+| `unaudited` | 27 | Not individually verified. Count matches or differs from the noisy reference. |
+| `special-unaudited` | 18 | Special codes outside the reference baseline; each needs its own policy. |
 
 `unaudited` is deliberately not "verified". Moving a country to `official-first-level` should
 cite the source it was checked against.
@@ -109,6 +109,14 @@ cite the source it was checked against.
    Uganda districts rather than the four regions, Bosnia and Herzegovina the three entities with
    cantons left for a collection, New Zealand without Tokelau and the sub-Antarctic islands).
 2. Section C: make the official level the default and move the finer level into a named
-   collection (France, Italy, Spain, Belgium, Portugal, Sri Lanka, Malawi, Burkina Faso, Guinea).
-3. Audit the 202 `unaudited` countries, starting with those whose count differs from the
-   reference, then the 22 special codes.
+   collection (France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina Faso, Guinea).
+   Portugal was migrated to its 20 current first-level divisions and is no longer in this group.
+3. Audit the remaining 27 `unaudited` countries, starting with those whose count differs from the
+   reference, then the 18 special codes.
+
+## Before changing a level
+
+The first-level vs fun-level question is an open product decision, not a settled data rule.
+Read `docs/ideas/playable-levels-decision.md` first. It records the UK precedent, the costs of a
+level picker, and the progress/URL risks of adding alternate levels. Do not move a list or add a
+level picker without resolving it.

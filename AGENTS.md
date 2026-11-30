@@ -31,6 +31,7 @@ Run `npm run check` before considering code changes done.
 - Keep controls compact, but avoid squeezing button labels on tablet/mobile widths.
 - Small places and island countries should remain geographically honest, but may need markers, insets, or detail tiles so they are playable.
 - Avoid overly US-specific language in generic UI copy.
+- First level is the default product promise, not just a data label. The UK council-area list is a recorded exception. Read `docs/ideas/playable-levels-decision.md` before changing a country's level or adding a level picker.
 
 ## Data And Naming
 
@@ -42,9 +43,19 @@ Run `npm run check` before considering code changes done.
 - Latin-script diacritics may be folded for easier typing, but non-Latin combining marks should generally be preserved.
 - US state two-letter postal abbreviations should not count as answers.
 - Every country list has an entry in `data/canonical/policies/playable-levels.json` (level, status, expected count, reason). Validation fails when a count drifts, so update the ledger in the same commit as any deliberate list change.
+- A playable-level change is a product decision, not only a data edit. It can affect collections, progress keys, URLs, completion, and tests. Consult `docs/ideas/playable-levels-decision.md` and update the policy, progress migration, and tests together.
 - Continents and entity types (country vs territory) come from the retained Wikipedia snapshot via `data/canonical/policies/entities.json`; regenerate with `npm run data:entities` instead of editing it. The Countries tab lists sovereign and limited-recognition states; territories sit folded below.
 - Regions, overseas overrides, and collections live in `data/canonical/policies/regions.json`; a subdivision follows its physical region, and collections never change a region.
 - Be careful with source rows where the subdivision display name equals the country name. Some are valid one-subdivision places; some need overrides.
+
+## Open Decisions
+
+Read these before acting on the related area. They record context, constraints, and rejected options; they are not instructions to implement.
+
+- **Playable levels (open):** `docs/ideas/playable-levels-decision.md` — first level stays the default; the UK is a documented exception; alternate or finer levels are undecided. Decide before changing a country's level or adding a level picker.
+- **Design polish (partly done):** `docs/ideas/design-polish-2026-11.md` — check what already shipped before repeating work.
+- **Map picker (not scheduled):** `docs/ideas/map-picker.md`.
+- **Index:** `docs/ideas/README.md`.
 
 ## Implementation Notes
 
@@ -52,7 +63,7 @@ Run `npm run check` before considering code changes done.
 - Avoid mutating arrays passed from React memo values. Copy before sorting.
 - World mode can render thousands of SVG paths, so performance-sensitive changes should avoid unnecessary recomputation on every guess or hover.
 - Runtime Wikidata lookups are useful, but build-time enrichment is preferable for consistent static-site behavior.
-- Progress is stored in localStorage per scope; reset behavior should clear the active scope only.
+- Progress is stored in localStorage per scope; reset behavior should clear the active scope only. If a level picker is added, include the level in the progress key and migrate existing progress; collections already provide a separate scope key.
 - If a UI change affects first-time guidance, consider bumping the help-card localStorage key so users see the updated copy once.
 
 ## Testing
@@ -65,6 +76,7 @@ Run `npm run check` before considering code changes done.
   - duplicate-name ambiguity
   - display-name overrides
   - URL/scope behavior if browser tests are added later
+- Playable-level changes need tests for the count, progress isolation between levels or collections, URL round-trips, and completion labels.
 
 ## Deployment
 
