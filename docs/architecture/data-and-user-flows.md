@@ -91,7 +91,7 @@ Map trigger → Countries / Regions / Collections
 
 ```text
 type → normalize → exact accepted-name lookup
-  → preview "Press Enter to add …" in the fixed-height notice row
+  → preview "Press Enter to add …" plus its flag in the fixed-height notice row
   → Enter → unique match: add; several: choose; none: miss feedback
   → add: update guessed, recent, timer, notice, map colour, progress
 ```
@@ -157,6 +157,7 @@ last unit completed (not restored from storage)
   map. Its timer/stats are separate and the normal timer is paused.
 - **Suggestion feedback** replaces the notice text instead of adding a row. The
   type HUD's notice row has a fixed height, so typing never re-fits the map.
+  When media is available, the row also shows the subdivision flag or emblem.
 - **A failed detail chunk** leaves the coarse world geometry in place. There is
   no visible retry yet.
 - **Media and native-name failures** degrade rather than block.

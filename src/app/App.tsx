@@ -26,6 +26,7 @@ import { ConfirmDialog } from "../components/ConfirmDialog";
 import { NoticeBar } from "../components/NoticeBar";
 import { ProgressStats } from "../components/ProgressStats";
 import { SidePanel } from "../components/SidePanel";
+import { SubdivisionMediaThumbnail } from "../components/SubdivisionMediaPreview";
 import { TutorialOverlay } from "../components/TutorialOverlay";
 import { TopBar } from "../components/TopBar";
 import { FindActions } from "../quiz/find/FindActions";
@@ -104,14 +105,6 @@ export default function App() {
     features: worldFeatures,
     scope,
   });
-  const shouldLoadSubdivisionMedia =
-    quizMode === "find" ||
-    guessed.size > 0 ||
-    revealedIds.size > 0 ||
-    recent.length > 0;
-
-  const subdivisionMediaLookup = useSubdivisionMedia(shouldLoadSubdivisionMedia);
-
   const countries = useMemo(() => buildCountrySummaries(allFeatures), [allFeatures]);
   const regions = useMemo(() => buildRegionSummaries(allFeatures), [allFeatures]);
   const collections = useMemo(() => buildCollectionSummaries(allFeatures), [allFeatures]);
@@ -219,6 +212,26 @@ export default function App() {
     setRecent,
     startQuizTimer,
   });
+  const shouldLoadSubdivisionMedia =
+    quizMode === "find" ||
+    guessed.size > 0 ||
+    revealedIds.size > 0 ||
+    recent.length > 0 ||
+    Boolean(typeQuiz.feedback?.featureId);
+  const subdivisionMediaLookup = useSubdivisionMedia(shouldLoadSubdivisionMedia);
+  const previewFeature = typeQuiz.feedback?.featureId
+    ? activeFeatures.find(
+        (feature) => feature.properties.id === typeQuiz.feedback?.featureId,
+      )
+    : undefined;
+  const previewMedia = mediaForFeature(previewFeature, subdivisionMediaLookup);
+  const noticeFeature =
+    quizMode === "type" &&
+    (!typeQuiz.feedback || typeQuiz.feedback.kind === "success")
+      ? recent[0]
+      : undefined;
+  const noticeMedia = mediaForFeature(noticeFeature, subdivisionMediaLookup);
+
   const findQuiz = useFindQuiz({
     activeFeatures,
     complete,
@@ -686,13 +699,21 @@ export default function App() {
                         role="status"
                         aria-live="polite"
                       >
+                        <SubdivisionMediaThumbnail
+                          media={previewMedia}
+                          name={previewFeature?.properties.name || ""}
+                        />
                         <strong>{typeQuiz.feedback.title}</strong>
                         {typeQuiz.feedback.detail ? (
                           <span>{typeQuiz.feedback.detail}</span>
                         ) : null}
                       </div>
                     ) : (
-                      <NoticeBar notice={visibleNotice} />
+                      <NoticeBar
+                        media={noticeMedia}
+                        mediaName={noticeFeature?.properties.name}
+                        notice={visibleNotice}
+                      />
                     )}
                   </div>
                   <AmbiguousMatches

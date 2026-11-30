@@ -294,12 +294,30 @@
   white-space: nowrap;
 }
 
-.guess-notice span {
+.guess-notice strong + span {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.notice-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice .subdivision-media-thumb {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 24px;
+}
+
+.notice .subdivision-media-thumb img {
+  max-width: 28px;
+  max-height: 22px;
 }
 
 .guess-notice.is-success strong {
@@ -342,6 +360,7 @@
 .notice {
   height: 42px;
   min-height: 42px;
+  gap: var(--space-2);
   border: 0;
   border-radius: 0;
   background: transparent;

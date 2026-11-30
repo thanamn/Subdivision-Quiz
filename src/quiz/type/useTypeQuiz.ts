@@ -10,6 +10,7 @@ export type GuessFeedback = {
   kind: "preview" | "success" | "duplicate" | "miss";
   title: string;
   detail?: string;
+  featureId?: string;
 } | null;
 
 /** A one-place country would otherwise read "Subdivision in Vatican City". */
@@ -56,6 +57,7 @@ export function useTypeQuiz({
           detail: matches[0]
             ? `${matches[0].properties.name} · ${matches[0].properties.country}`
             : undefined,
+          featureId: matches[0]?.properties.id,
         });
         return;
       }
@@ -89,6 +91,7 @@ export function useTypeQuiz({
             ? `Added ${unseen[0].properties.name}`
             : `Added ${unseen.length} matching subdivisions`,
         detail: unseen.length === 1 ? featureDetail(unseen[0]) : undefined,
+        featureId: unseen[0]?.properties.id,
       });
     },
     [
@@ -173,6 +176,7 @@ export function useTypeQuiz({
         kind: "preview",
         title: `Press Enter to add ${unseen[0].properties.name}`,
         detail: featureDetail(unseen[0]),
+        featureId: unseen[0].properties.id,
       });
     } else if (unseen.length > 1) {
       setFeedback({
