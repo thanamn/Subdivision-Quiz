@@ -1,8 +1,13 @@
 # Design ideas: polish, feedback, and game feel
 
 Notes from a design pass on 2026-11-30, checked against the running app at
-1440x900 (desktop) and 390x844 (mobile), plus the source. None of this is
-scheduled. Sizes are `S` (under an hour), `M` (a session), `L` (a project).
+1440x900 (desktop) and 390x844 (mobile), plus the source. Sizes are `S` (under
+an hour), `M` (a session), `L` (a project).
+
+> **2026-11-30 update:** A1–A3, B1, C1, C9, D1/D3, E4 and G6 shipped, together
+> with all-country detail chunks, review search/filters/page-through, practice
+> missed, the shareable result image, picker progress rings and the dark study
+> theme. The rest of this document is still the idea bank.
 
 Lenses used: Refactoring UI (visual system), Microinteractions (Saffer),
 UX heuristics (Krug/Nielsen), and top-design (signature moments).

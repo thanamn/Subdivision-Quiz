@@ -19,6 +19,16 @@ export type LoadedProgress = {
   revealedIds: Set<string>;
 };
 
+/** How many units have a saved answer in a scope, for the picker's progress rings. */
+export function loadProgressCount(key: string, quizMode: QuizMode) {
+  try {
+    const progress = loadProgress(progressStorageKey(key, quizMode), quizMode);
+    return new Set([...progress.guessed, ...progress.revealedIds]).size;
+  } catch {
+    return 0;
+  }
+}
+
 export function loadProgress(progressKey: string, quizMode: QuizMode): LoadedProgress {
   const raw = readStorage(progressKey);
   const saved = raw ? JSON.parse(raw) : quizMode === "type" ? [] : {};

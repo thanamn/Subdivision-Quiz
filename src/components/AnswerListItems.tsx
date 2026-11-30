@@ -6,10 +6,14 @@ import { SubdivisionMediaThumbnail } from "./SubdivisionMediaPreview";
 export function AnswerListItems({
   features,
   mediaLookup,
+  onLocate,
+  revealedIds,
   setActiveId,
 }: {
   features: SubdivisionFeature[];
   mediaLookup?: SubdivisionMediaLookup;
+  onLocate?: (id: string) => void;
+  revealedIds?: Set<string>;
   setActiveId: (id: string | null) => void;
 }) {
   return (
@@ -25,6 +29,7 @@ export function AnswerListItems({
             key={feature.properties.id}
             type="button"
             className={media ? "has-media" : undefined}
+            onClick={() => onLocate?.(feature.properties.id)}
             onMouseEnter={() => setActiveId(feature.properties.id)}
             onFocus={() => setActiveId(feature.properties.id)}
           >
@@ -38,6 +43,9 @@ export function AnswerListItems({
                 <span className="secondary-name">{secondaryName}</span>
               ) : null}
               <span className="country-name">{feature.properties.country}</span>
+              {revealedIds?.has(feature.properties.id) ? (
+                <span className="answer-state">Revealed</span>
+              ) : null}
             </span>
           </button>
         );

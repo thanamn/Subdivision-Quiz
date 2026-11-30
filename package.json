@@ -23,7 +23,8 @@
     "audit:short-latin": "node scripts/audit-short-latin-matches.mjs",
     "media": "node scripts/build-subdivision-media.mjs",
     "preview": "vite preview --host 127.0.0.1",
-    "data": "node scripts/build-data.mjs && npm run data:canonical && node scripts/build-subdivision-media.mjs"
+    "data": "node scripts/build-data.mjs && npm run data:canonical && npm run data:detail && node scripts/build-subdivision-media.mjs",
+    "data:detail": "node scripts/canonical/detail-chunks.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.0",

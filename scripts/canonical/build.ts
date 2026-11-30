@@ -60,7 +60,7 @@ function attributionManifest(
         attribution:
           "Overture Maps Foundation and contributors; Natural Earth; Wikidata; Subdivision Quiz editorial data",
         notes:
-          "Japan and Mexico use canonical Overture identity/name metadata with Natural Earth runtime geometry; Indonesia, Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North Macedonia use Overture 2026-10-21.0 balanced land geometry with canonical identity and names; other jurisdictions remain legacy fallbacks.",
+          "Japan and Mexico use canonical Overture identity/name metadata with Natural Earth runtime geometry; Indonesia, Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North Macedonia use Overture 2026-10-21.0 balanced land geometry with canonical identity and names; other jurisdictions remain legacy fallbacks. Country detail chunks under data/detail share these sources; Natural Earth fallback chunks are public domain.",
       },
       {
         path: "data/country-regions.json",
@@ -132,6 +132,15 @@ export async function buildCanonicalRuntime() {
     }
     return retained.get(relativePath) as Promise<T>;
   };
+  // Natural Earth fallback chunks are written by `npm run data:detail` after
+  // this build. Keep their registrations when this build runs on its own.
+  const preservedDetailChunks =
+    topology.metadata &&
+    typeof topology.metadata === "object" &&
+    topology.metadata.detailChunks &&
+    typeof topology.metadata.detailChunks === "object"
+      ? (topology.metadata.detailChunks as Record<string, string>)
+      : {};
   const detailChunks: Array<{ adm0: string; topology: RuntimeTopology }> = [];
   const replacements: Array<{
     job: (typeof REPLACEMENT_JOBS)[number];
@@ -246,7 +255,12 @@ export async function buildCanonicalRuntime() {
   mexico.topology.metadata = {
     ...(mexico.topology.metadata || {}),
     detailChunks: Object.fromEntries(
-      detailChunks.map((chunk) => [chunk.adm0, detailChunkPath(chunk.adm0)]),
+      Object.entries({
+        ...preservedDetailChunks,
+        ...Object.fromEntries(
+          detailChunks.map((chunk) => [chunk.adm0, detailChunkPath(chunk.adm0)]),
+        ),
+      }).sort(([a], [b]) => a.localeCompare(b)),
     ),
   };
 

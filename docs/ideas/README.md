@@ -20,6 +20,13 @@ document's status changes, update it here and in the document itself.
 - Mobile target-before-controls (C9)
 - History-aware Back navigation (E4)
 - Geometry and level wording for the two outline fallbacks
+- A detail chunk for every country (Overture for replacements, Natural Earth
+  fallback at 10% for the rest)
+- Review search, Found/Revealed filters, and page-through instead of a 48-item cap
+- Practice-missed sessions with an exit control
+- A 1200×675 shareable result image with the scope silhouette
+- Picker progress rings per country, region, and collection
+- A persisted dark study theme
 
 ## How to use this folder
 

@@ -21,6 +21,8 @@ export function ProgressStats({
   sessionActions,
   setReviewOpen,
   total,
+  onExitPractice,
+  practiceActive = false,
 }: {
   collections: CollectionSummary[];
   completedCount: number;
@@ -38,6 +40,8 @@ export function ProgressStats({
   sessionActions: ReactNode;
   setReviewOpen: (open: boolean) => void;
   total: number;
+  onExitPractice?: () => void;
+  practiceActive?: boolean;
 }) {
   return (
     <>
@@ -59,6 +63,15 @@ export function ProgressStats({
           </span>
         </div>
         <div className="map-heading-actions">
+          {practiceActive ? (
+            <button
+              type="button"
+              className="practice-exit"
+              onClick={onExitPractice}
+            >
+              Exit practice
+            </button>
+          ) : null}
           {sessionActions}
           <div className={quizMode === "find" ? "metric-row is-find-mode" : "metric-row"}>
             <div>

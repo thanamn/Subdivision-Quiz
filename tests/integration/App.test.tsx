@@ -205,6 +205,19 @@ afterEach(() => {
 });
 
 describe("App loading and shell", () => {
+  it("toggles the dark study theme and remembers it", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem("subdivision-quiz:theme", "light");
+    await renderLoaded("/");
+
+    await user.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem("subdivision-quiz:theme")).toBe("dark");
+
+    await user.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+  });
+
   it("shows the loading notice, then renders loaded data", async () => {
     const topologyDeferred = deferredResponse(topology);
     const countryRegionsDeferred = deferredResponse(countryRegions);
@@ -436,6 +449,34 @@ describe("App Type mode", () => {
     expect(window.localStorage.getItem("subdivision-quiz:progress:country:MEX")).toBe(
       JSON.stringify(["MEX-2727"]),
     );
+  });
+
+  it("practises only the missed subdivisions and can exit", async () => {
+    const user = userEvent.setup();
+    await renderLoaded("/?country=MEX&mode=type");
+
+    await user.type(screen.getByPlaceholderText("Type a subdivision"), "CDMX");
+    await user.keyboard("{Enter}");
+    await screen.findByText("Added Mexico City.");
+
+    await user.click(screen.getByRole("button", { name: /Review/ }));
+    await user.click(
+      screen.getByRole("button", {
+        name: `Practice ${(featuresFor("MEX").length - 1).toLocaleString()} missed`,
+      }),
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Practice · Mexico" }),
+    ).toBeInTheDocument();
+    expect(metricValue("found")).toBe("0");
+    expect(metricValue("left")).toBe(
+      (featuresFor("MEX").length - 1).toLocaleString(),
+    );
+
+    await user.click(screen.getByRole("button", { name: "Exit practice" }));
+    expect(screen.getByRole("heading", { level: 2, name: "Mexico" })).toBeInTheDocument();
+    expect(metricValue("found")).toBe("1");
   });
 
   it("quietly announces when a country is completed inside a region", async () => {

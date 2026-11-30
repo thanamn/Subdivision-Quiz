@@ -21,6 +21,9 @@ not be edited to make a lasting correction.
   (Vatican City, Tuvalu). Their retained ADM0 outline lives under
   `geometry/country-outlines/` with its source, license, and retrieval date, and
   the build uses it for both the world marker and the country-scope chunk.
+- `npm run data:detail` fills in the remaining country-scope chunks from the
+  retained Natural Earth shapefile at 10% simplification. It runs after
+  `npm run data:canonical`, which preserves those chunk registrations.
 - `policies/regions.json` defines the quiz regions, the subdivisions that follow
   their physical region instead of their country's, and the political
   collections.

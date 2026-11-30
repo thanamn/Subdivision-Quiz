@@ -9,9 +9,45 @@ import {
 } from "react";
 import { Check, ChevronDown, Globe2, MapPinned, Search } from "lucide-react";
 import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
-import { isTerritoryType, normalizeGuess } from "../geo";
+import { isTerritoryType, normalizeGuess, scopeKey } from "../geo";
 import type { QuizMode } from "../quiz/quizTypes";
+import { loadProgressCount } from "../quiz/progressStorage";
 import { QuizModeSwitch } from "./QuizModeSwitch";
+
+function MiniProgressRing({
+  completed,
+  total,
+}: {
+  completed: number;
+  total: number;
+}) {
+  if (!completed || !total) {
+    return null;
+  }
+
+  const radius = 7;
+  const circumference = 2 * Math.PI * radius;
+  const fraction = Math.min(1, completed / total);
+
+  return (
+    <svg
+      className={completed >= total ? "mini-ring is-complete" : "mini-ring"}
+      viewBox="0 0 18 18"
+      role="img"
+      aria-label={`${completed.toLocaleString()} of ${total.toLocaleString()} completed`}
+    >
+      <circle className="mini-ring-track" cx="9" cy="9" r={radius} />
+      <circle
+        className="mini-ring-value"
+        cx="9"
+        cy="9"
+        r={radius}
+        strokeDasharray={`${circumference * fraction} ${circumference}`}
+        transform="rotate(-90 9 9)"
+      />
+    </svg>
+  );
+}
 
 type ScopeCategory = "country" | "region" | "collection";
 type ScopeOption = CountrySummary | RegionSummary | CollectionSummary;
@@ -83,6 +119,38 @@ export function ScopePicker({
       ...found.filter((country) => isTerritoryType(country.entityType)),
     ];
   }, [category, collections, countries, normalizedQuery, regions]);
+
+  // Progress rings are per scope: a country's own quiz is separate from World.
+  const progressByValue = useMemo(() => {
+    if (!open) {
+      return new Map<string, number>();
+    }
+
+    const progress = new Map<string, number>();
+    if (category === "country") {
+      for (const country of countries) {
+        progress.set(
+          country.code,
+          loadProgressCount(scopeKey({ kind: "country", value: country.code }), quizMode),
+        );
+      }
+    } else if (category === "region") {
+      for (const region of regions) {
+        progress.set(
+          region.name,
+          loadProgressCount(scopeKey({ kind: "region", value: region.name }), quizMode),
+        );
+      }
+    } else {
+      for (const collection of collections) {
+        progress.set(
+          collection.id,
+          loadProgressCount(scopeKey({ kind: "collection", value: collection.id }), quizMode),
+        );
+      }
+    }
+    return progress;
+  }, [category, collections, countries, open, quizMode, regions]);
 
   // Territories stay folded away until searched for, opened, or already selected.
   const mainCount =
@@ -273,6 +341,11 @@ export function ScopePicker({
                   const optionScope = scopeFor(option);
                   const selected =
                     scope.kind === optionScope.kind && scope.value === optionScope.value;
+                  const optionTotal =
+                    category === "country"
+                      ? (option as CountrySummary).count
+                      : (option as RegionSummary | CollectionSummary).count;
+                  const optionCompleted = progressByValue.get(optionScope.value) || 0;
 
                   return (
                     <Fragment key={optionScope.value}>
@@ -294,6 +367,7 @@ export function ScopePicker({
                         <strong>{option.name}</strong>
                         <small>{describe(option)}</small>
                       </span>
+                      <MiniProgressRing completed={optionCompleted} total={optionTotal} />
                       {selected ? <Check size={16} aria-hidden="true" /> : null}
                     </button>
                     </Fragment>

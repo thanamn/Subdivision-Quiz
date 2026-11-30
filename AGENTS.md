@@ -20,6 +20,7 @@ Guidance for Codex and other coding agents working on Subdivision Quiz.
 - `npm run check` validates the canonical data, runs the tests, and then builds.
 - `npm run data` rebuilds the generated map/name data (needs the network).
 - `npm run data:canonical` reapplies the retained canonical and replacement slices offline.
+- `npm run data:detail` adds Natural Earth detail chunks for countries without a replacement slice.
 - `npm run data:validate` validates the canonical data documents.
 
 Run `npm run check` before considering code changes done.

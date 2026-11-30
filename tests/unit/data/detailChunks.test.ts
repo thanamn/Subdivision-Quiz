@@ -10,19 +10,17 @@ import {
 } from "../../../src/data/detailGeometry";
 import { loadAdmin1Topology } from "../../../src/geo/topology";
 import { REPLACEMENT_JOBS } from "../../../scripts/canonical/pipeline/replacements";
-import outlines from "../../../data/canonical/policies/country-outlines.json";
 
 const root = path.resolve(__dirname, "../../..");
 const world = loadAdmin1Topology(topology, countryRegions);
 const chunks = detailChunksFromTopology(topology);
 
 describe("country detail chunks", () => {
-  it("has one chunk per replaced country or outline fallback, listed in the topology metadata", () => {
-    const expected = [
-      ...REPLACEMENT_JOBS.map((job) => job.config.legacyCountryCode),
-      ...outlines.outlines.map((entry) => entry.countryCode),
-    ];
-    expect(Object.keys(chunks).sort()).toEqual([...new Set(expected)].sort());
+  it("has a chunk for every country, listed in the topology metadata", () => {
+    const countries = new Set(world.map((feature) => feature.properties.countryCode));
+    for (const code of countries) {
+      expect(chunks[code], `${code} has no detail chunk`).toBeTruthy();
+    }
   });
 
   describe.each(REPLACEMENT_JOBS.map((job) => [job.config.label, job] as const))(

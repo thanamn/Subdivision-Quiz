@@ -6,30 +6,38 @@ import { CompletedList } from "./CompletedList";
 import { WrongClickList } from "./WrongClickList";
 
 export function SidePanel({
+  canPractice,
   complete,
   completedReviewCount,
-  completedReviewPreviewFeatures,
+  completedReviewFeatures,
   gaveUp,
   mediaLookup,
   missingCount,
-  missingPreviewFeatures,
+  missingFeatures,
   onClose,
+  onLocate,
+  onPractice,
   open,
   quizMode,
+  revealedIds,
   setActiveId,
   total,
   wrongClickFeatures,
 }: {
+  canPractice: boolean;
   complete: boolean;
   completedReviewCount: number;
-  completedReviewPreviewFeatures: SubdivisionFeature[];
+  completedReviewFeatures: SubdivisionFeature[];
   gaveUp: boolean;
   mediaLookup: SubdivisionMediaLookup;
   missingCount: number;
-  missingPreviewFeatures: SubdivisionFeature[];
+  missingFeatures: SubdivisionFeature[];
   onClose: () => void;
+  onLocate: (id: string) => void;
+  onPractice: () => void;
   open: boolean;
   quizMode: QuizMode;
+  revealedIds: Set<string>;
   setActiveId: (id: string | null) => void;
   total: number;
   wrongClickFeatures: SubdivisionFeature[];
@@ -114,6 +122,11 @@ export function SidePanel({
             <p>
               {completedReviewCount.toLocaleString()} of {total.toLocaleString()} completed
             </p>
+            {canPractice ? (
+              <button type="button" className="practice-start" onClick={onPractice}>
+                Practice {missingCount.toLocaleString()} missed
+              </button>
+            ) : null}
           </div>
           <button
             ref={closeButtonRef}
@@ -139,12 +152,14 @@ export function SidePanel({
           <CompletedList
             complete={complete}
             completedReviewCount={completedReviewCount}
-            completedReviewPreviewFeatures={completedReviewPreviewFeatures}
+            completedReviewFeatures={completedReviewFeatures}
             gaveUp={gaveUp}
             mediaLookup={mediaLookup}
             missingCount={missingCount}
-            missingPreviewFeatures={missingPreviewFeatures}
+            missingFeatures={missingFeatures}
+            onLocate={onLocate}
             quizMode={quizMode}
+            revealedIds={revealedIds}
             setActiveId={setActiveId}
           />
         </div>

@@ -6,6 +6,22 @@ export const LAST_SCOPE_KEY = "subdivision-quiz:last-scope";
 export const MATCH_MODE_KEY = "subdivision-quiz:match-mode";
 export const QUIZ_MODE_KEY = "subdivision-quiz:quiz-mode";
 export const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v2";
+export const THEME_KEY = "subdivision-quiz:theme";
+
+export type Theme = "light" | "dark";
+
+export function initialTheme(): Theme {
+  if (typeof window === "undefined") {
+    return "light";
+  }
+
+  const saved = readStorage(THEME_KEY);
+  if (saved === "light" || saved === "dark") {
+    return saved;
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
 
 const WORLD_SCOPE: Scope = { kind: "world", value: "world" };
 

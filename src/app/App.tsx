@@ -5,20 +5,16 @@ import { EMPTY_FIND_STATS } from "../quiz/quizTypes";
 import {
   initialQuizMode,
   initialScope,
+  initialTheme,
   initialTutorialOpen,
   MATCH_MODE_KEY,
+  THEME_KEY,
   TUTORIAL_KEY,
 } from "./storage";
 import { readStorage, writeStorage } from "./safeStorage";
 import { mergeNativeNames } from "../domain/nativeNames";
 import { wikidataIdForFeature } from "../domain/identifiers";
-import {
-  LARGE_SCOPE_ANSWER_LIST_LIMIT,
-  LARGE_SCOPE_FEATURE_THRESHOLD,
-  sortedFeaturePreview,
-  STANDARD_ANSWER_LIST_LIMIT,
-  type CountryCompletionSummary,
-} from "./featureLists";
+import type { CountryCompletionSummary } from "./featureLists";
 import { useDetailGeometry } from "./useDetailGeometry";
 import { useCompletionEffects } from "./useCompletionEffects";
 import { useNativeNames } from "./useNativeNames";
@@ -47,13 +43,15 @@ import {
   saveElapsed,
   saveProgress,
 } from "../quiz/progressStorage";
-import { useQuizTimer } from "../quiz/useQuizTimer";
+import { formatDuration, useQuizTimer } from "../quiz/useQuizTimer";
 import QuizMap from "../map/QuizMap";
+import { shareResultImage } from "../share/resultCard";
 import {
   buildCountrySummaries,
   buildNameIndex,
   buildCollectionSummaries,
   buildRegionSummaries,
+  byCountryThenName,
   featureInScope,
   scopeKey,
   scopeLabel,
@@ -71,6 +69,10 @@ export default function App() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [gaveUp, setGaveUp] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
+  const [practiceIds, setPracticeIds] = useState<Set<string> | null>(null);
+  const [reviewFocus, setReviewFocus] = useState<{ id: string; nonce: number } | null>(
+    null,
+  );
   const [quizMode, setQuizMode] = useState<QuizMode>(initialQuizMode);
   const [matchMode, setMatchMode] = useState<MatchMode>(() => {
     if (typeof window === "undefined") {
@@ -86,6 +88,7 @@ export default function App() {
     null,
   );
   const [completionOpen, setCompletionOpen] = useState(false);
+  const [theme, setTheme] = useState(initialTheme);
   const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
   const {
     allFeatures: worldFeatures,
@@ -125,14 +128,16 @@ export default function App() {
     setNotice,
   });
 
-  const activeFeatures = useMemo(
-    () =>
-      scopedFeatures.map((feature) => {
-        const qid = wikidataIdForFeature(feature);
-        return qid ? mergeNativeNames(feature, nativeNameLookup[qid] || []) : feature;
-      }),
-    [nativeNameLookup, scopedFeatures],
-  );
+  const activeFeatures = useMemo(() => {
+    const withNames = scopedFeatures.map((feature) => {
+      const qid = wikidataIdForFeature(feature);
+      return qid ? mergeNativeNames(feature, nativeNameLookup[qid] || []) : feature;
+    });
+
+    return practiceIds
+      ? withNames.filter((feature) => practiceIds.has(feature.properties.id))
+      : withNames;
+  }, [nativeNameLookup, practiceIds, scopedFeatures]);
   const activeNameIndex = useMemo(() => buildNameIndex(activeFeatures), [activeFeatures]);
   const currentProgressKey = progressStorageKey(key, quizMode);
   const total = activeFeatures.length;
@@ -143,47 +148,33 @@ export default function App() {
 
     return new Set([...guessed, ...revealedIds]);
   }, [guessed, quizMode, revealedIds]);
-  const missingCount = Math.max(0, total - completedIds.size);
-  const answerListLimit =
-    total > LARGE_SCOPE_FEATURE_THRESHOLD
-      ? LARGE_SCOPE_ANSWER_LIST_LIMIT
-      : STANDARD_ANSWER_LIST_LIMIT;
-  const missingPreviewFeatures = useMemo(
+  const completedActiveCount = useMemo(
     () =>
-      sortedFeaturePreview(
-        activeFeatures,
-        (feature) => !completedIds.has(feature.properties.id),
-        answerListLimit,
+      activeFeatures.reduce(
+        (count, feature) => count + (completedIds.has(feature.properties.id) ? 1 : 0),
+        0,
       ),
-    [activeFeatures, answerListLimit, completedIds],
+    [activeFeatures, completedIds],
   );
-  const completedReviewCount = useMemo(
-    () =>
-      activeFeatures.reduce((count, feature) => {
-        const id = feature.properties.id;
-        const isCompleted =
-          quizMode === "find"
-            ? guessed.has(id) || revealedIds.has(id)
-            : guessed.has(id);
-
-        return count + (isCompleted ? 1 : 0);
-      }, 0),
-    [activeFeatures, guessed, quizMode, revealedIds],
-  );
-  const completedReviewPreviewFeatures = useMemo(
-    () =>
-      sortedFeaturePreview(
-        activeFeatures,
-        (feature) => {
-          const id = feature.properties.id;
-          return quizMode === "find"
-            ? guessed.has(id) || revealedIds.has(id)
-            : guessed.has(id);
-        },
-        answerListLimit,
-      ),
-    [activeFeatures, answerListLimit, guessed, quizMode, revealedIds],
-  );
+  const missingCount = Math.max(0, total - completedActiveCount);
+  const completedReviewCount = completedActiveCount;
+  // The drawer filters and searches the full list; it renders a page at a time.
+  const completedReviewFeatures = useMemo(() => {
+    if (!activityOpen) {
+      return [];
+    }
+    return activeFeatures
+      .filter((feature) => completedIds.has(feature.properties.id))
+      .sort(byCountryThenName);
+  }, [activeFeatures, activityOpen, completedIds]);
+  const missingFeatures = useMemo(() => {
+    if (!activityOpen) {
+      return [];
+    }
+    return activeFeatures
+      .filter((feature) => !completedIds.has(feature.properties.id))
+      .sort(byCountryThenName);
+  }, [activeFeatures, activityOpen, completedIds]);
   const countryCompletionSummaries = useMemo(() => {
     const countrySummaries = new Map<string, CountryCompletionSummary>();
 
@@ -206,7 +197,7 @@ export default function App() {
 
     return [...countrySummaries.values()];
   }, [activeFeatures, completedIds]);
-  const complete = total > 0 && completedIds.size >= total;
+  const complete = total > 0 && completedActiveCount >= total;
   const { elapsed, resetQuizTimer, restoreQuizTimer, startQuizTimer } =
     useQuizTimer(complete);
   const typeQuiz = useTypeQuiz({
@@ -233,6 +224,11 @@ export default function App() {
     setRevealedIds,
     startQuizTimer,
   });
+  const mapFocus =
+    reviewFocus &&
+    (!findQuiz.mapFocusRequest || reviewFocus.nonce > findQuiz.mapFocusRequest.nonce)
+      ? reviewFocus
+      : findQuiz.mapFocusRequest;
   const prompt = promptNames(findQuiz.currentTarget);
   const currentTargetMedia = mediaForFeature(findQuiz.currentTarget, subdivisionMediaLookup);
   const findPromptTitle = gaveUp ? "Quiz ended" : complete ? "Complete" : prompt.primary;
@@ -241,7 +237,8 @@ export default function App() {
     : complete
       ? "Every subdivision in this quiz is completed."
       : prompt.secondary;
-  const percent = total ? Math.round((completedIds.size / total) * 1000) / 10 : 0;
+  const percent = total ? Math.round((completedActiveCount / total) * 1000) / 10 : 0;
+  const displayLabel = practiceIds ? `Practice · ${label}` : label;
   const visibleNotice = complete
     ? "Complete. Every visible subdivision is completed."
     : nativeNamesLoading
@@ -257,6 +254,11 @@ export default function App() {
   );
 
   usePersistedPreferences({ matchMode, quizMode, scope });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    writeStorage(THEME_KEY, theme);
+  }, [theme]);
 
   useEffect(() => {
     function handlePopState() {
@@ -282,7 +284,7 @@ export default function App() {
 
   const { clearCountryGlow, completedCountryGlow, confettiRun } = useCompletionEffects({
     complete,
-    countryCompletionSummaries,
+    countryCompletionSummaries: practiceIds ? [] : countryCompletionSummaries,
     currentProgressKey,
     gaveUp,
     progressKey,
@@ -303,6 +305,8 @@ export default function App() {
     setGaveUp(false);
     setActivityOpen(false);
     setCompletionOpen(false);
+    setPracticeIds(null);
+    setReviewFocus(null);
     typeQuiz.resetTypeQuiz();
     setRecent([]);
     setActiveId(null);
@@ -381,11 +385,65 @@ export default function App() {
     setNotice("Quiz ended. Missing answers are revealed.");
   }
 
+  function startPractice() {
+    const ids = activeFeatures
+      .filter((feature) => !completedIds.has(feature.properties.id))
+      .map((feature) => feature.properties.id);
+    if (!ids.length) {
+      setNotice("Nothing left to practise in this map.");
+      return;
+    }
+
+    setPracticeIds(new Set(ids));
+    setActivityOpen(false);
+    setGaveUp(false);
+    setActiveId(null);
+    setNotice(`Practising ${ids.length} missed subdivision${ids.length === 1 ? "" : "s"}.`);
+  }
+
+  function stopPractice() {
+    setPracticeIds(null);
+    setNotice(`Back to ${label}.`);
+  }
+
+  function locateReviewFeature(id: string) {
+    setActiveId(id);
+    setReviewFocus({ id, nonce: Date.now() });
+    if (window.matchMedia("(max-width: 720px)").matches) {
+      setActivityOpen(false);
+    }
+  }
+
   async function shareResult() {
     const text =
       quizMode === "find"
-        ? `I completed ${completedIds.size.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${label} (${percent}%). Correct clicks: ${guessed.size.toLocaleString()}; revealed: ${revealedIds.size.toLocaleString()}; wrong clicks: ${findQuiz.findStats.wrong.toLocaleString()}; hints: ${findQuiz.findStats.hints.toLocaleString()}.`
-        : `I named ${guessed.size.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${label} (${percent}%).`;
+        ? `I completed ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%). Correct clicks: ${guessed.size.toLocaleString()}; revealed: ${revealedIds.size.toLocaleString()}; wrong clicks: ${findQuiz.findStats.wrong.toLocaleString()}; hints: ${findQuiz.findStats.hints.toLocaleString()}.`
+        : `I named ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%).`;
+
+    try {
+      const result = await shareResultImage({
+        completed: completedActiveCount,
+        elapsed: formatDuration(elapsed),
+        features: activeFeatures,
+        hints: findQuiz.findStats.hints,
+        label: displayLabel,
+        percent,
+        quizMode,
+        total,
+      });
+      if (result === "shared") {
+        setNotice("Result shared.");
+        return;
+      }
+      if (result === "downloaded") {
+        setNotice("Result image downloaded.");
+        return;
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        return;
+      }
+    }
 
     try {
       await navigator.clipboard.writeText(text);
@@ -398,7 +456,7 @@ export default function App() {
   function restartQuiz() {
     const hasProgress =
       quizMode === "find"
-        ? completedIds.size ||
+        ? completedActiveCount ||
           findQuiz.findStats.wrong ||
           findQuiz.findStats.hints ||
           findQuiz.findStats.reveals ||
@@ -416,6 +474,8 @@ export default function App() {
   function performRestart() {
     clearProgress(currentProgressKey);
     setCompletionOpen(false);
+    setPracticeIds(null);
+    setReviewFocus(null);
     setGuessed(new Set());
     setRevealedIds(new Set());
     findQuiz.resetFindQuiz();
@@ -471,10 +531,10 @@ export default function App() {
       ) : null}
       {completionOpen && complete ? (
         <CompletionCard
-          completed={completedIds.size}
+          completed={completedActiveCount}
           elapsed={elapsed}
           findStats={findQuiz.findStats}
-          label={label}
+          label={displayLabel}
           onClose={() => setCompletionOpen(false)}
           onRestart={() => {
             setCompletionOpen(false);
@@ -500,7 +560,9 @@ export default function App() {
         scope={scope}
         setQuizMode={setQuizMode}
         setScope={setScope}
+        setTheme={setTheme}
         shareResult={shareResult}
+        theme={theme}
       />
 
       <main className="workspace" id="quiz-main" tabIndex={-1}>
@@ -519,12 +581,14 @@ export default function App() {
             <div className={quizMode === "find" ? "map-stage is-find-stage" : "map-stage"}>
               <div className="map-session-hud">
                 <ProgressStats
-                  completedCount={quizMode === "find" ? completedIds.size : guessed.size}
+                  completedCount={completedActiveCount}
                   countries={countries}
                   elapsed={elapsed}
                   findStats={findQuiz.findStats}
                   collections={collections}
-                  label={label}
+                  label={displayLabel}
+                  onExitPractice={stopPractice}
+                  practiceActive={Boolean(practiceIds)}
                   missingCount={missingCount}
                   percent={percent}
                   quizMode={quizMode}
@@ -544,7 +608,7 @@ export default function App() {
                     ) : (
                       <FindActions
                         complete={complete}
-                        completedCount={completedIds.size}
+                        completedCount={completedActiveCount}
                         currentTarget={findQuiz.currentTarget}
                         findStats={findQuiz.findStats}
                         gaveUp={gaveUp}
@@ -610,8 +674,8 @@ export default function App() {
                 scope={scope}
                 clickable={quizMode === "find" && !complete && !gaveUp}
                 currentTargetId={findQuiz.currentTarget?.properties.id || null}
-                focusFeatureId={findQuiz.mapFocusRequest?.id || null}
-                focusRequestNonce={findQuiz.mapFocusRequest?.nonce || 0}
+                focusFeatureId={mapFocus?.id || null}
+                focusRequestNonce={mapFocus?.nonce || 0}
                 hintLevel={findQuiz.hintLevel}
                 onHover={setActiveId}
                 onFeatureClick={findQuiz.handleFeatureClick}
@@ -621,16 +685,20 @@ export default function App() {
         </section>
 
         <SidePanel
+          canPractice={completedActiveCount > 0 && missingCount > 0 && !gaveUp}
           complete={complete}
           completedReviewCount={completedReviewCount}
-          completedReviewPreviewFeatures={completedReviewPreviewFeatures}
+          completedReviewFeatures={completedReviewFeatures}
           gaveUp={gaveUp}
           mediaLookup={subdivisionMediaLookup}
           missingCount={missingCount}
-          missingPreviewFeatures={missingPreviewFeatures}
+          missingFeatures={missingFeatures}
           quizMode={quizMode}
           onClose={() => setActivityOpen(false)}
+          onLocate={locateReviewFeature}
+          onPractice={startPractice}
           open={activityOpen}
+          revealedIds={revealedIds}
           setActiveId={setActiveId}
           total={total}
           wrongClickFeatures={findQuiz.wrongClickFeatures}

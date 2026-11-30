@@ -1,4 +1,5 @@
-import { CircleHelp, Globe2, Share2 } from "lucide-react";
+import { CircleHelp, Globe2, Moon, Share2, Sun } from "lucide-react";
+import type { Theme } from "../app/storage";
 import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
 import type { QuizMode } from "../quiz/quizTypes";
 import { ScopePicker } from "./ScopePicker";
@@ -12,7 +13,9 @@ export function TopBar({
   scope,
   setQuizMode,
   setScope,
+  setTheme,
   shareResult,
+  theme,
 }: {
   collections: CollectionSummary[];
   countries: CountrySummary[];
@@ -22,7 +25,9 @@ export function TopBar({
   scope: Scope;
   setQuizMode: (mode: QuizMode) => void;
   setScope: (scope: Scope) => void;
+  setTheme: (theme: Theme) => void;
   shareResult: () => void;
+  theme: Theme;
 }) {
   return (
     <header className="topbar">
@@ -47,6 +52,20 @@ export function TopBar({
         <button
           type="button"
           className="icon-button"
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          title={theme === "dark" ? "Light theme" : "Dark theme"}
+          aria-pressed={theme === "dark"}
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          {theme === "dark" ? (
+            <Sun size={18} aria-hidden="true" />
+          ) : (
+            <Moon size={18} aria-hidden="true" />
+          )}
+        </button>
+        <button
+          type="button"
+          className="icon-button"
           aria-label="How to play"
           title="How to play"
           onClick={openTutorial}
@@ -56,8 +75,8 @@ export function TopBar({
         <button
           type="button"
           className="icon-button"
-          aria-label="Copy result"
-          title="Copy result"
+          aria-label="Share result"
+          title="Share result"
           onClick={shareResult}
         >
           <Share2 size={18} aria-hidden="true" />

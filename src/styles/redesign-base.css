@@ -113,3 +113,85 @@ summary:active {
   transform: translateY(0);
 }
 
+
+:root[data-theme="dark"] {
+  --paper: #0f171a;
+  --paper-deep: #1b2a2e;
+  --surface: #152125;
+  --surface-muted: #1a292d;
+  --ink: #e7eeee;
+  --ink-soft: #c4d1d3;
+  --ink-muted: #9aacae;
+  --line: #2b3f43;
+  --line-strong: #496166;
+  --sea: #5cc9be;
+  --sea-dark: #1f7f77;
+  --sea-pale: #183336;
+  --water: #10262b;
+  --land: #1e3136;
+  --coral: #e78a73;
+  --coral-pale: #3b2320;
+  --focus: #7cc4ff;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .topbar {
+  background: rgba(15, 23, 26, 0.96);
+  border-bottom-color: var(--line);
+}
+
+:root[data-theme="dark"] .find-map-hud {
+  background: rgba(21, 33, 37, 0.94);
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .map-session-hud .map-heading {
+  background: rgba(21, 33, 37, 0.94);
+}
+
+:root[data-theme="dark"] .type-map-hud .quiz-bar {
+  border-color: var(--line-strong);
+  background: rgba(21, 33, 37, 0.94);
+}
+
+:root[data-theme="dark"] .type-map-hud .map-resolver {
+  background: rgba(21, 33, 37, 0.97);
+}
+
+:root[data-theme="dark"] .mode-row button {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .mode-row button.is-active {
+  border-color: var(--sea);
+  background: var(--sea-pale);
+  color: var(--sea);
+}
+
+:root[data-theme="dark"] .zoom-controls button {
+  background: rgba(21, 33, 37, 0.92);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .subdivision {
+  stroke: var(--line-strong);
+}
+
+:root[data-theme="dark"] .country-border {
+  stroke: rgba(220, 235, 235, 0.42);
+}
+
+:root[data-theme="dark"] .country-outline-line {
+  stroke: rgba(225, 240, 240, 0.66);
+}
+
+:root[data-theme="dark"] .country-outline-halo {
+  stroke: rgba(15, 25, 28, 0.55);
+}
+
+:root[data-theme="dark"] .notice {
+  color: var(--ink-soft);
+}
