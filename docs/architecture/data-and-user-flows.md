@@ -91,7 +91,7 @@ Map trigger → Countries / Regions / Collections
 
 ```text
 type → normalize → exact accepted-name lookup
-  → preview "Press Enter to add …"
+  → preview "Press Enter to add …" in the fixed-height notice row
   → Enter → unique match: add; several: choose; none: miss feedback
   → add: update guessed, recent, timer, notice, map colour, progress
 ```
@@ -155,6 +155,8 @@ last unit completed (not restored from storage)
 - **Quiz mode** is part of the progress key; Type and Click progress are separate.
 - **Practice** uses the normal progress key, so practice answers count toward the
   map. Its timer/stats are separate and the normal timer is paused.
+- **Suggestion feedback** replaces the notice text instead of adding a row. The
+  type HUD's notice row has a fixed height, so typing never re-fits the map.
 - **A failed detail chunk** leaves the coarse world geometry in place. There is
   no visible retry yet.
 - **Media and native-name failures** degrade rather than block.
@@ -184,6 +186,14 @@ Fixed on 2026-11-30:
 - Share text/image use the practice time and stat deltas.
 
 Tests cover the completion-card action and the existing practice flow.
+
+### Suggestion feedback no longer moves the map
+
+The inline feedback line grew the floating HUD by about 24px, which made the
+map projection re-fit on every keystroke. The feedback now replaces the notice
+text in its existing row, and that row has a fixed height on desktop and mobile.
+Measured in the browser: the map shell, HUD and notice geometry are identical
+before and while a suggestion is shown.
 
 ---
 

@@ -275,16 +275,16 @@
 
   .quiz-bar:not(.is-find-mode) .notice {
     display: flex;
-    height: auto;
-    min-height: 0;
-    grid-column: 2;
+    height: 40px;
+    min-height: 40px;
+    grid-column: 1 / -1;
     align-items: center;
-    padding: 0 var(--space-1);
-    overflow: visible;
+    padding: 0 var(--space-2);
+    overflow: hidden;
     font-size: 0.8rem;
     line-height: 1.25;
-    white-space: normal;
-    order: 1;
+    white-space: nowrap;
+    order: 3;
   }
 
   .quiz-bar:not(.is-find-mode) .guess-form {
@@ -626,13 +626,14 @@
   .type-map-hud .quiz-bar .notice {
     grid-column: 1 / -1;
     grid-row: 2;
-    min-height: 32px;
-    height: auto;
+    height: 40px;
+    min-height: 40px;
     padding: 0 var(--space-2);
+    overflow: hidden;
     border-top: 1px solid var(--line);
     border-left: 0;
     font-size: 0.8rem;
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .type-map-hud .map-resolver {

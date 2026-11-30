@@ -12,7 +12,8 @@ document's status changes, update it here and in the document itself.
 
 ## What already shipped from the design bank
 
-- Inline guess feedback and the no-mid-word commit rule (A1–A3)
+- Inline guess feedback in a fixed-height notice row, with no map re-fit while
+  typing, and the no-mid-word commit rule (A1–A3)
 - Completion receipt with share/review/replay (D1, D3)
 - Dissolved country borders (B1)
 - Country-first Click hints and visible hint text (C1)

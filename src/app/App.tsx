@@ -679,7 +679,21 @@ export default function App() {
                       submitGuess={typeQuiz.submitGuess}
                     />
                     <TypeMatchModeSwitch matchMode={matchMode} setMatchMode={setMatchMode} />
-                    <NoticeBar notice={visibleNotice} />
+                    {typeQuiz.feedback?.kind === "preview" &&
+                    !typeQuiz.ambiguous.length ? (
+                      <div
+                        className="notice guess-notice is-preview"
+                        role="status"
+                        aria-live="polite"
+                      >
+                        <strong>{typeQuiz.feedback.title}</strong>
+                        {typeQuiz.feedback.detail ? (
+                          <span>{typeQuiz.feedback.detail}</span>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <NoticeBar notice={visibleNotice} />
+                    )}
                   </div>
                   <AmbiguousMatches
                     addGuesses={typeQuiz.addGuesses}

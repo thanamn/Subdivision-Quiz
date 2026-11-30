@@ -513,7 +513,7 @@ describe("App Type mode", () => {
 
     expect(metricValue("found")).toBe("0");
     expect(input).toHaveValue("Mon");
-    expect(screen.getByText(/Press Enter to add "Mon"/)).toBeInTheDocument();
+    expect(screen.getByText("Press Enter to add Mon State")).toBeInTheDocument();
 
     await user.keyboard("{Enter}");
 

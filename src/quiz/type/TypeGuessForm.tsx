@@ -33,12 +33,6 @@ export function TypeGuessForm({
         <Check size={17} aria-hidden="true" />
         Enter
       </button>
-      {feedback ? (
-        <div className="guess-feedback" role="status">
-          <strong>{feedback.title}</strong>
-          {feedback.detail ? <span>{feedback.detail}</span> : null}
-        </div>
-      ) : null}
     </form>
   );
 }
