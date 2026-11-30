@@ -6,12 +6,23 @@ export function buildNameIndex(features: SubdivisionFeature[]) {
 
   for (const feature of features) {
     const usesTypedPolicy = Boolean(feature.properties.nameCandidates?.length);
+    // `aliases` also carries the displayed name and explicit editorial aliases,
+    // which must remain playable for canonical records too. Guard those against
+    // stored codes; typed canonical candidates carry their own review.
+    const aliasCandidates = feature.properties.aliases.map((value) => ({
+      value,
+      acceptedAsAnswer: true,
+      guardCodes: true,
+    }));
     const candidates = usesTypedPolicy
-      ? feature.properties.nameCandidates || []
-      : feature.properties.aliases.map((value) => ({
-          value,
-          acceptedAsAnswer: true,
-        }));
+      ? [
+          ...(feature.properties.nameCandidates || []).map((candidate) => ({
+            ...candidate,
+            guardCodes: false,
+          })),
+          ...aliasCandidates,
+        ]
+      : aliasCandidates;
 
     for (const candidate of candidates) {
       if (!candidate.acceptedAsAnswer) {
@@ -19,7 +30,7 @@ export function buildNameIndex(features: SubdivisionFeature[]) {
       }
 
       const alias = candidate.value;
-      if (!usesTypedPolicy && isPostalOrCodeAlias(feature, alias)) {
+      if (candidate.guardCodes && isPostalOrCodeAlias(feature, alias)) {
         continue;
       }
 

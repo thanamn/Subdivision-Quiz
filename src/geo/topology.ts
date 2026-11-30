@@ -240,11 +240,15 @@ function toSubdivisionFeature(
     ? raw.canonical_names.map((candidate) => ({ ...candidate }))
     : undefined;
   const aliases = nameCandidates
-    ? compactAliases(
-        nameCandidates
+    ? compactAliases([
+        ...nameCandidates
           .filter((candidate) => candidate.acceptedAsAnswer)
           .map((candidate) => candidate.value),
-      )
+        // The name shown on the map must always be an accepted answer, and an
+        // editorial alias applies to canonical records too.
+        name,
+        ...(raw.adm1_code ? EXTRA_ALIAS_OVERRIDES[raw.adm1_code] || [] : []),
+      ])
     : compactAliases([
         name,
         // `name` is Natural Earth's own spelling, so only stored codes are dropped here.

@@ -698,6 +698,19 @@ describe("alias admission", () => {
   it("explicit editorial aliases bypass the abbreviation filter", () => {
     expect(namesFor(buildNameIndex(featuresFor("MEX")), "CDMX")).toEqual(["Mexico City"]);
   });
+
+  it("accepts the common names of Chilean regions", () => {
+    const chile = buildNameIndex(featuresFor("CHL"));
+
+    expect(namesFor(chile, "Magallanes")).toEqual(["Magallanes"]);
+    expect(namesFor(chile, "Metropolitana")).toEqual(["Santiago Metropolitan"]);
+    expect(namesFor(chile, "Santiago")).toEqual(["Santiago Metropolitan"]);
+    expect(namesFor(chile, "Magallanes y de la Antártica Chilena")).toEqual([
+      "Magallanes",
+    ]);
+    expect(namesFor(chile, "RM")).toEqual([]);
+    expect(namesFor(chile, "MA")).toEqual([]);
+  });
 });
 
 describe("type labels", () => {
