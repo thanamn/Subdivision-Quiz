@@ -115,9 +115,9 @@ describe("loadAdmin1Topology", () => {
     // Philippines 118->83 and North Macedonia 84->80.
     expect(allFeatures).toHaveLength(4567);
     expect(ids.size).toBe(allFeatures.length);
-    expect(
-      nullGeometryFeatures.map((feature) => feature.properties.id),
-    ).toEqual(["VAT+00?"]);
+    // Every country now has drawable geometry; VAT is drawn from a retained
+    // ADM0 outline instead of the Natural Earth shape that collapsed to nothing.
+    expect(nullGeometryFeatures).toEqual([]);
     expect(
       allFeatures.every((feature) => feature.properties.countryCode !== "-99"),
     ).toBe(true);

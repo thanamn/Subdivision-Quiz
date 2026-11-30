@@ -17,6 +17,7 @@ import {
   type ReplacementJob,
 } from "./pipeline/replacements";
 import { buildEntitiesDocument, CONTINENTS_SNAPSHOT_PATH, ENTITIES_PATH } from "./entities";
+import { COUNTRY_OUTLINES_PATH } from "./pipeline/countryOutlines";
 import { REGION_POLICY_PATH } from "./pipeline/regions";
 
 const PLAYABLE_LEVELS_PATH = "data/canonical/policies/playable-levels.json";
@@ -35,6 +36,7 @@ type ValidationResult = {
   sourceCount: number;
   bakeoffJurisdictionCount: number;
   bakeoffDivisionCount: number;
+  outlineCount: number;
   issues: ValidationIssue[];
 };
 
@@ -571,6 +573,212 @@ function validateAttributionSemantics(
       }
     }
   }
+}
+
+type WorldGeometry = JsonRecord & {
+  type?: string;
+  arcs?: unknown;
+  properties?: JsonRecord;
+};
+
+function geometriesOf(payload: JsonRecord): WorldGeometry[] {
+  const objects = payload.objects as JsonRecord | undefined;
+  if (!objects) {
+    return [];
+  }
+  return Object.values(objects).flatMap((object) =>
+    object &&
+    typeof object === "object" &&
+    Array.isArray((object as JsonRecord).geometries)
+      ? ((object as JsonRecord).geometries as WorldGeometry[])
+      : [],
+  );
+}
+
+function hasGeometry(geometry: WorldGeometry) {
+  return (
+    typeof geometry.type === "string" &&
+    Array.isArray(geometry.arcs) &&
+    geometry.arcs.length > 0
+  );
+}
+
+/**
+ * The map can only draw what the topology holds. Catch the classes that have
+ * slipped through before: a country with no drawable unit, a country-scope
+ * chunk that no longer covers its units, and an outline entry that is missing
+ * its source, license, or chunk.
+ */
+export function validateCountryGeometry(
+  root: string,
+  issues: ValidationIssue[],
+) {
+  const topologyPath = path.join(root, "public/data/admin1.topo.json");
+  const topology = readTopology(topologyPath);
+  const geometries = geometriesOf(topology);
+  const chunks =
+    topology.metadata &&
+    typeof topology.metadata === "object" &&
+    (topology.metadata as JsonRecord).detailChunks &&
+    typeof (topology.metadata as JsonRecord).detailChunks === "object"
+      ? ((topology.metadata as JsonRecord).detailChunks as Record<string, unknown>)
+      : {};
+
+  const byCountry = new Map<string, WorldGeometry[]>();
+  for (const geometry of geometries) {
+    const code = geometry.properties?.adm0_a3;
+    if (typeof code !== "string" || !code || code === "-99") {
+      continue;
+    }
+    const list = byCountry.get(code) || [];
+    list.push(geometry);
+    byCountry.set(code, list);
+  }
+
+  for (const [code, list] of byCountry) {
+    if (!list.some(hasGeometry)) {
+      issues.push({
+        file: "public/data/admin1.topo.json",
+        message: `${code}: no drawable geometry; the country would render as blank water.`,
+      });
+    }
+  }
+
+  for (const [code, chunkValue] of Object.entries(chunks)) {
+    if (typeof chunkValue !== "string") {
+      issues.push({
+        file: "public/data/admin1.topo.json",
+        message: `${code}: detailChunks entry is not a path.`,
+      });
+      continue;
+    }
+
+    const chunkFile = path.join(root, "public/data", chunkValue);
+    if (!existsSync(chunkFile)) {
+      issues.push({
+        file: "public/data/admin1.topo.json",
+        message: `${code}: detail chunk ${chunkValue} is missing.`,
+      });
+      continue;
+    }
+
+    const chunk = readTopology(chunkFile);
+    const chunkGeometries = geometriesOf(chunk);
+    if (!chunkGeometries.length) {
+      issues.push({
+        file: `public/data/${chunkValue}`,
+        message: `${code}: detail chunk has no geometries.`,
+      });
+      continue;
+    }
+
+    const empty = chunkGeometries.filter((geometry) => !hasGeometry(geometry));
+    if (empty.length) {
+      issues.push({
+        file: `public/data/${chunkValue}`,
+        message: `${code}: ${empty.length} detail geometries are empty.`,
+      });
+    }
+
+    const worldIds = new Set(
+      (byCountry.get(code) || [])
+        .map((geometry) => geometry.properties?.adm1_code)
+        .filter((id): id is string => typeof id === "string" && Boolean(id)),
+    );
+    const chunkIds = new Set(
+      chunkGeometries
+        .map((geometry) => geometry.properties?.adm1_code)
+        .filter((id): id is string => typeof id === "string" && Boolean(id)),
+    );
+    const missing = [...worldIds].filter((id) => !chunkIds.has(id));
+    if (missing.length) {
+      issues.push({
+        file: `public/data/${chunkValue}`,
+        message: `${code}: chunk does not cover ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? "…" : ""}.`,
+      });
+    }
+
+    const worldTransform = topology.transform as JsonRecord | undefined;
+    const chunkTransform = chunk.transform as JsonRecord | undefined;
+    const worldScale = Array.isArray(worldTransform?.scale)
+      ? Number((worldTransform?.scale as number[])[0])
+      : NaN;
+    const chunkScale = Array.isArray(chunkTransform?.scale)
+      ? Number((chunkTransform?.scale as number[])[0])
+      : NaN;
+    if (
+      Number.isFinite(worldScale) &&
+      Number.isFinite(chunkScale) &&
+      chunkScale >= worldScale / 10
+    ) {
+      issues.push({
+        file: `public/data/${chunkValue}`,
+        message: `${code}: chunk grid is not meaningfully finer than the world grid.`,
+      });
+    }
+  }
+
+  const manifestPath = path.join(root, COUNTRY_OUTLINES_PATH);
+  if (!existsSync(manifestPath)) {
+    return 0;
+  }
+
+  const manifest = readJson(manifestPath);
+  const entries = Array.isArray(manifest.outlines)
+    ? (manifest.outlines as JsonRecord[])
+    : [];
+  const allowedRoot = path.resolve(root, "data/canonical/geometry") + path.sep;
+
+  for (const entry of entries) {
+    const code = String(entry.countryCode || "");
+    if (!code) {
+      issues.push({ file: COUNTRY_OUTLINES_PATH, message: "An outline entry has no countryCode." });
+      continue;
+    }
+    for (const field of ["adm1Code", "path", "source", "sourceUrl", "license", "licenseUrl", "retrieved"]) {
+      if (typeof entry[field] !== "string" || !String(entry[field]).trim()) {
+        issues.push({
+          file: COUNTRY_OUTLINES_PATH,
+          message: `${code}: outline entry is missing ${field}.`,
+        });
+      }
+    }
+
+    const outlinePath = path.resolve(root, String(entry.path || ""));
+    if (!outlinePath.startsWith(allowedRoot)) {
+      issues.push({
+        file: COUNTRY_OUTLINES_PATH,
+        message: `${code}: outline path must stay under data/canonical/geometry.`,
+      });
+    } else if (!existsSync(outlinePath)) {
+      issues.push({
+        file: COUNTRY_OUTLINES_PATH,
+        message: `${code}: outline file ${entry.path} is missing.`,
+      });
+    }
+
+    const list = byCountry.get(code) || [];
+    if (list.length !== 1) {
+      issues.push({
+        file: COUNTRY_OUTLINES_PATH,
+        message: `${code}: outlines only support a single playable unit, found ${list.length}.`,
+      });
+    } else if (list[0].properties?.adm1_code !== entry.adm1Code) {
+      issues.push({
+        file: COUNTRY_OUTLINES_PATH,
+        message: `${code}: outline entry names ${String(entry.adm1Code)}, world has ${String(list[0].properties?.adm1_code)}.`,
+      });
+    }
+
+    if (typeof chunks[code] !== "string") {
+      issues.push({
+        file: COUNTRY_OUTLINES_PATH,
+        message: `${code}: outline entry has no detail chunk.`,
+      });
+    }
+  }
+
+  return entries.length;
 }
 
 function validateJapanMigrationSemantics(
@@ -1194,6 +1402,8 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     );
   }
 
+  const outlineCount = validateCountryGeometry(root, issues);
+
   const bakeoffJurisdictions = Array.isArray(bakeoffOutput.jurisdictions)
     ? bakeoffOutput.jurisdictions
     : [];
@@ -1218,6 +1428,7 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     sourceCount: Array.isArray(sources) ? sources.length : 0,
     bakeoffJurisdictionCount: bakeoffJurisdictions.length,
     bakeoffDivisionCount,
+    outlineCount,
     issues,
   };
 }
@@ -1242,6 +1453,7 @@ function main() {
       `${result.mediaCount} manual media records`,
       `${result.sourceCount} source ledger entries`,
       `${result.bakeoffDivisionCount} bake-off candidates across ${result.bakeoffJurisdictionCount} cases`,
+      `${result.outlineCount} country outline fallbacks`,
     ].join("; "),
   );
 }

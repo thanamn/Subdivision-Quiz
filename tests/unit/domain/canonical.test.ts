@@ -157,9 +157,10 @@ describe("canonical foundation documents", () => {
       decisionCount: 2,
       policyCount: 5,
       mediaCount: 0,
-      sourceCount: 7,
+      sourceCount: 8,
       bakeoffJurisdictionCount: 9,
       bakeoffDivisionCount: 254,
+      outlineCount: 2,
     });
   });
 });

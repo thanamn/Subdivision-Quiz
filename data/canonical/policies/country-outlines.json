@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "reason": "Countries whose Natural Earth first-level geometry is empty or degenerates into a handful of points at world scale. A retained ADM0 outline supplies the single playable unit and its country-scope detail chunk. Only countries with exactly one playable unit are supported here; a multi-unit country needs one outline per unit.",
+  "outlines": [
+    {
+      "countryCode": "VAT",
+      "adm1Code": "VAT+00?",
+      "path": "data/canonical/geometry/country-outlines/VAT.geojson",
+      "source": "geoBoundaries gbOpen VAT ADM0",
+      "sourceUrl": "https://www.geoboundaries.org/api/current/gbOpen/VAT/ADM0/",
+      "license": "Public Domain",
+      "licenseUrl": "https://www.geoboundaries.org/license/",
+      "retrieved": "2026-11-30",
+      "note": "Natural Earth 10m carries a five-point pentagon and the shared world grid drops it entirely. The geoBoundaries outline has 154 points."
+    },
+    {
+      "countryCode": "TUV",
+      "adm1Code": "TUV+00?",
+      "path": "data/canonical/geometry/country-outlines/TUV.geojson",
+      "source": "geoBoundaries gbOpen TUV ADM0",
+      "sourceUrl": "https://www.geoboundaries.org/api/current/gbOpen/TUV/ADM0/",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved": "2026-11-30",
+      "note": "Natural Earth 10m reduces the atolls to a single four-point triangle. The geoBoundaries outline keeps ten atoll polygons and 2,509 points."
+    }
+  ]
+}

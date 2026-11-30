@@ -47,7 +47,10 @@ and the ledger in `data/canonical/policies/playable-levels.json`). Natural Earth
 source where Overture has no first-level units for a territory, where the level is still to be
 decided (France, Italy, Spain and a few others), and for a handful of special codes. The world
 topology embeds the coarser geometry tier; `detail/<ISO3>.topo.json` holds each replaced
-country on a much finer grid for when it is opened on its own.
+country on a much finer grid for when it is opened on its own. Vatican City and Tuvalu also
+have chunks built from retained geoBoundaries ADM0 outlines, because their Natural Earth
+shapes are empty (VAT) or a four-point triangle (TUV); see
+`data/canonical/policies/country-outlines.json`.
 
 See `freshness-audit.md` for other checked countries with known stale or
 mixed-level Admin-1 data.

@@ -16,6 +16,11 @@ not be edited to make a lasting correction.
   administrative, geographic, collection, and perspective policy separate.
 - `policies/replacements.json` lists the countries whose Natural Earth rows are
   replaced by current Overture units and the retained inputs each is built from.
+- `policies/country-outlines.json` lists the few single-unit countries whose
+  Natural Earth shape is empty or degenerates into a triangle at world scale
+  (Vatican City, Tuvalu). Their retained ADM0 outline lives under
+  `geometry/country-outlines/` with its source, license, and retrieval date, and
+  the build uses it for both the world marker and the country-scope chunk.
 - `policies/regions.json` defines the quiz regions, the subdivisions that follow
   their physical region instead of their country's, and the political
   collections.

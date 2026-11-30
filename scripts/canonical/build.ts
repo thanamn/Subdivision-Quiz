@@ -11,6 +11,13 @@ import {
   type Supplement,
 } from "./pipeline/replacement";
 import { buildDetailChunk, detailChunkPath } from "./pipeline/chunks";
+import {
+  applyCountryOutlines,
+  COUNTRY_OUTLINES_PATH,
+  type CountryOutlineEntry,
+  type CountryOutlineManifest,
+  type GeoJsonGeometry,
+} from "./pipeline/countryOutlines";
 import { applyRegionOverrides, overridesForCountry } from "./pipeline/regions";
 import { REPLACEMENT_JOBS } from "./pipeline/replacements";
 import {
@@ -34,7 +41,9 @@ function rootPath(relativePath: string) {
   return path.join(root, relativePath);
 }
 
-function attributionManifest(): RuntimeAttributionManifest {
+function attributionManifest(
+  outlines: CountryOutlineEntry[] = [],
+): RuntimeAttributionManifest {
   return {
     schemaVersion: "1.0.0",
     runtimeFiles: [
@@ -70,6 +79,14 @@ function attributionManifest(): RuntimeAttributionManifest {
         notes:
           "Flags and emblems remain independently licensed and do not inherit the geographic database license.",
       },
+      ...outlines.map((outline) => ({
+        path: `data/${detailChunkPath(outline.countryCode)}`,
+        license: outline.license,
+        licenseUrl: outline.licenseUrl,
+        sources: ["geoboundaries"],
+        attribution: `${outline.source}; Subdivision Quiz editorial data`,
+        notes: `${outline.note || ""} Retained ${outline.retrieved}.`.trim(),
+      })),
     ],
   };
 }
@@ -191,6 +208,33 @@ export async function buildCanonicalRuntime() {
     identityRegistry: mexicoIdentityRegistry,
   });
 
+  // A few countries have no Overture slice and a Natural Earth shape that is
+  // empty or degenerates to a triangle on the world grid. A retained ADM0
+  // outline replaces it in both the world map and the country's detail chunk.
+  const outlineManifest = await readJson<CountryOutlineManifest>(
+    rootPath(COUNTRY_OUTLINES_PATH),
+  );
+  const outlineGeometries = new Map<string, GeoJsonGeometry>();
+  await Promise.all(
+    outlineManifest.outlines.map(async (entry) => {
+      const payload = await readJson<{
+        features?: Array<{ geometry?: GeoJsonGeometry }>;
+      }>(rootPath(entry.path));
+      const geometry = payload.features?.[0]?.geometry;
+      if (!geometry) {
+        throw new Error(`${entry.countryCode}: ${entry.path} has no feature geometry.`);
+      }
+      outlineGeometries.set(entry.countryCode, geometry);
+    }),
+  );
+  const outlined = applyCountryOutlines({
+    topology: mexico.topology,
+    entries: outlineManifest.outlines,
+    geometries: outlineGeometries,
+  });
+  mexico.topology = outlined.topology;
+  detailChunks.push(...outlined.chunks);
+
   // per-subdivision region overrides go last so no earlier slice can undo them.
   const regions = applyRegionOverrides(mexico.topology as TopologyLike);
   for (const chunk of detailChunks) {
@@ -227,7 +271,7 @@ export async function buildCanonicalRuntime() {
     ),
     writeJson(
       rootPath("public/data/data-attribution.json"),
-      attributionManifest(),
+      attributionManifest(outlineManifest.outlines),
     ),
     writeText(
       rootPath("docs/data-foundation/japan-vertical-slice.md"),

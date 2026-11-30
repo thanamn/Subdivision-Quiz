@@ -92,6 +92,19 @@
       "compatibilityStatus": "review-required",
       "reviewedAt": "2026-11-08",
       "notes": "Only the list membership (entity names per continent) is retained, at pinned revisions in data/canonical/wikipedia/continents.json. No prose or tables are copied. CC BY-SA is not ODbL-compatible by default, so keep this limited to membership facts."
+    },
+    {
+      "id": "geoboundaries",
+      "name": "geoBoundaries gbOpen",
+      "role": "Country outlines where Natural Earth geometry is empty or degenerate",
+      "sourceUrl": "https://www.geoboundaries.org/",
+      "license": {
+        "id": "per-boundary",
+        "url": "https://www.geoboundaries.org/license/"
+      },
+      "compatibilityStatus": "accepted",
+      "reviewedAt": "2026-11-30",
+      "notes": "Licensing varies per boundary: the retained Vatican outline is public domain and the retained Tuvalu outline is ODbL-1.0. Each entry in policies/country-outlines.json records its own license, source URL, and retrieval date. Only the outline geometry is retained, not upstream names or hierarchy."
     }
   ]
 }

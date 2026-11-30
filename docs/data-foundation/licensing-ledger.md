@@ -21,6 +21,7 @@ must remain excluded until reviewed.
 | Overture Maps Divisions | Division identity, hierarchy, names, geometry, provenance | ODbL 1.0 | Attribute Overture and applicable contributors; identify public adapted databases as ODbL and offer them accordingly. |
 | OpenStreetMap via Overture | Primary contributing source within Divisions | ODbL 1.0 | Preserve Overture/OSM attribution required by the release attribution guidance. |
 | geoBoundaries via Overture | Contributing division geometry/hierarchy source | Included in Overture's ODbL Divisions release | Preserve release/source provenance and Overture attribution. |
+| geoBoundaries gbOpen (direct) | ADM0 outlines for Vatican City and Tuvalu where Natural Earth geometry is degenerate | Per boundary: public domain (VAT) and ODbL 1.0 (TUV) | Each retained outline records its source URL, license, license URL, and retrieval date in `data/canonical/policies/country-outlines.json`; attribute geoBoundaries in `data-attribution.json`. |
 | Natural Earth Admin-1 | Legacy geometry and naming fallback | Public domain | Credit is optional, but source/version should remain in provenance. |
 | Wikidata structured data | Cross-references and structured labels | CC0 | Record QIDs and access timestamp. This does not license linked media. |
 | Wikimedia Commons | Flags/emblems and file metadata | Per file | Store file URL, creator/credit, license name/URL, attribution, validity, and review date independently. |
