@@ -109,6 +109,33 @@ describe("tiny marker geometry", () => {
     );
   });
 
+  it("always marks an atoll country whose largest island is tiny", () => {
+    const atollRing = (left: number, bottom: number) => [
+      [left, bottom],
+      [left, bottom + 0.01],
+      [left + 0.01, bottom + 0.01],
+      [left + 0.01, bottom],
+      [left, bottom],
+    ];
+    const atoll = makeFeature("atoll", {
+      type: "MultiPolygon",
+      coordinates: [[atollRing(0, 0)], [atollRing(60, 40)]],
+    });
+
+    const marker = tinyMarkerForFeature(atoll, mapPath(), countryScope);
+
+    expect(marker).toEqual(
+      expect.objectContaining({
+        alwaysVisible: true,
+        height: expect.any(Number),
+        width: expect.any(Number),
+      }),
+    );
+    // The anchor is the largest island, not the ocean-wide bounding box.
+    expect(marker?.height).toBeLessThan(1);
+    expect(marker?.width).toBeLessThan(1);
+  });
+
   it("does not create helper dots for normal-size country shapes", () => {
     const normal = makeFeature("normal", square(-5, -5, 10));
 

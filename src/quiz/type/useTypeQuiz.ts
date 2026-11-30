@@ -6,6 +6,20 @@ import { byCountryThenName } from "../../geo/scope";
 import type { MatchMode } from "../quizTypes";
 import type { SubdivisionFeature } from "../../domain/types";
 
+export type GuessFeedback = {
+  kind: "preview" | "success" | "duplicate" | "miss";
+  title: string;
+  detail?: string;
+} | null;
+
+/** A one-place country would otherwise read "Subdivision in Vatican City". */
+function featureDetail(feature: SubdivisionFeature) {
+  const { country, name, typeEn } = feature.properties;
+  return normalizeGuess(country) === normalizeGuess(name)
+    ? typeEn
+    : `${typeEn} in ${country}`;
+}
+
 export function useTypeQuiz({
   activeNameIndex,
   guessed,
@@ -29,12 +43,20 @@ export function useTypeQuiz({
 }) {
   const [query, setQuery] = useState("");
   const [ambiguous, setAmbiguous] = useState<SubdivisionFeature[]>([]);
+  const [feedback, setFeedback] = useState<GuessFeedback>(null);
 
   const addGuesses = useCallback(
     (matches: SubdivisionFeature[], message?: string) => {
       const unseen = matches.filter((feature) => !guessed.has(feature.properties.id));
       if (!unseen.length) {
         setNotice("Already found.");
+        setFeedback({
+          kind: "duplicate",
+          title: "Already found",
+          detail: matches[0]
+            ? `${matches[0].properties.name} · ${matches[0].properties.country}`
+            : undefined,
+        });
         return;
       }
 
@@ -60,6 +82,14 @@ export function useTypeQuiz({
             ? `Added ${unseen[0].properties.name}.`
             : `Added ${unseen.length} matches.`),
       );
+      setFeedback({
+        kind: "success",
+        title:
+          unseen.length === 1
+            ? `Added ${unseen[0].properties.name}`
+            : `Added ${unseen.length} matching subdivisions`,
+        detail: unseen.length === 1 ? featureDetail(unseen[0]) : undefined,
+      });
     },
     [
       guessed,
@@ -85,6 +115,19 @@ export function useTypeQuiz({
       if (!unseen.length) {
         if (!silent) {
           setNotice(matches.length ? "Already found." : "No exact match in this quiz.");
+          setFeedback(
+            matches.length
+              ? {
+                  kind: "duplicate",
+                  title: "Already found",
+                  detail: `${matches[0].properties.name} · ${matches[0].properties.country}`,
+                }
+              : {
+                  kind: "miss",
+                  title: "No exact match",
+                  detail: "Try another spelling, a local name, or a shorter form.",
+                },
+          );
         }
         return false;
       }
@@ -93,6 +136,11 @@ export function useTypeQuiz({
         setAmbiguous(unseen.sort(byCountryThenName));
         if (!silent) {
           setNotice(`That name appears in ${unseen.length} places.`);
+          setFeedback({
+            kind: "preview",
+            title: `That name appears in ${unseen.length} places`,
+            detail: "Choose the place you meant below.",
+          });
         }
         return true;
       }
@@ -111,14 +159,37 @@ export function useTypeQuiz({
   function handleQueryChange(value: string) {
     setQuery(value);
     setAmbiguous([]);
-    if (value.trim().length >= 2) {
-      if (hasCompetingLongerName(activeNameIndex, normalizeGuess(value), guessed)) {
-        // Wait for Enter instead of adding a short name mid-word.
-        setNotice(`Press Enter to add "${value.trim()}", or keep typing.`);
-        return;
-      }
 
-      tryGuess(value, true);
+    const normalized = normalizeGuess(value);
+    if (!normalized) {
+      setFeedback(null);
+      return;
+    }
+
+    const matches = activeNameIndex.get(normalized) || [];
+    const unseen = matches.filter((feature) => !guessed.has(feature.properties.id));
+    if (unseen.length === 1) {
+      setFeedback({
+        kind: "preview",
+        title: `Press Enter to add ${unseen[0].properties.name}`,
+        detail: featureDetail(unseen[0]),
+      });
+    } else if (unseen.length > 1) {
+      setFeedback({
+        kind: "preview",
+        title: `${unseen.length} places match this name`,
+        detail: "Press Enter to choose one.",
+      });
+    } else {
+      setFeedback(null);
+    }
+
+    if (
+      value.trim().length >= 2 &&
+      hasCompetingLongerName(activeNameIndex, normalized, guessed)
+    ) {
+      // Wait for Enter instead of adding a short name mid-word.
+      setNotice(`Press Enter to add "${value.trim()}", or keep typing.`);
     }
   }
 
@@ -130,11 +201,13 @@ export function useTypeQuiz({
   const resetTypeQuiz = useCallback(() => {
     setAmbiguous([]);
     setQuery("");
+    setFeedback(null);
   }, []);
 
   return {
     addGuesses,
     ambiguous,
+    feedback,
     handleQueryChange,
     query,
     resetTypeQuiz,

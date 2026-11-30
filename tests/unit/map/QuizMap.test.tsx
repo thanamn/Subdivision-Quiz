@@ -304,16 +304,38 @@ describe("QuizMap", () => {
     expect(screen.getByText("Province in Testland")).toBeInTheDocument();
   });
 
-  it("renders hint boxes for the current target and exposes zoom controls", () => {
+  it("names the country before drawing an outline", () => {
     renderMap({
       currentTargetId: "alpha",
       hintLevel: 1,
+    });
+
+    expect(screen.queryByTestId("map-hint-box")).not.toBeInTheDocument();
+  });
+
+  it("renders hint boxes from the second hint and exposes zoom controls", () => {
+    renderMap({
+      currentTargetId: "alpha",
+      hintLevel: 2,
     });
 
     expect(screen.getByTestId("map-hint-box")).toBeInTheDocument();
     expect(() => fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))).not.toThrow();
     expect(() => fireEvent.click(screen.getByRole("button", { name: "Zoom out" }))).not.toThrow();
     expect(() => fireEvent.click(screen.getByRole("button", { name: "Reset map" }))).not.toThrow();
+  });
+
+  it("draws a dissolved border for every country on a multi-country map", () => {
+    const otherCountry = makeFeature("other", "Other", square(10, 0), 2);
+    otherCountry.properties.countryCode = "OTH";
+    otherCountry.properties.country = "Otherland";
+
+    renderMap({
+      features: [alpha, otherCountry],
+      scope: { kind: "region", value: "Test Region" },
+    });
+
+    expect(document.querySelectorAll(".country-border")).toHaveLength(2);
   });
 
   it("keeps wheel gestures from scrolling the page at zoom limits", () => {

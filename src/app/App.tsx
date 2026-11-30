@@ -24,6 +24,7 @@ import { useCompletionEffects } from "./useCompletionEffects";
 import { useNativeNames } from "./useNativeNames";
 import { usePersistedPreferences } from "./usePersistedPreferences";
 import { useSubdivisionData, useSubdivisionMedia } from "./useSubdivisionData";
+import { CompletionCard } from "../components/CompletionCard";
 import { CompletionConfetti } from "../components/CompletionConfetti";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { NoticeBar } from "../components/NoticeBar";
@@ -84,6 +85,7 @@ export default function App() {
   const [pendingConfirm, setPendingConfirm] = useState<"giveUp" | "restart" | null>(
     null,
   );
+  const [completionOpen, setCompletionOpen] = useState(false);
   const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
   const {
     allFeatures: worldFeatures,
@@ -257,6 +259,16 @@ export default function App() {
   usePersistedPreferences({ matchMode, quizMode, scope });
 
   useEffect(() => {
+    function handlePopState() {
+      setScope(initialScope());
+      setQuizMode(initialQuizMode());
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
     if (total) {
       setNotice(
         sourceSupplementalNameCount
@@ -281,9 +293,16 @@ export default function App() {
   });
 
   useEffect(() => {
+    if (confettiRun) {
+      setCompletionOpen(true);
+    }
+  }, [confettiRun]);
+
+  useEffect(() => {
     setProgressReady(false);
     setGaveUp(false);
     setActivityOpen(false);
+    setCompletionOpen(false);
     typeQuiz.resetTypeQuiz();
     setRecent([]);
     setActiveId(null);
@@ -396,6 +415,7 @@ export default function App() {
 
   function performRestart() {
     clearProgress(currentProgressKey);
+    setCompletionOpen(false);
     setGuessed(new Set());
     setRevealedIds(new Set());
     findQuiz.resetFindQuiz();
@@ -449,6 +469,27 @@ export default function App() {
           }}
         />
       ) : null}
+      {completionOpen && complete ? (
+        <CompletionCard
+          completed={completedIds.size}
+          elapsed={elapsed}
+          findStats={findQuiz.findStats}
+          label={label}
+          onClose={() => setCompletionOpen(false)}
+          onRestart={() => {
+            setCompletionOpen(false);
+            restartQuiz();
+          }}
+          onReview={() => {
+            setCompletionOpen(false);
+            setActivityOpen(true);
+          }}
+          onShare={shareResult}
+          percent={percent}
+          quizMode={quizMode}
+          total={total}
+        />
+      ) : null}
 
       <TopBar
         collections={collections}
@@ -469,6 +510,9 @@ export default function App() {
               <div className="error-panel">
                 <strong>Map data failed to load.</strong>
                 <span>{loadingError}</span>
+                <button type="button" onClick={() => window.location.reload()}>
+                  Try again
+                </button>
               </div>
             </div>
           ) : (
@@ -522,6 +566,7 @@ export default function App() {
                 <div className="type-map-hud">
                   <div className="quiz-bar">
                     <TypeGuessForm
+                      feedback={typeQuiz.feedback}
                       handleQueryChange={typeQuiz.handleQueryChange}
                       inputRef={inputRef}
                       query={typeQuiz.query}
@@ -544,6 +589,7 @@ export default function App() {
                     currentTargetMedia={currentTargetMedia}
                     findPromptDetail={findPromptDetail}
                     findPromptTitle={findPromptTitle}
+                    hintText={findQuiz.hintText}
                   />
                   <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
                     {visibleNotice}

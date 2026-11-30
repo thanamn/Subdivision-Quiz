@@ -424,6 +424,12 @@ describe("App Type mode", () => {
 
     await user.type(screen.getByPlaceholderText("Type a subdivision"), "CDMX");
 
+    // Typing shows a preview and never commits a partial name.
+    expect(metricValue("found")).toBe("0");
+    expect(screen.getByText("Press Enter to add Mexico City")).toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+
     await screen.findByText("Added Mexico City.");
     expect(metricValue("found")).toBe("1");
     expect(metricValue("left")).toBe(String(featuresFor("MEX").length - 1));
@@ -438,6 +444,7 @@ describe("App Type mode", () => {
     await renderLoaded("/?region=Caribbean&mode=type");
 
     await user.type(screen.getByPlaceholderText("Type a subdivision"), "Aruba");
+    await user.keyboard("{Enter}");
 
     expect(await screen.findByText(/Aruba complete\./)).toBeInTheDocument();
     expect(screen.getByTestId("quiz-map")).toHaveAttribute("data-glow-codes", "ABW");
@@ -479,6 +486,7 @@ describe("App Type mode", () => {
     await renderLoaded("/?scope=world&mode=type");
 
     await user.type(screen.getByPlaceholderText("Type a subdivision"), "Monaghan");
+    await user.keyboard("{Enter}");
 
     await screen.findByText("Added Monaghan.");
     expect(metricValue("found")).toBe("1");
@@ -553,6 +561,7 @@ describe("App Type mode", () => {
     await renderLoaded("/?country=MEX&mode=type");
 
     await user.type(screen.getByPlaceholderText("Type a subdivision"), "CDMX");
+    await user.keyboard("{Enter}");
     await screen.findByText("Added Mexico City.");
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
@@ -655,12 +664,16 @@ describe("App Find mode", () => {
 
     const hintButton = screen.getByRole("button", { name: "Hint" });
     await user.click(hintButton);
+
+    // The first hint names the country instead of drawing an outline.
+    expect(screen.getByText("In Japan.")).toBeInTheDocument();
+
     await user.click(hintButton);
     await user.click(hintButton);
 
     expect(metricValue("hints")).toBe("3");
     expect(screen.getByTestId("quiz-map")).toHaveAttribute("data-hint-level", "3");
-    expect(screen.getByText("Final hint: the answer is inside the small outline.")).toBeInTheDocument();
+    expect(screen.getByText("Hint: Inside the small outline.")).toBeInTheDocument();
     expect(hintButton).toBeDisabled();
   });
 

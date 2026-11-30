@@ -1,9 +1,11 @@
 import { geoArea, geoCentroid, geoPath } from "d3-geo";
 import { zoomIdentity } from "d3-zoom";
 import type {
+  Feature,
   FeatureCollection,
   Geometry,
   MultiLineString,
+  Polygon,
   Position,
 } from "geojson";
 import type { Scope, SubdivisionFeature } from "../domain/types";
@@ -266,6 +268,51 @@ export function tinyMarkerOpacity(
   return maxSide < TINY_PROJECTED_MIN_SIDE ? 0.95 : 0.85;
 }
 
+type PartAnchor = {
+  bounds: [[number, number], [number, number]];
+  centroid: [number, number];
+  area: number;
+};
+
+/**
+ * The largest polygon of a MultiPolygon, projected. An atoll country can have a
+ * large overall bounding box (so the bbox heuristic says "not tiny") while every
+ * individual island is only a few pixels wide.
+ */
+function largestPartAnchor(
+  feature: SubdivisionFeature,
+  path: ReturnType<typeof geoPath>,
+): PartAnchor | null {
+  if (feature.geometry?.type !== "MultiPolygon") {
+    return null;
+  }
+
+  let best: PartAnchor | null = null;
+  for (const coordinates of feature.geometry.coordinates) {
+    const part: Feature<Polygon> = {
+      type: "Feature",
+      properties: {},
+      geometry: { type: "Polygon", coordinates },
+    };
+    const bounds = path.bounds(part);
+    const width = bounds[1][0] - bounds[0][0];
+    const height = bounds[1][1] - bounds[0][1];
+    if (![width, height].every(Number.isFinite)) {
+      continue;
+    }
+
+    const area = width * height;
+    if (!best || area > best.area) {
+      const centroid = path.centroid(part);
+      if (isFinitePoint(centroid)) {
+        best = { bounds, centroid, area };
+      }
+    }
+  }
+
+  return best;
+}
+
 export function tinyMarkerForFeature(
   feature: SubdivisionFeature,
   path: ReturnType<typeof geoPath>,
@@ -291,15 +338,21 @@ export function tinyMarkerForFeature(
   // world (where thousands of small units would all become candidates). A real island
   // group like Heard Island is far bigger than the "geographically tiny" cut-off yet only
   // a few pixels wide in a map of Australia and its territories.
-  const projectedTiny = scope.kind !== "world" && tinyProjectedSize(bounds);
+  const anchor = scope.kind === "country" ? largestPartAnchor(feature, path) : null;
+  const largestPartTiny = Boolean(anchor && tinyProjectedSize(anchor.bounds));
+  const projectedTiny =
+    scope.kind !== "world" &&
+    (tinyProjectedSize(bounds) || largestPartTiny);
 
   return projectedTiny || geographicallyTiny
     ? {
-        alwaysVisible: collapsedGeometry,
-        height,
-        width,
-        x: centroid[0],
-        y: centroid[1],
+        // In a country view an atoll group made of tiny islands needs a dot that
+        // is always present, otherwise the only playable land is a few pixels.
+        alwaysVisible: collapsedGeometry || largestPartTiny,
+        height: largestPartTiny && anchor ? anchor.bounds[1][1] - anchor.bounds[0][1] : height,
+        width: largestPartTiny && anchor ? anchor.bounds[1][0] - anchor.bounds[0][0] : width,
+        x: largestPartTiny && anchor ? anchor.centroid[0] : centroid[0],
+        y: largestPartTiny && anchor ? anchor.centroid[1] : centroid[1],
       }
     : null;
 }

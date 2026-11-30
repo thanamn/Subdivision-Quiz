@@ -68,6 +68,7 @@ export function promptNames(feature: SubdivisionFeature | undefined) {
 
   return {
     primary,
-    secondary: secondary || `${feature.properties.typeEn} in ${feature.properties.country}`,
+    // The country is deliberately not shown here; the first hint reveals it.
+    secondary: secondary || feature.properties.typeEn,
   };
 }

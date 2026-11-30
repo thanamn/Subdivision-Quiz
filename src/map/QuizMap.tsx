@@ -264,6 +264,31 @@ function QuizMap({
     () => new Set(features.map((feature) => feature.properties.countryCode)).size > 1,
     [features],
   );
+  // Dissolve each country's subdivisions to its outer edge so the world map
+  // shows country boundaries, not just a field of equal-weight provinces.
+  const countryBorderPaths = useMemo(() => {
+    if (!isMultiCountryMap) {
+      return [];
+    }
+
+    const groups = new Map<string, SubdivisionFeature[]>();
+    for (const item of pathData) {
+      const code = item.feature.properties.countryCode;
+      const list = groups.get(code);
+      if (list) {
+        list.push(item.feature);
+      } else {
+        groups.set(code, [item.feature]);
+      }
+    }
+
+    return [...groups.entries()]
+      .map(([code, countryFeatures]) => ({
+        code,
+        d: countryOutlinePathForFeatures(countryFeatures, path),
+      }))
+      .filter((item) => item.d);
+  }, [isMultiCountryMap, path, pathData]);
   const tinyMarkerToggleLabel = hasOptionalTinyMarkers
     ? forceTinyMarkers
       ? "Small subdivisions use clickable dots in Click mode"
@@ -278,7 +303,9 @@ function QuizMap({
       ? features.find((feature) => feature.properties.id === currentTargetId)
       : undefined;
 
-    return target ? hintBoxForFeature(target, features, path, hintLevel) : null;
+    // The first hint names the country; the outline starts on the second.
+    const boxLevel = hintLevel >= 2 ? hintLevel - 1 : 0;
+    return target ? hintBoxForFeature(target, features, path, boxLevel) : null;
   }, [currentTargetId, features, hintLevel, path]);
   const wrongFlashItem = useMemo(
     () => pathData.find((item) => item.id === wrongFlashId) || null,
@@ -663,6 +690,13 @@ function QuizMap({
             onLeave={leaveFeature}
             onMove={showTooltip}
           />
+          {countryBorderPaths.length ? (
+            <g className="country-borders-layer" aria-hidden="true">
+              {countryBorderPaths.map((item) => (
+                <path key={item.code} className="country-border" d={item.d} />
+              ))}
+            </g>
+          ) : null}
           <CountryCompletionGlowOverlay
             items={countryCompletionGlowItems}
             run={completedCountryGlowRun}

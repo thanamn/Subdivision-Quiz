@@ -55,6 +55,7 @@ export function ProgressStats({
                       ? collections.find((collection) => collection.id === scope.value)?.countries || 0
                       : countries.length
                 } countries`}
+            {percent > 0 ? ` · ${percent}% complete` : ""}
           </span>
         </div>
         <div className="map-heading-actions">

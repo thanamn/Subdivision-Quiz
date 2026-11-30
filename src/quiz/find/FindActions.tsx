@@ -39,6 +39,11 @@ export function FindActions({
         >
           <Lightbulb size={17} aria-hidden="true" />
           Hint
+          <span className="hint-pips" aria-hidden="true">
+            {Array.from({ length: MAX_FIND_HINTS }, (_, index) => (
+              <span key={index} className={index < hintLevel ? "is-on" : ""} />
+            ))}
+          </span>
         </button>
         <button
           type="button"

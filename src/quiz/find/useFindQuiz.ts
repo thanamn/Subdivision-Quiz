@@ -42,6 +42,7 @@ export function useFindQuiz({
   const [mapFocusRequest, setMapFocusRequest] = useState<MapFocusRequest | null>(null);
   const [findDeferredIds, setFindDeferredIds] = useState<Set<string>>(new Set());
   const [hintLevel, setHintLevel] = useState(0);
+  const [hintText, setHintText] = useState("");
 
   const currentTarget = useMemo(
     () =>
@@ -67,6 +68,7 @@ export function useFindQuiz({
     setMapFocusRequest(null);
     setFindDeferredIds(new Set());
     setHintLevel(0);
+    setHintText("");
   }, []);
 
   const giveUpFindQuiz = useCallback(() => {
@@ -76,6 +78,7 @@ export function useFindQuiz({
     setMapFocusRequest(null);
     setFindDeferredIds(new Set());
     setHintLevel(0);
+    setHintText("");
     setActiveId(null);
     setNotice("Quiz ended. The remaining subdivisions are revealed.");
   }, [setActiveId, setNotice]);
@@ -118,6 +121,7 @@ export function useFindQuiz({
     setFindWrongIds([]);
     setWrongFlashId(null);
     setHintLevel(0);
+    setHintText("");
     setActiveId(null);
   }, [
     activeFeatures,
@@ -156,6 +160,7 @@ export function useFindQuiz({
       setActiveId(feature.properties.id);
       setFindWrongIds([]);
       setHintLevel(0);
+      setHintText("");
       setFindTargetId(null);
       setNotice(
         result === "correct"
@@ -236,11 +241,14 @@ export function useFindQuiz({
       ...current,
       hints: current.hints + 1,
     }));
-    setNotice(
-      nextHintLevel === MAX_FIND_HINTS
-        ? "Final hint: the answer is inside the small outline."
-        : "Hint added: the answer is inside the outline.",
-    );
+    const hint =
+      nextHintLevel === 1
+        ? `In ${currentTarget.properties.country}.`
+        : nextHintLevel === MAX_FIND_HINTS
+          ? "Inside the small outline."
+          : "Inside the outer outline.";
+    setHintText(hint);
+    setNotice(`Hint: ${hint}`);
   }, [complete, currentTarget, gaveUp, hintLevel, quizMode, setNotice, startQuizTimer]);
 
   const revealFindTarget = useCallback(() => {
@@ -277,6 +285,7 @@ export function useFindQuiz({
     setFindWrongIds([]);
     setWrongFlashId(null);
     setHintLevel(0);
+    setHintText("");
     setFindTargetId(null);
     setActiveId(null);
     setNotice(`Skipped ${featureShortName(currentTarget)} for now. It can come back later.`);
@@ -298,6 +307,7 @@ export function useFindQuiz({
     giveUpFindQuiz,
     handleFeatureClick,
     hintLevel,
+    hintText,
     mapFocusRequest,
     requestHint,
     resetFindQuiz,

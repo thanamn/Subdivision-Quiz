@@ -5,10 +5,12 @@ export function FindPrompt({
   currentTargetMedia,
   findPromptDetail,
   findPromptTitle,
+  hintText,
 }: {
   currentTargetMedia: SubdivisionMedia | undefined;
   findPromptDetail: string;
   findPromptTitle: string;
+  hintText?: string;
 }) {
   const promptClassName = currentTargetMedia
     ? "find-prompt has-media"
@@ -20,6 +22,7 @@ export function FindPrompt({
       <div>
         <strong>{findPromptTitle}</strong>
         <span>{findPromptDetail}</span>
+        {hintText ? <span className="find-hint">{hintText}</span> : null}
       </div>
     </div>
   );

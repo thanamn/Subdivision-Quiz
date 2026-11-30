@@ -122,6 +122,11 @@
     margin: var(--space-2) 0 var(--space-1);
     box-shadow: none;
   }
+
+  /* The target comes before the controls on small screens. */
+  .map-stage.is-find-stage .find-map-hud {
+    order: -1;
+  }
 }
 
 @media (max-width: 720px) {

@@ -88,6 +88,18 @@
   animation: found-pulse 460ms var(--ease-spring);
 }
 
+.country-borders-layer {
+  pointer-events: none;
+}
+
+.country-border {
+  fill: none;
+  stroke: rgba(19, 40, 44, 0.46);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
 .tiny-marker {
   outline: none;
   stroke: var(--ink);
