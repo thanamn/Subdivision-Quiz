@@ -60,6 +60,19 @@ describe("CompletionCard", () => {
     expect(handlers.onClose).toHaveBeenCalledOnce();
   });
 
+  it("offers to exit practice instead of replaying the whole map", async () => {
+    const user = userEvent.setup();
+    const onExitPractice = vi.fn();
+    renderCard({ onExitPractice, practiceActive: true });
+
+    expect(
+      screen.queryByRole("button", { name: "Play again" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Exit practice" }));
+    expect(onExitPractice).toHaveBeenCalledOnce();
+  });
+
   it("closes on Escape", async () => {
     const user = userEvent.setup();
     const handlers = renderCard();

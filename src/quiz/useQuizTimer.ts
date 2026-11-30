@@ -49,6 +49,7 @@ export function useQuizTimer(complete: boolean) {
     elapsed: carriedMs + (startedAt ? Math.max(0, now - startedAt) : 0),
     resetQuizTimer,
     restoreQuizTimer,
+    running: Boolean(startedAt),
     startQuizTimer,
   };
 }

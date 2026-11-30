@@ -8,10 +8,12 @@ export function CompletionCard({
   findStats,
   label,
   onClose,
+  onExitPractice,
   onRestart,
   onReview,
   onShare,
   percent,
+  practiceActive = false,
   quizMode,
   total,
 }: {
@@ -20,10 +22,12 @@ export function CompletionCard({
   findStats: FindStats;
   label: string;
   onClose: () => void;
+  onExitPractice?: () => void;
   onRestart: () => void;
   onReview: () => void;
   onShare: () => void;
   percent: number;
+  practiceActive?: boolean;
   quizMode: QuizMode;
   total: number;
 }) {
@@ -120,9 +124,15 @@ export function CompletionCard({
           <button type="button" onClick={onReview}>
             Review answers
           </button>
-          <button type="button" onClick={onRestart}>
-            Play again
-          </button>
+          {practiceActive ? (
+            <button type="button" onClick={onExitPractice}>
+              Exit practice
+            </button>
+          ) : (
+            <button type="button" onClick={onRestart}>
+              Play again
+            </button>
+          )}
           <button type="button" ref={closeRef} onClick={onClose}>
             Close
           </button>

@@ -23,7 +23,8 @@ document's status changes, update it here and in the document itself.
 - A detail chunk for every country (Overture for replacements, Natural Earth
   fallback at 10% for the rest)
 - Review search, Found/Revealed filters, and page-through instead of a 48-item cap
-- Practice-missed sessions with an exit control
+- Practice-missed sessions with an exit control; they pause the map timer, use
+  their own stats, and never offer a whole-map reset on completion
 - A 1200×675 shareable result image with the scope silhouette
 - Picker progress rings per country, region, and collection
 - A persisted dark study theme

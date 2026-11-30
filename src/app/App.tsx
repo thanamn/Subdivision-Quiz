@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { promptNames } from "../domain/featureNames";
-import type { MatchMode, QuizMode } from "../quiz/quizTypes";
+import type { FindStats, MatchMode, QuizMode } from "../quiz/quizTypes";
 import { EMPTY_FIND_STATS } from "../quiz/quizTypes";
 import {
   initialQuizMode,
@@ -61,6 +61,7 @@ import type { Scope, SubdivisionFeature } from "../domain/types";
 
 export default function App() {
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const normalTimerRef = useRef<{ elapsed: number; running: boolean } | null>(null);
 
   const [scope, setScope] = useState<Scope>(initialScope);
   const [guessed, setGuessed] = useState<Set<string>>(new Set());
@@ -70,6 +71,7 @@ export default function App() {
   const [gaveUp, setGaveUp] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   const [practiceIds, setPracticeIds] = useState<Set<string> | null>(null);
+  const [practiceBaseline, setPracticeBaseline] = useState<FindStats | null>(null);
   const [reviewFocus, setReviewFocus] = useState<{ id: string; nonce: number } | null>(
     null,
   );
@@ -198,8 +200,14 @@ export default function App() {
     return [...countrySummaries.values()];
   }, [activeFeatures, completedIds]);
   const complete = total > 0 && completedActiveCount >= total;
-  const { elapsed, resetQuizTimer, restoreQuizTimer, startQuizTimer } =
-    useQuizTimer(complete);
+  const {
+    elapsed,
+    resetQuizTimer,
+    restoreQuizTimer,
+    running: normalTimerRunning,
+    startQuizTimer,
+  } = useQuizTimer(complete);
+  const practiceTimer = useQuizTimer(complete);
   const typeQuiz = useTypeQuiz({
     activeNameIndex,
     guessed,
@@ -224,6 +232,17 @@ export default function App() {
     setRevealedIds,
     startQuizTimer,
   });
+  const practiceActive = Boolean(practiceIds);
+  const displayElapsed = practiceActive ? practiceTimer.elapsed : elapsed;
+  const displayFindStats: FindStats =
+    practiceActive && practiceBaseline
+      ? {
+          hints: Math.max(0, findQuiz.findStats.hints - practiceBaseline.hints),
+          reveals: Math.max(0, findQuiz.findStats.reveals - practiceBaseline.reveals),
+          skips: Math.max(0, findQuiz.findStats.skips - practiceBaseline.skips),
+          wrong: Math.max(0, findQuiz.findStats.wrong - practiceBaseline.wrong),
+        }
+      : findQuiz.findStats;
   const mapFocus =
     reviewFocus &&
     (!findQuiz.mapFocusRequest || reviewFocus.nonce > findQuiz.mapFocusRequest.nonce)
@@ -305,7 +324,10 @@ export default function App() {
     setGaveUp(false);
     setActivityOpen(false);
     setCompletionOpen(false);
+    normalTimerRef.current = null;
     setPracticeIds(null);
+    setPracticeBaseline(null);
+    practiceTimer.resetQuizTimer();
     setReviewFocus(null);
     typeQuiz.resetTypeQuiz();
     setRecent([]);
@@ -394,7 +416,12 @@ export default function App() {
       return;
     }
 
+    normalTimerRef.current = { elapsed, running: normalTimerRunning };
+    restoreQuizTimer(elapsed, false);
     setPracticeIds(new Set(ids));
+    setPracticeBaseline(findQuiz.findStats);
+    practiceTimer.resetQuizTimer();
+    practiceTimer.startQuizTimer();
     setActivityOpen(false);
     setGaveUp(false);
     setActiveId(null);
@@ -402,7 +429,14 @@ export default function App() {
   }
 
   function stopPractice() {
+    const saved = normalTimerRef.current;
+    normalTimerRef.current = null;
+    if (saved) {
+      restoreQuizTimer(saved.elapsed, saved.running);
+    }
     setPracticeIds(null);
+    setPracticeBaseline(null);
+    practiceTimer.resetQuizTimer();
     setNotice(`Back to ${label}.`);
   }
 
@@ -417,15 +451,15 @@ export default function App() {
   async function shareResult() {
     const text =
       quizMode === "find"
-        ? `I completed ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%). Correct clicks: ${guessed.size.toLocaleString()}; revealed: ${revealedIds.size.toLocaleString()}; wrong clicks: ${findQuiz.findStats.wrong.toLocaleString()}; hints: ${findQuiz.findStats.hints.toLocaleString()}.`
+        ? `I completed ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%). Correct clicks: ${guessed.size.toLocaleString()}; revealed: ${revealedIds.size.toLocaleString()}; wrong clicks: ${displayFindStats.wrong.toLocaleString()}; hints: ${displayFindStats.hints.toLocaleString()}.`
         : `I named ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%).`;
 
     try {
       const result = await shareResultImage({
         completed: completedActiveCount,
-        elapsed: formatDuration(elapsed),
+        elapsed: formatDuration(displayElapsed),
         features: activeFeatures,
-        hints: findQuiz.findStats.hints,
+        hints: displayFindStats.hints,
         label: displayLabel,
         percent,
         quizMode,
@@ -473,8 +507,11 @@ export default function App() {
 
   function performRestart() {
     clearProgress(currentProgressKey);
+    normalTimerRef.current = null;
     setCompletionOpen(false);
     setPracticeIds(null);
+    setPracticeBaseline(null);
+    practiceTimer.resetQuizTimer();
     setReviewFocus(null);
     setGuessed(new Set());
     setRevealedIds(new Set());
@@ -532,9 +569,14 @@ export default function App() {
       {completionOpen && complete ? (
         <CompletionCard
           completed={completedActiveCount}
-          elapsed={elapsed}
-          findStats={findQuiz.findStats}
+          elapsed={displayElapsed}
+          findStats={displayFindStats}
           label={displayLabel}
+          onExitPractice={() => {
+            setCompletionOpen(false);
+            stopPractice();
+          }}
+          practiceActive={practiceActive}
           onClose={() => setCompletionOpen(false)}
           onRestart={() => {
             setCompletionOpen(false);
@@ -583,8 +625,8 @@ export default function App() {
                 <ProgressStats
                   completedCount={completedActiveCount}
                   countries={countries}
-                  elapsed={elapsed}
-                  findStats={findQuiz.findStats}
+                  elapsed={displayElapsed}
+                  findStats={displayFindStats}
                   collections={collections}
                   label={displayLabel}
                   onExitPractice={stopPractice}
