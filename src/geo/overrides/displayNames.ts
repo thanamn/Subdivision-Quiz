@@ -34,6 +34,26 @@ export const EXTRA_ALIAS_OVERRIDES: Record<string, string[]> = {
   "JPN-1860": ["Edo"],
   "MEX-2727": ["Distrito Federal", "Ciudad de México", "CDMX", "Mexico D.F."],
   "MNP-4940": ["Northern Islands Municipality"],
+  // The collectivity name covers both communes; in "One" mode the player is
+  // asked which one, and in "All matches" both are added.
+  "SPM-4866": [
+    "St Pierre",
+    "St. Pierre",
+    "Saint Pierre and Miquelon",
+    "St Pierre and Miquelon",
+    "Saint-Pierre and Miquelon",
+    "Saint Pierre et Miquelon",
+    "St Pierre et Miquelon",
+  ],
+  "SPM-4867": [
+    "Miquelon",
+    "Langlade",
+    "Saint Pierre and Miquelon",
+    "St Pierre and Miquelon",
+    "Saint-Pierre and Miquelon",
+    "Saint Pierre et Miquelon",
+    "St Pierre et Miquelon",
+  ],
   "SYC-5212": ["La Digue"],
   "SYC-5213": ["La Rivière Anglaise"],
 };

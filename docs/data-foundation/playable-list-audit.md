@@ -114,6 +114,18 @@ cite the source it was checked against.
 3. Audit the remaining 27 `unaudited` countries, starting with those whose count differs from the
    reference, then the 18 special codes.
 
+## Known data gaps
+
+- **Greenland:** Overture's 6 current first-level divisions are five municipalities plus
+  Pituffik/Thule Air Base. They do not include **Northeast Greenland National Park** (Natural
+  Earth `GRL-2742`), which the replacement slice retired. The park is an unincorporated
+  first-level area and the largest national park in the world. Restoring it would make Greenland
+  7 units and needs a supplemental legacy-geometry path plus a ledger update.
+- **Saint-Pierre and Miquelon:** the app serves the two communes (`Saint-Pierre`,
+  `Miquelon-Langlade`), not the collectivity. The collectivity name is accepted as an alias for
+  both as of 2026-11-30; whether the collectivity should be the single unit remains a level
+  decision.
+
 ## Before changing a level
 
 The first-level vs fun-level question is an open product decision, not a settled data rule.

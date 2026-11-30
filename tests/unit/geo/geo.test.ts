@@ -699,6 +699,23 @@ describe("alias admission", () => {
     expect(namesFor(buildNameIndex(featuresFor("MEX")), "CDMX")).toEqual(["Mexico City"]);
   });
 
+  it("accepts the Saint-Pierre abbreviations and collectivity name", () => {
+    const spm = buildNameIndex(featuresFor("SPM"));
+    expect(namesFor(spm, "St Pierre and Miquelon").sort()).toEqual([
+      "Miquelon-Langlade",
+      "Saint-Pierre",
+    ]);
+    expect(namesFor(spm, "Saint Pierre et Miquelon").sort()).toEqual([
+      "Miquelon-Langlade",
+      "Saint-Pierre",
+    ]);
+    expect(namesFor(spm, "St Pierre")).toEqual(["Saint-Pierre"]);
+    expect(namesFor(spm, "Saint Pierre")).toEqual(["Saint-Pierre"]);
+    expect(namesFor(spm, "Saint-Pierre")).toEqual(["Saint-Pierre"]);
+    expect(namesFor(spm, "Miquelon")).toEqual(["Miquelon-Langlade"]);
+    expect(namesFor(spm, "Miquelon-Langlade")).toEqual(["Miquelon-Langlade"]);
+  });
+
   it("accepts the common names of Chilean regions", () => {
     const chile = buildNameIndex(featuresFor("CHL"));
 
