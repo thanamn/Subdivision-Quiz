@@ -6,25 +6,26 @@ import {
   initialQuizMode,
   initialScope,
   initialTutorialOpen,
-  LAST_SCOPE_KEY,
   MATCH_MODE_KEY,
-  QUIZ_MODE_KEY,
   TUTORIAL_KEY,
-  urlForScopeAndMode,
 } from "./storage";
+import { readStorage, writeStorage } from "./safeStorage";
+import { mergeNativeNames } from "../domain/nativeNames";
+import { wikidataIdForFeature } from "../domain/identifiers";
 import {
-  COUNTRY_REGIONS_URL,
-  DATA_URL,
-  SUBDIVISION_MEDIA_URL,
-} from "./dataUrls";
-import { loadSubdivisionData } from "../data/loadSubdivisionData";
-import { loadSubdivisionMedia } from "../data/loadSubdivisionMedia";
-import {
-  fetchNativeNamesForFeatures,
-  mergeNativeNames,
-  NATIVE_LABEL_FEATURE_LIMIT,
-} from "../domain/nativeNames";
+  LARGE_SCOPE_ANSWER_LIST_LIMIT,
+  LARGE_SCOPE_FEATURE_THRESHOLD,
+  sortedFeaturePreview,
+  STANDARD_ANSWER_LIST_LIMIT,
+  type CountryCompletionSummary,
+} from "./featureLists";
+import { useDetailGeometry } from "./useDetailGeometry";
+import { useCompletionEffects } from "./useCompletionEffects";
+import { useNativeNames } from "./useNativeNames";
+import { usePersistedPreferences } from "./usePersistedPreferences";
+import { useSubdivisionData, useSubdivisionMedia } from "./useSubdivisionData";
 import { CompletionConfetti } from "../components/CompletionConfetti";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { NoticeBar } from "../components/NoticeBar";
 import { ProgressStats } from "../components/ProgressStats";
 import { SidePanel } from "../components/SidePanel";
@@ -37,134 +38,31 @@ import { AmbiguousMatches } from "../quiz/type/AmbiguousMatches";
 import { TypeActions, TypeMatchModeSwitch } from "../quiz/type/TypeActions";
 import { TypeGuessForm } from "../quiz/type/TypeGuessForm";
 import { useTypeQuiz } from "../quiz/type/useTypeQuiz";
-import { loadProgress, progressStorageKey, saveProgress } from "../quiz/progressStorage";
+import {
+  clearProgress,
+  loadElapsed,
+  loadProgress,
+  progressStorageKey,
+  saveElapsed,
+  saveProgress,
+} from "../quiz/progressStorage";
 import { useQuizTimer } from "../quiz/useQuizTimer";
 import QuizMap from "../map/QuizMap";
 import {
   buildCountrySummaries,
   buildNameIndex,
+  buildCollectionSummaries,
   buildRegionSummaries,
-  byCountryThenName,
   featureInScope,
   scopeKey,
   scopeLabel,
 } from "../geo/index";
-import type { CountryRegionLookup } from "../geo/topologyTypes";
 import { mediaForFeature } from "../domain/subdivisionMedia";
-import type {
-  NativeName,
-  Scope,
-  SubdivisionFeature,
-  SubdivisionMediaLookup,
-} from "../domain/types";
-
-type CompletionState = {
-  progressKey: string | null;
-  ready: boolean;
-  wasComplete: boolean;
-};
-
-type CountryCompletionState = {
-  completedCodes: Set<string>;
-  progressKey: string | null;
-  ready: boolean;
-};
-
-type CountryCompletionSummary = {
-  code: string;
-  completed: number;
-  name: string;
-  total: number;
-};
-
-const STANDARD_ANSWER_LIST_LIMIT = 120;
-const LARGE_SCOPE_ANSWER_LIST_LIMIT = 48;
-const LARGE_SCOPE_FEATURE_THRESHOLD = 400;
-
-function sortedFeaturePreview(
-  features: SubdivisionFeature[],
-  shouldInclude: (feature: SubdivisionFeature) => boolean,
-  limit: number,
-) {
-  if (limit <= 0) {
-    return [];
-  }
-
-  const preview: SubdivisionFeature[] = [];
-  let sorted = false;
-
-  features.forEach((feature) => {
-    if (!shouldInclude(feature)) {
-      return;
-    }
-
-    if (preview.length < limit) {
-      preview.push(feature);
-      return;
-    }
-
-    if (!sorted) {
-      preview.sort(byCountryThenName);
-      sorted = true;
-    }
-
-    const lastFeature = preview[preview.length - 1];
-    if (byCountryThenName(feature, lastFeature) >= 0) {
-      return;
-    }
-
-    const insertAt = preview.findIndex(
-      (previewFeature) => byCountryThenName(feature, previewFeature) < 0,
-    );
-    preview.splice(insertAt === -1 ? preview.length : insertAt, 0, feature);
-    preview.pop();
-  });
-
-  return sorted ? preview : preview.sort(byCountryThenName);
-}
-
-function countryCompletionNotice(countries: CountryCompletionSummary[]) {
-  if (!countries.length) {
-    return "";
-  }
-
-  if (countries.length === 1) {
-    const [country] = countries;
-    return `${country.name} complete.`;
-  }
-
-  const names = countries
-    .slice(0, 3)
-    .map((country) => country.name)
-    .join(", ");
-  const remaining = countries.length - 3;
-
-  return remaining > 0
-    ? `${countries.length} countries complete: ${names}, and ${remaining} more.`
-    : `${countries.length} countries complete: ${names}.`;
-}
+import type { Scope, SubdivisionFeature } from "../domain/types";
 
 export default function App() {
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const completionStateRef = useRef<CompletionState>({
-    progressKey: null,
-    ready: false,
-    wasComplete: false,
-  });
-  const countryCompletionStateRef = useRef<CountryCompletionState>({
-    completedCodes: new Set(),
-    progressKey: null,
-    ready: false,
-  });
-  const nativeNameAttemptedQidsRef = useRef<Set<string>>(new Set());
-  const subdivisionMediaAttemptedRef = useRef(false);
 
-  const [allFeatures, setAllFeatures] = useState<SubdivisionFeature[]>([]);
-  const [countryRegionLookup, setCountryRegionLookup] = useState<CountryRegionLookup>({});
-  const [subdivisionMediaLookup, setSubdivisionMediaLookup] =
-    useState<SubdivisionMediaLookup>({});
-  const [nativeNameLookup, setNativeNameLookup] = useState<Record<string, NativeName[]>>({});
-  const [nativeNamesLoading, setNativeNamesLoading] = useState(false);
   const [scope, setScope] = useState<Scope>(initialScope);
   const [guessed, setGuessed] = useState<Set<string>>(new Set());
   const [recent, setRecent] = useState<SubdivisionFeature[]>([]);
@@ -177,17 +75,27 @@ export default function App() {
     if (typeof window === "undefined") {
       return "single";
     }
-    return window.localStorage.getItem(MATCH_MODE_KEY) === "all" ? "all" : "single";
+    return readStorage(MATCH_MODE_KEY) === "all" ? "all" : "single";
   });
   const [revealedIds, setRevealedIds] = useState<Set<string>>(new Set());
   const [progressReady, setProgressReady] = useState(false);
   const [progressKey, setProgressKey] = useState<string | null>(null);
   const [showTutorial, setShowTutorial] = useState(initialTutorialOpen);
-  const [loadingError, setLoadingError] = useState<string | null>(null);
-  const [confettiRun, setConfettiRun] = useState(0);
-  const [completedCountryGlow, setCompletedCountryGlow] = useState({
-    codes: [] as string[],
-    run: 0,
+  const [pendingConfirm, setPendingConfirm] = useState<"giveUp" | "restart" | null>(
+    null,
+  );
+  const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
+  const {
+    allFeatures: worldFeatures,
+    countryRegionLookup,
+    detailChunks,
+    loadingError,
+  } = useSubdivisionData(setNotice);
+  const allFeatures = useDetailGeometry({
+    chunks: detailChunks,
+    countryRegionLookup,
+    features: worldFeatures,
+    scope,
   });
   const shouldLoadSubdivisionMedia =
     quizMode === "find" ||
@@ -195,80 +103,36 @@ export default function App() {
     revealedIds.size > 0 ||
     recent.length > 0;
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadData() {
-      try {
-        const { countryRegions, features } = await loadSubdivisionData(
-          DATA_URL,
-          COUNTRY_REGIONS_URL,
-        );
-        if (!cancelled) {
-          setCountryRegionLookup(countryRegions);
-          setAllFeatures(features);
-          setNotice(`Loaded ${features.length.toLocaleString()} subdivisions.`);
-        }
-      } catch (error) {
-        if (!cancelled) {
-          setLoadingError(error instanceof Error ? error.message : String(error));
-          setNotice("The map data could not be loaded.");
-        }
-      }
-    }
-
-    loadData();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!shouldLoadSubdivisionMedia || subdivisionMediaAttemptedRef.current) {
-      return undefined;
-    }
-
-    subdivisionMediaAttemptedRef.current = true;
-    let cancelled = false;
-    let settled = false;
-
-    loadSubdivisionMedia(SUBDIVISION_MEDIA_URL)
-      .then((mediaLookup) => {
-        if (!cancelled) {
-          setSubdivisionMediaLookup(mediaLookup);
-        }
-      })
-      .finally(() => {
-        settled = true;
-      });
-
-    return () => {
-      cancelled = true;
-      if (!settled) {
-        subdivisionMediaAttemptedRef.current = false;
-      }
-    };
-  }, [shouldLoadSubdivisionMedia]);
+  const subdivisionMediaLookup = useSubdivisionMedia(shouldLoadSubdivisionMedia);
 
   const countries = useMemo(() => buildCountrySummaries(allFeatures), [allFeatures]);
-  const regions = useMemo(() => buildRegionSummaries(countries), [countries]);
+  const regions = useMemo(() => buildRegionSummaries(allFeatures), [allFeatures]);
+  const collections = useMemo(() => buildCollectionSummaries(allFeatures), [allFeatures]);
   const scopedFeatures = useMemo(
     () => allFeatures.filter((feature) => featureInScope(feature, scope)),
     [allFeatures, scope],
   );
+  const key = scopeKey(scope);
+  const label = scopeLabel(scope, countries);
+  const { nativeNameLookup, nativeNamesLoading } = useNativeNames({
+    countryRegionLookup,
+    label,
+    scope,
+    scopeKey: key,
+    scopedFeatures,
+    setNotice,
+  });
+
   const activeFeatures = useMemo(
     () =>
       scopedFeatures.map((feature) => {
-        const qid = feature.properties.wikidataId;
+        const qid = wikidataIdForFeature(feature);
         return qid ? mergeNativeNames(feature, nativeNameLookup[qid] || []) : feature;
       }),
     [nativeNameLookup, scopedFeatures],
   );
   const activeNameIndex = useMemo(() => buildNameIndex(activeFeatures), [activeFeatures]);
-  const key = scopeKey(scope);
   const currentProgressKey = progressStorageKey(key, quizMode);
-  const label = scopeLabel(scope, countries);
   const total = activeFeatures.length;
   const completedIds = useMemo(() => {
     if (quizMode === "type") {
@@ -341,7 +205,7 @@ export default function App() {
     return [...countrySummaries.values()];
   }, [activeFeatures, completedIds]);
   const complete = total > 0 && completedIds.size >= total;
-  const { elapsed, resetQuizTimer, setStartedAt, startQuizTimer } =
+  const { elapsed, resetQuizTimer, restoreQuizTimer, startQuizTimer } =
     useQuizTimer(complete);
   const typeQuiz = useTypeQuiz({
     activeNameIndex,
@@ -390,26 +254,7 @@ export default function App() {
     [scopedFeatures],
   );
 
-  useEffect(() => {
-    window.localStorage.setItem(LAST_SCOPE_KEY, JSON.stringify(scope));
-  }, [scope]);
-
-  useEffect(() => {
-    const nextUrl = urlForScopeAndMode(scope, quizMode);
-    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-
-    if (nextUrl !== currentUrl) {
-      window.history.replaceState(null, "", nextUrl);
-    }
-  }, [quizMode, scope]);
-
-  useEffect(() => {
-    window.localStorage.setItem(QUIZ_MODE_KEY, quizMode);
-  }, [quizMode]);
-
-  useEffect(() => {
-    window.localStorage.setItem(MATCH_MODE_KEY, matchMode);
-  }, [matchMode]);
+  usePersistedPreferences({ matchMode, quizMode, scope });
 
   useEffect(() => {
     if (total) {
@@ -423,78 +268,17 @@ export default function App() {
     }
   }, [key, label, quizMode, sourceSupplementalNameCount, total]);
 
-  useEffect(() => {
-    if (
-      scope.kind === "world" ||
-      !scopedFeatures.length ||
-      scopedFeatures.length > NATIVE_LABEL_FEATURE_LIMIT ||
-      !Object.keys(countryRegionLookup).length
-    ) {
-      return undefined;
-    }
-
-    const featuresNeedingNativeLabels = scopedFeatures.filter((feature) => {
-      const qid = feature.properties.wikidataId;
-      const languages = countryRegionLookup[feature.properties.countryCode]?.languageCodes || [];
-      return Boolean(
-        qid &&
-          languages.length &&
-          !feature.properties.nativeNames.length &&
-          !nativeNameLookup[qid] &&
-          !nativeNameAttemptedQidsRef.current.has(qid),
-      );
-    });
-
-    if (!featuresNeedingNativeLabels.length) {
-      return undefined;
-    }
-
-    let cancelled = false;
-    let settled = false;
-    const requestedQids = featuresNeedingNativeLabels
-      .map((feature) => feature.properties.wikidataId)
-      .filter((qid): qid is string => Boolean(qid));
-    for (const qid of requestedQids) {
-      nativeNameAttemptedQidsRef.current.add(qid);
-    }
-    setNativeNamesLoading(true);
-
-    fetchNativeNamesForFeatures(featuresNeedingNativeLabels, countryRegionLookup)
-      .then((labels) => {
-        if (cancelled) {
-          return;
-        }
-
-        const count = Object.keys(labels).length;
-        if (count) {
-          setNativeNameLookup((current) => ({
-            ...current,
-            ...labels,
-          }));
-          setNotice(`Ready for ${label}; loaded ${count} native names.`);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setNotice(`Ready for ${label}. Native names could not be loaded.`);
-        }
-      })
-      .finally(() => {
-        settled = true;
-        if (!cancelled) {
-          setNativeNamesLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-      if (!settled) {
-        for (const qid of requestedQids) {
-          nativeNameAttemptedQidsRef.current.delete(qid);
-        }
-      }
-    };
-  }, [countryRegionLookup, key, label, nativeNameLookup, scope.kind, scopedFeatures]);
+  const { clearCountryGlow, completedCountryGlow, confettiRun } = useCompletionEffects({
+    complete,
+    countryCompletionSummaries,
+    currentProgressKey,
+    gaveUp,
+    progressKey,
+    progressReady,
+    scopeKind: scope.kind,
+    setNotice,
+    total,
+  });
 
   useEffect(() => {
     setProgressReady(false);
@@ -504,7 +288,7 @@ export default function App() {
     setRecent([]);
     setActiveId(null);
     setRevealedIds(new Set());
-    setCompletedCountryGlow((current) => ({ codes: [], run: current.run }));
+    clearCountryGlow();
     findQuiz.resetFindQuiz();
 
     try {
@@ -512,17 +296,20 @@ export default function App() {
       setGuessed(loaded.guessed);
       setRevealedIds(loaded.revealedIds);
       findQuiz.setFindStats(loaded.findStats);
-      setStartedAt(loaded.hasStarted ? Date.now() : null);
+      restoreQuizTimer(
+        loaded.hasStarted ? loadElapsed(currentProgressKey) : 0,
+        loaded.hasStarted,
+      );
     } catch {
       setGuessed(new Set());
       setRevealedIds(new Set());
       findQuiz.setFindStats(EMPTY_FIND_STATS);
-      setStartedAt(null);
+      restoreQuizTimer(0, false);
     }
 
     setProgressKey(currentProgressKey);
     setProgressReady(true);
-  }, [currentProgressKey, findQuiz.resetFindQuiz, findQuiz.setFindStats, quizMode, setStartedAt, typeQuiz.resetTypeQuiz]);
+  }, [clearCountryGlow, currentProgressKey, findQuiz.resetFindQuiz, findQuiz.setFindStats, quizMode, restoreQuizTimer, typeQuiz.resetTypeQuiz]);
 
   useEffect(() => {
     if (!progressReady || progressKey !== currentProgressKey) {
@@ -547,97 +334,12 @@ export default function App() {
   ]);
 
   useEffect(() => {
-    if (!progressReady || progressKey !== currentProgressKey || !total) {
-      completionStateRef.current = {
-        progressKey: currentProgressKey,
-        ready: false,
-        wasComplete: complete,
-      };
+    if (!progressReady || progressKey !== currentProgressKey) {
       return;
     }
 
-    const previous = completionStateRef.current;
-
-    if (previous.progressKey !== currentProgressKey || !previous.ready) {
-      completionStateRef.current = {
-        progressKey: currentProgressKey,
-        ready: true,
-        wasComplete: complete,
-      };
-      return;
-    }
-
-    if (complete && !previous.wasComplete && !gaveUp) {
-      setConfettiRun((current) => current + 1);
-    }
-
-    completionStateRef.current = {
-      progressKey: currentProgressKey,
-      ready: true,
-      wasComplete: complete,
-    };
-  }, [complete, currentProgressKey, gaveUp, progressKey, progressReady, total]);
-
-  useEffect(() => {
-    const completedCountries = countryCompletionSummaries.filter(
-      (country) => country.total > 0 && country.completed >= country.total,
-    );
-    const completedCodes = new Set(
-      completedCountries.map((country) => country.code),
-    );
-
-    if (
-      !progressReady ||
-      progressKey !== currentProgressKey ||
-      !total ||
-      scope.kind === "country"
-    ) {
-      countryCompletionStateRef.current = {
-        completedCodes,
-        progressKey: currentProgressKey,
-        ready: false,
-      };
-      return;
-    }
-
-    const previous = countryCompletionStateRef.current;
-
-    if (previous.progressKey !== currentProgressKey || !previous.ready) {
-      countryCompletionStateRef.current = {
-        completedCodes,
-        progressKey: currentProgressKey,
-        ready: true,
-      };
-      return;
-    }
-
-    const newlyCompletedCountries = completedCountries
-      .filter((country) => !previous.completedCodes.has(country.code))
-      .sort((a, b) => a.name.localeCompare(b.name));
-
-    if (newlyCompletedCountries.length && !complete && !gaveUp) {
-      setNotice(countryCompletionNotice(newlyCompletedCountries));
-      setCompletedCountryGlow((current) => ({
-        codes: newlyCompletedCountries.map((country) => country.code),
-        run: current.run + 1,
-      }));
-    }
-
-    countryCompletionStateRef.current = {
-      completedCodes,
-      progressKey: currentProgressKey,
-      ready: true,
-    };
-  }, [
-    complete,
-    countryCompletionSummaries,
-    currentProgressKey,
-    gaveUp,
-    progressKey,
-    progressReady,
-    scope.kind,
-    total,
-  ]);
+    saveElapsed(currentProgressKey, elapsed);
+  }, [currentProgressKey, elapsed, progressKey, progressReady]);
 
   useEffect(() => {
     if (quizMode === "type" && window.matchMedia("(min-width: 720px)").matches) {
@@ -646,6 +348,10 @@ export default function App() {
   }, [key, quizMode]);
 
   function giveUpQuiz() {
+    setPendingConfirm("giveUp");
+  }
+
+  function performGiveUp() {
     setGaveUp(true);
     setActivityOpen(true);
     if (quizMode === "find") {
@@ -680,11 +386,16 @@ export default function App() {
           findQuiz.findStats.skips
         : guessed.size;
 
-    if (hasProgress && !window.confirm(`Restart the ${label} quiz?`)) {
+    if (hasProgress) {
+      setPendingConfirm("restart");
       return;
     }
 
-    window.localStorage.removeItem(currentProgressKey);
+    performRestart();
+  }
+
+  function performRestart() {
+    clearProgress(currentProgressKey);
     setGuessed(new Set());
     setRevealedIds(new Set());
     findQuiz.resetFindQuiz();
@@ -698,7 +409,7 @@ export default function App() {
   }
 
   const dismissTutorial = useCallback(() => {
-    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    writeStorage(TUTORIAL_KEY, "1");
     setShowTutorial(false);
     if (quizMode === "type" && window.matchMedia("(min-width: 720px)").matches) {
       window.requestAnimationFrame(() => inputRef.current?.focus());
@@ -712,8 +423,35 @@ export default function App() {
       </a>
       <CompletionConfetti run={confettiRun} />
       {showTutorial ? <TutorialOverlay dismissTutorial={dismissTutorial} /> : null}
+      {pendingConfirm === "giveUp" ? (
+        <ConfirmDialog
+          title="End this quiz?"
+          message={`End the ${label} quiz and reveal the remaining answers?`}
+          confirmLabel="End and reveal"
+          cancelLabel="Keep playing"
+          onCancel={cancelPendingConfirm}
+          onConfirm={() => {
+            setPendingConfirm(null);
+            performGiveUp();
+          }}
+        />
+      ) : null}
+      {pendingConfirm === "restart" ? (
+        <ConfirmDialog
+          title="Reset progress?"
+          message={`Restart the ${label} quiz? Your progress in this map will be cleared.`}
+          confirmLabel="Reset progress"
+          cancelLabel="Keep progress"
+          onCancel={cancelPendingConfirm}
+          onConfirm={() => {
+            setPendingConfirm(null);
+            performRestart();
+          }}
+        />
+      ) : null}
 
       <TopBar
+        collections={collections}
         countries={countries}
         openTutorial={() => setShowTutorial(true)}
         quizMode={quizMode}
@@ -741,6 +479,7 @@ export default function App() {
                   countries={countries}
                   elapsed={elapsed}
                   findStats={findQuiz.findStats}
+                  collections={collections}
                   label={label}
                   missingCount={missingCount}
                   percent={percent}

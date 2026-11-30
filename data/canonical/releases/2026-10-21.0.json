@@ -1,0 +1,36 @@
+{
+  "source": "overture",
+  "releaseId": "2026-10-21.0",
+  "releaseDate": "2026-10-21",
+  "schema": {
+    "calendarVersion": "v2.0.0",
+    "stacVersion": "2.0.0",
+    "status": "verified"
+  },
+  "discoveredAt": "2026-11-08",
+  "stacCatalogUrl": "https://stac.overturemaps.org/2026-10-21.0/catalog.json",
+  "collections": {
+    "division": {
+      "featureCount": 4700999,
+      "license": "ODbL-1.0",
+      "stacUrl": "https://stac.overturemaps.org/2026-10-21.0/divisions/division/collection.json",
+      "s3Uri": "s3://overturemaps-us-west-2/release/2026-10-21.0/theme=divisions/type=division/*"
+    },
+    "division_area": {
+      "featureCount": 1084259,
+      "license": "ODbL-1.0",
+      "stacUrl": "https://stac.overturemaps.org/2026-10-21.0/divisions/division_area/collection.json",
+      "s3Uri": "s3://overturemaps-us-west-2/release/2026-10-21.0/theme=divisions/type=division_area/*"
+    },
+    "division_boundary": {
+      "featureCount": 87536,
+      "license": "ODbL-1.0",
+      "stacUrl": "https://stac.overturemaps.org/2026-10-21.0/divisions/division_boundary/collection.json",
+      "s3Uri": "s3://overturemaps-us-west-2/release/2026-10-21.0/theme=divisions/type=division_boundary/*"
+    }
+  },
+  "retention": {
+    "publicDataMaximumDays": 60,
+    "requiresRetainedReviewedExtract": true
+  }
+}

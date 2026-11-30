@@ -4,8 +4,11 @@ import subdivisionMedia from "../../../public/data/subdivision-media.json";
 import topology from "../../../public/data/admin1.topo.json";
 import {
   buildNameIndex,
+  hasCompetingLongerName,
+  buildCollectionSummaries,
   buildCountrySummaries,
   buildRegionSummaries,
+  isTerritoryType,
   assignCountryColorIndices,
   byCountryThenName,
   featureInScope,
@@ -15,6 +18,7 @@ import {
   scopeKey,
   scopeLabel,
 } from "../../../src/geo/index";
+import { filterAlternateNames, isCodeLikeAbbreviation } from "../../../src/geo/aliases";
 import { mediaForFeature, mediaKindLabel } from "../../../src/domain/subdivisionMedia";
 import { visibleTinyMarkerItems } from "../../../src/map/QuizMap";
 import type { CountryRegionLookup } from "../../../src/geo/topologyTypes";
@@ -106,7 +110,10 @@ describe("loadAdmin1Topology", () => {
       (feature) => !feature.geometry,
     );
 
-    expect(allFeatures).toHaveLength(4560);
+    // 4,560 before the replacement slices: Indonesia 33->38, Kazakhstan 16->20,
+    // Nepal 14->7, Myanmar 14->15, Latvia 119->42, Norway 21->15,
+    // Philippines 118->83 and North Macedonia 84->80.
+    expect(allFeatures).toHaveLength(4567);
     expect(ids.size).toBe(allFeatures.length);
     expect(
       nullGeometryFeatures.map((feature) => feature.properties.id),
@@ -256,7 +263,8 @@ describe("buildNameIndex", () => {
     const seychellesIndex = buildNameIndex(seychelles);
     const displayNames = seychelles.map((feature) => feature.properties.name);
 
-    expect(displayNames).toContain("Outer Islands");
+    // Overture has no "Outer Islands" district, but has the two Perseverance districts
+    expect(displayNames).toContain("Ile Perseverance 1");
     expect(displayNames).toContain("Grand'Anse Mahé");
     expect(displayNames).toContain("La Digue and Inner Islands");
     expect(displayNames).toContain("English River");
@@ -373,8 +381,7 @@ describe("country, region, and scope helpers", () => {
   });
 
   it("rolls countries into region summaries", () => {
-    const countries = buildCountrySummaries(allFeatures);
-    const regions = buildRegionSummaries(countries);
+    const regions = buildRegionSummaries(allFeatures);
     const asia = regions.find((region) => region.name === "Asia");
     const eastAsia = regions.find((region) => region.name === "East Asia");
     const southeastAsia = regions.find(
@@ -406,22 +413,149 @@ describe("country, region, and scope helpers", () => {
       "Antarctic",
     ]));
     expect(asia?.countries).toBeGreaterThan(40);
-    expect(asia?.count).toBe(
-      countries
-        .filter((country) => country.region === "Asia")
-        .reduce((sum, country) => sum + country.count, 0),
-    );
-    expect(eastAsia?.count).toBe(
-      countries
-        .filter((country) => country.subregion === "Eastern Asia")
-        .reduce((sum, country) => sum + country.count, 0),
-    );
-    expect(southeastAsia?.count).toBe(
-      countries
-        .filter((country) => country.subregion === "South-Eastern Asia")
-        .reduce((sum, country) => sum + country.count, 0),
-    );
+    const inRegion = (region: string) =>
+      allFeatures.filter((feature) => feature.properties.region === region).length;
+    const inSubregion = (subregion: string) =>
+      allFeatures.filter((feature) => feature.properties.subregion === subregion).length;
+    expect(asia?.count).toBe(inRegion("Asia"));
+    expect(eastAsia?.count).toBe(inSubregion("Eastern Asia"));
+    expect(southeastAsia?.count).toBe(inSubregion("South-Eastern Asia"));
     expect(arabWorld?.countries).toBeGreaterThan(10);
+  });
+
+  it("puts overseas subdivisions in the region they physically belong to", () => {
+    const unit = (code: string, name: string) =>
+      featuresFor(code).find((feature) => feature.properties.name === name)?.properties;
+
+    expect(unit("FRA", "Réunion")).toMatchObject({ region: "Africa", subregion: "Eastern Africa" });
+    expect(unit("FRA", "French Guiana")).toMatchObject({ region: "South America", subregion: "South America" });
+    expect(unit("FRA", "Guadeloupe")).toMatchObject({ region: "North America", subregion: "Caribbean" });
+    expect(unit("NLD", "Bonaire")).toMatchObject({ region: "North America", subregion: "Caribbean" });
+    expect(unit("USA", "Hawaii")).toMatchObject({ region: "Oceania", subregion: "Polynesia" });
+    // the country itself is unchanged, so country summaries and its own region stay put
+    expect(unit("FRA", "Réunion")).toMatchObject({ countryRegion: "Europe" });
+    expect(unit("FRA", "Nord")?.region).toBe("Europe");
+
+    const countries = buildCountrySummaries(allFeatures);
+    expect(countries.find((country) => country.code === "FRA")?.region).toBe("Europe");
+    expect(countries.find((country) => country.code === "USA")?.region).toBe("North America");
+  });
+
+  it("follows Wikipedia's continents, so North America includes the Caribbean and Central America", () => {
+    const inNorthAmerica = (code: string) =>
+      featuresFor(code).some((feature) =>
+        featureInScope(feature, { kind: "region", value: "North America" }),
+      );
+
+    for (const code of ["CAN", "USA", "MEX", "GRL", "BHS", "CUB", "JAM", "GTM", "PAN", "BMU"]) {
+      expect(inNorthAmerica(code), code).toBe(true);
+    }
+    expect(inNorthAmerica("BRA")).toBe(false);
+    expect(
+      featuresFor("BRA").every((feature) =>
+        featureInScope(feature, { kind: "region", value: "South America" }),
+      ),
+    ).toBe(true);
+    // the Americas region is both continents
+    expect(featureInScope(featuresFor("BRA")[0], { kind: "region", value: "Americas" })).toBe(true);
+    expect(featureInScope(featuresFor("BHS")[0], { kind: "region", value: "Americas" })).toBe(true);
+    expect(featureInScope(featuresFor("BHS")[0], { kind: "region", value: "Caribbean" })).toBe(true);
+  });
+
+  it("separates countries from territories and special areas", () => {
+    const countries = buildCountrySummaries(allFeatures);
+    const type = (code: string) => countries.find((country) => country.code === code)?.entityType;
+
+    expect(type("JPN")).toBe("sovereign");
+    expect(type("VAT")).toBe("sovereign");
+    expect(type("TWN")).toBe("limited-recognition");
+    expect(type("KOS")).toBe("limited-recognition");
+    expect(type("PRI")).toBe("territory");
+    expect(type("WSB")).toBe("territory");
+    expect(type("ESB")).toBe("territory");
+    expect(type("ATA")).toBe("other");
+    expect(countries.filter((country) => country.entityType === "sovereign")).toHaveLength(194);
+    expect(countries.every((country) => country.entityType)).toBe(true);
+    expect(isTerritoryType("territory")).toBe(true);
+    expect(isTerritoryType("limited-recognition")).toBe(false);
+  });
+
+  it("keeps overseas units out of the wrong region quiz", () => {
+    const frenchInEurope = allFeatures.filter(
+      (feature) =>
+        feature.properties.countryCode === "FRA" &&
+        featureInScope(feature, { kind: "region", value: "Europe" }),
+    );
+    const frenchNames = frenchInEurope.map((feature) => feature.properties.name);
+
+    expect(frenchNames).not.toEqual(expect.arrayContaining(["Réunion"]));
+    expect(frenchNames).not.toEqual(expect.arrayContaining(["French Guiana"]));
+    expect(frenchNames.length).toBeGreaterThan(10);
+
+    const africa = allFeatures.filter((feature) =>
+      featureInScope(feature, { kind: "region", value: "Africa" }),
+    );
+    expect(africa.some((feature) => feature.properties.name === "Réunion")).toBe(true);
+
+    const russianRegions = featuresFor("RUS");
+    const inEurope = russianRegions.filter((feature) => feature.properties.region === "Europe");
+    const inAsia = russianRegions.filter((feature) => feature.properties.region === "Asia");
+    expect(inEurope.length).toBeGreaterThan(30);
+    expect(inAsia.length).toBeGreaterThan(15);
+    expect(inEurope.length + inAsia.length).toBe(russianRegions.length);
+  });
+
+  it("puts every administered territory in its sovereign's collection", () => {
+    const inCollection = (id: string, code: string) =>
+      featuresFor(code).every((feature) =>
+        featureInScope(feature, { kind: "collection", value: id }),
+      ) && featuresFor(code).length > 0;
+
+    // Christmas and Cocos Islands share the code IOA ("Indian Ocean Territories")
+    expect(inCollection("australia-and-territories", "IOA")).toBe(true);
+    expect(inCollection("australia-and-territories", "HMD")).toBe(true);
+    expect(inCollection("france-and-overseas", "CLP")).toBe(true);
+    expect(inCollection("united-kingdom-and-overseas", "ESB")).toBe(true);
+    expect(inCollection("united-kingdom-and-overseas", "WSB")).toBe(true);
+    expect(inCollection("united-states-and-territories", "USG")).toBe(true);
+  });
+
+  it("accepts the usual names of the Cocos and Christmas Islands", () => {
+    const index = buildNameIndex(featuresFor("IOA"));
+
+    expect(namesFor(index, "Christmas Island")).toEqual(["Christmas Island"]);
+    expect(namesFor(index, "Cocos Islands")).toEqual(["Cocos"]);
+    expect(namesFor(index, "Keeling Islands")).toEqual(["Cocos"]);
+    expect(namesFor(index, "Cocos (Keeling) Islands")).toEqual(["Cocos"]);
+  });
+
+  it("builds political collections without changing regions", () => {
+    const collections = buildCollectionSummaries(allFeatures);
+    const names = collections.map((collection) => collection.id);
+    expect(names).toEqual(
+      expect.arrayContaining(["united-states-and-territories", "france-and-overseas"]),
+    );
+
+    const france = collections.find((collection) => collection.id === "france-and-overseas");
+    const members = allFeatures.filter((feature) =>
+      featureInScope(feature, { kind: "collection", value: "france-and-overseas" }),
+    );
+    expect(members.length).toBe(france?.count);
+    expect(france?.countries).toBeGreaterThan(3);
+    expect(members.some((feature) => feature.properties.name === "Réunion")).toBe(true);
+    // being in a collection does not move a unit's region
+    expect(
+      members.find((feature) => feature.properties.name === "Réunion")?.properties.region,
+    ).toBe("Africa");
+    expect(
+      featureInScope(featuresFor("JPN")[0], { kind: "collection", value: "france-and-overseas" }),
+    ).toBe(false);
+    expect(scopeLabel(
+        { kind: "collection", value: "france-and-overseas" },
+        buildCountrySummaries(allFeatures),
+      )).toBe(
+      "France and overseas",
+    );
   });
 
   it("checks feature scope membership and labels", () => {
@@ -504,14 +638,111 @@ describe("mediaForFeature", () => {
     expect(mediaKindLabel(lookup.Q25282)).toBe("Emblem");
   });
 
-  it("includes Hokkaido's prefectural flag despite Natural Earth using the island QID", () => {
+  it("uses Hokkaido's reviewed prefectural identity for media", () => {
     const hokkaido = featuresFor("JPN").find(
       (feature) => feature.properties.name === "Hokkaidō",
     );
     const media = mediaForFeature(hokkaido, mediaLookup);
 
     expect(hokkaido?.properties.wikidataId).toBe("Q35581");
+    expect(hokkaido?.properties.canonicalWikidataId).toBe("Q1037393");
     expect(media?.kind).toBe("flag");
     expect(media?.file).toBe("Flag of Hokkaido Prefecture.svg");
+  });
+});
+
+describe("alias admission", () => {
+  it("detects code-like Latin abbreviations without touching real names", () => {
+    for (const code of ["NTT", "NTB", "RM", "XIV", "K", "K.P.", "F.C.T."]) {
+      expect(isCodeLikeAbbreviation(code), code).toBe(true);
+    }
+
+    for (const name of ["Ain", "Oyo", "Edo", "Osh", "Mon", "Tak", "北海道", "ภูเก็ต", "Ohio"]) {
+      expect(isCodeLikeAbbreviation(name), name).toBe(false);
+    }
+  });
+
+  it("only trusts very short alternate names that a second field repeats", () => {
+    const admitted = (values: string[], corroboratingValues: string[] = []) =>
+      filterAlternateNames(values, { corroboratingValues, primaryName: "Example Province" });
+
+    expect(admitted(["Fly"])).toEqual([]);
+    expect(admitted(["Fly"], ["Fly"])).toEqual(["Fly"]);
+    expect(admitted(["K"], ["K"])).toEqual([]);
+    expect(admitted(["NTT|Nusa Tenggara"])).toEqual(["Nusa Tenggara"]);
+    expect(admitted(["Example"])).toEqual(["Example"]);
+    expect(admitted(["Longer Alternate Name"])).toEqual(["Longer Alternate Name"]);
+    expect(admitted(["北海道", "ภูเก็ต"])).toEqual(["北海道", "ภูเก็ต"]);
+  });
+
+  it("rejects stored codes and noisy short alternates across the real data", () => {
+    const worldIndex = buildNameIndex(allFeatures);
+
+    for (const noise of ["NTT", "NTB", "RM", "IX", "XIV", "K", "Fly", "Kut", "Ubs", "Nil"]) {
+      expect(namesFor(worldIndex, noise), noise).toEqual([]);
+    }
+  });
+
+  it("keeps genuine short place names playable", () => {
+    const worldIndex = buildNameIndex(allFeatures);
+
+    expect(namesFor(worldIndex, "Oyo")).toEqual(["Oyo State"]);
+    expect(namesFor(worldIndex, "Edo")).toEqual(["Edo State", "Tokyo"]);
+    expect(namesFor(worldIndex, "Ezo")).toEqual(["Hokkaidō"]);
+    expect(namesFor(worldIndex, "Mon")).toEqual(["Mon State"]);
+    expect(namesFor(worldIndex, "Baa")).toEqual(["Baa Atoll"]);
+    expect(namesFor(buildNameIndex(featuresFor("FRA")), "Ain")).toEqual(["Ain"]);
+    expect(namesFor(buildNameIndex(featuresFor("KGZ")), "Osh")).toContain("Osh");
+  });
+
+  it("explicit editorial aliases bypass the abbreviation filter", () => {
+    expect(namesFor(buildNameIndex(featuresFor("MEX")), "CDMX")).toEqual(["Mexico City"]);
+  });
+});
+
+describe("type labels", () => {
+  it("never exposes the raw pipe-joined source type", () => {
+    expect(
+      allFeatures.some(
+        (feature) =>
+          feature.properties.type.includes("|") ||
+          feature.properties.typeEn.includes("|"),
+      ),
+    ).toBe(false);
+    expect(
+      allFeatures.some((feature) => feature.properties.typeEn === "Commune / Municipality"),
+    ).toBe(true);
+    expect(allFeatures.every((feature) => feature.properties.typeEn.trim())).toBe(true);
+  });
+});
+
+describe("hasCompetingLongerName", () => {
+  const index = buildNameIndex([...featuresFor("MMR"), ...featuresFor("IRL")]);
+
+  it("waits when a longer name would add a different subdivision", () => {
+    expect(hasCompetingLongerName(index, normalizeGuess("Mon"), new Set())).toBe(true);
+  });
+
+  it("does not wait for longer names that belong to the same subdivision", () => {
+    expect(hasCompetingLongerName(index, normalizeGuess("Monaghan"), new Set())).toBe(false);
+  });
+
+  it("does not wait once the competing subdivisions are already found", () => {
+    const found = new Set(
+      [...index.entries()]
+        .filter(([key]) => key !== "mon" && key.startsWith("mon"))
+        .flatMap(([, features]) =>
+          features
+            .filter((feature) => feature.properties.name !== "Mon State")
+            .map((feature) => feature.properties.id),
+        ),
+    );
+
+    expect(hasCompetingLongerName(index, normalizeGuess("Mon"), found)).toBe(false);
+  });
+
+  it("never waits for names that do not match anything yet", () => {
+    expect(hasCompetingLongerName(index, normalizeGuess("Mo"), new Set())).toBe(false);
+    expect(hasCompetingLongerName(index, normalizeGuess("Atlantis"), new Set())).toBe(false);
   });
 });

@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import type { Dispatch, FormEvent, RefObject, SetStateAction } from "react";
 import { normalizeGuess } from "../../geo/normalization";
+import { hasCompetingLongerName } from "../../geo/nameIndex";
 import { byCountryThenName } from "../../geo/scope";
 import type { MatchMode } from "../quizTypes";
 import type { SubdivisionFeature } from "../../domain/types";
@@ -111,6 +112,12 @@ export function useTypeQuiz({
     setQuery(value);
     setAmbiguous([]);
     if (value.trim().length >= 2) {
+      if (hasCompetingLongerName(activeNameIndex, normalizeGuess(value), guessed)) {
+        // Wait for Enter instead of adding a short name mid-word.
+        setNotice(`Press Enter to add "${value.trim()}", or keep typing.`);
+        return;
+      }
+
       tryGuess(value, true);
     }
   }

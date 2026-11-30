@@ -12,21 +12,38 @@ Natural Earth has updated them.
   units to 34. The app now merges the Natural Earth source geometries into the
   current 28 provinces and 6 centrally governed cities at load time.
 
+- Indonesia (2026-11-08): replaced by the canonical replacement slice. The 38
+  current provinces use Overture identity, names and balanced land geometry;
+  the 33 provinces that already existed keep their legacy runtime IDs. See
+  `docs/data-foundation/indonesia-replacement-slice.md`.
+
+- Kazakhstan (2026-11-08): replaced by a replacement slice. The 20 current units
+  (17 regions plus Astana, Almaty and Shymkent) use Overture geometry with
+  Wikidata names. Astana replaces the stale Nur-Sultan display name, and the
+  two Almaty units are now told apart. See
+  `docs/data-foundation/kazakhstan-replacement-slice.md`.
+- Nepal (2026-11-08): replaced by a replacement slice. The 7 provinces replace
+  the 14 pre-2015 zone and district rows. Saved Nepal progress cannot carry
+  over because no zone corresponds to a province. See
+  `docs/data-foundation/nepal-replacement-slice.md`.
+- Myanmar (2026-11-08): the Naypyidaw Union Territory was missing; the 15
+  first-level units now come from a replacement slice and the 14 existing units
+  keep their runtime IDs. See
+  `docs/data-foundation/myanmar-replacement-slice.md`.
+
+- Latvia, Norway, the Philippines and North Macedonia (2026-11-08): replaced by
+  replacement slices built from Overture release `2026-10-21.0`. Latvia now has
+  its 42 post-reform municipalities and state cities, Norway its 15 counties in
+  force since 2024, the Philippines its 82 provinces (with the split
+  Maguindanao) plus Metro Manila, and North Macedonia its 80 municipalities.
+  Indonesia, Kazakhstan, Nepal and Myanmar were rebuilt from the same release.
+  See `docs/data-foundation/*-replacement-slice.md`.
+
 ## Known Gaps Needing New Boundary Sources
 
-- Indonesia: the checked-in Natural Earth data has 33 provinces, but Indonesia
-  now has 38 provinces after the 2022 Papua-region province creations. Updating
-  this requires splitting old Papua and West Papua source geometries.
-- Kazakhstan: the checked-in data predates the 2022 creation of Abai, Jetisu,
-  and Ulytau regions, and also misses current city-level first-order handling
-  such as Shymkent. Updating this requires splitting existing regions.
-- Nepal: the checked-in data still uses the old zone model. Nepal has used 7
-  provinces since the 2015 constitution. Updating this requires a province-level
-  boundary source rather than merging the old zone geometries.
-- Philippines: the checked-in data mixes provinces with independent cities and
-  still has the old Maguindanao province rather than Maguindanao del Norte and
-  Maguindanao del Sur. Updating this needs a Philippines-specific boundary
-  cleanup.
+None of the countries first audited here remain stale. Countries that mix
+administrative levels in one list (for example Slovenia, Hungary and Uganda)
+are tracked in `docs/data-foundation/playable-list-audit.md`.
 
 ## Sources Used For Audit
 

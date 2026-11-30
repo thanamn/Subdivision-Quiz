@@ -1,4 +1,4 @@
-import { geoArea, geoPath } from "d3-geo";
+import { geoArea, geoCentroid, geoPath } from "d3-geo";
 import { zoomIdentity } from "d3-zoom";
 import type {
   FeatureCollection,
@@ -30,6 +30,38 @@ import {
   WIDTH,
 } from "./mapConstants";
 import type { HintBox, PathDatum, TinyMarkerVisibilityItem } from "./mapTypes";
+
+/**
+ * The longitude to put in the middle of the map. The antimeridian cut goes through the
+ * widest empty stretch of longitude between the features, so a region that spans it
+ * (Oceania, the Pacific territories, Russia's far east) stays in one piece instead of
+ * landing at both edges of the map.
+ */
+export function centralLongitude(features: SubdivisionFeature[]) {
+  const longitudes = features
+    .map((feature) => geoCentroid(feature)[0])
+    .filter((longitude) => Number.isFinite(longitude))
+    .sort((a, b) => a - b);
+  if (longitudes.length < 2) {
+    return longitudes[0] ?? 0;
+  }
+
+  let widestGap = -1;
+  let cutLongitude = 180;
+  longitudes.forEach((longitude, index) => {
+    const next = index + 1 < longitudes.length ? longitudes[index + 1] : longitudes[0] + 360;
+    const gap = next - longitude;
+    if (gap > widestGap) {
+      widestGap = gap;
+      cutLongitude = longitude + gap / 2;
+    }
+  });
+  let center = cutLongitude + 180;
+  while (center > 180) {
+    center -= 360;
+  }
+  return center;
+}
 
 export function featureCollection(features: SubdivisionFeature[]): FeatureCollection {
   return {
@@ -255,10 +287,13 @@ export function tinyMarkerForFeature(
   const collapsedGeometry =
     geographicArea < COLLAPSED_GEOGRAPHIC_AREA && (width === 0 || height === 0);
   const geographicallyTiny = geographicArea < TINY_GEOGRAPHIC_AREA;
-  const projectedTiny =
-    scope.kind === "country" && tinyProjectedSize(bounds);
+  // How small a unit looks decides whether it needs a helper dot, in every scope but the
+  // world (where thousands of small units would all become candidates). A real island
+  // group like Heard Island is far bigger than the "geographically tiny" cut-off yet only
+  // a few pixels wide in a map of Australia and its territories.
+  const projectedTiny = scope.kind !== "world" && tinyProjectedSize(bounds);
 
-  return projectedTiny || (scope.kind !== "country" && geographicallyTiny)
+  return projectedTiny || geographicallyTiny
     ? {
         alwaysVisible: collapsedGeometry,
         height,
@@ -341,7 +376,10 @@ export function hintBoxForFeature(
   };
 }
 
-export function focusTransformForItem(item: PathDatum) {
+export function focusTransformForItem(
+  item: PathDatum,
+  viewport: { height: number; width: number } = { height: HEIGHT, width: WIDTH },
+) {
   const bounds = item.bounds;
   const width = Math.max(bounds[1][0] - bounds[0][0], 1);
   const height = Math.max(bounds[1][1] - bounds[0][1], 1);
@@ -352,8 +390,8 @@ export function focusTransformForItem(item: PathDatum) {
     ? item.tinyMarker.y
     : (bounds[0][1] + bounds[1][1]) / 2;
   const fitScale = Math.min(
-    (WIDTH - FOCUS_PADDING_X * 2) / width,
-    (HEIGHT - FOCUS_PADDING_Y * 2) / height,
+    (viewport.width - FOCUS_PADDING_X * 2) / width,
+    (viewport.height - FOCUS_PADDING_Y * 2) / height,
   );
   const scale = clamp(
     item.tinyMarker
@@ -362,8 +400,8 @@ export function focusTransformForItem(item: PathDatum) {
     FOCUS_MIN_ZOOM,
     FOCUS_MAX_ZOOM,
   );
-  const x = WIDTH / 2 - centerX * scale;
-  const y = HEIGHT / 2 - centerY * scale;
+  const x = viewport.width / 2 - centerX * scale;
+  const y = viewport.height / 2 - centerY * scale;
 
   return zoomIdentity.translate(x, y).scale(scale);
 }

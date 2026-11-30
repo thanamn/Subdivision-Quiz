@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-mc-q55115",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0448061a-a127-41a6-9a6f-3b41cf684b25"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q55115"
+        },
+        {
+          "system": "osm-relation",
+          "value": "2220322"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MCO+00?"
+        }
+      ],
+      "names": [
+        {
+          "value": "Monaco",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MCO+00?",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Monaco",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-21T21:12:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Monaco",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-21T21:12:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Monaco",
+          "language": "fr",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+              "propertyPath": "/names/common/fr",
+              "sourceTimestamp": "2026-08-21T21:12:02Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Commune de Monaco",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MCO+00?",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Monaco-Ville",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MCO+00?",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MC"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:8c379db3-e741-4766-95c9-ee2a7d92d984",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-21T21:12:02Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MC",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-monaco-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:7a7771da-b962-4be0-9636-d852dce0552f",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-21T21:12:02Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            7.409027099609375,
+            43.72475814819336,
+            7.439871311187744,
+            43.75191879272461
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 629,
+          "sha256": "cc494196e7730481abc819c5336d04ab3d94a1f6edb4853a4d72bee672a5b915"
+        },
+        {
+          "id": "natural-earth-adm1:MCO+00?",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MCO+00?",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+            "sourceTimestamp": "2026-08-21T21:12:02Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MCO+00?",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-21T21:12:02Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-21T21:12:02Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-21T21:12:02Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0448061a-a127-41a6-9a6f-3b41cf684b25",
+          "sourceTimestamp": "2026-08-21T21:12:02Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MCO+00?",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Monaco replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

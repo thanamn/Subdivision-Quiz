@@ -1,0 +1,1330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://subdivisionquiz.dev/schema/foundation.schema.json",
+  "title": "Subdivision Quiz canonical data foundation",
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^sq-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/date" },
+        "to": { "$ref": "#/$defs/date" }
+      }
+    },
+    "externalIdentifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "value"],
+      "properties": {
+        "system": {
+          "enum": [
+            "overture-gers",
+            "wikidata",
+            "iso-3166-2",
+            "iso-3166-1-alpha-2",
+            "osm-relation",
+            "natural-earth-adm1",
+            "official"
+          ]
+        },
+        "value": { "type": "string", "minLength": 1 },
+        "validity": { "$ref": "#/$defs/validity" }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "release": { "type": "string" },
+        "recordId": { "type": "string" },
+        "propertyPath": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "license": { "type": "string" },
+        "sourceTimestamp": { "$ref": "#/$defs/dateTime" },
+        "retrievedAt": { "$ref": "#/$defs/date" }
+      }
+    },
+    "codeReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "validity": { "$ref": "#/$defs/validity" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "reviewedAt"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 8 },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "reviewer": { "type": "string" },
+        "sourceUrl": { "type": "string", "pattern": "^https?://" },
+        "sourceLicense": { "type": "string", "minLength": 1 }
+      }
+    },
+    "editorialDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reason", "reviewedAt"],
+      "properties": {
+        "decision": { "enum": ["accept", "reject"] },
+        "reason": { "type": "string", "minLength": 8 },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "decisionId": { "type": "string" }
+      }
+    },
+    "typedName": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "acceptedAsAnswer",
+        "displayEligible",
+        "provenance"
+      ],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "language": { "type": "string" },
+        "script": { "type": "string" },
+        "kind": {
+          "enum": [
+            "canonical",
+            "official",
+            "common",
+            "alternate",
+            "historical",
+            "romanization",
+            "abbreviation",
+            "postal-code",
+            "iso-code",
+            "administrative-code"
+          ]
+        },
+        "acceptedAsAnswer": { "type": "boolean" },
+        "displayEligible": { "type": "boolean" },
+        "perspectives": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        },
+        "editorialDecision": { "$ref": "#/$defs/editorialDecision" }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetId", "provenance"],
+      "properties": {
+        "targetId": { "type": "string", "minLength": 1 },
+        "role": { "type": "string" },
+        "perspectives": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        }
+      }
+    },
+    "geometryReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "variant"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/sourceReference" },
+        "variant": {
+          "enum": [
+            "land",
+            "territorial",
+            "land-and-territorial",
+            "unrecorded",
+            "boundary",
+            "point",
+            "legacy"
+          ]
+        },
+        "availability": {
+          "enum": ["embedded-runtime", "external", "reference-only"]
+        },
+        "bbox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            { "type": "number" },
+            { "type": "number" },
+            { "type": "number" },
+            { "type": "number" }
+          ],
+          "items": false
+        },
+        "geometryType": { "type": "string", "minLength": 1 },
+        "vertexCount": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "validity": { "$ref": "#/$defs/validity" }
+      }
+    },
+    "mediaRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "entityId",
+        "kind",
+        "asset",
+        "originalSource",
+        "license",
+        "attribution",
+        "reviewedAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "entityId": { "$ref": "#/$defs/projectId" },
+        "kind": { "enum": ["flag", "emblem", "coat-of-arms"] },
+        "asset": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "localPath": { "type": "string", "minLength": 1 },
+            "remoteUrl": { "type": "string", "pattern": "^https?://" }
+          },
+          "minProperties": 1,
+          "maxProperties": 1
+        },
+        "originalSource": { "type": "string", "pattern": "^https?://" },
+        "creator": { "type": "string" },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "pattern": "^https?://" },
+        "attribution": { "type": "string", "minLength": 1 },
+        "validity": { "$ref": "#/$defs/validity" },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "objectFit": { "enum": ["contain", "cover"] },
+            "objectPosition": { "type": "string" }
+          }
+        }
+      }
+    },
+    "canonicalRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "identifiers",
+        "names",
+        "administration",
+        "relationships",
+        "fieldProvenance",
+        "sourceSnapshots",
+        "review"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/projectId" },
+        "status": { "enum": ["active", "historical", "proposed", "excluded"] },
+        "identifiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/externalIdentifier" }
+        },
+        "codes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "postal": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/codeReference" }
+            },
+            "administrative": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/codeReference" }
+            }
+          }
+        },
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/typedName" }
+        },
+        "administration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countryCodes"],
+          "properties": {
+            "countryCodes": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "level": { "type": "integer", "minimum": 0 },
+            "localType": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/typedName" }
+            }
+          }
+        },
+        "relationships": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "administrativeParents",
+            "sovereigns",
+            "geographicRegions",
+            "quizCollections"
+          ],
+          "properties": {
+            "administrativeParents": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/relationship" }
+            },
+            "sovereigns": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/relationship" }
+            },
+            "geographicRegions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "quizCollections": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "geometryReferences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/geometryReference" }
+        },
+        "politicalPerspectives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "entities", "provenance"],
+            "properties": {
+              "mode": { "enum": ["accepted-by", "disputed-by", "manual-review"] },
+              "entities": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "provenance": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/sourceReference" }
+              }
+            }
+          }
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "fieldProvenance": {
+          "type": "object",
+          "minProperties": 1,
+          "patternProperties": {
+            "^/": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/sourceReference" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "sourceSnapshots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceReference" }
+        },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "canonicalRecordDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "records"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "databaseLicense": { "const": "ODbL-1.0" },
+        "databaseLicenseUrl": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "records": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/canonicalRecord" }
+        }
+      }
+    },
+    "identityRegistryDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "countryCode",
+        "reviewedAt",
+        "reason",
+        "identities"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "countryCode": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "reason": { "type": "string", "minLength": 8 },
+        "identities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["projectId", "matchIdentifiers"],
+            "properties": {
+              "projectId": { "$ref": "#/$defs/projectId" },
+              "matchIdentifiers": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/externalIdentifier" }
+              },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "retiredLegacyRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["adm1Code", "reason"],
+            "properties": {
+              "adm1Code": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 8 }
+            }
+          }
+        }
+      }
+    },
+    "nameRejection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "reason"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "language": { "type": "string" },
+        "kind": { "$ref": "#/$defs/typedName/properties/kind" },
+        "reason": { "type": "string", "minLength": 8 }
+      }
+    },
+    "overlayDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "action", "target", "review"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "action": { "enum": ["add", "override", "exclude", "merge", "split"] },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "projectId": { "$ref": "#/$defs/projectId" },
+            "externalIdentifiers": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/externalIdentifier" }
+            }
+          },
+          "minProperties": 1
+        },
+        "record": { "$ref": "#/$defs/canonicalRecord" },
+        "fieldOverrides": { "type": "object" },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/typedName" }
+            },
+            "reject": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/nameRejection" }
+            }
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/mediaRecord" }
+            },
+            "removeIds": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "mergeSourceIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "splitTargetIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/projectId" },
+          "uniqueItems": true
+        },
+        "validity": { "$ref": "#/$defs/validity" },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "editorialOverlayDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "decisions"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "decisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/overlayDecision" }
+        }
+      }
+    },
+    "jurisdictionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "match",
+        "playableLevels",
+        "dependencyTreatment",
+        "perspectivePolicy",
+        "review"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countryCodes"],
+          "properties": {
+            "countryCodes": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "sovereignIds": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "playableLevels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subtypes"],
+            "properties": {
+              "subtypes": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "adminLevels": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 0 },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "dependencyTreatment": {
+          "enum": [
+            "separate-jurisdictions",
+            "include-with-sovereign",
+            "exclude",
+            "manual-review"
+          ]
+        },
+        "geographicRegions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "quizCollections": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "perspectivePolicy": {
+          "enum": ["neutral-only", "configured-perspective", "manual-review"]
+        },
+        "notes": { "type": "string" },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "jurisdictionPolicyDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "policies"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "policies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/jurisdictionPolicy" }
+        }
+      }
+    },
+    "mediaDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "media"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "media": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mediaRecord" }
+        }
+      }
+    },
+    "sourceLedgerEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role",
+        "sourceUrl",
+        "license",
+        "compatibilityStatus",
+        "reviewedAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "sourceUrl": { "type": "string", "pattern": "^https?://" },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "url"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "url": { "type": "string", "pattern": "^https?://" }
+          }
+        },
+        "attribution": { "type": "string" },
+        "compatibilityStatus": { "enum": ["accepted", "review-required", "excluded"] },
+        "reviewedAt": { "$ref": "#/$defs/date" },
+        "notes": { "type": "string" }
+      }
+    },
+    "sourceLedgerDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "databaseLicense", "sources"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "databaseLicense": { "const": "ODbL-1.0" },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceLedgerEntry" }
+        }
+      }
+    },
+    "attributionManifestDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "runtimeFiles"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "runtimeFiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "license", "licenseUrl", "sources", "attribution"],
+            "properties": {
+              "path": { "type": "string", "pattern": "^data/" },
+              "license": { "type": "string", "minLength": 1 },
+              "licenseUrl": { "type": "string", "pattern": "^https?://" },
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "attribution": { "type": "string", "minLength": 1 },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "releasePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "releaseId",
+        "releaseDate",
+        "schema",
+        "discoveredAt",
+        "stacCatalogUrl",
+        "collections",
+        "retention"
+      ],
+      "properties": {
+        "source": { "const": "overture" },
+        "releaseId": { "type": "string" },
+        "releaseDate": { "$ref": "#/$defs/date" },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["calendarVersion", "stacVersion", "status"],
+          "properties": {
+            "calendarVersion": { "type": "string" },
+            "stacVersion": { "type": ["string", "null"] },
+            "status": { "enum": ["verified", "metadata-inconsistency"] }
+          }
+        },
+        "discoveredAt": { "$ref": "#/$defs/date" },
+        "stacCatalogUrl": { "type": "string", "pattern": "^https?://" },
+        "collections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["division", "division_area", "division_boundary"],
+          "properties": {
+            "division": { "$ref": "#/$defs/releaseCollection" },
+            "division_area": { "$ref": "#/$defs/releaseCollection" },
+            "division_boundary": { "$ref": "#/$defs/releaseCollection" }
+          }
+        },
+        "retention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["publicDataMaximumDays", "requiresRetainedReviewedExtract"],
+          "properties": {
+            "publicDataMaximumDays": { "type": "integer", "minimum": 1 },
+            "requiresRetainedReviewedExtract": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "releaseCollection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["featureCount", "license", "stacUrl", "s3Uri"],
+      "properties": {
+        "featureCount": { "type": "integer", "minimum": 1 },
+        "license": { "const": "ODbL-1.0" },
+        "stacUrl": { "type": "string", "pattern": "^https?://" },
+        "s3Uri": { "type": "string", "pattern": "^s3://" }
+      }
+    },
+    "bakeoffJurisdictionConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "countryCodes",
+        "playableSubtypes",
+        "adminLevels",
+        "focus"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "countryCodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "uniqueItems": true
+        },
+        "matchWikidataIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^Q[0-9]+$" },
+          "uniqueItems": true
+        },
+        "legacyCountryCodes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "playableSubtypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "adminLevels": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "uniqueItems": true
+        },
+        "adm0Code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "playable": { "$ref": "#/$defs/playablePairs" },
+        "requireRegionCode": { "type": "boolean" },
+        "excludeWikidataIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^Q[0-9]+$" },
+          "uniqueItems": true
+        },
+        "focus": { "type": "string", "minLength": 8 }
+      }
+    },
+    "entitiesDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "wikipediaRetrievedAt", "entities"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "wikipediaRetrievedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "name", "entityType", "continent", "continentSource"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "name": { "type": "string", "minLength": 1 },
+              "entityType": { "enum": ["sovereign", "limited-recognition", "territory", "other"] },
+              "continent": { "enum": ["Africa", "Antarctic", "Asia", "Europe", "North America", "Oceania", "South America"] },
+              "continentSource": { "type": "string", "pattern": "^(wikipedia:[0-9]+|un-geoscheme|manual)$" },
+              "alsoIn": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "continentSnapshotDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "source", "license", "licenseUrl", "retrievedAt", "reason", "pages"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "source": { "const": "Wikipedia" },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "pattern": "^https://" },
+        "retrievedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "reason": { "type": "string", "minLength": 8 },
+        "pages": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["continent", "title", "revisionId", "revisionTimestamp", "entries"],
+            "properties": {
+              "continent": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "revisionId": { "type": "integer", "minimum": 1 },
+              "revisionTimestamp": { "type": "string", "minLength": 10 },
+              "entries": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["title", "rank"],
+                  "properties": {
+                    "title": { "type": "string", "minLength": 1 },
+                    "rank": { "type": ["integer", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "playableLevelsDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "rule", "countries"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "rule": { "type": "string", "minLength": 8 },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "name", "status", "level", "expectedCount", "reason", "reviewedAt"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "name": { "type": "string", "minLength": 1 },
+              "status": {
+                "enum": [
+                  "official-first-level",
+                  "documented-exception",
+                  "pending-mixed-levels",
+                  "pending-finer-level",
+                  "unaudited",
+                  "special-unaudited"
+                ]
+              },
+              "level": { "type": "string", "minLength": 1 },
+              "officialLevel": { "type": "string", "minLength": 1 },
+              "expectedCount": { "type": "integer", "minimum": 1 },
+              "referenceCount": { "type": "integer", "minimum": 1 },
+              "reason": { "type": "string", "minLength": 8 },
+              "reviewedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            }
+          }
+        }
+      }
+    },
+    "regionPolicyDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "definitions", "overrides", "collections"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "definitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "match"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "match": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "maxProperties": 1,
+                "properties": {
+                  "region": { "type": "string", "minLength": 1 },
+                  "regions": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+                  "subregion": { "type": "string", "minLength": 1 },
+                  "countryCodes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{3}$" } }
+                }
+              }
+            }
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "region", "subregion", "reason", "features"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "region": { "type": "string", "minLength": 1 },
+              "subregion": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 8 },
+              "features": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["adm1Code", "name"],
+                  "properties": {
+                    "adm1Code": { "type": "string", "minLength": 1 },
+                    "name": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "countryCodes"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "name": { "type": "string", "minLength": 1 },
+              "countryCodes": { "type": "array", "minItems": 2, "items": { "type": "string", "pattern": "^[A-Z]{3}$" } }
+            }
+          }
+        }
+      }
+    },
+    "replacementPolicyDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "reason", "releasePath", "extractPath", "extractConfigPath", "geometryTier", "worldGeometryTier", "jobs"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "reason": { "type": "string", "minLength": 8 },
+        "releasePath": { "type": "string", "pattern": "^data/canonical/releases/" },
+        "extractPath": { "type": "string", "pattern": "^data/canonical/extracts/" },
+        "extractConfigPath": { "type": "string", "pattern": "^data/canonical/bakeoff/" },
+        "geometryTier": { "enum": ["overture-detail", "overture-balanced", "overture-compact"] },
+        "worldGeometryTier": { "enum": ["overture-detail", "overture-balanced", "overture-compact"] },
+        "jobs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slug", "editorialSupplement", "id", "label", "unitLabel", "legacyCountryCode", "countryCode",
+              "countryName", "expectedCount", "expectedLegacyCount", "localLanguages", "geographicRegions",
+              "quizCollections", "defaultTypeEn", "runtimeIdPrefix", "reviewReason", "geometryPolicy"
+            ],
+            "properties": {
+              "slug": { "type": "string", "pattern": "^[a-z][a-z-]*$" },
+              "editorialSupplement": { "type": "boolean" },
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "unitLabel": { "type": "string", "minLength": 1 },
+              "legacyCountryCode": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "countryCode": { "type": "string", "pattern": "^[A-Z]{2}$" },
+              "countryName": { "type": "string", "minLength": 1 },
+              "expectedCount": { "type": "integer", "minimum": 1 },
+              "expectedLegacyCount": { "type": "integer", "minimum": 1 },
+              "localLanguages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+              "geographicRegions": { "type": "array", "items": { "type": "string" } },
+              "quizCollections": { "type": "array", "items": { "type": "string" } },
+              "defaultTypeEn": { "type": "string", "minLength": 1 },
+              "displayNameStripPrefixes": { "type": "array", "items": { "type": "string" } },
+              "preferSourceDisplayName": { "type": "boolean" },
+              "preferSourceType": { "type": "boolean" },
+              "runtimeIdPrefix": { "type": "string", "minLength": 1 },
+              "reviewReason": { "type": "string", "minLength": 8 },
+              "geometryPolicy": { "type": "string", "minLength": 8 }
+            }
+          }
+        }
+      }
+    },
+    "playablePairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subtype", "adminLevel"],
+        "properties": {
+          "subtype": { "type": "string" },
+          "adminLevel": { "type": "integer", "minimum": 0 },
+          "regionCodes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        }
+      }
+    },
+    "bakeoffConfigDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "releaseId", "querySubtypes", "jurisdictions"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "releaseId": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$" },
+        "nameLanguages": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "querySubtypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "jurisdictions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bakeoffJurisdictionConfig" }
+        }
+      }
+    },
+    "overtureBbox": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["xmin", "xmax", "ymin", "ymax"],
+      "properties": {
+        "xmin": { "type": "number" },
+        "xmax": { "type": "number" },
+        "ymin": { "type": "number" },
+        "ymax": { "type": "number" }
+      }
+    },
+    "overtureSourceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datasets",
+        "licenses",
+        "baseRecordIds",
+        "osmRelationIds",
+        "latestUpdateTime",
+        "propertyLevelSourceCount",
+        "totalSourceCount"
+      ],
+      "properties": {
+        "datasets": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "licenses": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "baseRecordIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "osmRelationIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "latestUpdateTime": { "type": ["string", "null"] },
+        "propertyLevelSourceCount": { "type": "integer", "minimum": 0 },
+        "totalSourceCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "overtureGeometryVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "areaId",
+        "variant",
+        "class",
+        "bbox",
+        "geometryType",
+        "vertexCount",
+        "geometrySha256",
+        "sourceSummary"
+      ],
+      "properties": {
+        "areaId": { "type": "string", "minLength": 1 },
+        "variant": { "enum": ["land", "territorial", "land-and-territorial"] },
+        "class": { "type": ["string", "null"] },
+        "bbox": { "$ref": "#/$defs/overtureBbox" },
+        "geometryType": { "type": ["string", "null"] },
+        "vertexCount": { "type": ["integer", "null"], "minimum": 0 },
+        "geometrySha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sourceSummary": { "$ref": "#/$defs/overtureSourceSummary" }
+      }
+    },
+    "overtureNameSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "common", "rules", "ruleCount", "keptRuleCount"],
+      "properties": {
+        "primary": { "type": ["string", "null"] },
+        "common": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "variant", "language", "perspectives", "between"],
+            "properties": {
+              "value": { "type": ["string", "null"] },
+              "variant": { "type": ["string", "null"] },
+              "language": { "type": ["string", "null"] },
+              "perspectives": {},
+              "between": {}
+            }
+          }
+        },
+        "ruleCount": { "type": "integer", "minimum": 0 },
+        "keptRuleCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "overtureDivisionCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overtureId",
+        "version",
+        "names",
+        "subtype",
+        "country",
+        "region",
+        "adminLevel",
+        "class",
+        "localType",
+        "hierarchies",
+        "parentDivisionId",
+        "perspectives",
+        "wikidata",
+        "bbox",
+        "sourceSummary",
+        "geometryVariants"
+      ],
+      "properties": {
+        "overtureId": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 0 },
+        "names": { "$ref": "#/$defs/overtureNameSummary" },
+        "subtype": { "type": "string" },
+        "country": { "type": "string" },
+        "region": { "type": ["string", "null"] },
+        "adminLevel": { "type": ["integer", "null"], "minimum": 0 },
+        "class": { "type": ["string", "null"] },
+        "localType": {},
+        "hierarchies": { "type": "array" },
+        "parentDivisionId": { "type": ["string", "null"] },
+        "perspectives": {},
+        "wikidata": { "type": ["string", "null"] },
+        "bbox": { "$ref": "#/$defs/overtureBbox" },
+        "sourceSummary": { "$ref": "#/$defs/overtureSourceSummary" },
+        "geometryVariants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/overtureGeometryVariant" }
+        }
+      }
+    },
+    "overtureBoundarySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "disputedCount",
+        "perspectiveCount",
+        "samplePairs"
+      ],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "disputedCount": { "type": "integer", "minimum": 0 },
+        "perspectiveCount": { "type": "integer", "minimum": 0 },
+        "samplePairs": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["boundaryId", "divisionIds", "pairKey"],
+            "properties": {
+              "boundaryId": { "type": "string" },
+              "divisionIds": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "string" }
+              },
+              "pairKey": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "overtureBakeoffDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "source", "query", "jurisdictions"],
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "releaseId", "calendarSchemaVersion", "stacSchemaVersion", "queriedAt", "duckdbVersion", "license", "stacUrl"],
+          "properties": {
+            "name": { "const": "Overture Maps Divisions" },
+            "releaseId": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$" },
+            "calendarSchemaVersion": { "type": "string" },
+            "stacSchemaVersion": { "type": ["string", "null"] },
+            "queriedAt": { "$ref": "#/$defs/date" },
+            "duckdbVersion": { "type": "string" },
+            "license": { "const": "ODbL-1.0" },
+            "stacUrl": { "type": "string", "pattern": "^https?://" }
+          }
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countryCodes", "subtypes", "featureTypes", "geometryHandling", "limitations"],
+          "properties": {
+            "countryCodes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "subtypes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "featureTypes": { "type": "array", "items": { "enum": ["division", "division_area", "division_boundary"] }, "uniqueItems": true },
+            "geometryHandling": { "type": "string" },
+            "limitations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "selection", "focus", "levelSummary", "divisions", "boundarySummary"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "selection": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["countryCodes", "matchWikidataIds", "legacyCountryCodes", "playableSubtypes", "adminLevels"],
+                "properties": {
+                  "countryCodes": { "type": "array", "items": { "type": "string" } },
+                  "matchWikidataIds": { "type": "array", "items": { "type": "string" } },
+                  "legacyCountryCodes": { "type": "array", "items": { "type": "string" } },
+                  "playableSubtypes": { "type": "array", "items": { "type": "string" } },
+                  "adminLevels": { "type": "array", "items": { "type": "integer" } },
+                  "playable": { "$ref": "#/$defs/playablePairs" },
+                  "requireRegionCode": { "type": "boolean" },
+                  "excludeWikidataIds": { "type": "array", "items": { "type": "string" } }
+                }
+              },
+              "focus": { "type": "string" },
+              "levelSummary": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["country", "subtype", "adminLevel", "count"],
+                  "properties": {
+                    "country": { "type": "string" },
+                    "subtype": { "type": "string" },
+                    "adminLevel": { "type": ["integer", "null"] },
+                    "count": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              },
+              "divisions": { "type": "array", "items": { "$ref": "#/$defs/overtureDivisionCandidate" } },
+              "boundarySummary": { "$ref": "#/$defs/overtureBoundarySummary" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

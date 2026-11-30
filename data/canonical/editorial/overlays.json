@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "decisions": [
+    {
+      "id": "editorial-mx-cdmx-answer-policy-v1",
+      "action": "override",
+      "target": {
+        "projectId": "sq-subdivision-mx-cmx",
+        "externalIdentifiers": [
+          {
+            "system": "overture-gers",
+            "value": "58f7fe14-0bdb-4078-998d-dcd77f095dfe"
+          },
+          {
+            "system": "iso-3166-2",
+            "value": "MX-CMX"
+          },
+          {
+            "system": "wikidata",
+            "value": "Q1489"
+          }
+        ]
+      },
+      "names": {
+        "add": [
+          {
+            "value": "CDMX",
+            "language": "es",
+            "script": "Latn",
+            "kind": "abbreviation",
+            "acceptedAsAnswer": true,
+            "displayEligible": false,
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "url": "https://www.cdmx.gob.mx/",
+                "license": "official-name-reference",
+                "retrievedAt": "2026-08-22"
+              }
+            ],
+            "editorialDecision": {
+              "decision": "accept",
+              "reason": "Widely used genuine short name for Ciudad de México.",
+              "reviewedAt": "2026-08-22",
+              "decisionId": "editorial-mx-cdmx-answer-policy-v1"
+            }
+          }
+        ],
+        "reject": [
+          {
+            "value": "MX-CMX",
+            "kind": "iso-code",
+            "reason": "ISO subdivision code, not a place name answer."
+          },
+          {
+            "value": "CMX",
+            "kind": "administrative-code",
+            "reason": "Code tail, not a curated name or abbreviation."
+          },
+          {
+            "value": "DF",
+            "kind": "postal-code",
+            "reason": "Former postal/code form, retained for provenance but not accepted as an answer."
+          }
+        ]
+      },
+      "review": {
+        "reason": "Preserve a known genuine abbreviation while rejecting administrative codes.",
+        "reviewedAt": "2026-08-22",
+        "sourceUrl": "https://www.cdmx.gob.mx/",
+        "sourceLicense": "official-name-reference"
+      }
+    },
+    {
+      "id": "editorial-jp-hokkaido-wikidata-v1",
+      "action": "override",
+      "target": {
+        "projectId": "sq-subdivision-jp-01",
+        "externalIdentifiers": [
+          {
+            "system": "overture-gers",
+            "value": "2fd443b9-2e07-41d0-a23d-09391905b646"
+          },
+          { "system": "iso-3166-2", "value": "JP-01" }
+        ]
+      },
+      "fieldOverrides": {
+        "/identifiers/wikidata": {
+          "value": "Q1037393",
+          "rejectedSourceValue": "Q35581",
+          "reason": "Q1037393 is the Hokkaido prefecture; Q35581 is the physical island and is not the playable administrative entity."
+        }
+      },
+      "review": {
+        "reason": "Keep the administrative prefecture identity separate from the physical island with the same name.",
+        "reviewedAt": "2026-08-22",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1037393",
+        "sourceLicense": "CC0-1.0"
+      }
+    }
+  ]
+}

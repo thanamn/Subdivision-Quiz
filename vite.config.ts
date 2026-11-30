@@ -11,5 +11,7 @@ export default defineConfig({
   },
   test: {
     setupFiles: "./tests/setup/vitest.setup.ts",
+    // data tests parse the full world topology and hundreds of country files
+    testTimeout: 30_000,
   },
 });

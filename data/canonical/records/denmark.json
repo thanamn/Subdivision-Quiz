@@ -1,0 +1,1589 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-dk-81",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "70a91a8f-37b6-41b4-8a35-9b0901b82959"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DK-81"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q26067"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1319936"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DNK-3418"
+        }
+      ],
+      "names": [
+        {
+          "value": "North Denmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3418",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "North Denmark Region",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-09T19:54:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Nordjylland",
+          "language": "da",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-09T19:54:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Nordjylland",
+          "language": "da",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+              "propertyPath": "/names/common/da",
+              "sourceTimestamp": "2026-10-09T19:54:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Nordjylland",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3418",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "North",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3418",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:443c66c5-ab9d-4b7a-9223-e5b0811a21b1",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-09T19:54:03Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-denmark-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:fb049b91-c204-4e8d-b888-c562eda068cb",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T19:54:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            8.220849990844727,
+            56.5504264831543,
+            11.200176239013672,
+            57.75223922729492
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 56590,
+          "sha256": "652ea41567902719b23671bd2aeac1f8deed0464e8821d452186505e36080ccd"
+        },
+        {
+          "id": "natural-earth-adm1:DNK-3418",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3418",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+            "sourceTimestamp": "2026-10-09T19:54:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3418",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-09T19:54:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-09T19:54:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T19:54:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "70a91a8f-37b6-41b4-8a35-9b0901b82959",
+          "sourceTimestamp": "2026-10-09T19:54:03Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DNK-3418",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Denmark replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-dk-82",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0811c9ae-76db-43c4-bee4-06cdfd762412"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DK-82"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q26586"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1319935"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DNK-3416"
+        }
+      ],
+      "names": [
+        {
+          "value": "Central Denmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3416",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Central Denmark Region",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-06T21:59:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Midtjylland",
+          "language": "da",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-06T21:59:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Midtjylland",
+          "language": "da",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+              "propertyPath": "/names/common/da",
+              "sourceTimestamp": "2026-10-06T21:59:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Midtjylland",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3416",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Central",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3416",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:443c66c5-ab9d-4b7a-9223-e5b0811a21b1",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-06T21:59:41Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-denmark-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:824c0d49-ee63-45e7-b8f9-4c99fead8e7e",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-06T21:59:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            8.098203659057617,
+            55.668861389160156,
+            11.6629638671875,
+            56.84659957885742
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 80889,
+          "sha256": "a064ce9946d373070540629911a4c6af6125aaecc582f7ffd30a89b54efcd099"
+        },
+        {
+          "id": "overture-division-area:99bacac5-0bc6-436e-87ec-ad398c83a1c4",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-06T21:59:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            8.098548889160156,
+            55.668888092041016,
+            11.66296100616455,
+            56.84629440307617
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 48698,
+          "sha256": "a6ed41ab1c228ea05c5c0fd9b82380409667db19454d31d10cc9bfd063f993fe"
+        },
+        {
+          "id": "natural-earth-adm1:DNK-3416",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3416",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+            "sourceTimestamp": "2026-10-06T21:59:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3416",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-06T21:59:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-06T21:59:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-06T21:59:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0811c9ae-76db-43c4-bee4-06cdfd762412",
+          "sourceTimestamp": "2026-10-06T21:59:41Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DNK-3416",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Denmark replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-dk-83",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "fe284397-2390-4cbb-a10e-309cd6e170e1"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DK-83"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q26061"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1319978"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DNK-3417"
+        }
+      ],
+      "names": [
+        {
+          "value": "Southern Denmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3417",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region of Southern Denmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-13T12:01:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Syddanmark",
+          "language": "da",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-13T12:01:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Syddanmark",
+          "language": "da",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+              "propertyPath": "/names/common/da",
+              "sourceTimestamp": "2026-10-13T12:01:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Syddanmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3417",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Southern",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3417",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:443c66c5-ab9d-4b7a-9223-e5b0811a21b1",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-13T12:01:35Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-denmark-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:8020da04-86ea-4299-9f51-629e4ab107e3",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T12:01:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            8.074393272399902,
+            54.72188949584961,
+            10.955727577209473,
+            55.956607818603516
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 91831,
+          "sha256": "c2aac6d98cfd019ff4ccae867f87b8df7e45da73cd50604cbad31ffb1c734f10"
+        },
+        {
+          "id": "natural-earth-adm1:DNK-3417",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3417",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+            "sourceTimestamp": "2026-10-13T12:01:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3417",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-13T12:01:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-13T12:01:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T12:01:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "fe284397-2390-4cbb-a10e-309cd6e170e1",
+          "sourceTimestamp": "2026-10-13T12:01:35Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DNK-3417",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Denmark replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-dk-84",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ea7df38d-2112-401d-9e6a-a475582ad859"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DK-84"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q26073"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1320608"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DNK-3419"
+        }
+      ],
+      "names": [
+        {
+          "value": "Capital Region of Denmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3419",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Capital Region of Denmark",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-09T12:18:45Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Hovedstaden",
+          "language": "da",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-09T12:18:45Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Hovedstaden",
+          "language": "da",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+              "propertyPath": "/names/common/da",
+              "sourceTimestamp": "2026-10-09T12:18:45Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Hovedstaden",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3419",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Capital Region",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3419",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:443c66c5-ab9d-4b7a-9223-e5b0811a21b1",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-09T12:18:45Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-denmark-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:66f73879-1706-4ba6-a5b2-bfdac25b1ec3",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T12:18:45Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            11.682043075561523,
+            54.98723220825195,
+            15.157354354858398,
+            56.20311737060547
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 36917,
+          "sha256": "69fdd0de266fcb1784c5de8a1e43b3133be17d29a9b03bf1930ca63f4568350f"
+        },
+        {
+          "id": "natural-earth-adm1:DNK-3419",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3419",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+            "sourceTimestamp": "2026-10-09T12:18:45Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3419",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-09T12:18:45Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-09T12:18:45Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T12:18:45Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ea7df38d-2112-401d-9e6a-a475582ad859",
+          "sourceTimestamp": "2026-10-09T12:18:45Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DNK-3419",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Denmark replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-dk-85",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "5046c84f-4fa2-4389-916d-616462bc7fc7"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "DK-85"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q26589"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1320370"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "DNK-3420"
+        }
+      ],
+      "names": [
+        {
+          "value": "Zealand",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3420",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Zealand",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-10T11:44:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Sjælland",
+          "language": "da",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-10T11:44:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Region Sjælland",
+          "language": "da",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+              "propertyPath": "/names/common/da",
+              "sourceTimestamp": "2026-10-10T11:44:49Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sjaælland",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3420",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sjaelland",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "DNK-3420",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "DK"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:443c66c5-ab9d-4b7a-9223-e5b0811a21b1",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-10T11:44:49Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:DK",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-denmark-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:62e1b838-5317-4dfd-85a6-c11a43b54872",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-10T11:44:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            10.86838436126709,
+            54.55906295776367,
+            12.553635597229004,
+            56.01060485839844
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 83721,
+          "sha256": "1ce00b2783676c1412b1171e4eaed42f933cca635302b27af5823ddde6d3e4f4"
+        },
+        {
+          "id": "natural-earth-adm1:DNK-3420",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3420",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+            "sourceTimestamp": "2026-10-10T11:44:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "DNK-3420",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-10T11:44:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-10T11:44:49Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-10T11:44:49Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "5046c84f-4fa2-4389-916d-616462bc7fc7",
+          "sourceTimestamp": "2026-10-10T11:44:49Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "DNK-3420",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Denmark replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

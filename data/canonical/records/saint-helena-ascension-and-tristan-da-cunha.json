@@ -1,0 +1,909 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-sh-ac",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "7b0d5117-3e93-4b50-8efd-220c8722205c"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SH-AC"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q46197"
+        },
+        {
+          "system": "osm-relation",
+          "value": "156166"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SHN-4863"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SHN-4863",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Ascension",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SHN-4863",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ascension Island",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-02T11:18:50Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-02T11:18:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ascension",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-02T11:18:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SH"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:be69aa4f-32eb-4da2-ad6c-732112f825f4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-02T11:18:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SH",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-saint-helena-ascension-and-tristan-da-cunha-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:810fd6b8-b078-491e-999a-65d8404cb588",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T11:18:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -14.622694969177246,
+            -8.193000793457031,
+            -14.093006134033203,
+            -7.689999103546143
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 333,
+          "sha256": "ebc9ddb41c278d33118769965a310cbbdafb1a6a8e26360a38310f12a4feb4f7"
+        },
+        {
+          "id": "overture-division-area:9feed9a9-7446-4c25-b1a5-783966410574",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T11:18:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -14.420530319213867,
+            -7.993067264556885,
+            -14.294876098632812,
+            -7.889185905456543
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 15,
+          "sha256": "05d17272dde5ada2038567f0996710123c108e691bc49ae18e5f2f15e8b7c4e5"
+        },
+        {
+          "id": "natural-earth-adm1:SHN-4863",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SHN-4863",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+            "sourceTimestamp": "2026-08-02T11:18:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SHN-4863",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-02T11:18:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-02T11:18:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T11:18:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "7b0d5117-3e93-4b50-8efd-220c8722205c",
+          "sourceTimestamp": "2026-08-02T11:18:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SHN-4863",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Saint Helena, Ascension and Tristan da Cunha replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sh-hl",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "fd7ad7bf-99de-4b76-84df-e6d105f86961"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SH-HL"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q34497"
+        },
+        {
+          "system": "osm-relation",
+          "value": "155987"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SHN-4864"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "AC",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SHN-4864",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Saint Helena",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SHN-4864",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Helena",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-02T10:51:50Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-02T10:51:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saint Helena",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-02T10:51:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SH"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:be69aa4f-32eb-4da2-ad6c-732112f825f4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-02T10:51:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SH",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-saint-helena-ascension-and-tristan-da-cunha-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:79f49a85-b6c7-4fee-9ca5-75fc85467a1c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T10:51:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -5.997342586517334,
+            -16.23000144958496,
+            -5.423415184020996,
+            -15.703998565673828
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 336,
+          "sha256": "ff6f8568bbea436ab1a9518e5d48da22135c0931528c5c868989364ef2223f8c"
+        },
+        {
+          "id": "overture-division-area:b75d1fcd-68cd-4c76-b9d3-e85d9db50cff",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T10:51:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -5.789768218994141,
+            -16.027446746826172,
+            -5.634349346160889,
+            -15.90446662902832
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 17,
+          "sha256": "f3c4dd4c4a1ead6db488979d745ae29166aeb51f2ef16327bacf7e4f023aa1c8"
+        },
+        {
+          "id": "natural-earth-adm1:SHN-4864",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SHN-4864",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+            "sourceTimestamp": "2026-08-02T10:51:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SHN-4864",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-02T10:51:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-02T10:51:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T10:51:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "fd7ad7bf-99de-4b76-84df-e6d105f86961",
+          "sourceTimestamp": "2026-08-02T10:51:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SHN-4864",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Saint Helena, Ascension and Tristan da Cunha replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sh-ta",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ff8d4157-96fa-4864-b542-7af35d323bc5"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SH-TA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q220982"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3672278"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SHN-4865"
+        }
+      ],
+      "names": [
+        {
+          "value": "Tristan da Cunha",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SHN-4865",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tristan da Cunha",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-02T10:57:19Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-02T10:57:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tristan da Cunha",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-02T10:57:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SH"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:be69aa4f-32eb-4da2-ad6c-732112f825f4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-02T10:57:19Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SH",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-africa"
+        ],
+        "quizCollections": [
+          "quiz-saint-helena-ascension-and-tristan-da-cunha-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b49eb156-02b2-4f4d-8a72-926de8de4f04",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T10:57:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -12.956971168518066,
+            -40.570003509521484,
+            -9.6117525100708,
+            -36.86199951171875
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 810,
+          "sha256": "0028e4a32dd5cb5e8aacc798d6623bb1e9054368b7e63511d9f8bb8e0e6de98f"
+        },
+        {
+          "id": "overture-division-area:f02c9cd7-e321-46fc-948a-f4b5901e1a30",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T10:57:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -12.706106185913086,
+            -40.37117385864258,
+            -9.875524520874023,
+            -37.06276321411133
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 39,
+          "sha256": "5c0a43d13e5adf1a9756ba644f2549b8d62a2e5b4adb9c71cbb9ab8f036cef46"
+        },
+        {
+          "id": "natural-earth-adm1:SHN-4865",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SHN-4865",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+            "sourceTimestamp": "2026-08-02T10:57:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SHN-4865",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-02T10:57:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-02T10:57:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-02T10:57:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ff8d4157-96fa-4864-b542-7af35d323bc5",
+          "sourceTimestamp": "2026-08-02T10:57:19Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SHN-4865",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Saint Helena, Ascension and Tristan da Cunha replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

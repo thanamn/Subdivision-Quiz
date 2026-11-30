@@ -3,12 +3,13 @@ import type {
   SubdivisionMedia,
   SubdivisionMediaLookup,
 } from "./types";
+import { wikidataIdForFeature } from "./identifiers";
 
 export function mediaForFeature(
   feature: SubdivisionFeature | undefined,
   lookup: SubdivisionMediaLookup,
 ): SubdivisionMedia | undefined {
-  const qid = feature?.properties.wikidataId;
+  const qid = wikidataIdForFeature(feature);
   return qid ? lookup[qid] : undefined;
 }
 

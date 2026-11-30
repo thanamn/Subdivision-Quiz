@@ -63,3 +63,5 @@ export type MapFeaturePointerHandler = (
   event: MouseEvent<SVGPathElement | SVGCircleElement>,
   feature: SubdivisionFeature,
 ) => void;
+
+export type MapProjection = "mercator" | "equal-earth";

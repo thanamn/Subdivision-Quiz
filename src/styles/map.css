@@ -39,14 +39,10 @@
 
 .subdivision.is-missed {
   fill: #f2c1b3;
-  stroke: rgba(255, 255, 255, 0.76);
-  stroke-width: 0.9;
 }
 
 .subdivision.is-wrong {
   fill: #f2c1b3;
-  stroke: rgba(255, 255, 255, 0.84);
-  stroke-width: 0.9;
 }
 
 .subdivision:hover,
@@ -178,15 +174,14 @@
 
 .wrong-flash-overlay {
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
   animation: wrong-overlay-pulse 520ms ease-out;
 }
 
 .wrong-flash-shape {
   fill: rgba(182, 55, 36, 0.28);
-  stroke: rgba(255, 255, 255, 0.86);
-  stroke-width: 1.8;
+  stroke: rgba(182, 55, 36, 0.85);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 

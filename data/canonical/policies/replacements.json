@@ -1,0 +1,4924 @@
+{
+  "schemaVersion": "1.0.0",
+  "reason": "Playable-level policy for countries whose Natural Earth rows are replaced by current units. Each entry names the units to expect, the languages whose names are kept, display rules, and why the country is replaced. Edit this file, not TypeScript, to change a country's policy.",
+  "releasePath": "data/canonical/releases/2026-10-21.0.json",
+  "extractPath": "data/canonical/extracts/overture-2026-10-21.0.json",
+  "extractConfigPath": "data/canonical/bakeoff/replacement-config-2026-10-21.0.json",
+  "geometryTier": "overture-detail",
+  "worldGeometryTier": "overture-balanced",
+  "jobs": [
+    {
+      "slug": "indonesia",
+      "editorialSupplement": false,
+      "id": "indonesia",
+      "label": "Indonesia",
+      "unitLabel": "provinces",
+      "legacyCountryCode": "IDN",
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "expectedCount": 38,
+      "expectedLegacyCount": 33,
+      "localLanguages": [
+        "id"
+      ],
+      "geographicRegions": [
+        "geo-southeast-asia"
+      ],
+      "quizCollections": [
+        "quiz-indonesia-provinces"
+      ],
+      "defaultTypeEn": "Province",
+      "runtimeIdPrefix": "IDN-OV",
+      "reviewReason": "Indonesia replacement slice: Natural Earth predates the 2022-2024 Papua province creations and North Kalimantan, so the 38 current provinces come from Overture identity, names and land geometry. The 33 surviving provinces keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 38 current provinces"
+    },
+    {
+      "slug": "kazakhstan",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "KAZ-OV",
+      "defaultTypeEn": "Region",
+      "id": "kazakhstan",
+      "label": "Kazakhstan",
+      "unitLabel": "regions and cities",
+      "legacyCountryCode": "KAZ",
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan",
+      "expectedCount": 20,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "kk"
+      ],
+      "geographicRegions": [
+        "geo-central-asia"
+      ],
+      "quizCollections": [
+        "quiz-kazakhstan-regions"
+      ],
+      "reviewReason": "Kazakhstan replacement slice: Natural Earth predates the 2022 creation of Abai, Jetisu and Ulytau and the city status of Shymkent, so the 20 current units come from Overture. The 16 surviving units keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 20 current regions and cities"
+    },
+    {
+      "slug": "nepal",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "NPL-OV",
+      "defaultTypeEn": "Province",
+      "id": "nepal",
+      "label": "Nepal",
+      "unitLabel": "provinces",
+      "legacyCountryCode": "NPL",
+      "countryCode": "NP",
+      "countryName": "Nepal",
+      "expectedCount": 7,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "ne"
+      ],
+      "geographicRegions": [
+        "geo-south-asia"
+      ],
+      "quizCollections": [
+        "quiz-nepal-provinces"
+      ],
+      "reviewReason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the seven current provinces"
+    },
+    {
+      "slug": "myanmar",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "MMR-OV",
+      "defaultTypeEn": "Region",
+      "id": "myanmar",
+      "label": "Myanmar",
+      "unitLabel": "states, regions and the union territory",
+      "legacyCountryCode": "MMR",
+      "countryCode": "MM",
+      "countryName": "Myanmar",
+      "expectedCount": 15,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "my"
+      ],
+      "geographicRegions": [
+        "geo-southeast-asia"
+      ],
+      "quizCollections": [
+        "quiz-myanmar-states-and-regions"
+      ],
+      "reviewReason": "Myanmar replacement slice: Natural Earth lacks the Naypyidaw Union Territory, so the 15 current first-level units come from Overture. The 14 existing units keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 15 current first-level units"
+    },
+    {
+      "slug": "latvia",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "LVA-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "latvia",
+      "label": "Latvia",
+      "unitLabel": "municipalities and state cities",
+      "legacyCountryCode": "LVA",
+      "countryCode": "LV",
+      "countryName": "Latvia",
+      "expectedCount": 42,
+      "expectedLegacyCount": 119,
+      "localLanguages": [
+        "lv"
+      ],
+      "geographicRegions": [
+        "geo-northern-europe"
+      ],
+      "quizCollections": [
+        "quiz-latvia-municipalities"
+      ],
+      "preferSourceDisplayName": true,
+      "reviewReason": "Latvia replacement slice: Natural Earth still has the 119 local authorities that the 2021 reform replaced, so the 42 current units (35 municipalities and 7 state cities) come from Overture. The seven state cities keep their legacy runtime IDs; the other legacy rows are retired.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 42 current municipalities and state cities"
+    },
+    {
+      "slug": "norway",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NOR-OV",
+      "defaultTypeEn": "County",
+      "id": "norway",
+      "label": "Norway",
+      "unitLabel": "counties",
+      "legacyCountryCode": "NOR",
+      "countryCode": "NO",
+      "countryName": "Norway",
+      "expectedCount": 15,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "nb"
+      ],
+      "geographicRegions": [
+        "geo-northern-europe"
+      ],
+      "quizCollections": [
+        "quiz-norway-counties"
+      ],
+      "reviewReason": "Norway replacement slice: Natural Earth predates the 2018 county mergers and the 2024 reversal, so the 15 current counties come from Overture. Counties that kept their name and Wikidata identity keep their legacy runtime IDs.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 15 current counties"
+    },
+    {
+      "slug": "philippines",
+      "editorialSupplement": true,
+      "runtimeIdPrefix": "PHL-OV",
+      "defaultTypeEn": "Province",
+      "id": "philippines",
+      "label": "Philippines",
+      "unitLabel": "provinces and the National Capital Region",
+      "legacyCountryCode": "PHL",
+      "countryCode": "PH",
+      "countryName": "Philippines",
+      "expectedCount": 83,
+      "expectedLegacyCount": 118,
+      "localLanguages": [
+        "tl"
+      ],
+      "geographicRegions": [
+        "geo-southeast-asia"
+      ],
+      "quizCollections": [
+        "quiz-philippines-provinces"
+      ],
+      "preferSourceType": true,
+      "reviewReason": "Philippines replacement slice: Natural Earth mixes provinces with 37 independent and highly urbanized cities and still has the old Maguindanao, so the 82 current provinces plus the province-less National Capital Region come from Overture. Cities are retired because their territory lies inside the province geometry.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 82 provinces and the National Capital Region"
+    },
+    {
+      "slug": "north-macedonia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MKD-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "north-macedonia",
+      "label": "North Macedonia",
+      "unitLabel": "municipalities",
+      "legacyCountryCode": "MKD",
+      "countryCode": "MK",
+      "countryName": "North Macedonia",
+      "expectedCount": 80,
+      "expectedLegacyCount": 84,
+      "localLanguages": [
+        "mk"
+      ],
+      "geographicRegions": [
+        "geo-southeast-europe"
+      ],
+      "quizCollections": [
+        "quiz-north-macedonia-municipalities"
+      ],
+      "displayNameStripPrefixes": [
+        "Municipality of "
+      ],
+      "reviewReason": "North Macedonia replacement slice: Natural Earth mixes statistical regions with municipalities, so the 80 current municipalities (70 outside Skopje plus the 10 that make up the City of Skopje) come from Overture. The City of Skopje itself is excluded to avoid overlapping its own municipalities.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 80 current municipalities"
+    },
+    {
+      "slug": "slovenia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SVN-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "slovenia",
+      "label": "Slovenia",
+      "unitLabel": "municipalities",
+      "legacyCountryCode": "SVN",
+      "countryCode": "SI",
+      "countryName": "Slovenia",
+      "expectedCount": 212,
+      "expectedLegacyCount": 193,
+      "localLanguages": [
+        "sl"
+      ],
+      "geographicRegions": [
+        "geo-central-europe"
+      ],
+      "quizCollections": [
+        "quiz-slovenia-first-level"
+      ],
+      "reviewReason": "Slovenia replacement slice: Natural Earth mixes 181 municipalities with 12 overlapping statistical regions, so the 212 current municipalities (the first administrative level) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 212 current municipalities"
+    },
+    {
+      "slug": "hungary",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "HUN-OV",
+      "defaultTypeEn": "County",
+      "id": "hungary",
+      "label": "Hungary",
+      "unitLabel": "counties and Budapest",
+      "legacyCountryCode": "HUN",
+      "countryCode": "HU",
+      "countryName": "Hungary",
+      "expectedCount": 20,
+      "expectedLegacyCount": 43,
+      "localLanguages": [
+        "hu"
+      ],
+      "geographicRegions": [
+        "geo-central-europe"
+      ],
+      "quizCollections": [
+        "quiz-hungary-first-level"
+      ],
+      "reviewReason": "Hungary replacement slice: Natural Earth mixes counties with the 23 cities with county rights, so the 19 counties plus Budapest (the first-level units) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 20 current counties and Budapest"
+    },
+    {
+      "slug": "mauritius",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MUS-OV",
+      "defaultTypeEn": "District",
+      "id": "mauritius",
+      "label": "Mauritius",
+      "unitLabel": "districts and outer islands",
+      "legacyCountryCode": "MUS",
+      "countryCode": "MU",
+      "countryName": "Mauritius",
+      "expectedCount": 12,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "en",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-eastern-africa"
+      ],
+      "quizCollections": [
+        "quiz-mauritius-first-level"
+      ],
+      "reviewReason": "Mauritius replacement slice: Natural Earth mixes districts with cities and dependencies, so the 12 first-level units (9 districts and 3 outer islands) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 12 current districts and outer islands"
+    },
+    {
+      "slug": "new-zealand",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NZL-OV",
+      "defaultTypeEn": "Region",
+      "id": "new-zealand",
+      "label": "New Zealand",
+      "unitLabel": "regions",
+      "legacyCountryCode": "NZL",
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "expectedCount": 17,
+      "expectedLegacyCount": 24,
+      "localLanguages": [
+        "en",
+        "mi"
+      ],
+      "geographicRegions": [
+        "geo-australia-and-new-zealand"
+      ],
+      "quizCollections": [
+        "quiz-new-zealand-first-level"
+      ],
+      "reviewReason": "New Zealand replacement slice: Natural Earth mixes councils, unitary authorities and sub-Antarctic islands, so the 17 regions (including the Chatham Islands) come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 17 current regions"
+    },
+    {
+      "slug": "moldova",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MDA-OV",
+      "defaultTypeEn": "District",
+      "id": "moldova",
+      "label": "Moldova",
+      "unitLabel": "districts, municipalities and territorial units",
+      "legacyCountryCode": "MDA",
+      "countryCode": "MD",
+      "countryName": "Moldova",
+      "expectedCount": 37,
+      "expectedLegacyCount": 40,
+      "localLanguages": [
+        "ro"
+      ],
+      "geographicRegions": [
+        "geo-eastern-europe"
+      ],
+      "quizCollections": [
+        "quiz-moldova-first-level"
+      ],
+      "reviewReason": "Moldova replacement slice: Natural Earth mixes districts, cities and territorial units, so the 37 first-level units come from Overture.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 37 current districts, municipalities and territorial units"
+    },
+    {
+      "slug": "uganda",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "UGA-OV",
+      "defaultTypeEn": "District",
+      "id": "uganda",
+      "label": "Uganda",
+      "unitLabel": "districts",
+      "legacyCountryCode": "UGA",
+      "countryCode": "UG",
+      "countryName": "Uganda",
+      "expectedCount": 146,
+      "expectedLegacyCount": 112,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-eastern-africa"
+      ],
+      "quizCollections": [
+        "quiz-uganda-first-level"
+      ],
+      "reviewReason": "Uganda replacement slice: Natural Earth mixes 88 districts with 24 counties, so the 146 current districts and cities (Overture second level) come from Overture. The four regions are not administrative and are not a list.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 146 current districts"
+    },
+    {
+      "slug": "bosnia-and-herzegovina",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BIH-OV",
+      "defaultTypeEn": "Entity",
+      "id": "bosnia-and-herzegovina",
+      "label": "Bosnia and Herzegovina",
+      "unitLabel": "entities",
+      "legacyCountryCode": "BIH",
+      "countryCode": "BA",
+      "countryName": "Bosnia and Herzegovina",
+      "expectedCount": 3,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "bs"
+      ],
+      "geographicRegions": [
+        "geo-southeast-europe"
+      ],
+      "quizCollections": [
+        "quiz-bosnia-and-herzegovina-first-level"
+      ],
+      "reviewReason": "Bosnia and Herzegovina replacement slice: Natural Earth mixes 10 cantons, 7 regions and the Brčko District, so the 3 first-level units (Federation, Republika Srpska, Brčko District) come from Overture. Cantons are a finer level and a candidate collection.",
+      "geometryPolicy": "Overture land geometry (2% detail tier) replaces Natural Earth for the 3 current entities"
+    },
+    {
+      "slug": "dr-congo",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "COD-OV",
+      "defaultTypeEn": "Province",
+      "id": "dr-congo",
+      "label": "DR Congo",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "COD",
+      "countryCode": "CD",
+      "countryName": "DR Congo",
+      "expectedCount": 26,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "fr",
+        "kg",
+        "ln"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-dr-congo-first-level"
+      ],
+      "reviewReason": "DR Congo replacement slice: the 26 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 26 current first-level divisions of DR Congo"
+    },
+    {
+      "slug": "ghana",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GHA-OV",
+      "defaultTypeEn": "Region",
+      "id": "ghana",
+      "label": "Ghana",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GHA",
+      "countryCode": "GH",
+      "countryName": "Ghana",
+      "expectedCount": 16,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-ghana-first-level"
+      ],
+      "reviewReason": "Ghana replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Ghana"
+    },
+    {
+      "slug": "kenya",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "KEN-OV",
+      "defaultTypeEn": "County",
+      "id": "kenya",
+      "label": "Kenya",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "KEN",
+      "countryCode": "KE",
+      "countryName": "Kenya",
+      "expectedCount": 47,
+      "expectedLegacyCount": 8,
+      "localLanguages": [
+        "en",
+        "sw"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-kenya-first-level"
+      ],
+      "reviewReason": "Kenya replacement slice: the 47 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 47 current first-level divisions of Kenya"
+    },
+    {
+      "slug": "algeria",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "DZA-OV",
+      "defaultTypeEn": "County",
+      "id": "algeria",
+      "label": "Algeria",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "DZA",
+      "countryCode": "DZ",
+      "countryName": "Algeria",
+      "expectedCount": 69,
+      "expectedLegacyCount": 48,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-algeria-first-level"
+      ],
+      "reviewReason": "Algeria replacement slice: the 69 current first-level divisions from Overture 2026-10-21.0 replace the 48 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 69 current first-level divisions of Algeria"
+    },
+    {
+      "slug": "mali",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MLI-OV",
+      "defaultTypeEn": "Region",
+      "id": "mali",
+      "label": "Mali",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MLI",
+      "countryCode": "ML",
+      "countryName": "Mali",
+      "expectedCount": 20,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-mali-first-level"
+      ],
+      "reviewReason": "Mali replacement slice: the 20 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 20 current first-level divisions of Mali"
+    },
+    {
+      "slug": "ethiopia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ETH-OV",
+      "defaultTypeEn": "District",
+      "id": "ethiopia",
+      "label": "Ethiopia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ETH",
+      "countryCode": "ET",
+      "countryName": "Ethiopia",
+      "expectedCount": 14,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "am"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-ethiopia-first-level"
+      ],
+      "reviewReason": "Ethiopia replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Ethiopia"
+    },
+    {
+      "slug": "lebanon",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LBN-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "lebanon",
+      "label": "Lebanon",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LBN",
+      "countryCode": "LB",
+      "countryName": "Lebanon",
+      "expectedCount": 9,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "ar",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-lebanon-first-level"
+      ],
+      "reviewReason": "Lebanon replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Lebanon"
+    },
+    {
+      "slug": "morocco",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MAR-OV",
+      "defaultTypeEn": "Region",
+      "id": "morocco",
+      "label": "Morocco",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MAR",
+      "countryCode": "MA",
+      "countryName": "Morocco",
+      "expectedCount": 12,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "ar",
+        "zgh"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-morocco-first-level"
+      ],
+      "reviewReason": "Morocco replacement slice: the 12 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 12 current first-level divisions of Morocco"
+    },
+    {
+      "slug": "montenegro",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MNE-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "montenegro",
+      "label": "Montenegro",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MNE",
+      "countryCode": "ME",
+      "countryName": "Montenegro",
+      "expectedCount": 25,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "sr-ec",
+        "sr-el"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-montenegro-first-level"
+      ],
+      "reviewReason": "Montenegro replacement slice: the 25 current first-level divisions from Overture 2026-10-21.0 replace the 21 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 25 current first-level divisions of Montenegro"
+    },
+    {
+      "slug": "somalia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SOM-OV",
+      "defaultTypeEn": "Region",
+      "id": "somalia",
+      "label": "Somalia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SOM",
+      "countryCode": "SO",
+      "countryName": "Somalia",
+      "expectedCount": 19,
+      "expectedLegacyCount": 13,
+      "localLanguages": [
+        "ar",
+        "so"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-somalia-first-level"
+      ],
+      "reviewReason": "Somalia replacement slice: the 19 current first-level divisions from Overture 2026-10-21.0 replace the 13 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 19 current first-level divisions of Somalia"
+    },
+    {
+      "slug": "ivory-coast",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CIV-OV",
+      "defaultTypeEn": "District",
+      "id": "ivory-coast",
+      "label": "Ivory Coast",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CIV",
+      "countryCode": "CI",
+      "countryName": "Ivory Coast",
+      "expectedCount": 14,
+      "expectedLegacyCount": 19,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-ivory-coast-first-level"
+      ],
+      "reviewReason": "Ivory Coast replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 19 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Ivory Coast"
+    },
+    {
+      "slug": "afghanistan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "AFG-OV",
+      "defaultTypeEn": "Province",
+      "id": "afghanistan",
+      "label": "Afghanistan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "AFG",
+      "countryCode": "AF",
+      "countryName": "Afghanistan",
+      "expectedCount": 34,
+      "expectedLegacyCount": 34,
+      "localLanguages": [
+        "prs",
+        "ps",
+        "tk"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-afghanistan-first-level"
+      ],
+      "reviewReason": "Afghanistan replacement slice: the 34 current first-level divisions from Overture 2026-10-21.0 replace the 34 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 34 current first-level divisions of Afghanistan"
+    },
+    {
+      "slug": "albania",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ALB-OV",
+      "defaultTypeEn": "County",
+      "id": "albania",
+      "label": "Albania",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ALB",
+      "countryCode": "AL",
+      "countryName": "Albania",
+      "expectedCount": 12,
+      "expectedLegacyCount": 12,
+      "localLanguages": [
+        "sq"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-albania-first-level"
+      ],
+      "reviewReason": "Albania replacement slice: the 12 current first-level divisions from Overture 2026-10-21.0 replace the 12 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 12 current first-level divisions of Albania"
+    },
+    {
+      "slug": "andorra",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "AND-OV",
+      "defaultTypeEn": "Parish",
+      "id": "andorra",
+      "label": "Andorra",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "AND",
+      "countryCode": "AD",
+      "countryName": "Andorra",
+      "expectedCount": 7,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "ca"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-andorra-first-level"
+      ],
+      "reviewReason": "Andorra replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of Andorra"
+    },
+    {
+      "slug": "argentina",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ARG-OV",
+      "defaultTypeEn": "Province",
+      "id": "argentina",
+      "label": "Argentina",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ARG",
+      "countryCode": "AR",
+      "countryName": "Argentina",
+      "expectedCount": 24,
+      "expectedLegacyCount": 24,
+      "localLanguages": [
+        "gn",
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-argentina-first-level"
+      ],
+      "reviewReason": "Argentina replacement slice: the 24 current first-level divisions from Overture 2026-10-21.0 replace the 24 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 24 current first-level divisions of Argentina"
+    },
+    {
+      "slug": "armenia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ARM-OV",
+      "defaultTypeEn": "Province",
+      "id": "armenia",
+      "label": "Armenia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ARM",
+      "countryCode": "AM",
+      "countryName": "Armenia",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "hy"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-armenia-first-level"
+      ],
+      "reviewReason": "Armenia replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Armenia"
+    },
+    {
+      "slug": "antigua-and-barbuda",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ATG-OV",
+      "defaultTypeEn": "Parish",
+      "id": "antigua-and-barbuda",
+      "label": "Antigua and Barbuda",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ATG",
+      "countryCode": "AG",
+      "countryName": "Antigua and Barbuda",
+      "expectedCount": 8,
+      "expectedLegacyCount": 8,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-antigua-and-barbuda-first-level"
+      ],
+      "reviewReason": "Antigua and Barbuda replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Antigua and Barbuda"
+    },
+    {
+      "slug": "australia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "AUS-OV",
+      "defaultTypeEn": "State",
+      "id": "australia",
+      "label": "Australia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "AUS",
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "expectedCount": 9,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-australia-first-level"
+      ],
+      "reviewReason": "Australia replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Australia"
+    },
+    {
+      "slug": "austria",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "AUT-OV",
+      "defaultTypeEn": "State",
+      "id": "austria",
+      "label": "Austria",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "AUT",
+      "countryCode": "AT",
+      "countryName": "Austria",
+      "expectedCount": 9,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "bar"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-austria-first-level"
+      ],
+      "reviewReason": "Austria replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Austria"
+    },
+    {
+      "slug": "benin",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BEN-OV",
+      "defaultTypeEn": "Department",
+      "id": "benin",
+      "label": "Benin",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BEN",
+      "countryCode": "BJ",
+      "countryName": "Benin",
+      "expectedCount": 12,
+      "expectedLegacyCount": 12,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-benin-first-level"
+      ],
+      "reviewReason": "Benin replacement slice: the 12 current first-level divisions from Overture 2026-10-21.0 replace the 12 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 12 current first-level divisions of Benin"
+    },
+    {
+      "slug": "bulgaria",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BGR-OV",
+      "defaultTypeEn": "Province",
+      "id": "bulgaria",
+      "label": "Bulgaria",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BGR",
+      "countryCode": "BG",
+      "countryName": "Bulgaria",
+      "expectedCount": 28,
+      "expectedLegacyCount": 28,
+      "localLanguages": [
+        "bg"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-bulgaria-first-level"
+      ],
+      "reviewReason": "Bulgaria replacement slice: the 28 current first-level divisions from Overture 2026-10-21.0 replace the 28 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 28 current first-level divisions of Bulgaria"
+    },
+    {
+      "slug": "belarus",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BLR-OV",
+      "defaultTypeEn": "Region",
+      "id": "belarus",
+      "label": "Belarus",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BLR",
+      "countryCode": "BY",
+      "countryName": "Belarus",
+      "expectedCount": 7,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "be",
+        "ru"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-belarus-first-level"
+      ],
+      "reviewReason": "Belarus replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of Belarus"
+    },
+    {
+      "slug": "belize",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BLZ-OV",
+      "defaultTypeEn": "District",
+      "id": "belize",
+      "label": "Belize",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BLZ",
+      "countryCode": "BZ",
+      "countryName": "Belize",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "en",
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-belize-first-level"
+      ],
+      "reviewReason": "Belize replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Belize"
+    },
+    {
+      "slug": "bolivia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BOL-OV",
+      "defaultTypeEn": "Department",
+      "id": "bolivia",
+      "label": "Bolivia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BOL",
+      "countryCode": "BO",
+      "countryName": "Bolivia",
+      "expectedCount": 9,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "ay",
+        "gn",
+        "qu"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-bolivia-first-level"
+      ],
+      "reviewReason": "Bolivia replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Bolivia"
+    },
+    {
+      "slug": "brazil",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BRA-OV",
+      "defaultTypeEn": "State",
+      "id": "brazil",
+      "label": "Brazil",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BRA",
+      "countryCode": "BR",
+      "countryName": "Brazil",
+      "expectedCount": 27,
+      "expectedLegacyCount": 27,
+      "localLanguages": [
+        "pt"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-brazil-first-level"
+      ],
+      "reviewReason": "Brazil replacement slice: the 27 current first-level divisions from Overture 2026-10-21.0 replace the 27 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 27 current first-level divisions of Brazil"
+    },
+    {
+      "slug": "barbados",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BRB-OV",
+      "defaultTypeEn": "Parish",
+      "id": "barbados",
+      "label": "Barbados",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BRB",
+      "countryCode": "BB",
+      "countryName": "Barbados",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-barbados-first-level"
+      ],
+      "reviewReason": "Barbados replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Barbados"
+    },
+    {
+      "slug": "brunei",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BRN-OV",
+      "defaultTypeEn": "District",
+      "id": "brunei",
+      "label": "Brunei",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BRN",
+      "countryCode": "BN",
+      "countryName": "Brunei",
+      "expectedCount": 4,
+      "expectedLegacyCount": 4,
+      "localLanguages": [
+        "ms"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-brunei-first-level"
+      ],
+      "reviewReason": "Brunei replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 4 current first-level divisions of Brunei"
+    },
+    {
+      "slug": "bhutan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BTN-OV",
+      "defaultTypeEn": "District",
+      "id": "bhutan",
+      "label": "Bhutan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BTN",
+      "countryCode": "BT",
+      "countryName": "Bhutan",
+      "expectedCount": 20,
+      "expectedLegacyCount": 20,
+      "localLanguages": [
+        "dz"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-bhutan-first-level"
+      ],
+      "reviewReason": "Bhutan replacement slice: the 20 current first-level divisions from Overture 2026-10-21.0 replace the 20 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 20 current first-level divisions of Bhutan"
+    },
+    {
+      "slug": "central-african-republic",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CAF-OV",
+      "defaultTypeEn": "Prefecture",
+      "id": "central-african-republic",
+      "label": "Central African Republic",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CAF",
+      "countryCode": "CF",
+      "countryName": "Central African Republic",
+      "expectedCount": 17,
+      "expectedLegacyCount": 17,
+      "localLanguages": [
+        "fr",
+        "sg"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-central-african-republic-first-level"
+      ],
+      "reviewReason": "Central African Republic replacement slice: the 17 current first-level divisions from Overture 2026-10-21.0 replace the 17 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 17 current first-level divisions of Central African Republic"
+    },
+    {
+      "slug": "canada",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CAN-OV",
+      "defaultTypeEn": "Province",
+      "id": "canada",
+      "label": "Canada",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CAN",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "expectedCount": 13,
+      "expectedLegacyCount": 13,
+      "localLanguages": [
+        "en",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-canada-first-level"
+      ],
+      "reviewReason": "Canada replacement slice: the 13 current first-level divisions from Overture 2026-10-21.0 replace the 13 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 13 current first-level divisions of Canada"
+    },
+    {
+      "slug": "switzerland",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CHE-OV",
+      "defaultTypeEn": "Canton",
+      "id": "switzerland",
+      "label": "Switzerland",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CHE",
+      "countryCode": "CH",
+      "countryName": "Switzerland",
+      "expectedCount": 26,
+      "expectedLegacyCount": 26,
+      "localLanguages": [
+        "fr",
+        "gsw",
+        "it"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-switzerland-first-level"
+      ],
+      "reviewReason": "Switzerland replacement slice: the 26 current first-level divisions from Overture 2026-10-21.0 replace the 26 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 26 current first-level divisions of Switzerland"
+    },
+    {
+      "slug": "chile",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CHL-OV",
+      "defaultTypeEn": "Region",
+      "id": "chile",
+      "label": "Chile",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CHL",
+      "countryCode": "CL",
+      "countryName": "Chile",
+      "expectedCount": 16,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-chile-first-level"
+      ],
+      "reviewReason": "Chile replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Chile"
+    },
+    {
+      "slug": "china",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CHN-OV",
+      "defaultTypeEn": "Province",
+      "id": "china",
+      "label": "China",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CHN",
+      "countryCode": "CN",
+      "countryName": "China",
+      "expectedCount": 31,
+      "expectedLegacyCount": 32,
+      "localLanguages": [
+        "zh"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-china-first-level"
+      ],
+      "reviewReason": "China replacement slice: the 31 current first-level divisions from Overture 2026-10-21.0 replace the 32 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 31 current first-level divisions of China"
+    },
+    {
+      "slug": "cameroon",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CMR-OV",
+      "defaultTypeEn": "Region",
+      "id": "cameroon",
+      "label": "Cameroon",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CMR",
+      "countryCode": "CM",
+      "countryName": "Cameroon",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-cameroon-first-level"
+      ],
+      "reviewReason": "Cameroon replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Cameroon"
+    },
+    {
+      "slug": "republic-of-the-congo",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "COG-OV",
+      "defaultTypeEn": "Department",
+      "id": "republic-of-the-congo",
+      "label": "Republic of the Congo",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "COG",
+      "countryCode": "CG",
+      "countryName": "Republic of the Congo",
+      "expectedCount": 12,
+      "expectedLegacyCount": 12,
+      "localLanguages": [
+        "fr",
+        "kg",
+        "ln"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-republic-of-the-congo-first-level"
+      ],
+      "reviewReason": "Republic of the Congo replacement slice: the 12 current first-level divisions from Overture 2026-10-21.0 replace the 12 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 12 current first-level divisions of Republic of the Congo"
+    },
+    {
+      "slug": "colombia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "COL-OV",
+      "defaultTypeEn": "Department",
+      "id": "colombia",
+      "label": "Colombia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "COL",
+      "countryCode": "CO",
+      "countryName": "Colombia",
+      "expectedCount": 33,
+      "expectedLegacyCount": 33,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-colombia-first-level"
+      ],
+      "reviewReason": "Colombia replacement slice: the 33 current first-level divisions from Overture 2026-10-21.0 replace the 33 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 33 current first-level divisions of Colombia"
+    },
+    {
+      "slug": "comoros",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "COM-OV",
+      "defaultTypeEn": "Island",
+      "id": "comoros",
+      "label": "Comoros",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "COM",
+      "countryCode": "KM",
+      "countryName": "Comoros",
+      "expectedCount": 3,
+      "expectedLegacyCount": 3,
+      "localLanguages": [
+        "ar",
+        "fr",
+        "zdj"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-comoros-first-level"
+      ],
+      "reviewReason": "Comoros replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 3 current first-level divisions of Comoros"
+    },
+    {
+      "slug": "cape-verde",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CPV-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "cape-verde",
+      "label": "Cape Verde",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CPV",
+      "countryCode": "CV",
+      "countryName": "Cape Verde",
+      "expectedCount": 22,
+      "expectedLegacyCount": 22,
+      "localLanguages": [
+        "pt"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-cape-verde-first-level"
+      ],
+      "reviewReason": "Cape Verde replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 22 current first-level divisions of Cape Verde"
+    },
+    {
+      "slug": "costa-rica",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CRI-OV",
+      "defaultTypeEn": "Province",
+      "id": "costa-rica",
+      "label": "Costa Rica",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CRI",
+      "countryCode": "CR",
+      "countryName": "Costa Rica",
+      "expectedCount": 7,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-costa-rica-first-level"
+      ],
+      "reviewReason": "Costa Rica replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of Costa Rica"
+    },
+    {
+      "slug": "cuba",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CUB-OV",
+      "defaultTypeEn": "Province",
+      "id": "cuba",
+      "label": "Cuba",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CUB",
+      "countryCode": "CU",
+      "countryName": "Cuba",
+      "expectedCount": 16,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-cuba-first-level"
+      ],
+      "reviewReason": "Cuba replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Cuba"
+    },
+    {
+      "slug": "czechia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CZE-OV",
+      "defaultTypeEn": "Region",
+      "id": "czechia",
+      "label": "Czechia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CZE",
+      "countryCode": "CZ",
+      "countryName": "Czechia",
+      "expectedCount": 14,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "cs",
+        "sk"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-czechia-first-level"
+      ],
+      "reviewReason": "Czechia replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Czechia"
+    },
+    {
+      "slug": "germany",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "DEU-OV",
+      "defaultTypeEn": "State",
+      "id": "germany",
+      "label": "Germany",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "DEU",
+      "countryCode": "DE",
+      "countryName": "Germany",
+      "expectedCount": 16,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "de"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-germany-first-level"
+      ],
+      "reviewReason": "Germany replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Germany"
+    },
+    {
+      "slug": "djibouti",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "DJI-OV",
+      "defaultTypeEn": "Region",
+      "id": "djibouti",
+      "label": "Djibouti",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "DJI",
+      "countryCode": "DJ",
+      "countryName": "Djibouti",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "ar",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-djibouti-first-level"
+      ],
+      "reviewReason": "Djibouti replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Djibouti"
+    },
+    {
+      "slug": "dominica",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "DMA-OV",
+      "defaultTypeEn": "Parish",
+      "id": "dominica",
+      "label": "Dominica",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "DMA",
+      "countryCode": "DM",
+      "countryName": "Dominica",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-dominica-first-level"
+      ],
+      "reviewReason": "Dominica replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Dominica"
+    },
+    {
+      "slug": "denmark",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "DNK-OV",
+      "defaultTypeEn": "Region",
+      "id": "denmark",
+      "label": "Denmark",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "DNK",
+      "countryCode": "DK",
+      "countryName": "Denmark",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "da"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-denmark-first-level"
+      ],
+      "reviewReason": "Denmark replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Denmark"
+    },
+    {
+      "slug": "dominican-republic",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "DOM-OV",
+      "defaultTypeEn": "Province",
+      "id": "dominican-republic",
+      "label": "Dominican Republic",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "DOM",
+      "countryCode": "DO",
+      "countryName": "Dominican Republic",
+      "expectedCount": 32,
+      "expectedLegacyCount": 32,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-dominican-republic-first-level"
+      ],
+      "reviewReason": "Dominican Republic replacement slice: the 32 current first-level divisions from Overture 2026-10-21.0 replace the 32 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 32 current first-level divisions of Dominican Republic"
+    },
+    {
+      "slug": "ecuador",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ECU-OV",
+      "defaultTypeEn": "Province",
+      "id": "ecuador",
+      "label": "Ecuador",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ECU",
+      "countryCode": "EC",
+      "countryName": "Ecuador",
+      "expectedCount": 24,
+      "expectedLegacyCount": 24,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-ecuador-first-level"
+      ],
+      "reviewReason": "Ecuador replacement slice: the 24 current first-level divisions from Overture 2026-10-21.0 replace the 24 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 24 current first-level divisions of Ecuador"
+    },
+    {
+      "slug": "eritrea",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ERI-OV",
+      "defaultTypeEn": "Region",
+      "id": "eritrea",
+      "label": "Eritrea",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ERI",
+      "countryCode": "ER",
+      "countryName": "Eritrea",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "ar",
+        "en",
+        "ti"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-eritrea-first-level"
+      ],
+      "reviewReason": "Eritrea replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Eritrea"
+    },
+    {
+      "slug": "estonia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "EST-OV",
+      "defaultTypeEn": "County",
+      "id": "estonia",
+      "label": "Estonia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "EST",
+      "countryCode": "EE",
+      "countryName": "Estonia",
+      "expectedCount": 15,
+      "expectedLegacyCount": 15,
+      "localLanguages": [
+        "et"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-estonia-first-level"
+      ],
+      "reviewReason": "Estonia replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 15 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 15 current first-level divisions of Estonia"
+    },
+    {
+      "slug": "finland",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "FIN-OV",
+      "defaultTypeEn": "Region",
+      "id": "finland",
+      "label": "Finland",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "FIN",
+      "countryCode": "FI",
+      "countryName": "Finland",
+      "expectedCount": 18,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "fi",
+        "sv"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-finland-first-level"
+      ],
+      "reviewReason": "Finland replacement slice: the 18 current first-level divisions from Overture 2026-10-21.0 replace the 18 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 18 current first-level divisions of Finland"
+    },
+    {
+      "slug": "fiji",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "FJI-OV",
+      "defaultTypeEn": "Division",
+      "id": "fiji",
+      "label": "Fiji",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "FJI",
+      "countryCode": "FJ",
+      "countryName": "Fiji",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "en",
+        "fj"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-fiji-first-level"
+      ],
+      "reviewReason": "Fiji replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Fiji"
+    },
+    {
+      "slug": "micronesia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "FSM-OV",
+      "defaultTypeEn": "State",
+      "id": "micronesia",
+      "label": "Micronesia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "FSM",
+      "countryCode": "FM",
+      "countryName": "Micronesia",
+      "expectedCount": 4,
+      "expectedLegacyCount": 4,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-micronesia-first-level"
+      ],
+      "reviewReason": "Micronesia replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 4 current first-level divisions of Micronesia"
+    },
+    {
+      "slug": "gabon",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GAB-OV",
+      "defaultTypeEn": "Province",
+      "id": "gabon",
+      "label": "Gabon",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GAB",
+      "countryCode": "GA",
+      "countryName": "Gabon",
+      "expectedCount": 9,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-gabon-first-level"
+      ],
+      "reviewReason": "Gabon replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Gabon"
+    },
+    {
+      "slug": "georgia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GEO-OV",
+      "defaultTypeEn": "Region",
+      "id": "georgia",
+      "label": "Georgia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GEO",
+      "countryCode": "GE",
+      "countryName": "Georgia",
+      "expectedCount": 12,
+      "expectedLegacyCount": 12,
+      "localLanguages": [
+        "ka"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-georgia-first-level"
+      ],
+      "reviewReason": "Georgia replacement slice: the 12 current first-level divisions from Overture 2026-10-21.0 replace the 12 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 12 current first-level divisions of Georgia"
+    },
+    {
+      "slug": "guinea-bissau",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GNB-OV",
+      "defaultTypeEn": "Region",
+      "id": "guinea-bissau",
+      "label": "Guinea-Bissau",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GNB",
+      "countryCode": "GW",
+      "countryName": "Guinea-Bissau",
+      "expectedCount": 9,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "pt"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-guinea-bissau-first-level"
+      ],
+      "reviewReason": "Guinea-Bissau replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Guinea-Bissau"
+    },
+    {
+      "slug": "greece",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GRC-OV",
+      "defaultTypeEn": "Region",
+      "id": "greece",
+      "label": "Greece",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GRC",
+      "countryCode": "GR",
+      "countryName": "Greece",
+      "expectedCount": 14,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "el"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-greece-first-level"
+      ],
+      "reviewReason": "Greece replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Greece"
+    },
+    {
+      "slug": "grenada",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GRD-OV",
+      "defaultTypeEn": "Parish",
+      "id": "grenada",
+      "label": "Grenada",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GRD",
+      "countryCode": "GD",
+      "countryName": "Grenada",
+      "expectedCount": 7,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-grenada-first-level"
+      ],
+      "reviewReason": "Grenada replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of Grenada"
+    },
+    {
+      "slug": "guatemala",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GTM-OV",
+      "defaultTypeEn": "Department",
+      "id": "guatemala",
+      "label": "Guatemala",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GTM",
+      "countryCode": "GT",
+      "countryName": "Guatemala",
+      "expectedCount": 22,
+      "expectedLegacyCount": 22,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-guatemala-first-level"
+      ],
+      "reviewReason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 22 current first-level divisions of Guatemala"
+    },
+    {
+      "slug": "guyana",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GUY-OV",
+      "defaultTypeEn": "Region",
+      "id": "guyana",
+      "label": "Guyana",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GUY",
+      "countryCode": "GY",
+      "countryName": "Guyana",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-guyana-first-level"
+      ],
+      "reviewReason": "Guyana replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Guyana"
+    },
+    {
+      "slug": "honduras",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "HND-OV",
+      "defaultTypeEn": "Department",
+      "id": "honduras",
+      "label": "Honduras",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "HND",
+      "countryCode": "HN",
+      "countryName": "Honduras",
+      "expectedCount": 18,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-honduras-first-level"
+      ],
+      "reviewReason": "Honduras replacement slice: the 18 current first-level divisions from Overture 2026-10-21.0 replace the 18 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 18 current first-level divisions of Honduras"
+    },
+    {
+      "slug": "croatia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "HRV-OV",
+      "defaultTypeEn": "County",
+      "id": "croatia",
+      "label": "Croatia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "HRV",
+      "countryCode": "HR",
+      "countryName": "Croatia",
+      "expectedCount": 21,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "hr"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-croatia-first-level"
+      ],
+      "reviewReason": "Croatia replacement slice: the 21 current first-level divisions from Overture 2026-10-21.0 replace the 21 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 21 current first-level divisions of Croatia"
+    },
+    {
+      "slug": "haiti",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "HTI-OV",
+      "defaultTypeEn": "Department",
+      "id": "haiti",
+      "label": "Haiti",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "HTI",
+      "countryCode": "HT",
+      "countryName": "Haiti",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "fr",
+        "ht"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-haiti-first-level"
+      ],
+      "reviewReason": "Haiti replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Haiti"
+    },
+    {
+      "slug": "iran",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "IRN-OV",
+      "defaultTypeEn": "Province",
+      "id": "iran",
+      "label": "Iran",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "IRN",
+      "countryCode": "IR",
+      "countryName": "Iran",
+      "expectedCount": 31,
+      "expectedLegacyCount": 31,
+      "localLanguages": [
+        "fa"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-iran-first-level"
+      ],
+      "reviewReason": "Iran replacement slice: the 31 current first-level divisions from Overture 2026-10-21.0 replace the 31 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 31 current first-level divisions of Iran"
+    },
+    {
+      "slug": "israel",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ISR-OV",
+      "defaultTypeEn": "District",
+      "id": "israel",
+      "label": "Israel",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ISR",
+      "countryCode": "IL",
+      "countryName": "Israel",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "ar",
+        "he"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-israel-first-level"
+      ],
+      "reviewReason": "Israel replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Israel"
+    },
+    {
+      "slug": "jamaica",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "JAM-OV",
+      "defaultTypeEn": "Parish",
+      "id": "jamaica",
+      "label": "Jamaica",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "JAM",
+      "countryCode": "JM",
+      "countryName": "Jamaica",
+      "expectedCount": 14,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "en",
+        "jam"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-jamaica-first-level"
+      ],
+      "reviewReason": "Jamaica replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Jamaica"
+    },
+    {
+      "slug": "jordan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "JOR-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "jordan",
+      "label": "Jordan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "JOR",
+      "countryCode": "JO",
+      "countryName": "Jordan",
+      "expectedCount": 12,
+      "expectedLegacyCount": 12,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-jordan-first-level"
+      ],
+      "reviewReason": "Jordan replacement slice: the 12 current first-level divisions from Overture 2026-10-21.0 replace the 12 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 12 current first-level divisions of Jordan"
+    },
+    {
+      "slug": "kuwait",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "KWT-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "kuwait",
+      "label": "Kuwait",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "KWT",
+      "countryCode": "KW",
+      "countryName": "Kuwait",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-kuwait-first-level"
+      ],
+      "reviewReason": "Kuwait replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Kuwait"
+    },
+    {
+      "slug": "liberia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LBR-OV",
+      "defaultTypeEn": "County",
+      "id": "liberia",
+      "label": "Liberia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LBR",
+      "countryCode": "LR",
+      "countryName": "Liberia",
+      "expectedCount": 15,
+      "expectedLegacyCount": 15,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-liberia-first-level"
+      ],
+      "reviewReason": "Liberia replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 15 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 15 current first-level divisions of Liberia"
+    },
+    {
+      "slug": "liechtenstein",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LIE-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "liechtenstein",
+      "label": "Liechtenstein",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LIE",
+      "countryCode": "LI",
+      "countryName": "Liechtenstein",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "de"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-liechtenstein-first-level"
+      ],
+      "reviewReason": "Liechtenstein replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Liechtenstein"
+    },
+    {
+      "slug": "lesotho",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LSO-OV",
+      "defaultTypeEn": "District",
+      "id": "lesotho",
+      "label": "Lesotho",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LSO",
+      "countryCode": "LS",
+      "countryName": "Lesotho",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en",
+        "st"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-lesotho-first-level"
+      ],
+      "reviewReason": "Lesotho replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Lesotho"
+    },
+    {
+      "slug": "lithuania",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LTU-OV",
+      "defaultTypeEn": "County",
+      "id": "lithuania",
+      "label": "Lithuania",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LTU",
+      "countryCode": "LT",
+      "countryName": "Lithuania",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "lt"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-lithuania-first-level"
+      ],
+      "reviewReason": "Lithuania replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Lithuania"
+    },
+    {
+      "slug": "monaco",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MCO-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "monaco",
+      "label": "Monaco",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MCO",
+      "countryCode": "MC",
+      "countryName": "Monaco",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-monaco-first-level"
+      ],
+      "reviewReason": "Monaco replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Monaco"
+    },
+    {
+      "slug": "maldives",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MDV-OV",
+      "defaultTypeEn": "Atoll",
+      "id": "maldives",
+      "label": "Maldives",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MDV",
+      "countryCode": "MV",
+      "countryName": "Maldives",
+      "expectedCount": 21,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "dv"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-maldives-first-level"
+      ],
+      "reviewReason": "Maldives replacement slice: the 21 current first-level divisions from Overture 2026-10-21.0 replace the 21 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 21 current first-level divisions of Maldives"
+    },
+    {
+      "slug": "malta",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MLT-OV",
+      "defaultTypeEn": "Region",
+      "id": "malta",
+      "label": "Malta",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MLT",
+      "countryCode": "MT",
+      "countryName": "Malta",
+      "expectedCount": 68,
+      "expectedLegacyCount": 68,
+      "localLanguages": [
+        "en",
+        "mt"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-malta-first-level"
+      ],
+      "reviewReason": "Malta replacement slice: the 68 current first-level divisions from Overture 2026-10-21.0 replace the 68 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 68 current first-level divisions of Malta"
+    },
+    {
+      "slug": "mongolia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MNG-OV",
+      "defaultTypeEn": "Province",
+      "id": "mongolia",
+      "label": "Mongolia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MNG",
+      "countryCode": "MN",
+      "countryName": "Mongolia",
+      "expectedCount": 22,
+      "expectedLegacyCount": 22,
+      "localLanguages": [
+        "mn"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-mongolia-first-level"
+      ],
+      "reviewReason": "Mongolia replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 22 current first-level divisions of Mongolia"
+    },
+    {
+      "slug": "mozambique",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MOZ-OV",
+      "defaultTypeEn": "Province",
+      "id": "mozambique",
+      "label": "Mozambique",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MOZ",
+      "countryCode": "MZ",
+      "countryName": "Mozambique",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "pt"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-mozambique-first-level"
+      ],
+      "reviewReason": "Mozambique replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Mozambique"
+    },
+    {
+      "slug": "malaysia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MYS-OV",
+      "defaultTypeEn": "State",
+      "id": "malaysia",
+      "label": "Malaysia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MYS",
+      "countryCode": "MY",
+      "countryName": "Malaysia",
+      "expectedCount": 16,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "en",
+        "ms"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-malaysia-first-level"
+      ],
+      "reviewReason": "Malaysia replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Malaysia"
+    },
+    {
+      "slug": "niger",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NER-OV",
+      "defaultTypeEn": "Region",
+      "id": "niger",
+      "label": "Niger",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NER",
+      "countryCode": "NE",
+      "countryName": "Niger",
+      "expectedCount": 8,
+      "expectedLegacyCount": 8,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-niger-first-level"
+      ],
+      "reviewReason": "Niger replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Niger"
+    },
+    {
+      "slug": "nigeria",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NGA-OV",
+      "defaultTypeEn": "State",
+      "id": "nigeria",
+      "label": "Nigeria",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NGA",
+      "countryCode": "NG",
+      "countryName": "Nigeria",
+      "expectedCount": 37,
+      "expectedLegacyCount": 37,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-nigeria-first-level"
+      ],
+      "reviewReason": "Nigeria replacement slice: the 37 current first-level divisions from Overture 2026-10-21.0 replace the 37 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 37 current first-level divisions of Nigeria"
+    },
+    {
+      "slug": "nicaragua",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NIC-OV",
+      "defaultTypeEn": "Department",
+      "id": "nicaragua",
+      "label": "Nicaragua",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NIC",
+      "countryCode": "NI",
+      "countryName": "Nicaragua",
+      "expectedCount": 17,
+      "expectedLegacyCount": 17,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-nicaragua-first-level"
+      ],
+      "reviewReason": "Nicaragua replacement slice: the 17 current first-level divisions from Overture 2026-10-21.0 replace the 17 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 17 current first-level divisions of Nicaragua"
+    },
+    {
+      "slug": "oman",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "OMN-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "oman",
+      "label": "Oman",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "OMN",
+      "countryCode": "OM",
+      "countryName": "Oman",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-oman-first-level"
+      ],
+      "reviewReason": "Oman replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Oman"
+    },
+    {
+      "slug": "palau",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PLW-OV",
+      "defaultTypeEn": "State",
+      "id": "palau",
+      "label": "Palau",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PLW",
+      "countryCode": "PW",
+      "countryName": "Palau",
+      "expectedCount": 16,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "en",
+        "pau"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-palau-first-level"
+      ],
+      "reviewReason": "Palau replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Palau"
+    },
+    {
+      "slug": "poland",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "POL-OV",
+      "defaultTypeEn": "Province",
+      "id": "poland",
+      "label": "Poland",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "POL",
+      "countryCode": "PL",
+      "countryName": "Poland",
+      "expectedCount": 16,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "pl"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-poland-first-level"
+      ],
+      "reviewReason": "Poland replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Poland"
+    },
+    {
+      "slug": "portugal",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PRT-OV",
+      "defaultTypeEn": "Region",
+      "id": "portugal",
+      "label": "Portugal",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PRT",
+      "countryCode": "PT",
+      "countryName": "Portugal",
+      "expectedCount": 20,
+      "expectedLegacyCount": 20,
+      "localLanguages": [
+        "pt"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-portugal-first-level"
+      ],
+      "reviewReason": "Portugal replacement slice: the 20 current first-level divisions from Overture 2026-10-21.0 replace the 20 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 20 current first-level divisions of Portugal"
+    },
+    {
+      "slug": "paraguay",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PRY-OV",
+      "defaultTypeEn": "Department",
+      "id": "paraguay",
+      "label": "Paraguay",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PRY",
+      "countryCode": "PY",
+      "countryName": "Paraguay",
+      "expectedCount": 18,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "gn",
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-paraguay-first-level"
+      ],
+      "reviewReason": "Paraguay replacement slice: the 18 current first-level divisions from Overture 2026-10-21.0 replace the 18 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 18 current first-level divisions of Paraguay"
+    },
+    {
+      "slug": "romania",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ROU-OV",
+      "defaultTypeEn": "County",
+      "id": "romania",
+      "label": "Romania",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ROU",
+      "countryCode": "RO",
+      "countryName": "Romania",
+      "expectedCount": 42,
+      "expectedLegacyCount": 42,
+      "localLanguages": [
+        "ro"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-romania-first-level"
+      ],
+      "reviewReason": "Romania replacement slice: the 42 current first-level divisions from Overture 2026-10-21.0 replace the 42 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 42 current first-level divisions of Romania"
+    },
+    {
+      "slug": "rwanda",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "RWA-OV",
+      "defaultTypeEn": "Province",
+      "id": "rwanda",
+      "label": "Rwanda",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "RWA",
+      "countryCode": "RW",
+      "countryName": "Rwanda",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "en",
+        "fr",
+        "rw"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-rwanda-first-level"
+      ],
+      "reviewReason": "Rwanda replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Rwanda"
+    },
+    {
+      "slug": "saudi-arabia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SAU-OV",
+      "defaultTypeEn": "Province",
+      "id": "saudi-arabia",
+      "label": "Saudi Arabia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SAU",
+      "countryCode": "SA",
+      "countryName": "Saudi Arabia",
+      "expectedCount": 13,
+      "expectedLegacyCount": 13,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-saudi-arabia-first-level"
+      ],
+      "reviewReason": "Saudi Arabia replacement slice: the 13 current first-level divisions from Overture 2026-10-21.0 replace the 13 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 13 current first-level divisions of Saudi Arabia"
+    },
+    {
+      "slug": "senegal",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SEN-OV",
+      "defaultTypeEn": "Region",
+      "id": "senegal",
+      "label": "Senegal",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SEN",
+      "countryCode": "SN",
+      "countryName": "Senegal",
+      "expectedCount": 14,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-senegal-first-level"
+      ],
+      "reviewReason": "Senegal replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Senegal"
+    },
+    {
+      "slug": "singapore",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SGP-OV",
+      "defaultTypeEn": "District",
+      "id": "singapore",
+      "label": "Singapore",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SGP",
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "en",
+        "ms",
+        "ta"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-singapore-first-level"
+      ],
+      "reviewReason": "Singapore replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Singapore"
+    },
+    {
+      "slug": "solomon-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SLB-OV",
+      "defaultTypeEn": "Province",
+      "id": "solomon-islands",
+      "label": "Solomon Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SLB",
+      "countryCode": "SB",
+      "countryName": "Solomon Islands",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-solomon-islands-first-level"
+      ],
+      "reviewReason": "Solomon Islands replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Solomon Islands"
+    },
+    {
+      "slug": "el-salvador",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SLV-OV",
+      "defaultTypeEn": "Department",
+      "id": "el-salvador",
+      "label": "El Salvador",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SLV",
+      "countryCode": "SV",
+      "countryName": "El Salvador",
+      "expectedCount": 14,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-el-salvador-first-level"
+      ],
+      "reviewReason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of El Salvador"
+    },
+    {
+      "slug": "san-marino",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SMR-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "san-marino",
+      "label": "San Marino",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SMR",
+      "countryCode": "SM",
+      "countryName": "San Marino",
+      "expectedCount": 9,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "it"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-san-marino-first-level"
+      ],
+      "reviewReason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of San Marino"
+    },
+    {
+      "slug": "suriname",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SUR-OV",
+      "defaultTypeEn": "District",
+      "id": "suriname",
+      "label": "Suriname",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SUR",
+      "countryCode": "SR",
+      "countryName": "Suriname",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "nl"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-suriname-first-level"
+      ],
+      "reviewReason": "Suriname replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Suriname"
+    },
+    {
+      "slug": "slovakia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SVK-OV",
+      "defaultTypeEn": "Region",
+      "id": "slovakia",
+      "label": "Slovakia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SVK",
+      "countryCode": "SK",
+      "countryName": "Slovakia",
+      "expectedCount": 8,
+      "expectedLegacyCount": 8,
+      "localLanguages": [
+        "sk"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-slovakia-first-level"
+      ],
+      "reviewReason": "Slovakia replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Slovakia"
+    },
+    {
+      "slug": "sweden",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SWE-OV",
+      "defaultTypeEn": "Region",
+      "id": "sweden",
+      "label": "Sweden",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SWE",
+      "countryCode": "SE",
+      "countryName": "Sweden",
+      "expectedCount": 21,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "sv"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-sweden-first-level"
+      ],
+      "reviewReason": "Sweden replacement slice: the 21 current first-level divisions from Overture 2026-10-21.0 replace the 21 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 21 current first-level divisions of Sweden"
+    },
+    {
+      "slug": "eswatini",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SWZ-OV",
+      "defaultTypeEn": "Region",
+      "id": "eswatini",
+      "label": "Eswatini",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SWZ",
+      "countryCode": "SZ",
+      "countryName": "Eswatini",
+      "expectedCount": 4,
+      "expectedLegacyCount": 4,
+      "localLanguages": [
+        "en",
+        "ss"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-eswatini-first-level"
+      ],
+      "reviewReason": "Eswatini replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 4 current first-level divisions of Eswatini"
+    },
+    {
+      "slug": "syria",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SYR-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "syria",
+      "label": "Syria",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SYR",
+      "countryCode": "SY",
+      "countryName": "Syria",
+      "expectedCount": 14,
+      "expectedLegacyCount": 15,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-syria-first-level"
+      ],
+      "reviewReason": "Syria replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 15 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Syria"
+    },
+    {
+      "slug": "togo",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TGO-OV",
+      "defaultTypeEn": "Region",
+      "id": "togo",
+      "label": "Togo",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TGO",
+      "countryCode": "TG",
+      "countryName": "Togo",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-togo-first-level"
+      ],
+      "reviewReason": "Togo replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Togo"
+    },
+    {
+      "slug": "thailand",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "THA-OV",
+      "defaultTypeEn": "Province",
+      "id": "thailand",
+      "label": "Thailand",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "THA",
+      "countryCode": "TH",
+      "countryName": "Thailand",
+      "expectedCount": 77,
+      "expectedLegacyCount": 77,
+      "localLanguages": [
+        "th"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-thailand-first-level"
+      ],
+      "reviewReason": "Thailand replacement slice: the 77 current first-level divisions from Overture 2026-10-21.0 replace the 77 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 77 current first-level divisions of Thailand"
+    },
+    {
+      "slug": "tajikistan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TJK-OV",
+      "defaultTypeEn": "Province",
+      "id": "tajikistan",
+      "label": "Tajikistan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TJK",
+      "countryCode": "TJ",
+      "countryName": "Tajikistan",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "ru",
+        "tg"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-tajikistan-first-level"
+      ],
+      "reviewReason": "Tajikistan replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Tajikistan"
+    },
+    {
+      "slug": "tonga",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TON-OV",
+      "defaultTypeEn": "Division",
+      "id": "tonga",
+      "label": "Tonga",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TON",
+      "countryCode": "TO",
+      "countryName": "Tonga",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "en",
+        "to"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-tonga-first-level"
+      ],
+      "reviewReason": "Tonga replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Tonga"
+    },
+    {
+      "slug": "turkiye",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TUR-OV",
+      "defaultTypeEn": "Province",
+      "id": "turkiye",
+      "label": "Türkiye",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TUR",
+      "countryCode": "TR",
+      "countryName": "Türkiye",
+      "expectedCount": 81,
+      "expectedLegacyCount": 81,
+      "localLanguages": [
+        "tr"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-turkiye-first-level"
+      ],
+      "reviewReason": "Türkiye replacement slice: the 81 current first-level divisions from Overture 2026-10-21.0 replace the 81 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 81 current first-level divisions of Türkiye"
+    },
+    {
+      "slug": "uruguay",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "URY-OV",
+      "defaultTypeEn": "Department",
+      "id": "uruguay",
+      "label": "Uruguay",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "URY",
+      "countryCode": "UY",
+      "countryName": "Uruguay",
+      "expectedCount": 19,
+      "expectedLegacyCount": 19,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-uruguay-first-level"
+      ],
+      "reviewReason": "Uruguay replacement slice: the 19 current first-level divisions from Overture 2026-10-21.0 replace the 19 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 19 current first-level divisions of Uruguay"
+    },
+    {
+      "slug": "united-states",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "USA-OV",
+      "defaultTypeEn": "State",
+      "id": "united-states",
+      "label": "United States",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "USA",
+      "countryCode": "US",
+      "countryName": "United States",
+      "expectedCount": 51,
+      "expectedLegacyCount": 51,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-united-states-first-level"
+      ],
+      "reviewReason": "United States replacement slice: the 51 current first-level divisions from Overture 2026-10-21.0 replace the 51 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 51 current first-level divisions of United States"
+    },
+    {
+      "slug": "uzbekistan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "UZB-OV",
+      "defaultTypeEn": "Province",
+      "id": "uzbekistan",
+      "label": "Uzbekistan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "UZB",
+      "countryCode": "UZ",
+      "countryName": "Uzbekistan",
+      "expectedCount": 14,
+      "expectedLegacyCount": 14,
+      "localLanguages": [
+        "ru",
+        "uz"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-uzbekistan-first-level"
+      ],
+      "reviewReason": "Uzbekistan replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Uzbekistan"
+    },
+    {
+      "slug": "saint-vincent-and-the-grenadines",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "VCT-OV",
+      "defaultTypeEn": "Parish",
+      "id": "saint-vincent-and-the-grenadines",
+      "label": "Saint Vincent and the Grenadines",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "VCT",
+      "countryCode": "VC",
+      "countryName": "Saint Vincent and the Grenadines",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-saint-vincent-and-the-grenadines-first-level"
+      ],
+      "reviewReason": "Saint Vincent and the Grenadines replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Saint Vincent and the Grenadines"
+    },
+    {
+      "slug": "venezuela",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "VEN-OV",
+      "defaultTypeEn": "State",
+      "id": "venezuela",
+      "label": "Venezuela",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "VEN",
+      "countryCode": "VE",
+      "countryName": "Venezuela",
+      "expectedCount": 25,
+      "expectedLegacyCount": 25,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-venezuela-first-level"
+      ],
+      "reviewReason": "Venezuela replacement slice: the 25 current first-level divisions from Overture 2026-10-21.0 replace the 25 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 25 current first-level divisions of Venezuela"
+    },
+    {
+      "slug": "vanuatu",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "VUT-OV",
+      "defaultTypeEn": "Province",
+      "id": "vanuatu",
+      "label": "Vanuatu",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "VUT",
+      "countryCode": "VU",
+      "countryName": "Vanuatu",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "bi",
+        "en",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-vanuatu-first-level"
+      ],
+      "reviewReason": "Vanuatu replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Vanuatu"
+    },
+    {
+      "slug": "samoa",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "WSM-OV",
+      "defaultTypeEn": "Region",
+      "id": "samoa",
+      "label": "Samoa",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "WSM",
+      "countryCode": "WS",
+      "countryName": "Samoa",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "en",
+        "sm"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-samoa-first-level"
+      ],
+      "reviewReason": "Samoa replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Samoa"
+    },
+    {
+      "slug": "south-africa",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ZAF-OV",
+      "defaultTypeEn": "Province",
+      "id": "south-africa",
+      "label": "South Africa",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ZAF",
+      "countryCode": "ZA",
+      "countryName": "South Africa",
+      "expectedCount": 9,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "af",
+        "en",
+        "st"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-south-africa-first-level"
+      ],
+      "reviewReason": "South Africa replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of South Africa"
+    },
+    {
+      "slug": "zambia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ZMB-OV",
+      "defaultTypeEn": "Province",
+      "id": "zambia",
+      "label": "Zambia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ZMB",
+      "countryCode": "ZM",
+      "countryName": "Zambia",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-zambia-first-level"
+      ],
+      "reviewReason": "Zambia replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Zambia"
+    },
+    {
+      "slug": "zimbabwe",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ZWE-OV",
+      "defaultTypeEn": "Province",
+      "id": "zimbabwe",
+      "label": "Zimbabwe",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ZWE",
+      "countryCode": "ZW",
+      "countryName": "Zimbabwe",
+      "expectedCount": 10,
+      "expectedLegacyCount": 10,
+      "localLanguages": [
+        "en",
+        "nr",
+        "ny"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-zimbabwe-first-level"
+      ],
+      "reviewReason": "Zimbabwe replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 10 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Zimbabwe"
+    },
+    {
+      "slug": "angola",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "AGO-OV",
+      "defaultTypeEn": "Province",
+      "id": "angola",
+      "label": "Angola",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "AGO",
+      "countryCode": "AO",
+      "countryName": "Angola",
+      "expectedCount": 19,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "pt"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-angola-first-level"
+      ],
+      "reviewReason": "Angola replacement slice: the 19 current first-level divisions from Overture 2026-10-21.0 replace the 18 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 19 current first-level divisions of Angola"
+    },
+    {
+      "slug": "united-arab-emirates",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ARE-OV",
+      "defaultTypeEn": "Emirate",
+      "id": "united-arab-emirates",
+      "label": "United Arab Emirates",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ARE",
+      "countryCode": "AE",
+      "countryName": "United Arab Emirates",
+      "expectedCount": 7,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-united-arab-emirates-first-level"
+      ],
+      "reviewReason": "United Arab Emirates replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of United Arab Emirates"
+    },
+    {
+      "slug": "burundi",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BDI-OV",
+      "defaultTypeEn": "Province",
+      "id": "burundi",
+      "label": "Burundi",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BDI",
+      "countryCode": "BI",
+      "countryName": "Burundi",
+      "expectedCount": 18,
+      "expectedLegacyCount": 17,
+      "localLanguages": [
+        "fr",
+        "rn"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-burundi-first-level"
+      ],
+      "reviewReason": "Burundi replacement slice: the 18 current first-level divisions from Overture 2026-10-21.0 replace the 17 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 18 current first-level divisions of Burundi"
+    },
+    {
+      "slug": "bangladesh",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BGD-OV",
+      "defaultTypeEn": "Division",
+      "id": "bangladesh",
+      "label": "Bangladesh",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BGD",
+      "countryCode": "BD",
+      "countryName": "Bangladesh",
+      "expectedCount": 8,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "bn"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-bangladesh-first-level"
+      ],
+      "reviewReason": "Bangladesh replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Bangladesh"
+    },
+    {
+      "slug": "bahrain",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BHR-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "bahrain",
+      "label": "Bahrain",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BHR",
+      "countryCode": "BH",
+      "countryName": "Bahrain",
+      "expectedCount": 4,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-bahrain-first-level"
+      ],
+      "reviewReason": "Bahrain replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 4 current first-level divisions of Bahrain"
+    },
+    {
+      "slug": "bahamas",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BHS-OV",
+      "defaultTypeEn": "District",
+      "id": "bahamas",
+      "label": "Bahamas",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BHS",
+      "countryCode": "BS",
+      "countryName": "Bahamas",
+      "expectedCount": 33,
+      "expectedLegacyCount": 30,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-bahamas-first-level"
+      ],
+      "reviewReason": "Bahamas replacement slice: the 33 current first-level divisions from Overture 2026-10-21.0 replace the 30 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 33 current first-level divisions of Bahamas"
+    },
+    {
+      "slug": "botswana",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BWA-OV",
+      "defaultTypeEn": "District",
+      "id": "botswana",
+      "label": "Botswana",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BWA",
+      "countryCode": "BW",
+      "countryName": "Botswana",
+      "expectedCount": 16,
+      "expectedLegacyCount": 15,
+      "localLanguages": [
+        "en",
+        "tn"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-botswana-first-level"
+      ],
+      "reviewReason": "Botswana replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 15 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of Botswana"
+    },
+    {
+      "slug": "cyprus",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CYP-OV",
+      "defaultTypeEn": "District",
+      "id": "cyprus",
+      "label": "Cyprus",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CYP",
+      "countryCode": "CY",
+      "countryName": "Cyprus",
+      "expectedCount": 6,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "el",
+        "tr"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-cyprus-first-level"
+      ],
+      "reviewReason": "Cyprus replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Cyprus"
+    },
+    {
+      "slug": "egypt",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "EGY-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "egypt",
+      "label": "Egypt",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "EGY",
+      "countryCode": "EG",
+      "countryName": "Egypt",
+      "expectedCount": 27,
+      "expectedLegacyCount": 27,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-egypt-first-level"
+      ],
+      "reviewReason": "Egypt replacement slice: the 27 current first-level divisions from Overture 2026-10-21.0 replace the 27 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 27 current first-level divisions of Egypt"
+    },
+    {
+      "slug": "gambia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GMB-OV",
+      "defaultTypeEn": "Region",
+      "id": "gambia",
+      "label": "Gambia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GMB",
+      "countryCode": "GM",
+      "countryName": "Gambia",
+      "expectedCount": 7,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-gambia-first-level"
+      ],
+      "reviewReason": "Gambia replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of Gambia"
+    },
+    {
+      "slug": "equatorial-guinea",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GNQ-OV",
+      "defaultTypeEn": "Province",
+      "id": "equatorial-guinea",
+      "label": "Equatorial Guinea",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GNQ",
+      "countryCode": "GQ",
+      "countryName": "Equatorial Guinea",
+      "expectedCount": 8,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "fr",
+        "pt",
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-equatorial-guinea-first-level"
+      ],
+      "reviewReason": "Equatorial Guinea replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Equatorial Guinea"
+    },
+    {
+      "slug": "india",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "IND-OV",
+      "defaultTypeEn": "State",
+      "id": "india",
+      "label": "India",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "IND",
+      "countryCode": "IN",
+      "countryName": "India",
+      "expectedCount": 36,
+      "expectedLegacyCount": 36,
+      "localLanguages": [
+        "en",
+        "hi",
+        "ta"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-india-first-level"
+      ],
+      "reviewReason": "India replacement slice: the 36 current first-level divisions from Overture 2026-10-21.0 replace the 36 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 36 current first-level divisions of India"
+    },
+    {
+      "slug": "iraq",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "IRQ-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "iraq",
+      "label": "Iraq",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "IRQ",
+      "countryCode": "IQ",
+      "countryName": "Iraq",
+      "expectedCount": 19,
+      "expectedLegacyCount": 18,
+      "localLanguages": [
+        "ar",
+        "ckb"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-iraq-first-level"
+      ],
+      "reviewReason": "Iraq replacement slice: the 19 current first-level divisions from Overture 2026-10-21.0 replace the 18 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 19 current first-level divisions of Iraq"
+    },
+    {
+      "slug": "iceland",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ISL-OV",
+      "defaultTypeEn": "Region",
+      "id": "iceland",
+      "label": "Iceland",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ISL",
+      "countryCode": "IS",
+      "countryName": "Iceland",
+      "expectedCount": 8,
+      "expectedLegacyCount": 9,
+      "localLanguages": [
+        "is"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-iceland-first-level"
+      ],
+      "reviewReason": "Iceland replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Iceland"
+    },
+    {
+      "slug": "kyrgyzstan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "KGZ-OV",
+      "defaultTypeEn": "Region",
+      "id": "kyrgyzstan",
+      "label": "Kyrgyzstan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "KGZ",
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan",
+      "expectedCount": 9,
+      "expectedLegacyCount": 8,
+      "localLanguages": [
+        "ky",
+        "ru"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-kyrgyzstan-first-level"
+      ],
+      "reviewReason": "Kyrgyzstan replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 9 current first-level divisions of Kyrgyzstan"
+    },
+    {
+      "slug": "cambodia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "KHM-OV",
+      "defaultTypeEn": "Province",
+      "id": "cambodia",
+      "label": "Cambodia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "KHM",
+      "countryCode": "KH",
+      "countryName": "Cambodia",
+      "expectedCount": 25,
+      "expectedLegacyCount": 24,
+      "localLanguages": [
+        "km"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-cambodia-first-level"
+      ],
+      "reviewReason": "Cambodia replacement slice: the 25 current first-level divisions from Overture 2026-10-21.0 replace the 24 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 25 current first-level divisions of Cambodia"
+    },
+    {
+      "slug": "kiribati",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "KIR-OV",
+      "defaultTypeEn": "Region",
+      "id": "kiribati",
+      "label": "Kiribati",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "KIR",
+      "countryCode": "KI",
+      "countryName": "Kiribati",
+      "expectedCount": 3,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-kiribati-first-level"
+      ],
+      "reviewReason": "Kiribati replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 3 current first-level divisions of Kiribati"
+    },
+    {
+      "slug": "south-korea",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "KOR-OV",
+      "defaultTypeEn": "Province",
+      "id": "south-korea",
+      "label": "South Korea",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "KOR",
+      "countryCode": "KR",
+      "countryName": "South Korea",
+      "expectedCount": 16,
+      "expectedLegacyCount": 17,
+      "localLanguages": [
+        "ko"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-south-korea-first-level"
+      ],
+      "reviewReason": "South Korea replacement slice: the 16 current first-level divisions from Overture 2026-10-21.0 replace the 17 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 16 current first-level divisions of South Korea"
+    },
+    {
+      "slug": "laos",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LAO-OV",
+      "defaultTypeEn": "Province",
+      "id": "laos",
+      "label": "Laos",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LAO",
+      "countryCode": "LA",
+      "countryName": "Laos",
+      "expectedCount": 18,
+      "expectedLegacyCount": 17,
+      "localLanguages": [
+        "lo"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-laos-first-level"
+      ],
+      "reviewReason": "Laos replacement slice: the 18 current first-level divisions from Overture 2026-10-21.0 replace the 17 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 18 current first-level divisions of Laos"
+    },
+    {
+      "slug": "libya",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LBY-OV",
+      "defaultTypeEn": "District",
+      "id": "libya",
+      "label": "Libya",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LBY",
+      "countryCode": "LY",
+      "countryName": "Libya",
+      "expectedCount": 23,
+      "expectedLegacyCount": 22,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-libya-first-level"
+      ],
+      "reviewReason": "Libya replacement slice: the 23 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 23 current first-level divisions of Libya"
+    },
+    {
+      "slug": "saint-lucia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "LCA-OV",
+      "defaultTypeEn": "District",
+      "id": "saint-lucia",
+      "label": "Saint Lucia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "LCA",
+      "countryCode": "LC",
+      "countryName": "Saint Lucia",
+      "expectedCount": 10,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-saint-lucia-first-level"
+      ],
+      "reviewReason": "Saint Lucia replacement slice: the 10 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 10 current first-level divisions of Saint Lucia"
+    },
+    {
+      "slug": "madagascar",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MDG-OV",
+      "defaultTypeEn": "Region",
+      "id": "madagascar",
+      "label": "Madagascar",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MDG",
+      "countryCode": "MG",
+      "countryName": "Madagascar",
+      "expectedCount": 24,
+      "expectedLegacyCount": 22,
+      "localLanguages": [
+        "fr",
+        "mg"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-madagascar-first-level"
+      ],
+      "reviewReason": "Madagascar replacement slice: the 24 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 24 current first-level divisions of Madagascar"
+    },
+    {
+      "slug": "mauritania",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MRT-OV",
+      "defaultTypeEn": "Region",
+      "id": "mauritania",
+      "label": "Mauritania",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MRT",
+      "countryCode": "MR",
+      "countryName": "Mauritania",
+      "expectedCount": 15,
+      "expectedLegacyCount": 13,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-mauritania-first-level"
+      ],
+      "reviewReason": "Mauritania replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 13 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 15 current first-level divisions of Mauritania"
+    },
+    {
+      "slug": "namibia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NAM-OV",
+      "defaultTypeEn": "Region",
+      "id": "namibia",
+      "label": "Namibia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NAM",
+      "countryCode": "NA",
+      "countryName": "Namibia",
+      "expectedCount": 14,
+      "expectedLegacyCount": 13,
+      "localLanguages": [
+        "af",
+        "de",
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-namibia-first-level"
+      ],
+      "reviewReason": "Namibia replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 13 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Namibia"
+    },
+    {
+      "slug": "pakistan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PAK-OV",
+      "defaultTypeEn": "Province",
+      "id": "pakistan",
+      "label": "Pakistan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PAK",
+      "countryCode": "PK",
+      "countryName": "Pakistan",
+      "expectedCount": 7,
+      "expectedLegacyCount": 8,
+      "localLanguages": [
+        "en",
+        "ur"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-pakistan-first-level"
+      ],
+      "reviewReason": "Pakistan replacement slice: the 7 current first-level divisions from Overture 2026-10-21.0 replace the 8 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 7 current first-level divisions of Pakistan"
+    },
+    {
+      "slug": "panama",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PAN-OV",
+      "defaultTypeEn": "Province",
+      "id": "panama",
+      "label": "Panama",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PAN",
+      "countryCode": "PA",
+      "countryName": "Panama",
+      "expectedCount": 14,
+      "expectedLegacyCount": 12,
+      "localLanguages": [
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-panama-first-level"
+      ],
+      "reviewReason": "Panama replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 12 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Panama"
+    },
+    {
+      "slug": "peru",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PER-OV",
+      "defaultTypeEn": "Region",
+      "id": "peru",
+      "label": "Peru",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PER",
+      "countryCode": "PE",
+      "countryName": "Peru",
+      "expectedCount": 25,
+      "expectedLegacyCount": 26,
+      "localLanguages": [
+        "ay",
+        "qu",
+        "es"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-peru-first-level"
+      ],
+      "reviewReason": "Peru replacement slice: the 25 current first-level divisions from Overture 2026-10-21.0 replace the 26 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 25 current first-level divisions of Peru"
+    },
+    {
+      "slug": "papua-new-guinea",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PNG-OV",
+      "defaultTypeEn": "Province",
+      "id": "papua-new-guinea",
+      "label": "Papua New Guinea",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PNG",
+      "countryCode": "PG",
+      "countryName": "Papua New Guinea",
+      "expectedCount": 22,
+      "expectedLegacyCount": 20,
+      "localLanguages": [
+        "en",
+        "ho"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-papua-new-guinea-first-level"
+      ],
+      "reviewReason": "Papua New Guinea replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 20 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 22 current first-level divisions of Papua New Guinea"
+    },
+    {
+      "slug": "north-korea",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PRK-OV",
+      "defaultTypeEn": "Province",
+      "id": "north-korea",
+      "label": "North Korea",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PRK",
+      "countryCode": "KP",
+      "countryName": "North Korea",
+      "expectedCount": 13,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "ko"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-north-korea-first-level"
+      ],
+      "reviewReason": "North Korea replacement slice: the 13 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 13 current first-level divisions of North Korea"
+    },
+    {
+      "slug": "qatar",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "QAT-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "qatar",
+      "label": "Qatar",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "QAT",
+      "countryCode": "QA",
+      "countryName": "Qatar",
+      "expectedCount": 8,
+      "expectedLegacyCount": 7,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-qatar-first-level"
+      ],
+      "reviewReason": "Qatar replacement slice: the 8 current first-level divisions from Overture 2026-10-21.0 replace the 7 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 8 current first-level divisions of Qatar"
+    },
+    {
+      "slug": "russia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "RUS-OV",
+      "defaultTypeEn": "Federal subject",
+      "id": "russia",
+      "label": "Russia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "RUS",
+      "countryCode": "RU",
+      "countryName": "Russia",
+      "expectedCount": 83,
+      "expectedLegacyCount": 85,
+      "localLanguages": [
+        "ru"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-russia-first-level"
+      ],
+      "reviewReason": "Russia replacement slice: the 83 current first-level divisions from Overture 2026-10-21.0 replace the 85 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 83 current first-level divisions of Russia"
+    },
+    {
+      "slug": "sudan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SDN-OV",
+      "defaultTypeEn": "State",
+      "id": "sudan",
+      "label": "Sudan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SDN",
+      "countryCode": "SD",
+      "countryName": "Sudan",
+      "expectedCount": 18,
+      "expectedLegacyCount": 17,
+      "localLanguages": [
+        "ar",
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-sudan-first-level"
+      ],
+      "reviewReason": "Sudan replacement slice: the 18 current first-level divisions from Overture 2026-10-21.0 replace the 17 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 18 current first-level divisions of Sudan"
+    },
+    {
+      "slug": "sierra-leone",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SLE-OV",
+      "defaultTypeEn": "Province",
+      "id": "sierra-leone",
+      "label": "Sierra Leone",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SLE",
+      "countryCode": "SL",
+      "countryName": "Sierra Leone",
+      "expectedCount": 5,
+      "expectedLegacyCount": 4,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-sierra-leone-first-level"
+      ],
+      "reviewReason": "Sierra Leone replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of Sierra Leone"
+    },
+    {
+      "slug": "seychelles",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SYC-OV",
+      "defaultTypeEn": "District",
+      "id": "seychelles",
+      "label": "Seychelles",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SYC",
+      "countryCode": "SC",
+      "countryName": "Seychelles",
+      "expectedCount": 27,
+      "expectedLegacyCount": 26,
+      "localLanguages": [
+        "en",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-seychelles-first-level"
+      ],
+      "reviewReason": "Seychelles replacement slice: the 27 current first-level divisions from Overture 2026-10-21.0 replace the 26 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 27 current first-level divisions of Seychelles"
+    },
+    {
+      "slug": "chad",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TCD-OV",
+      "defaultTypeEn": "Region",
+      "id": "chad",
+      "label": "Chad",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TCD",
+      "countryCode": "TD",
+      "countryName": "Chad",
+      "expectedCount": 23,
+      "expectedLegacyCount": 22,
+      "localLanguages": [
+        "ar",
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-chad-first-level"
+      ],
+      "reviewReason": "Chad replacement slice: the 23 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 23 current first-level divisions of Chad"
+    },
+    {
+      "slug": "turkmenistan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TKM-OV",
+      "defaultTypeEn": "Province",
+      "id": "turkmenistan",
+      "label": "Turkmenistan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TKM",
+      "countryCode": "TM",
+      "countryName": "Turkmenistan",
+      "expectedCount": 6,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "ru",
+        "tk"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-turkmenistan-first-level"
+      ],
+      "reviewReason": "Turkmenistan replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Turkmenistan"
+    },
+    {
+      "slug": "timor-leste",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TLS-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "timor-leste",
+      "label": "Timor-Leste",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TLS",
+      "countryCode": "TL",
+      "countryName": "Timor-Leste",
+      "expectedCount": 14,
+      "expectedLegacyCount": 13,
+      "localLanguages": [
+        "pt",
+        "tet"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-timor-leste-first-level"
+      ],
+      "reviewReason": "Timor-Leste replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 13 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 14 current first-level divisions of Timor-Leste"
+    },
+    {
+      "slug": "trinidad-and-tobago",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TTO-OV",
+      "defaultTypeEn": "Region",
+      "id": "trinidad-and-tobago",
+      "label": "Trinidad and Tobago",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TTO",
+      "countryCode": "TT",
+      "countryName": "Trinidad and Tobago",
+      "expectedCount": 15,
+      "expectedLegacyCount": 16,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-trinidad-and-tobago-first-level"
+      ],
+      "reviewReason": "Trinidad and Tobago replacement slice: the 15 current first-level divisions from Overture 2026-10-21.0 replace the 16 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 15 current first-level divisions of Trinidad and Tobago"
+    },
+    {
+      "slug": "tunisia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TUN-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "tunisia",
+      "label": "Tunisia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TUN",
+      "countryCode": "TN",
+      "countryName": "Tunisia",
+      "expectedCount": 24,
+      "expectedLegacyCount": 23,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-tunisia-first-level"
+      ],
+      "reviewReason": "Tunisia replacement slice: the 24 current first-level divisions from Overture 2026-10-21.0 replace the 23 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 24 current first-level divisions of Tunisia"
+    },
+    {
+      "slug": "taiwan",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TWN-OV",
+      "defaultTypeEn": "Municipality",
+      "id": "taiwan",
+      "label": "Taiwan",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TWN",
+      "countryCode": "TW",
+      "countryName": "Taiwan",
+      "expectedCount": 22,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "zh-hant",
+        "zh"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-taiwan-first-level"
+      ],
+      "reviewReason": "Taiwan replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 21 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 22 current first-level divisions of Taiwan"
+    },
+    {
+      "slug": "tanzania",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TZA-OV",
+      "defaultTypeEn": "Region",
+      "id": "tanzania",
+      "label": "Tanzania",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TZA",
+      "countryCode": "TZ",
+      "countryName": "Tanzania",
+      "expectedCount": 31,
+      "expectedLegacyCount": 30,
+      "localLanguages": [
+        "en",
+        "sw"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-tanzania-first-level"
+      ],
+      "reviewReason": "Tanzania replacement slice: the 31 current first-level divisions from Overture 2026-10-21.0 replace the 30 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 31 current first-level divisions of Tanzania"
+    },
+    {
+      "slug": "ukraine",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "UKR-OV",
+      "defaultTypeEn": "Province",
+      "id": "ukraine",
+      "label": "Ukraine",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "UKR",
+      "countryCode": "UA",
+      "countryName": "Ukraine",
+      "expectedCount": 27,
+      "expectedLegacyCount": 25,
+      "localLanguages": [
+        "uk"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-ukraine-first-level"
+      ],
+      "reviewReason": "Ukraine replacement slice: the 27 current first-level divisions from Overture 2026-10-21.0 replace the 25 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 27 current first-level divisions of Ukraine"
+    },
+    {
+      "slug": "yemen",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "YEM-OV",
+      "defaultTypeEn": "Governorate",
+      "id": "yemen",
+      "label": "Yemen",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "YEM",
+      "countryCode": "YE",
+      "countryName": "Yemen",
+      "expectedCount": 22,
+      "expectedLegacyCount": 21,
+      "localLanguages": [
+        "ar"
+      ],
+      "geographicRegions": [
+        "geo-asia"
+      ],
+      "quizCollections": [
+        "quiz-yemen-first-level"
+      ],
+      "reviewReason": "Yemen replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 21 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 22 current first-level divisions of Yemen"
+    },
+    {
+      "slug": "american-samoa",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ASM-OV",
+      "defaultTypeEn": "District",
+      "id": "american-samoa",
+      "label": "American Samoa",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ASM",
+      "countryCode": "AS",
+      "countryName": "American Samoa",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "en",
+        "sm"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-american-samoa-first-level"
+      ],
+      "reviewReason": "American Samoa replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of American Samoa"
+    },
+    {
+      "slug": "bermuda",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BMU-OV",
+      "defaultTypeEn": "Parish",
+      "id": "bermuda",
+      "label": "Bermuda",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BMU",
+      "countryCode": "BM",
+      "countryName": "Bermuda",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-bermuda-first-level"
+      ],
+      "reviewReason": "Bermuda replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Bermuda"
+    },
+    {
+      "slug": "cook-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "COK-OV",
+      "defaultTypeEn": "Region",
+      "id": "cook-islands",
+      "label": "Cook Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "COK",
+      "countryCode": "CK",
+      "countryName": "Cook Islands",
+      "expectedCount": 11,
+      "expectedLegacyCount": 11,
+      "localLanguages": [
+        "en",
+        "rar"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-cook-islands-first-level"
+      ],
+      "reviewReason": "Cook Islands replacement slice: the 11 current first-level divisions from Overture 2026-10-21.0 replace the 11 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 11 current first-level divisions of Cook Islands"
+    },
+    {
+      "slug": "greenland",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GRL-OV",
+      "defaultTypeEn": "Region",
+      "id": "greenland",
+      "label": "Greenland",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GRL",
+      "countryCode": "GL",
+      "countryName": "Greenland",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "kl"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-greenland-first-level"
+      ],
+      "reviewReason": "Greenland replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Greenland"
+    },
+    {
+      "slug": "northern-mariana-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MNP-OV",
+      "defaultTypeEn": "Region",
+      "id": "northern-mariana-islands",
+      "label": "Northern Mariana Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MNP",
+      "countryCode": "MP",
+      "countryName": "Northern Mariana Islands",
+      "expectedCount": 4,
+      "expectedLegacyCount": 4,
+      "localLanguages": [
+        "ch",
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-northern-mariana-islands-first-level"
+      ],
+      "reviewReason": "Northern Mariana Islands replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 4 current first-level divisions of Northern Mariana Islands"
+    },
+    {
+      "slug": "montserrat",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "MSR-OV",
+      "defaultTypeEn": "Region",
+      "id": "montserrat",
+      "label": "Montserrat",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "MSR",
+      "countryCode": "MS",
+      "countryName": "Montserrat",
+      "expectedCount": 3,
+      "expectedLegacyCount": 3,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-montserrat-first-level"
+      ],
+      "reviewReason": "Montserrat replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 3 current first-level divisions of Montserrat"
+    },
+    {
+      "slug": "new-caledonia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NCL-OV",
+      "defaultTypeEn": "Region",
+      "id": "new-caledonia",
+      "label": "New Caledonia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NCL",
+      "countryCode": "NC",
+      "countryName": "New Caledonia",
+      "expectedCount": 3,
+      "expectedLegacyCount": 3,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-new-caledonia-first-level"
+      ],
+      "reviewReason": "New Caledonia replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 3 current first-level divisions of New Caledonia"
+    },
+    {
+      "slug": "french-polynesia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PYF-OV",
+      "defaultTypeEn": "Archipelago",
+      "id": "french-polynesia",
+      "label": "French Polynesia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PYF",
+      "countryCode": "PF",
+      "countryName": "French Polynesia",
+      "expectedCount": 5,
+      "expectedLegacyCount": 5,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-french-polynesia-first-level"
+      ],
+      "reviewReason": "French Polynesia replacement slice: the 5 current first-level divisions from Overture 2026-10-21.0 replace the 5 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 5 current first-level divisions of French Polynesia"
+    },
+    {
+      "slug": "saint-helena-ascension-and-tristan-da-cunha",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SHN-OV",
+      "defaultTypeEn": "Region",
+      "id": "saint-helena-ascension-and-tristan-da-cunha",
+      "label": "Saint Helena, Ascension and Tristan da Cunha",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SHN",
+      "countryCode": "SH",
+      "countryName": "Saint Helena, Ascension and Tristan da Cunha",
+      "expectedCount": 3,
+      "expectedLegacyCount": 3,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-saint-helena-ascension-and-tristan-da-cunha-first-level"
+      ],
+      "reviewReason": "Saint Helena, Ascension and Tristan da Cunha replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 3 current first-level divisions of Saint Helena, Ascension and Tristan da Cunha"
+    },
+    {
+      "slug": "turks-and-caicos-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "TCA-OV",
+      "defaultTypeEn": "Region",
+      "id": "turks-and-caicos-islands",
+      "label": "Turks and Caicos Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "TCA",
+      "countryCode": "TC",
+      "countryName": "Turks and Caicos Islands",
+      "expectedCount": 6,
+      "expectedLegacyCount": 6,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-turks-and-caicos-islands-first-level"
+      ],
+      "reviewReason": "Turks and Caicos Islands replacement slice: the 6 current first-level divisions from Overture 2026-10-21.0 replace the 6 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 6 current first-level divisions of Turks and Caicos Islands"
+    },
+    {
+      "slug": "wallis-and-futuna",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "WLF-OV",
+      "defaultTypeEn": "Region",
+      "id": "wallis-and-futuna",
+      "label": "Wallis and Futuna",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "WLF",
+      "countryCode": "WF",
+      "countryName": "Wallis and Futuna",
+      "expectedCount": 3,
+      "expectedLegacyCount": 3,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-wallis-and-futuna-first-level"
+      ],
+      "reviewReason": "Wallis and Futuna replacement slice: the 3 current first-level divisions from Overture 2026-10-21.0 replace the 3 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 3 current first-level divisions of Wallis and Futuna"
+    },
+    {
+      "slug": "aruba",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "ABW-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "aruba",
+      "label": "Aruba",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "ABW",
+      "countryCode": "AW",
+      "countryName": "Aruba",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "nl",
+        "pap"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-aruba-first-level"
+      ],
+      "reviewReason": "Aruba replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Aruba"
+    },
+    {
+      "slug": "saint-barthelemy",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "BLM-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "saint-barthelemy",
+      "label": "Saint Barthélemy",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "BLM",
+      "countryCode": "BL",
+      "countryName": "Saint Barthélemy",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "fr"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-saint-barthelemy-first-level"
+      ],
+      "reviewReason": "Saint Barthélemy replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Saint Barthélemy"
+    },
+    {
+      "slug": "curacao",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "CUW-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "curacao",
+      "label": "Curaçao",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "CUW",
+      "countryCode": "CW",
+      "countryName": "Curaçao",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en",
+        "nl",
+        "pap"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-curacao-first-level"
+      ],
+      "reviewReason": "Curaçao replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Curaçao"
+    },
+    {
+      "slug": "falkland-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "FLK-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "falkland-islands",
+      "label": "Falkland Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "FLK",
+      "countryCode": "FK",
+      "countryName": "Falkland Islands",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-americas"
+      ],
+      "quizCollections": [
+        "quiz-falkland-islands-first-level"
+      ],
+      "reviewReason": "Falkland Islands replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Falkland Islands"
+    },
+    {
+      "slug": "gibraltar",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "GIB-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "gibraltar",
+      "label": "Gibraltar",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "GIB",
+      "countryCode": "GI",
+      "countryName": "Gibraltar",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-europe"
+      ],
+      "quizCollections": [
+        "quiz-gibraltar-first-level"
+      ],
+      "reviewReason": "Gibraltar replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Gibraltar"
+    },
+    {
+      "slug": "heard-island-and-mcdonald-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "HMD-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "heard-island-and-mcdonald-islands",
+      "label": "Heard Island and McDonald Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "HMD",
+      "countryCode": "HM",
+      "countryName": "Heard Island and McDonald Islands",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-antarctic"
+      ],
+      "quizCollections": [
+        "quiz-heard-island-and-mcdonald-islands-first-level"
+      ],
+      "reviewReason": "Heard Island and McDonald Islands replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Heard Island and McDonald Islands"
+    },
+    {
+      "slug": "british-indian-ocean-territory",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "IOT-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "british-indian-ocean-territory",
+      "label": "British Indian Ocean Territory",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "IOT",
+      "countryCode": "IO",
+      "countryName": "British Indian Ocean Territory",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-africa"
+      ],
+      "quizCollections": [
+        "quiz-british-indian-ocean-territory-first-level"
+      ],
+      "reviewReason": "British Indian Ocean Territory replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of British Indian Ocean Territory"
+    },
+    {
+      "slug": "norfolk-island",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NFK-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "norfolk-island",
+      "label": "Norfolk Island",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NFK",
+      "countryCode": "NF",
+      "countryName": "Norfolk Island",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-norfolk-island-first-level"
+      ],
+      "reviewReason": "Norfolk Island replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Norfolk Island"
+    },
+    {
+      "slug": "niue",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "NIU-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "niue",
+      "label": "Niue",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "NIU",
+      "countryCode": "NU",
+      "countryName": "Niue",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-niue-first-level"
+      ],
+      "reviewReason": "Niue replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Niue"
+    },
+    {
+      "slug": "pitcairn-islands",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "PCN-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "pitcairn-islands",
+      "label": "Pitcairn Islands",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "PCN",
+      "countryCode": "PN",
+      "countryName": "Pitcairn Islands",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-oceania"
+      ],
+      "quizCollections": [
+        "quiz-pitcairn-islands-first-level"
+      ],
+      "reviewReason": "Pitcairn Islands replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of Pitcairn Islands"
+    },
+    {
+      "slug": "south-georgia",
+      "editorialSupplement": false,
+      "runtimeIdPrefix": "SGS-OV",
+      "defaultTypeEn": "Dependency",
+      "id": "south-georgia",
+      "label": "South Georgia",
+      "unitLabel": "first-level divisions",
+      "legacyCountryCode": "SGS",
+      "countryCode": "GS",
+      "countryName": "South Georgia",
+      "expectedCount": 1,
+      "expectedLegacyCount": 1,
+      "localLanguages": [
+        "en"
+      ],
+      "geographicRegions": [
+        "geo-antarctic"
+      ],
+      "quizCollections": [
+        "quiz-south-georgia-first-level"
+      ],
+      "reviewReason": "South Georgia replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+      "geometryPolicy": "Overture land geometry (2% detail tier, 1% in the world map) replaces Natural Earth for the 1 current first-level divisions of South Georgia"
+    }
+  ]
+}

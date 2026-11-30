@@ -1,9 +1,10 @@
 import { CircleHelp, Globe2, Share2 } from "lucide-react";
-import type { CountrySummary, RegionSummary, Scope } from "../domain/types";
+import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
 import type { QuizMode } from "../quiz/quizTypes";
 import { ScopePicker } from "./ScopePicker";
 
 export function TopBar({
+  collections,
   countries,
   openTutorial,
   quizMode,
@@ -13,6 +14,7 @@ export function TopBar({
   setScope,
   shareResult,
 }: {
+  collections: CollectionSummary[];
   countries: CountrySummary[];
   openTutorial: () => void;
   quizMode: QuizMode;
@@ -32,6 +34,7 @@ export function TopBar({
       </a>
 
       <ScopePicker
+        collections={collections}
         countries={countries}
         quizMode={quizMode}
         regions={regions}

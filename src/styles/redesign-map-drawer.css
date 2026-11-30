@@ -1,0 +1,285 @@
+.map-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.find-map-hud {
+  position: absolute;
+  z-index: 8;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  width: min(384px, calc(100% - 96px));
+  overflow: hidden;
+  border: 1px solid rgba(156, 172, 174, 0.88);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 1px 2px rgba(19, 40, 44, 0.08),
+    0 8px 24px rgba(19, 40, 44, 0.12);
+  pointer-events: none;
+}
+
+.find-map-hud .find-prompt {
+  min-height: 88px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.find-map-hud .subdivision-media-link {
+  pointer-events: auto;
+}
+
+.quiz-bar.is-find-mode .notice {
+  height: auto;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-left-width: 1px;
+  font-size: 0.8rem;
+  white-space: normal;
+}
+
+.map-shell {
+  height: clamp(520px, calc(100vh - 198px), 1000px);
+  height: clamp(520px, calc(100dvh - 198px), 1000px);
+  min-height: 0;
+  margin-top: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--water);
+  box-shadow: none;
+  aspect-ratio: auto;
+}
+
+.map-stage.is-find-stage .map-shell {
+  height: clamp(560px, calc(100vh - 134px), 1000px);
+  height: clamp(560px, calc(100dvh - 134px), 1000px);
+}
+
+.map-water {
+  fill: var(--water);
+}
+
+.subdivision {
+  outline: none;
+  stroke: #6d817e;
+  stroke-width: 0.85;
+  transition:
+    fill 240ms var(--ease-out),
+    filter var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.subdivision.is-pending {
+  fill: var(--land);
+}
+
+/* State changes the fill only. Neighbouring regions paint over each other's shared
+   edge, so a per-state border colour makes that edge break up (a white wrong-click
+   border used to erase the line between it and its neighbours). */
+.subdivision.is-missed {
+  fill: var(--coral-pale);
+}
+
+.subdivision.is-wrong {
+  fill: #f2c1b3;
+}
+
+.subdivision.is-found {
+  animation: found-pulse 460ms var(--ease-spring);
+}
+
+.tiny-marker {
+  outline: none;
+  stroke: var(--ink);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    r var(--duration-fast) var(--ease-out),
+    fill 240ms var(--ease-out);
+}
+
+.tiny-marker.is-pending {
+  fill: var(--surface);
+  stroke: var(--ink-soft);
+}
+
+.tiny-marker.is-missed {
+  fill: var(--coral-pale);
+  stroke: var(--coral);
+}
+
+.tiny-marker.is-wrong {
+  fill: #f2c1b3;
+  stroke: #b63724;
+}
+
+.subdivision:focus-visible,
+.tiny-marker:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 2px var(--surface));
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+
+.country-outline-halo {
+  stroke: rgba(255, 253, 248, 0.76);
+  stroke-width: 3.2;
+}
+
+.country-outline-line {
+  stroke: rgba(20, 42, 45, 0.62);
+  stroke-width: 1.2;
+}
+
+.zoom-controls {
+  gap: var(--space-1);
+}
+
+.zoom-controls button {
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: var(--shadow-sm);
+}
+
+.drawer-scrim {
+  position: fixed;
+  z-index: 54;
+  inset: 0;
+  visibility: hidden;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: rgba(20, 42, 45, 0.2);
+  opacity: 0;
+  cursor: default;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s var(--duration-base);
+}
+
+.drawer-scrim.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.side-panel {
+  position: fixed;
+  z-index: 55;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: min(390px, 94vw);
+  height: 100vh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateX(102%);
+  transition:
+    transform 260ms var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.side-panel.is-open {
+  opacity: 1;
+  transform: translateX(0);
+  animation: drawer-in 260ms var(--ease-out);
+}
+
+.drawer-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+.drawer-heading > div {
+  display: grid;
+}
+
+.drawer-heading h2 {
+  margin: var(--space-1) 0 0;
+  font-size: 1.55rem;
+  letter-spacing: -0.035em;
+}
+
+.drawer-heading p {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+
+.drawer-close {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.drawer-content {
+  display: grid;
+  align-content: start;
+  overflow-y: auto;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.answer-section {
+  gap: var(--space-2);
+}
+
+.section-title {
+  color: var(--ink-soft);
+}
+
+.section-title svg {
+  color: var(--sea);
+}
+
+.answer-list,
+.answer-list.compact {
+  max-height: none;
+  gap: var(--space-1);
+}
+
+.resolver-list button,
+.answer-list button {
+  border-color: var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.resolver-list button:hover,
+.answer-list button:hover {
+  border-color: var(--sea);
+  background: var(--sea-pale);
+}
+
+.resolver-list small,
+.answer-list span,
+.answer-list .country-name,
+.answer-list .secondary-name,
+.answer-list .local-name,
+.answer-list p,
+.answer-list .answer-list-note {
+  color: var(--ink-muted);
+}
+
+.data-credit {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  background: var(--surface-muted);
+}
+
+.data-credit a {
+  color: var(--sea-dark);
+}
+

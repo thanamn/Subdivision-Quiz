@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-gi-q1410",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "eca29ab3-5e4d-4c6c-999c-78aa29be2806"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1410"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1278736"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GIB+00?"
+        }
+      ],
+      "names": [
+        {
+          "value": "Gibraltar",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GIB+00?",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gibraltar",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-26T19:34:07Z",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-08-26T19:34:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gibraltar",
+          "language": "en",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-26T19:34:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gibraltar",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-26T19:34:07Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GI"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:ce3429b1-d5c6-4763-91e7-0107e26d613e",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-26T19:34:07Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GI",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-gibraltar-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1a61e87c-7a9e-4711-93b5-39834636cf62",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T19:34:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -5.396790027618408,
+            36.058753967285156,
+            -5.276660919189453,
+            36.155025482177734
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 110,
+          "sha256": "5cd37bebf04ce8913fb0fd56ed6035efe0b05e82ed2076c1ba9f9893d30911e9"
+        },
+        {
+          "id": "overture-division-area:65007aa2-0648-4844-9dc0-51e00cc059b6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T19:34:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -5.36596155166626,
+            36.1094856262207,
+            -5.339183807373047,
+            36.155025482177734
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 47,
+          "sha256": "429b83a714e6a8adf3a25d87977d121923669b072a7f44de0f5a9687d33d617b"
+        },
+        {
+          "id": "natural-earth-adm1:GIB+00?",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GIB+00?",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+            "sourceTimestamp": "2026-08-26T19:34:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GIB+00?",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-26T19:34:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-26T19:34:07Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-26T19:34:07Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "eca29ab3-5e4d-4c6c-999c-78aa29be2806",
+          "sourceTimestamp": "2026-08-26T19:34:07Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GIB+00?",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Gibraltar replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

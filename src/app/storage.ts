@@ -1,19 +1,23 @@
 import type { Scope } from "../domain/types";
 import type { QuizMode } from "../quiz/quizTypes";
+import { readStorage } from "./safeStorage";
 
 export const LAST_SCOPE_KEY = "subdivision-quiz:last-scope";
 export const MATCH_MODE_KEY = "subdivision-quiz:match-mode";
 export const QUIZ_MODE_KEY = "subdivision-quiz:quiz-mode";
 export const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v2";
 
+const WORLD_SCOPE: Scope = { kind: "world", value: "world" };
+
 export function initialScope(): Scope {
   if (typeof window === "undefined") {
-    return { kind: "world", value: "world" };
+    return WORLD_SCOPE;
   }
 
   const params = new URLSearchParams(window.location.search);
   const country = params.get("country");
   const region = params.get("region");
+  const collection = params.get("collection");
 
   if (country) {
     return { kind: "country", value: country.toUpperCase() };
@@ -23,16 +27,25 @@ export function initialScope(): Scope {
     return { kind: "region", value: region };
   }
 
+  if (collection) {
+    return { kind: "collection", value: collection };
+  }
+
+  // An explicit scope in the URL always wins over the remembered one.
+  if (params.get("scope") === "world") {
+    return WORLD_SCOPE;
+  }
+
   try {
-    const saved = window.localStorage.getItem(LAST_SCOPE_KEY);
+    const saved = readStorage(LAST_SCOPE_KEY);
     if (saved) {
       return JSON.parse(saved) as Scope;
     }
   } catch {
-    return { kind: "world", value: "world" };
+    return WORLD_SCOPE;
   }
 
-  return { kind: "world", value: "world" };
+  return WORLD_SCOPE;
 }
 
 export function initialQuizMode(): QuizMode {
@@ -40,12 +53,13 @@ export function initialQuizMode(): QuizMode {
     return "type";
   }
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("mode") === "find") {
-    return "find";
+  // An explicit mode in the URL always wins over the remembered preference.
+  const urlMode = new URLSearchParams(window.location.search).get("mode");
+  if (urlMode === "type" || urlMode === "find") {
+    return urlMode;
   }
 
-  return window.localStorage.getItem(QUIZ_MODE_KEY) === "find" ? "find" : "type";
+  return readStorage(QUIZ_MODE_KEY) === "find" ? "find" : "type";
 }
 
 export function urlForScopeAndMode(scope: Scope, mode: QuizMode) {
@@ -55,6 +69,10 @@ export function urlForScopeAndMode(scope: Scope, mode: QuizMode) {
     params.set("country", scope.value);
   } else if (scope.kind === "region") {
     params.set("region", scope.value);
+  } else if (scope.kind === "collection") {
+    params.set("collection", scope.value);
+  } else {
+    params.set("scope", "world");
   }
 
   params.set("mode", mode);
@@ -62,16 +80,10 @@ export function urlForScopeAndMode(scope: Scope, mode: QuizMode) {
   return `${window.location.pathname}?${params.toString()}${window.location.hash}`;
 }
 
-export function progressStorageKey(key: string, mode: QuizMode) {
-  return mode === "type"
-    ? `subdivision-quiz:progress:${key}`
-    : `subdivision-quiz:find-progress:${key}`;
-}
-
 export function initialTutorialOpen() {
   if (typeof window === "undefined") {
     return false;
   }
 
-  return window.localStorage.getItem(TUTORIAL_KEY) !== "1";
+  return readStorage(TUTORIAL_KEY) !== "1";
 }

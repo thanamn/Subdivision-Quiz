@@ -1,3 +1,4 @@
+import { readStorage, removeStorage, writeStorage } from "../app/safeStorage";
 import { cloneFindStats, EMPTY_FIND_STATS } from "./quizTypes";
 import type { FindStats, QuizMode } from "./quizTypes";
 
@@ -5,6 +6,10 @@ export function progressStorageKey(key: string, mode: QuizMode) {
   return mode === "type"
     ? `subdivision-quiz:progress:${key}`
     : `subdivision-quiz:find-progress:${key}`;
+}
+
+function elapsedStorageKey(progressKey: string) {
+  return `${progressKey}:elapsed`;
 }
 
 export type LoadedProgress = {
@@ -15,7 +20,7 @@ export type LoadedProgress = {
 };
 
 export function loadProgress(progressKey: string, quizMode: QuizMode): LoadedProgress {
-  const raw = window.localStorage.getItem(progressKey);
+  const raw = readStorage(progressKey);
   const saved = raw ? JSON.parse(raw) : quizMode === "type" ? [] : {};
 
   if (quizMode === "type") {
@@ -74,5 +79,25 @@ export function saveProgress({
           stats: findStats,
         };
 
-  window.localStorage.setItem(progressKey, JSON.stringify(payload));
+  writeStorage(progressKey, JSON.stringify(payload));
+}
+
+/** Elapsed quiz time lives beside the progress so the progress payload keeps its shape. */
+export function loadElapsed(progressKey: string) {
+  const value = Number(readStorage(elapsedStorageKey(progressKey)));
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+export function saveElapsed(progressKey: string, elapsedMs: number) {
+  // Zero removes the entry so a reset can never be undone by a late save.
+  if (elapsedMs > 0) {
+    writeStorage(elapsedStorageKey(progressKey), String(Math.floor(elapsedMs)));
+  } else {
+    removeStorage(elapsedStorageKey(progressKey));
+  }
+}
+
+export function clearProgress(progressKey: string) {
+  removeStorage(progressKey);
+  removeStorage(elapsedStorageKey(progressKey));
 }

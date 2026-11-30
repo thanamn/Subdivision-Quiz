@@ -1,0 +1,2543 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-sm-01",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "5b1df330-d824-41fa-874c-fcb749eb01d2"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-01"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q206363"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012938"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4885"
+        }
+      ],
+      "names": [
+        {
+          "value": "Acquaviva",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4885",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Acquaviva",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-03T20:29:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Acquaviva",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4885",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Acquaviva",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-07-03T20:29:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-03T20:29:30Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:60b19877-d088-44a1-be79-50f608b67362",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-03T20:29:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.40243148803711,
+            43.936702728271484,
+            12.441065788269043,
+            43.95789337158203
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 304,
+          "sha256": "e65179c9c841099fe8fcc7addb66482e0f12f990b04857913ad59a7663ad0f84"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4885",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4885",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+            "sourceTimestamp": "2026-07-03T20:29:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4885",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-03T20:29:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-03T20:29:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-03T20:29:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "5b1df330-d824-41fa-874c-fcb749eb01d2",
+          "sourceTimestamp": "2026-07-03T20:29:30Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4885",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-02",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-02"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q206980"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012940"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4891"
+        }
+      ],
+      "names": [
+        {
+          "value": "Chiesanuova",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4891",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chiesanuova",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-04T19:27:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Chiesanuova",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-04T19:27:39Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-04T19:27:39Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1e0e41d4-84b2-4089-be21-26b8197c88fe",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-04T19:27:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.407570838928223,
+            43.90023422241211,
+            12.438288688659668,
+            43.93313980102539
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 275,
+          "sha256": "cf6350c95b4052527ae04664bd81777f891e8d042ec387e2ac3a32c3f9fee2c3"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4891",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4891",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+            "sourceTimestamp": "2026-09-04T19:27:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4891",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-04T19:27:39Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-04T19:27:39Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-04T19:27:39Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "1e72b9d1-9095-4375-8a6f-2ee9e9b31687",
+          "sourceTimestamp": "2026-09-04T19:27:39Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4891",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-03",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-03"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q202202"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012941"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4887"
+        }
+      ],
+      "names": [
+        {
+          "value": "Domagnano",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4887",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Domagnano",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Domagnano",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4887",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Domagnano",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-05-24T21:56:26Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b9dc66f5-5567-450a-98cb-ee8a4ed84e77",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.458791732788086,
+            43.93737030029297,
+            12.515924453735352,
+            43.9647102355957
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 452,
+          "sha256": "eb3b1c57f4f598f9563545d9991322f6823b7d6c8f3610fbfff0740f5b9c09be"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4887",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4887",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4887",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "2f0de6b8-e3cb-481f-aada-0fb6e7c897ae",
+          "sourceTimestamp": "2024-05-24T21:56:26Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4887",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-04",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-04"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q206356"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012942"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4888"
+        }
+      ],
+      "names": [
+        {
+          "value": "Faetano",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4888",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Faetano",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Faetano",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4888",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Faetano",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-05-24T21:56:26Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:00120f53-1e0f-4f46-bd7f-6554eab4f583",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.469887733459473,
+            43.91455841064453,
+            12.516959190368652,
+            43.947959899902344
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 409,
+          "sha256": "f408ec2c9a57b527448c0caff5234d68a670d852b3aa2ddf9680bc735e484797"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4888",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4888",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4888",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0e3b4ec5-969d-4d7b-8933-56cd22600cb5",
+          "sourceTimestamp": "2024-05-24T21:56:26Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4888",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-05",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-05"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q206968"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012943"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4890"
+        }
+      ],
+      "names": [
+        {
+          "value": "Fiorentino",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4890",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Fiorentino",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Fiorentino",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4890",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Fiorentino",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-05-24T21:56:26Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:e7193030-df10-4bb0-8afb-3de153ce9315",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.43130874633789,
+            43.89363098144531,
+            12.476391792297363,
+            43.92116928100586
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 376,
+          "sha256": "1d910c713664b4cfe1286bb7f83924ca5e35c19061e39c36ad316a5846877c56"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4890",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4890",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4890",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "874eb4a1-d3d1-4627-a9d5-b91d8df7fc68",
+          "sourceTimestamp": "2024-05-24T21:56:26Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4890",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-06",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "3409ba2f-789d-44c6-87b7-941101df5480"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-06"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q201368"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012939"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4883"
+        }
+      ],
+      "names": [
+        {
+          "value": "Borgo Maggiore",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4883",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Borgo Maggiore",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Borgo Maggiore",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4883",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Borgo Maggiore",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2024-05-24T21:56:26Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-05-24T21:56:26Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:2ed20379-49f3-4ed2-a4a4-2c8ffaa18cf2",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.432522773742676,
+            43.91855239868164,
+            12.480976104736328,
+            43.968196868896484
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 600,
+          "sha256": "9ebc2401053609f0121b198abb3cb14409d53511e7e7a263a9e6bf6c29a2ac0e"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4883",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4883",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4883",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-05-24T21:56:26Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "3409ba2f-789d-44c6-87b7-941101df5480",
+          "sourceTimestamp": "2024-05-24T21:56:26Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4883",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-07",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "87cc7338-36fc-46c0-81a4-b77987e4fa9b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-07"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1848"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012945"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4884"
+        }
+      ],
+      "names": [
+        {
+          "value": "San Marino",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4884",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Città di San Marino",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di San Marino Citta",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4884",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello Città di San Marino",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castillo Ciudad de San Marino",
+          "language": "es",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "سان مارینو کا کیسل سٹی",
+          "language": "ur",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "د سان مارینو کیسل ښار",
+          "language": "ps",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "قلعه شهر سان مارینو",
+          "language": "fa",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "قلعة مدينة سان مارينو",
+          "language": "ar",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-08-20T15:50:54Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-08-20T15:50:54Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:d7fa32dd-c146-4ee6-92c1-8f609a3916ad",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-20T15:50:54Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.411958694458008,
+            43.91413116455078,
+            12.456743240356445,
+            43.942588806152344
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 343,
+          "sha256": "da201d275662575e2843ad43e634b182b1f318099e0909ba778a6b5509d6e8e8"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4884",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4884",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+            "sourceTimestamp": "2026-08-20T15:50:54Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4884",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-08-20T15:50:54Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-08-20T15:50:54Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-08-20T15:50:54Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "87cc7338-36fc-46c0-81a4-b77987e4fa9b",
+          "sourceTimestamp": "2026-08-20T15:50:54Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4884",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-08",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e4355523-b57f-4cc4-83c1-72ae7428fd55"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-08"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q206962"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012944"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4889"
+        }
+      ],
+      "names": [
+        {
+          "value": "Montegiardino",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4889",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Montegiardino",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-12-21T05:27:23Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Montegiardino",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4889",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Montegiardino",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-12-21T05:27:23Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-12-21T05:27:23Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:95aec1ff-f0c5-40b1-a929-6a9b9cbfea1c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-12-21T05:27:23Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.46796989440918,
+            43.8953971862793,
+            12.495570182800293,
+            43.920963287353516
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 318,
+          "sha256": "9a72b506a88b0db5bb8b31a5cc9a61599924ab06417ba857d8b2a186bfdf4477"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4889",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4889",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+            "sourceTimestamp": "2025-12-21T05:27:23Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4889",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-12-21T05:27:23Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-12-21T05:27:23Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-12-21T05:27:23Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e4355523-b57f-4cc4-83c1-72ae7428fd55",
+          "sourceTimestamp": "2025-12-21T05:27:23Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4889",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sm-09",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "52b72f14-9d1d-4487-a02b-0d06942d7d30"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SM-09"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q185412"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3012946"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SMR-4886"
+        }
+      ],
+      "names": [
+        {
+          "value": "Serravalle",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SMR-4886",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Serravalle",
+          "language": "it",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-09T13:47:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Castello di Serravalle",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-09T13:47:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SM"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:b25f1541-0e46-45fe-81a0-25432ef4a86a",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-09T13:47:30Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SM",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-europe"
+        ],
+        "quizCollections": [
+          "quiz-san-marino-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:2364a205-7fc0-490a-a622-1a48f03ff290",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T13:47:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            12.448810577392578,
+            43.95603942871094,
+            12.515932083129883,
+            43.992042541503906
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 682,
+          "sha256": "f2d604f3f25075b9dc68e825a9ad693aabe5d27c4eb1b978be19041083d0736c"
+        },
+        {
+          "id": "natural-earth-adm1:SMR-4886",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4886",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+            "sourceTimestamp": "2026-10-09T13:47:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SMR-4886",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-09T13:47:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-09T13:47:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-09T13:47:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "52b72f14-9d1d-4487-a02b-0d06942d7d30",
+          "sourceTimestamp": "2026-10-09T13:47:30Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SMR-4886",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "San Marino replacement slice: the 9 current first-level divisions from Overture 2026-10-21.0 replace the 9 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

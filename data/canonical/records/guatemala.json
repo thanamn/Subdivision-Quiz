@@ -1,0 +1,6236 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-gt-01",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a1890cd8-e890-4499-9e0d-815c12097f78"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-01"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q695660"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214704"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1951"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "GU",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1951",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Guatemala",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1951",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Guatemala Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-07-05T01:16:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Guatemala",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-05T01:16:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Guatemala",
+          "language": "es",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+              "propertyPath": "/names/common/es",
+              "sourceTimestamp": "2026-07-05T01:16:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-05T01:16:41Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:6f17062f-adbd-41ae-9c63-92df5b3e5b53",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.75957489013672,
+            14.240036964416504,
+            -90.21097564697266,
+            14.915136337280273
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2877,
+          "sha256": "924fb5093f4297719e935a79111350857aa8f56b92195d0be57259239112877f"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1951",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1951",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1951",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a1890cd8-e890-4499-9e0d-815c12097f78",
+          "sourceTimestamp": "2026-07-05T01:16:41Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1951",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-02",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0cb66b1a-e707-4727-a297-e0b2070efc8d"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-02"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q795591"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214697"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1956"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PR",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1956",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "El Progreso",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1956",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "El Progreso",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-05-15T13:23:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Guastatoya",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1956",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de El Progreso",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1956",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-05-15T13:23:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:80cbcc4c-9349-4f6f-9261-1f0e36d6000b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-15T13:23:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.40518188476562,
+            14.667341232299805,
+            -89.79296875,
+            15.152790069580078
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1515,
+          "sha256": "84aa5ee140326639d68d782c2baaa96a08376416e558f04ac5d02808f5ef8dc1"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1956",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1956",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+            "sourceTimestamp": "2025-05-15T13:23:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1956",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-05-15T13:23:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-05-15T13:23:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-05-15T13:23:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0cb66b1a-e707-4727-a297-e0b2070efc8d",
+          "sourceTimestamp": "2025-05-15T13:23:43Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1956",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-03",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-03"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q508804"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214703"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1953"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1953",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Sacatepéquez",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1953",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sacatepéquez",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-28T15:16:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Sacatepequez",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1953",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-28T15:16:19Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3827ee8f-ad74-459c-b76a-27e843f56d43",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.88188934326172,
+            14.383428573608398,
+            -90.60919189453125,
+            14.721912384033203
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 253,
+          "sha256": "55e7fc8a7c275307faeea0f98b602240b9adae712d093bd80c7bb4892709467f"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1953",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1953",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1953",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "8291c007-f9e9-4a4a-805a-23bbeb0c69d4",
+          "sourceTimestamp": "2026-09-28T15:16:19Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1953",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-04",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-04"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q765975"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214715"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1949"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CM",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1949",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Chimaltenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1949",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chimaltenango",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-28T15:16:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chimaltenango",
+          "language": "es",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+              "propertyPath": "/names/common/es",
+              "sourceTimestamp": "2026-09-28T15:16:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Chimaltenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1949",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-28T15:16:19Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:33ea21c4-4a51-498e-b43c-efecb03a35d2",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.12867736816406,
+            14.3694429397583,
+            -90.61936950683594,
+            14.938499450683594
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 4299,
+          "sha256": "fec44c4dac68ebe2e9c39f00538001c58d69f456544c49775b08f9e592927282"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1949",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1949",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1949",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-28T15:16:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ba8cfd42-903b-488d-b6b8-54b783ab5c4d",
+          "sourceTimestamp": "2026-09-28T15:16:19Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1949",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-05",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a2de004d-41ac-4ebf-a290-61a7c21c234f"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-05"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q795587"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214714"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1950"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "ES",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1950",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Escuintla",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1950",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Escuintla",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-12-30T18:30:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Escuintla",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1950",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-12-30T18:30:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3a4a47d1-36f6-4663-bb32-c80857e317ee",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-12-30T18:30:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.53684997558594,
+            13.908743858337402,
+            -90.58136749267578,
+            14.474590301513672
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1677,
+          "sha256": "3f454e913b63d7818d4ab5b0d4361d40546bc566d5543d65ea4cf5f2ec7716d4"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1950",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1950",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+            "sourceTimestamp": "2025-12-30T18:30:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1950",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-12-30T18:30:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-12-30T18:30:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-12-30T18:30:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a2de004d-41ac-4ebf-a290-61a7c21c234f",
+          "sourceTimestamp": "2025-12-30T18:30:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1950",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-06",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "94cae3b1-237e-401b-abbe-ba5a67425e7c"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-06"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q885656"
+        },
+        {
+          "system": "osm-relation",
+          "value": "9565597"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1957"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SR",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1957",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Santa Rosa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1957",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Santa Rosa",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-05T01:16:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Santa Rosa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1957",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-05T01:16:41Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:f716fc50-45f9-4ddf-b3b7-49f234cf50f9",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.67398071289062,
+            13.795390129089355,
+            -90.04691314697266,
+            14.505146980285645
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 883,
+          "sha256": "c8dd299f82b43c3a6befd09ed5f93047bf290561f187997a41b2b1c3279b3a52"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1957",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1957",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1957",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-05T01:16:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "94cae3b1-237e-401b-abbe-ba5a67425e7c",
+          "sourceTimestamp": "2026-07-05T01:16:41Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1957",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-07",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "eabef2db-d4f9-4025-9698-0c4809a6565d"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-07"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q178136"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214713"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1954"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1954",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Sololá",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1954",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sololá",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-10-14T00:17:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sololá",
+          "language": "es",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+              "propertyPath": "/names/common/es",
+              "sourceTimestamp": "2024-10-14T00:17:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Solola",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1954",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tz'olöj Ya'",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2024-10-14T00:17:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-10-14T00:17:29Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:8fcfcdde-30f5-495b-8138-e36a9c6652af",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-10-14T00:17:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.50665283203125,
+            14.514365196228027,
+            -91.06858825683594,
+            14.893423080444336
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1757,
+          "sha256": "12f91b6806ae6b658b740858c62eec66ffee6ccc307368f82c61f09778456dc0"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1954",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1954",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+            "sourceTimestamp": "2024-10-14T00:17:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1954",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-10-14T00:17:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-10-14T00:17:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-10-14T00:17:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "eabef2db-d4f9-4025-9698-0c4809a6565d",
+          "sourceTimestamp": "2024-10-14T00:17:29Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1954",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-08",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "9372a0af-6b23-4c3c-8c9c-502d72d8806e"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-08"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q885644"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214709"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1955"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1955",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Totonicapán",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1955",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Totonicapán",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-10-05T16:59:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Totonicapan",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1955",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-10-05T16:59:00Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b75daffd-8480-43d1-8234-7e4c0fe19bcf",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.5557861328125,
+            14.823479652404785,
+            -91.17530822753906,
+            15.253473281860352
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1940,
+          "sha256": "e0e4626f9e8769ef8dcc8d0d1b324b5130427c951b1072450e790b1b5f549311"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1955",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1955",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1955",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "9372a0af-6b23-4c3c-8c9c-502d72d8806e",
+          "sourceTimestamp": "2025-10-05T16:59:00Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1955",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-09",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "c16ad5df-f515-4675-8718-d4bcf4a42a09"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-09"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q844502"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214710"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1945"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "QZ",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1945",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Quetzaltenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1945",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Quetzaltenango",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-10-05T16:59:00Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Quezaltenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1945",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Quetzaltenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1945",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-10-05T16:59:00Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:4707b323-c4e6-422e-8796-d299749397a4",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -92.13851165771484,
+            14.492971420288086,
+            -91.4032974243164,
+            15.225884437561035
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3003,
+          "sha256": "83ec21ceda911b96005147e1143a6a164747337e885721c3cdd09d13272324f0"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1945",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1945",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1945",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-10-05T16:59:00Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "c16ad5df-f515-4675-8718-d4bcf4a42a09",
+          "sourceTimestamp": "2025-10-05T16:59:00Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1945",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-10",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e628c596-5175-47bb-8c1a-8f11b86f8c8f"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-10"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q883734"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214696"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1952"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SU",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1952",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Suchitepéquez",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1952",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Suchitepéquez",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-11-02T01:34:37Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Suchitepequez",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1952",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-11-02T01:34:37Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:76a5e94c-25c8-4282-aa2b-2b1bd575209a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-02T01:34:37Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.67029571533203,
+            14.043109893798828,
+            -91.09330749511719,
+            14.70529556274414
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3760,
+          "sha256": "76065368952bf2954275aeaa5a6ff7aa86c0aaff8ca7b25d293c189ac5164396"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1952",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1952",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+            "sourceTimestamp": "2024-11-02T01:34:37Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1952",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-11-02T01:34:37Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-11-02T01:34:37Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-02T01:34:37Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e628c596-5175-47bb-8c1a-8f11b86f8c8f",
+          "sourceTimestamp": "2024-11-02T01:34:37Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1952",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-11",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-11"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q888307"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214711"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1946"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "RE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1946",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Retalhuleu",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1946",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Retalhuleu",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-09-30T14:38:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Retalhuleu",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1946",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-09-30T14:38:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:341c35bb-125e-493a-a740-1640a9998e64",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -92.16300201416016,
+            14.12376594543457,
+            -91.51530456542969,
+            14.71566104888916
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3782,
+          "sha256": "28484eef3b70d1b16500507c385bae9f6bc0f829c42d6c8506f697f7a9dd6c8d"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1946",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1946",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1946",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b3cc3df3-65c6-4b65-9b71-e339a7f848a0",
+          "sourceTimestamp": "2025-09-30T14:38:44Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1946",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-12",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-12"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q883907"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214707"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1947"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SM",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1947",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "San Marcos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1947",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Marcos",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-09-30T14:38:44Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Marcos",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1947",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-09-30T14:38:44Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:2dd03c6b-ec5b-4415-8116-4b2aa1b40507",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -92.22833251953125,
+            14.48488998413086,
+            -91.56851196289062,
+            15.421398162841797
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3368,
+          "sha256": "da6628236b76afaa0eda5501d2e61eb1387f1a1edabb265d0728b580cae49218"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1947",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1947",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1947",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-30T14:38:44Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a0b12c02-3d8e-46c0-aba9-0e04c0d317b4",
+          "sourceTimestamp": "2025-09-30T14:38:44Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1947",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-13",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "185c5014-b405-433b-a03b-7f9caafc172b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-13"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q842266"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214708"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1943"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "HU",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1943",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Huehuetenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1943",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Huehuetenango",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-10-11T13:04:22Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Huehuetenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1943",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-10-11T13:04:22Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:24bd1c0c-f7f7-4c3f-a0ab-0fd63151195b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-10-11T13:04:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -92.11614227294922,
+            15.138522148132324,
+            -91.04701232910156,
+            16.073936462402344
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2257,
+          "sha256": "cb95ffebf6c215cc7f13f161b8304838c29961b75212fb9c93394b0293e4af9f"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1943",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1943",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+            "sourceTimestamp": "2025-10-11T13:04:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1943",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-10-11T13:04:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-10-11T13:04:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-10-11T13:04:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "185c5014-b405-433b-a03b-7f9caafc172b",
+          "sourceTimestamp": "2025-10-11T13:04:22Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1943",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-14",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b0c957c4-09dc-416a-aae5-b15ec6a8b466"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-14"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q669802"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214700"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-3467"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "QC",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-3467",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Quiché",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-3467",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Quiché",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-11-21T22:24:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento del Quiche",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-3467",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Quiché",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-3467",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "K'iche'",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-11-21T22:24:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-11-21T22:24:19Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:69689155-2043-46d7-9b73-906e523c1594",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-21T22:24:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.3272476196289,
+            14.801934242248535,
+            -90.41790771484375,
+            16.07394027709961
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 7297,
+          "sha256": "a104ad982e8c99151817e7c8f890161f2e205e2fb5ac4f4756197e8ce4ebfae1"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-3467",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-3467",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+            "sourceTimestamp": "2025-11-21T22:24:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-3467",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-11-21T22:24:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-11-21T22:24:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-21T22:24:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b0c957c4-09dc-416a-aae5-b15ec6a8b466",
+          "sourceTimestamp": "2025-11-21T22:24:19Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-3467",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-15",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "11dd0130-817a-419d-898d-0398f6b39f56"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-15"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q504647"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214712"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1942"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "BV",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1942",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Baja Verapaz",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1942",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Baja Verapaz",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-11-30T18:45:36Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Baja Verapaz",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1942",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-11-30T18:45:36Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ad865159-a7df-4618-8e0c-8ac571f00580",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-30T18:45:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.81550598144531,
+            14.869329452514648,
+            -89.85935974121094,
+            15.342408180236816
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2713,
+          "sha256": "b3e39f97f5f6a6e32eb92a8f66c4de34557269aaf45c1fc090a85a45114b96fa"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1942",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1942",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+            "sourceTimestamp": "2024-11-30T18:45:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1942",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-11-30T18:45:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-11-30T18:45:36Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-11-30T18:45:36Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "11dd0130-817a-419d-898d-0398f6b39f56",
+          "sourceTimestamp": "2024-11-30T18:45:36Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1942",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-16",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-16"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q504637"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214695"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1948"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "AV",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1948",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Alta Verapaz",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1948",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Alta Verapaz",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-07-17T02:58:10Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Alta Verapaz",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1948",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-07-17T02:58:10Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:5ff40c69-145a-4b7d-b420-ebbd29dc008a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-17T02:58:10Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.8207015991211,
+            15.119658470153809,
+            -89.40836334228516,
+            16.073806762695312
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 5657,
+          "sha256": "42dd07519263e46e72692db61d304c1acf42769d18dbde4f68627a472552eb78"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1948",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1948",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+            "sourceTimestamp": "2026-07-17T02:58:10Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1948",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-07-17T02:58:10Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-07-17T02:58:10Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-07-17T02:58:10Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "4ab1dbdc-5bdf-4523-a924-8486da24ddd4",
+          "sourceTimestamp": "2026-07-17T02:58:10Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1948",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-17",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "461cee70-257a-40bf-9405-fad6895b27e7"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-17"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q466061"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214699"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1944"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PE",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1944",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Petén",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1944",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Petén",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-09-18T18:41:22Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento del Peten",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1944",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Petén",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1944",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-09-18T18:41:22Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b909c693-bf01-4041-88af-436a5a19cb0e",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-18T18:41:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -91.43995666503906,
+            15.847395896911621,
+            -89.15005493164062,
+            17.81659507751465
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 4711,
+          "sha256": "7a556d4d6b5a207f70cf35bb11945194632f0f306208c931a81d93e6d76f2980"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1944",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1944",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+            "sourceTimestamp": "2025-09-18T18:41:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1944",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-09-18T18:41:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-09-18T18:41:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-09-18T18:41:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "461cee70-257a-40bf-9405-fad6895b27e7",
+          "sourceTimestamp": "2025-09-18T18:41:22Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1944",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-18",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-18"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q693658"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214705"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1959"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "IZ",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1959",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Izabal",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1959",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Izabal",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-21T09:50:22Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Izabal",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1959",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-21T09:50:22Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:681982fa-f465-45bf-b5ff-67a0097735b6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-21T09:50:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.62687683105469,
+            15.06883716583252,
+            -88.23555755615234,
+            15.966547012329102
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2963,
+          "sha256": "657bcd2d1e107a3b1d9869fbbfbbfaf8afc5a3e39f8960e09e62923185d85f85"
+        },
+        {
+          "id": "overture-division-area:976fccbe-1564-4c60-854c-a7f3a4a52cf7",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-21T09:50:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -89.62687683105469,
+            15.06883716583252,
+            -88.21343994140625,
+            16.072357177734375
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2949,
+          "sha256": "365a455b631df9d352e561283a4ef8af697814a800eebf2fafcb114539433ce5"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1959",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1959",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+            "sourceTimestamp": "2026-09-21T09:50:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1959",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-21T09:50:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-21T09:50:22Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-21T09:50:22Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "05c2fe6a-8f07-443f-943d-12f9f15f1e8a",
+          "sourceTimestamp": "2026-09-21T09:50:22Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1959",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-19",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "accdbc88-814e-4bf6-af8b-9679912b2468"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-19"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q780784"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214698"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1963"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "ZA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1963",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Zacapa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1963",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Zacapa",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-08T01:26:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Zacapa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1963",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-08T01:26:20Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:a675f876-b05f-4a7d-9b68-6f9fa617b7ca",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-08T01:26:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.89974212646484,
+            14.742076873779297,
+            -89.15228271484375,
+            15.297831535339355
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2377,
+          "sha256": "a2e518f00011ec793b06e023d1753f6803292229fcd94c4943c61c3b63c4167f"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1963",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1963",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+            "sourceTimestamp": "2026-01-08T01:26:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1963",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-08T01:26:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-08T01:26:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-08T01:26:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "accdbc88-814e-4bf6-af8b-9679912b2468",
+          "sourceTimestamp": "2026-01-08T01:26:20Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1963",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-20",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "6c9a8654-eabd-4579-ae9b-b24539d9641a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-20"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q753037"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214702"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1960"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CQ",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1960",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Chiquimula",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1960",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chiquimula",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-08-27T00:34:24Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Chiquimula",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1960",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-08-27T00:34:24Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:41c0666f-38c7-4dad-838d-2af96b34f9aa",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-27T00:34:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.72041320800781,
+            14.40600299835205,
+            -89.13114929199219,
+            14.94983959197998
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3166,
+          "sha256": "84feab4e9d8baab79e4b9ccd9b64583ec52062973bd832defb15f250345aec05"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1960",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1960",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+            "sourceTimestamp": "2025-08-27T00:34:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1960",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-08-27T00:34:24Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-08-27T00:34:24Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-27T00:34:24Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "6c9a8654-eabd-4579-ae9b-b24539d9641a",
+          "sourceTimestamp": "2025-08-27T00:34:24Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1960",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-21",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-21"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q795441"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214706"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1961"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "JA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1961",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Jalapa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1961",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Jalapa",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-08T21:11:51Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Jalapa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1961",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-08T21:11:51Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ea13d596-5b46-4a8d-b1d2-0644472476ba",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-08T21:11:51Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.29486083984375,
+            14.429878234863281,
+            -89.6483383178711,
+            14.871861457824707
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1527,
+          "sha256": "ff081a06b12a87b96853185aa2c499c8ab55715f590f97670a4d810647de049c"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1961",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1961",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+            "sourceTimestamp": "2026-01-08T21:11:51Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1961",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-08T21:11:51Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-08T21:11:51Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-08T21:11:51Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "2d02d136-2747-4cd5-8e1b-dce5f934b4f6",
+          "sourceTimestamp": "2026-01-08T21:11:51Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1961",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-gt-22",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b690cad7-878f-41a7-8aba-86182e56293b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "GT-22"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q765984"
+        },
+        {
+          "system": "osm-relation",
+          "value": "214716"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "GTM-1962"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "JU",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "GTM-1962",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Jutiapa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1962",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Jutiapa",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-22T22:47:11Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Jutiapa",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "GTM-1962",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "GT"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:388f9999-c6d4-476d-bcce-320c5080c811",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-22T22:47:11Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:GT",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-guatemala-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b9c9d121-7c2d-4937-9242-a02b148420ad",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-22T22:47:11Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.29402160644531,
+            13.74006175994873,
+            -89.49849700927734,
+            14.563305854797363
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 4196,
+          "sha256": "7ca609799ae900cc6a40b12c35de8b66407eda929c3c287fae744b10427dc595"
+        },
+        {
+          "id": "natural-earth-adm1:GTM-1962",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1962",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+            "sourceTimestamp": "2026-04-22T22:47:11Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "GTM-1962",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-22T22:47:11Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-22T22:47:11Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-22T22:47:11Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b690cad7-878f-41a7-8aba-86182e56293b",
+          "sourceTimestamp": "2026-04-22T22:47:11Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "GTM-1962",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Guatemala replacement slice: the 22 current first-level divisions from Overture 2026-10-21.0 replace the 22 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

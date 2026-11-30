@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-aw-q21203",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "2f122d23-ce17-42ea-8136-08cfb9dac314"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q21203"
+        },
+        {
+          "system": "osm-relation",
+          "value": "1231749"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "ABW-5150"
+        }
+      ],
+      "names": [
+        {
+          "value": "Aruba",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "ABW-5150",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Aruba",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-13T13:07:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Aruba",
+          "language": "nl",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-13T13:07:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Aruba",
+          "language": "nl",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+              "propertyPath": "/names/common/nl",
+              "sourceTimestamp": "2026-10-13T13:07:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Aruba",
+          "language": "pap",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+              "propertyPath": "/names/common/pap",
+              "sourceTimestamp": "2026-10-13T13:07:19Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "AW"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:08dcf896-627e-46e8-9439-3d905390b7c3",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-13T13:07:19Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:AW",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-aruba-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:99462102-fc1e-40cf-b2ef-ef0e52f91a81",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T13:07:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            -70.26959228515625,
+            12.257827758789062,
+            -69.66122436523438,
+            12.823001861572266
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 760,
+          "sha256": "f1f78466af041cfb0f90e9615b56aafcb4603872a78bbaf22d596ef4ff5a9b34"
+        },
+        {
+          "id": "overture-division-area:e0bb107e-c517-4e96-a297-217c84737e53",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T13:07:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -70.06360626220703,
+            12.412154197692871,
+            -69.86672973632812,
+            12.623067855834961
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 19,
+          "sha256": "1527e81c1ed96e2304b466c33705dd914733b7b72d9b55e199039ed624eed78b"
+        },
+        {
+          "id": "natural-earth-adm1:ABW-5150",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ABW-5150",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+            "sourceTimestamp": "2026-10-13T13:07:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "ABW-5150",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-13T13:07:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-13T13:07:19Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T13:07:19Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "2f122d23-ce17-42ea-8136-08cfb9dac314",
+          "sourceTimestamp": "2026-10-13T13:07:19Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "ABW-5150",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Aruba replacement slice: the 1 current first-level divisions from Overture 2026-10-21.0 replace the 1 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

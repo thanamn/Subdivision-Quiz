@@ -1,0 +1,1128 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-mp-q1608103",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "40b55eb8-8a49-4dd6-af56-334cf7bb7909"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1608103"
+        },
+        {
+          "system": "osm-relation",
+          "value": "306007"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MNP-4940"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "NI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MNP-4940",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Northern Islands",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MNP-4940",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Northern Islands Municipality",
+          "language": "ch",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2024-12-10T13:12:52Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Notte Mariånas",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MNP-4940",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:831ec22f-5e34-490c-86c5-54af0d0474d4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2024-12-10T13:12:52Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-northern-mariana-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:54ec7309-01ae-41a3-a969-d0cda3b981a6",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T13:12:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            144.88636779785156,
+            16.006296157836914,
+            146.06411743164062,
+            20.55324363708496
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 82,
+          "sha256": "287d3ff00cb7853af53f90522961e07f3ad8188e1a80d27bef8c8bc8f61166b5"
+        },
+        {
+          "id": "overture-division-area:b78ae810-1652-43ff-bc1c-b144f598ef29",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T13:12:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            144.81332397460938,
+            15.947891235351562,
+            146.1544189453125,
+            20.61655616760254
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 529,
+          "sha256": "46e139cd9c0178bf867f4b9f0affc90e30b217c7e976c159613c905212381009"
+        },
+        {
+          "id": "natural-earth-adm1:MNP-4940",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4940",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+            "sourceTimestamp": "2024-12-10T13:12:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4940",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2024-12-10T13:12:52Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2024-12-10T13:12:52Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2024-12-10T13:12:52Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "40b55eb8-8a49-4dd6-af56-334cf7bb7909",
+          "sourceTimestamp": "2024-12-10T13:12:52Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MNP-4940",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Northern Mariana Islands replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mp-q27728202",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "dd6c2935-774b-472f-9867-073ec1d80b41"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q27728202"
+        },
+        {
+          "system": "osm-relation",
+          "value": "7393728"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MNP-4937"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "RO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MNP-4937",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Rota",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MNP-4937",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Rota Municipality",
+          "language": "ch",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-07-09T14:32:41Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:831ec22f-5e34-490c-86c5-54af0d0474d4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-07-09T14:32:41Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-northern-mariana-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:8567aa9f-f0c3-4217-8e24-b00f4a99f738",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-09T14:32:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            145.1211395263672,
+            14.110522270202637,
+            145.290283203125,
+            14.200262069702148
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 14,
+          "sha256": "62b88f1265433b7107733c4d6ffd552c8aee3bf97700c66c9f55136a09f8851f"
+        },
+        {
+          "id": "overture-division-area:c8c4096d-30e8-4e59-8bf9-18a78894c4e2",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-09T14:32:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            145.0580291748047,
+            14.036564826965332,
+            145.37448120117188,
+            14.266912460327148
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 86,
+          "sha256": "3dfe5b3004c610e8b5dda73146419312ce5dedc47fda72d4608c24a03e8b93d9"
+        },
+        {
+          "id": "natural-earth-adm1:MNP-4937",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4937",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+            "sourceTimestamp": "2025-07-09T14:32:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4937",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-07-09T14:32:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-07-09T14:32:41Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-09T14:32:41Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "dd6c2935-774b-472f-9867-073ec1d80b41",
+          "sourceTimestamp": "2025-07-09T14:32:41Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MNP-4937",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Northern Mariana Islands replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mp-q7808227",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q7808227"
+        },
+        {
+          "system": "osm-relation",
+          "value": "306005"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MNP-4938"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "TI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MNP-4938",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Tinian",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MNP-4938",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Tinian Municipality",
+          "language": "ch",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-07-09T14:33:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:831ec22f-5e34-490c-86c5-54af0d0474d4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-07-09T14:33:38Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-northern-mariana-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:87d1283f-edd3-46cb-a086-c217376f9cb0",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-09T14:33:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            145.46783447265625,
+            14.772688865661621,
+            145.7477569580078,
+            15.125018119812012
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 87,
+          "sha256": "7e0acf0bcac23a7d983cdb31cf583f44698c08d54a76ce448ba13c69a737e492"
+        },
+        {
+          "id": "overture-division-area:9c173fd6-760f-44e1-bed6-e9c851aaa1ac",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-09T14:33:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            145.53770446777344,
+            14.843754768371582,
+            145.67242431640625,
+            15.101134300231934
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 23,
+          "sha256": "252592c26fbc485aaa52a0a7b31ca65ad12ae64d531690e7864ebcd60c04ffbc"
+        },
+        {
+          "id": "natural-earth-adm1:MNP-4938",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4938",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+            "sourceTimestamp": "2025-07-09T14:33:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4938",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-07-09T14:33:38Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-07-09T14:33:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-07-09T14:33:38Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "81ebd94e-0185-4bc1-8fc5-aae6c8d85eba",
+          "sourceTimestamp": "2025-07-09T14:33:38Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MNP-4938",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Northern Mariana Islands replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-mp-q9332790",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "021a4f48-fec3-438a-a1f5-ce207d8e9575"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q9332790"
+        },
+        {
+          "system": "osm-relation",
+          "value": "306006"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "MNP-4939"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "MNP-4939",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Saipan",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "MNP-4939",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Saipan Municipality",
+          "language": "ch",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-08-16T19:29:14Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "MP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:831ec22f-5e34-490c-86c5-54af0d0474d4",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-08-16T19:29:14Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:MP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-oceania"
+        ],
+        "quizCollections": [
+          "quiz-northern-mariana-islands-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9f0062cf-e96d-4c71-91c5-9df89d90c0c8",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-16T19:29:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land",
+          "availability": "embedded-runtime",
+          "bbox": [
+            145.6895751953125,
+            15.091970443725586,
+            145.8300018310547,
+            15.28991413116455
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 24,
+          "sha256": "3eaa7d0968ed4b8031d47d3709055f33a65e84dc29c12e27beb2ea88232389dc"
+        },
+        {
+          "id": "overture-division-area:b5747b54-382f-47a3-9a91-20aa5c10f48a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-16T19:29:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "territorial",
+          "availability": "reference-only",
+          "bbox": [
+            145.57260131835938,
+            15.022904396057129,
+            145.9093780517578,
+            15.35783576965332
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 88,
+          "sha256": "f5a5eaa3ca2e10496752cf77ee7a64084b6fbd7679e9422dfba6bdbdf5aae32c"
+        },
+        {
+          "id": "natural-earth-adm1:MNP-4939",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4939",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+            "sourceTimestamp": "2025-08-16T19:29:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "MNP-4939",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-08-16T19:29:14Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-08-16T19:29:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-08-16T19:29:14Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "021a4f48-fec3-438a-a1f5-ce207d8e9575",
+          "sourceTimestamp": "2025-08-16T19:29:14Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "MNP-4939",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Northern Mariana Islands replacement slice: the 4 current first-level divisions from Overture 2026-10-21.0 replace the 4 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

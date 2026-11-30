@@ -1,12 +1,22 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type {
   CSSProperties,
   MouseEvent,
 } from "react";
-import { geoEqualEarth, geoMercator, geoPath } from "d3-geo";
+import { geoEqualEarth, geoMercator, geoPath, geoTransform } from "d3-geo";
+
 import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
+import { readStorage, writeStorage } from "../app/safeStorage";
 import type { SubdivisionFeature } from "../domain/types";
 import { MapControls } from "./MapControls";
 import {
@@ -20,6 +30,7 @@ import {
   HEIGHT,
   MAP_COLORS,
   MAP_MAX_ZOOM,
+  PROJECTION_KEY,
   TINY_MARKERS_KEY,
   WIDTH,
 } from "./mapConstants";
@@ -29,10 +40,11 @@ import {
   focusTransformForItem,
   hintBoxForFeature,
   nativeNameText,
+  centralLongitude,
   tinyMarkerForFeature,
   visibleTinyMarkerItems,
 } from "./mapGeometry";
-import type { PathDatum, QuizMapProps, TooltipState } from "./mapTypes";
+import type { MapProjection, PathDatum, QuizMapProps, TooltipState } from "./mapTypes";
 
 export { visibleTinyMarkerItems } from "./mapGeometry";
 
@@ -41,7 +53,97 @@ function initialTinyMarkersVisible() {
     return false;
   }
 
-  return window.localStorage.getItem(TINY_MARKERS_KEY) === "1";
+  return readStorage(TINY_MARKERS_KEY) === "1";
+}
+
+function initialProjection(): MapProjection {
+  // Mercator is the default; Equal Earth is the opt-in alternative.
+  return readStorage(PROJECTION_KEY) === "equal-earth" ? "equal-earth" : "mercator";
+}
+
+/** The world in Mercator reaches infinity at the poles, so it is framed between these latitudes. */
+const WORLD_MERCATOR_FRAME = {
+  type: "MultiPoint" as const,
+  coordinates: [
+    [-180, -58],
+    [180, 82],
+  ],
+};
+
+/**
+ * Mercator stretches without limit towards the poles, which turns Antarctica (whose outline
+ * runs to the pole) into a rectangle covering the whole map. Latitudes are held inside
+ * these bounds before projecting, so the continent is simply cut off at the bottom edge.
+ */
+const MERCATOR_LATITUDE_BOUNDS = { max: 85, min: -82 };
+const clampLatitude = geoTransform({
+  point(longitude: number, latitude: number) {
+    this.stream.point(
+      longitude,
+      Math.max(MERCATOR_LATITUDE_BOUNDS.min, Math.min(MERCATOR_LATITUDE_BOUNDS.max, latitude)),
+    );
+  },
+});
+
+const BASE_INSET = 18;
+const DEFAULT_VIEWPORT = {
+  height: HEIGHT,
+  insets: { bottom: BASE_INSET, left: BASE_INSET, right: BASE_INSET, top: BASE_INSET },
+  width: WIDTH,
+};
+
+type MapViewport = typeof DEFAULT_VIEWPORT;
+
+// Floating HUD panels and zoom buttons sit on top of the map, so the projection
+// is fitted into whatever space they leave clear.
+function measureViewport(shell: HTMLElement): MapViewport | null {
+  const width = Math.round(shell.clientWidth);
+  const height = Math.round(shell.clientHeight);
+  if (!width || !height) {
+    return null;
+  }
+
+  const shellRect = shell.getBoundingClientRect();
+  const stage = shell.closest(".map-stage");
+  const insets = { ...DEFAULT_VIEWPORT.insets };
+  const isFloating = (element: Element | null | undefined) =>
+    Boolean(element) && window.getComputedStyle(element as Element).position === "absolute";
+
+  const topPanel = stage?.querySelector<HTMLElement>(".type-map-hud, .find-map-hud");
+  const topBar = topPanel?.querySelector<HTMLElement>(".quiz-bar") ?? topPanel;
+  if (topBar && isFloating(topPanel)) {
+    insets.top = Math.max(insets.top, Math.round(topBar.getBoundingClientRect().bottom - shellRect.top) + 12);
+  }
+
+  const bottomPanel = stage?.querySelector<HTMLElement>(".map-session-hud");
+  if (bottomPanel && isFloating(bottomPanel)) {
+    insets.bottom = Math.max(
+      insets.bottom,
+      Math.round(shellRect.bottom - bottomPanel.getBoundingClientRect().top) + 12,
+    );
+  }
+
+  const controls = shell.querySelector<HTMLElement>(".zoom-controls");
+  if (controls) {
+    insets.right = Math.max(
+      insets.right,
+      Math.round(shellRect.right - controls.getBoundingClientRect().left) + 8,
+    );
+  }
+
+  const fits =
+    width - insets.left - insets.right > 160 && height - insets.top - insets.bottom > 160;
+  return { height, insets: fits ? insets : DEFAULT_VIEWPORT.insets, width };
+}
+
+function sameViewport(a: MapViewport, b: MapViewport) {
+  return (
+    Math.abs(a.width - b.width) < 8 &&
+    Math.abs(a.height - b.height) < 8 &&
+    (Object.keys(a.insets) as (keyof MapViewport["insets"])[]).every(
+      (side) => Math.abs(a.insets[side] - b.insets[side]) < 8,
+    )
+  );
 }
 
 function preventMapWheelScroll(event: WheelEvent) {
@@ -68,11 +170,14 @@ function QuizMap({
   onFeatureClick,
   onHover,
 }: QuizMapProps) {
+  const shellRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const handledFocusNonceRef = useRef(0);
   const mapGroupRef = useRef<SVGGElement | null>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const zoomScaleRef = useRef(1);
   const zoomFrameRef = useRef<number | null>(null);
+  const [size, setSize] = useState<MapViewport>(DEFAULT_VIEWPORT);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [zoomScale, setZoomScale] = useState(1);
   const [keyboardActiveId, setKeyboardActiveId] = useState<string | null>(null);
@@ -80,20 +185,34 @@ function QuizMap({
     initialTinyMarkersVisible,
   );
 
+  const [projectionKind, setProjectionKind] = useState<MapProjection>(initialProjection);
+
   const path = useMemo(() => {
-    const projection =
-      scope.kind === "world" ? geoEqualEarth() : geoMercator();
+    const projection = projectionKind === "equal-earth" ? geoEqualEarth() : geoMercator();
+    if (scope.kind !== "world") {
+      projection.rotate([-centralLongitude(features), 0]);
+    }
+    const frame =
+      projectionKind === "mercator" && scope.kind === "world"
+        ? WORLD_MERCATOR_FRAME
+        : featureCollection(features);
 
     projection.fitExtent(
       [
-        [18, 18],
-        [WIDTH - 18, HEIGHT - 18],
+        [size.insets.left, size.insets.top],
+        [size.width - size.insets.right, size.height - size.insets.bottom],
       ],
-      featureCollection(features),
+      frame as never,
     );
 
+    if (projectionKind === "mercator") {
+      return geoPath({
+        stream: (sink: never) => clampLatitude.stream(projection.stream(sink)),
+      } as never);
+    }
+
     return geoPath(projection);
-  }, [features, scope.kind]);
+  }, [features, projectionKind, scope.kind, size]);
 
   const pathData = useMemo<PathDatum[]>(
     () =>
@@ -201,13 +320,14 @@ function QuizMap({
     [focusFeatureId, pathData],
   );
 
-  const scopeResetKey = `${scope.kind}:${scope.value}:${features.length}`;
+  const scopeResetKey = `${scope.kind}:${scope.value}:${features.length}:${projectionKind}`;
 
   useEffect(() => {
-    window.localStorage.setItem(
-      TINY_MARKERS_KEY,
-      tinyMarkersVisible ? "1" : "0",
-    );
+    writeStorage(PROJECTION_KEY, projectionKind);
+  }, [projectionKind]);
+
+  useEffect(() => {
+    writeStorage(TINY_MARKERS_KEY, tinyMarkersVisible ? "1" : "0");
   }, [tinyMarkersVisible]);
 
   useEffect(() => {
@@ -270,6 +390,43 @@ function QuizMap({
     };
   }, []);
 
+  useLayoutEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) {
+      return undefined;
+    }
+
+    // The map is drawn in the container's own pixel space, so it fills a
+    // portrait phone as well as a wide desktop instead of letterboxing.
+    const measure = () => {
+      const next = measureViewport(shell);
+      if (next) {
+        setSize((current) => (sameViewport(current, next) ? current : next));
+      }
+    };
+
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      return undefined;
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(shell);
+    shell
+      .closest(".map-stage")
+      ?.querySelectorAll(".type-map-hud .quiz-bar, .find-map-hud, .map-session-hud")
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+    // Re-subscribe when the quiz mode swaps which HUD panel overlays the map.
+  }, [clickable]);
+
+  useEffect(() => {
+    zoomRef.current?.translateExtent([
+      [-size.width, -size.height],
+      [size.width * 2, size.height * 2],
+    ]);
+  }, [size]);
+
   useEffect(() => {
     if (!svgRef.current || !zoomRef.current) {
       return;
@@ -284,15 +441,23 @@ function QuizMap({
   }, [scopeResetKey]);
 
   useEffect(() => {
-    if (!focusItem || !focusRequestNonce || !svgRef.current || !zoomRef.current) {
+    if (
+      !focusItem ||
+      !focusRequestNonce ||
+      focusRequestNonce === handledFocusNonceRef.current ||
+      !svgRef.current ||
+      !zoomRef.current
+    ) {
       return;
     }
+
+    handledFocusNonceRef.current = focusRequestNonce;
 
     select(svgRef.current)
       .transition()
       .duration(520)
-      .call(zoomRef.current.transform, focusTransformForItem(focusItem));
-  }, [focusItem, focusRequestNonce]);
+      .call(zoomRef.current.transform, focusTransformForItem(focusItem, size));
+  }, [focusItem, focusRequestNonce, size]);
 
   function zoomBy(factor: number) {
     if (!svgRef.current || !zoomRef.current) {
@@ -464,7 +629,10 @@ function QuizMap({
   }, [handleFeatureKeyDown]);
 
   return (
-    <div className={isMultiCountryMap ? "map-shell is-multi-country" : "map-shell"}>
+    <div
+      ref={shellRef}
+      className={isMultiCountryMap ? "map-shell is-multi-country" : "map-shell"}
+    >
       {clickable ? (
         <p className="sr-only" id="map-keyboard-instructions">
           Use the arrow keys to move between subdivisions. Press Enter or Space to select.
@@ -473,12 +641,12 @@ function QuizMap({
       <svg
         ref={svgRef}
         className="quiz-map"
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${size.width} ${size.height}`}
         role={clickable ? "group" : "img"}
         aria-label="Interactive subdivision quiz map"
         aria-describedby={clickable ? "map-keyboard-instructions" : undefined}
       >
-        <rect className="map-water" width={WIDTH} height={HEIGHT} />
+        <rect className="map-water" width={size.width} height={size.height} />
         <g ref={mapGroupRef}>
           <MapShapes
             activeId={activeId}
@@ -549,6 +717,8 @@ function QuizMap({
         effectiveTinyMarkersVisible={effectiveTinyMarkersVisible}
         forceTinyMarkers={forceTinyMarkers}
         hasOptionalTinyMarkers={hasOptionalTinyMarkers}
+        projection={projectionKind}
+        setProjection={setProjectionKind}
         resetZoom={resetZoom}
         setTinyMarkersVisible={setTinyMarkersVisible}
         tinyMarkerToggleLabel={tinyMarkerToggleLabel}

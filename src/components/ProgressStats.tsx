@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { ListChecks } from "lucide-react";
-import type { CountrySummary, RegionSummary, Scope } from "../domain/types";
+import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
 import type { FindStats, QuizMode } from "../quiz/quizTypes";
 import { formatDuration } from "../quiz/useQuizTimer";
 
 export function ProgressStats({
+  collections,
   completedCount,
   countries,
   elapsed,
@@ -21,6 +22,7 @@ export function ProgressStats({
   setReviewOpen,
   total,
 }: {
+  collections: CollectionSummary[];
   completedCount: number;
   countries: CountrySummary[];
   elapsed: number;
@@ -49,7 +51,9 @@ export function ProgressStats({
               : ` across ${
                   scope.kind === "region"
                     ? regions.find((region) => region.name === scope.value)?.countries || 0
-                    : countries.length
+                    : scope.kind === "collection"
+                      ? collections.find((collection) => collection.id === scope.value)?.countries || 0
+                      : countries.length
                 } countries`}
           </span>
         </div>

@@ -1,0 +1,4347 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-sv-ah",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-AH"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q572993"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3623374"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1343"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "AH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1343",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Ahuachapán",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1343",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ahuachapán Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-01T21:10:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Ahuachapán",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-01T21:10:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Ahuachapan",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1343",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Ahuachapán",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-06-01T21:10:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-01T21:10:42Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ef9b8e91-da7a-4d0b-a73d-7e8a85d979c5",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -90.13796997070312,
+            13.663432121276855,
+            -89.69538879394531,
+            14.063567161560059
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2818,
+          "sha256": "d8391d4993eba9f4e9cd17f72c279dd79c25156ad6ad704d4bfe561f220487f4"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1343",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1343",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1343",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "369f7fbe-b3c6-4f7c-83fc-d30d72ee9b25",
+          "sourceTimestamp": "2026-06-01T21:10:42Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1343",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-ca",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "d04430df-0241-4b39-8f91-f47da2115a19"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-CA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q914058"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624451"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1344"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1344",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Cabañas",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1344",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cabañas Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-11-15T17:24:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cabañas",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-11-15T17:24:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Cabanas",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1344",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Cabañas",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-11-15T17:24:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-11-15T17:24:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:34afa9b3-e9ad-43c8-9a7e-44a2b9972bc9",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-15T17:24:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -88.98805236816406,
+            13.742236137390137,
+            -88.49169921875,
+            14.024497985839844
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1892,
+          "sha256": "a6f66c323c0bf1c61ace5efcf387bbf2397000dc895836fb6b143cc11d168ae9"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1344",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1344",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+            "sourceTimestamp": "2025-11-15T17:24:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1344",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-11-15T17:24:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-11-15T17:24:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-15T17:24:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "d04430df-0241-4b39-8f91-f47da2115a19",
+          "sourceTimestamp": "2025-11-15T17:24:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1344",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-ch",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "700791c8-095e-4e3f-9c23-50867d3fcf32"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-CH"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q522221"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624440"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1357"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CH",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1357",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Chalatenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1357",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chalatenango Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-11-15T16:58:28Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Chalatenango",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-11-15T16:58:28Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Chalatenango",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1357",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Chalatenango",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-11-15T16:58:28Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-11-15T16:58:28Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:1254a96b-8c39-46b2-96c9-cad8c31ba562",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-15T16:58:28Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.43453979492188,
+            13.9326171875,
+            -88.68146514892578,
+            14.420612335205078
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3679,
+          "sha256": "68c830c390add3533cd64a7a6625759b36e11f5700bf7ac316228610a14cb4b1"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1357",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1357",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+            "sourceTimestamp": "2025-11-15T16:58:28Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1357",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-11-15T16:58:28Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-11-15T16:58:28Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-15T16:58:28Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "700791c8-095e-4e3f-9c23-50867d3fcf32",
+          "sourceTimestamp": "2025-11-15T16:58:28Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1357",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-cu",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "0cd30dff-c690-48b6-b750-7b8b9e2097d1"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-CU"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1130677"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624439"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1345"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "CU",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1345",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Cuscatlán",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1345",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cuscatlán Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-06T07:18:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Cuscatlán",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-06T07:18:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Cuscatlan",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1345",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Cuscatlán",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-06T07:18:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-06T07:18:20Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9693863c-2da6-475e-bcf4-d11d69de60b0",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.16864013671875,
+            13.639806747436523,
+            -88.85850524902344,
+            14.077848434448242
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2219,
+          "sha256": "75fe2f998c138839911e9a0cb7f3068b97edc1eb650905276bd549d08dc99749"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1345",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1345",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1345",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "0cd30dff-c690-48b6-b750-7b8b9e2097d1",
+          "sourceTimestamp": "2026-01-06T07:18:20Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1345",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-li",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "69f94007-efbe-4b59-9129-b52311b1f7e8"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-LI"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q930820"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624113"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1346"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "LI",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1346",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "La Libertad",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1346",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "La Libertad Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-17T16:37:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "La Libertad",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-17T16:37:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de La Libertad",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1346",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de La Libertad",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-02-17T16:37:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-17T16:37:56Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:e98b55c0-89b3-42e9-932d-081d54a45c56",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.63163757324219,
+            13.425215721130371,
+            -89.14749145507812,
+            14.064730644226074
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 4142,
+          "sha256": "da5d9594acb09cb3e400edd0afe2a52f5f0888ec7d0d0ce388fc10766819edef"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1346",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1346",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1346",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "69f94007-efbe-4b59-9129-b52311b1f7e8",
+          "sourceTimestamp": "2026-02-17T16:37:56Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1346",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-mo",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-MO"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1122836"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3625421"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1351"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "MO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1351",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Morazán",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1351",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Morazán Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-20T04:05:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Morazán",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-20T04:05:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Morazan",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1351",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Morazán",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-04-20T04:05:12Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-20T04:05:12Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:f6ee14b3-e73e-45b0-b861-e11ced5a6296",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-20T04:05:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -88.2763900756836,
+            13.544122695922852,
+            -87.93022918701172,
+            14.000778198242188
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2740,
+          "sha256": "28e83450c2a12e8be6359232c138431d9baead9eb1b71a127f3b033ecf43e9e2"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1351",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1351",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+            "sourceTimestamp": "2026-04-20T04:05:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1351",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-20T04:05:12Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-20T04:05:12Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-20T04:05:12Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "4f2fdf1f-3f3e-41a6-9f1c-42218ca7ca4e",
+          "sourceTimestamp": "2026-04-20T04:05:12Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1351",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-pa",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "29806986-d9ae-426f-8d54-1505849e2e6e"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-PA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1129788"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624477"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1347"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "PA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1347",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "La Paz",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1347",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "La Paz Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-06T07:03:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "La Paz",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-06T07:03:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de La Paz",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1347",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de La Paz",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-06T07:03:50Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-06T07:03:50Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:90c51609-d8b3-47a3-b5df-705f15f9750b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T07:03:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.1727523803711,
+            13.262868881225586,
+            -88.77998352050781,
+            13.67087459564209
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2291,
+          "sha256": "9e0bd93ac80e97005f7494e11e04296312782567450f8dc3d94f19a5353395f6"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1347",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1347",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+            "sourceTimestamp": "2026-01-06T07:03:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1347",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-06T07:03:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-06T07:03:50Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T07:03:50Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "29806986-d9ae-426f-8d54-1505849e2e6e",
+          "sourceTimestamp": "2026-01-06T07:03:50Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1347",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-sa",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "a199664e-5853-4b03-8433-0a9f27d8fe37"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-SA"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q671158"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624100"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1358"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SA",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1358",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Santa Ana",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1358",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Santa Ana Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-23T14:04:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Santa Ana",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-23T14:04:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Santa Ana",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1358",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Santa Ana",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-04-23T14:04:03Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-23T14:04:03Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:ff90bef1-463a-4e64-b265-7038933fb9cf",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-23T14:04:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.74603271484375,
+            13.778169631958008,
+            -89.24872589111328,
+            14.451048851013184
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 4536,
+          "sha256": "95946a19c7f964a5c402add1614d3ad855f0c6b70b84c63980fd871df9c3bf2a"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1358",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1358",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+            "sourceTimestamp": "2026-04-23T14:04:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1358",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-23T14:04:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-23T14:04:03Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-23T14:04:03Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "a199664e-5853-4b03-8433-0a9f27d8fe37",
+          "sourceTimestamp": "2026-04-23T14:04:03Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1358",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-sm",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "f5d6870d-5f3a-4562-8494-c88983ed7520"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-SM"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q930804"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3625408"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1352"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SM",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1352",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "San Miguel",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1352",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Miguel Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-28T19:15:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Miguel",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-28T19:15:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Miguel",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1352",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Miguel",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-04-28T19:15:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-28T19:15:35Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:666a40ae-5005-497a-bd35-2d9c09e3ce6c",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -88.52883911132812,
+            13.167084693908691,
+            -88.01923370361328,
+            13.9189453125
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2961,
+          "sha256": "6e41e27817889b3a6e8d61c6758a22853442a1435511706af2ab4b3d250bd805"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1352",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1352",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1352",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "f5d6870d-5f3a-4562-8494-c88983ed7520",
+          "sourceTimestamp": "2026-04-28T19:15:35Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1352",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-so",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "d977665b-8320-4dff-8c25-36008001599b"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-SO"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q212540"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624092"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1348"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SO",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1348",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Sonsonate",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1348",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sonsonate Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-06-01T21:10:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sonsonate",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-06-01T21:10:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Sonsonate",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1348",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Sonsonate",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-06-01T21:10:42Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-06-01T21:10:42Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:7ea91eec-f176-490d-a637-36a154eca91b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.96281433105469,
+            13.51777458190918,
+            -89.44367218017578,
+            13.905242919921875
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2590,
+          "sha256": "4ec4a35f1ee5808ed782014f24d4db517e7477ef9170170129fb556942a50556"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1348",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1348",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1348",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-06-01T21:10:42Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "d977665b-8320-4dff-8c25-36008001599b",
+          "sourceTimestamp": "2026-06-01T21:10:42Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1348",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-ss",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b34c836c-5469-4cff-961d-494d362d704a"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-SS"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1543219"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624436"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1349"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SS",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1349",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "San Salvador",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1349",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Salvador Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-02-17T16:37:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Salvador",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-02-17T16:37:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Salvador",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1349",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Salvador",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-02-17T16:37:56Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-02-17T16:37:56Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:b80a4753-3db0-465d-8154-08f8722b72e4",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -89.2928695678711,
+            13.475532531738281,
+            -89.02544403076172,
+            14.064798355102539
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2901,
+          "sha256": "5ba17470b61757b8518c15998e4aa223eb0e967be669fa961eab04bcba5bf2ca"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1349",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1349",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1349",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-02-17T16:37:56Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b34c836c-5469-4cff-961d-494d362d704a",
+          "sourceTimestamp": "2026-02-17T16:37:56Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1349",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-sv",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-SV"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1130180"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3624468"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1353"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "SV",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1353",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "San Vicente",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1353",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Vicente Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-01-06T07:18:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "San Vicente",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-01-06T07:18:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Vicente",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1353",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de San Vicente",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-01-06T07:18:20Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-01-06T07:18:20Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:3bd1e69e-3f96-4b05-ab6e-bbf7226fe15d",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -88.9000015258789,
+            13.251934051513672,
+            -88.48594665527344,
+            13.80225944519043
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 2618,
+          "sha256": "07b74b3578edc42d3ca62faf0984796dabd21552ec6397e304863972c0dc2910"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1353",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1353",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1353",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-01-06T07:18:20Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "946c3951-5edb-434f-a1cf-ccadc2ae6dd2",
+          "sourceTimestamp": "2026-01-06T07:18:20Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1353",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-un",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-UN"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1130688"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3625432"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1350"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "UN",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1350",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "La Unión",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1350",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "La Unión Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-04-28T19:15:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "La Unión",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-04-28T19:15:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de La Union",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1350",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de La Unión",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-04-28T19:15:35Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-04-28T19:15:35Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:cf0dfb12-5a04-473b-a1a8-ca40d495a4fc",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -88.09188079833984,
+            13.143986701965332,
+            -87.68378448486328,
+            13.922257423400879
+          ],
+          "geometryType": "MULTIPOLYGON",
+          "vertexCount": 5329,
+          "sha256": "82650beb05cb0c33b0df2fb700c71759c2a4cc793a1a49da691fdd5e625bdaeb"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1350",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1350",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1350",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-04-28T19:15:35Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "ac1e3f96-ec3e-41de-bb16-0d3ed924c763",
+          "sourceTimestamp": "2026-04-28T19:15:35Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1350",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-sv-us",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "SV-US"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q1122748"
+        },
+        {
+          "system": "osm-relation",
+          "value": "3625389"
+        },
+        {
+          "system": "natural-earth-adm1",
+          "value": "SLV-1354"
+        }
+      ],
+      "codes": {
+        "postal": [
+          {
+            "value": "US",
+            "provenance": [
+              {
+                "sourceId": "natural-earth-admin1",
+                "release": "5.1.1",
+                "recordId": "SLV-1354",
+                "propertyPath": "/postal",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ]
+      },
+      "names": [
+        {
+          "value": "Usulután",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1354",
+              "propertyPath": "/name_en",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Usulután Department",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2025-11-27T18:16:06Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Usulután",
+          "language": "es",
+          "script": "Latn",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2025-11-27T18:16:06Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Usulutan",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "natural-earth-admin1",
+              "release": "5.1.1",
+              "recordId": "SLV-1354",
+              "propertyPath": "/names",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Departamento de Usulután",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2025-11-27T18:16:06Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "SV"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:adfa9189-2e5b-4d7e-9229-fda26e64f44c",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2025-11-27T18:16:06Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:SV",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-americas"
+        ],
+        "quizCollections": [
+          "quiz-el-salvador-first-level"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:2152b832-4d86-44ae-99c0-1ad126e404cf",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-27T18:16:06Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            -88.81395721435547,
+            13.159213066101074,
+            -88.12156677246094,
+            13.70593547821045
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 1435,
+          "sha256": "bb62917d9b96ba9c3967119821e91f67a4cfb279b785a46f71407c3c4811c482"
+        },
+        {
+          "id": "natural-earth-adm1:SLV-1354",
+          "source": {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1354",
+            "propertyPath": "/geometry",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "legacy",
+          "availability": "reference-only"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+            "sourceTimestamp": "2025-11-27T18:16:06Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "natural-earth-admin1",
+            "release": "5.1.1",
+            "recordId": "SLV-1354",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2025-11-27T18:16:06Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2025-11-27T18:16:06Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2025-11-27T18:16:06Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "5eed2a00-e1b9-4a92-8e7a-277b6d413f62",
+          "sourceTimestamp": "2025-11-27T18:16:06Z",
+          "retrievedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "natural-earth-admin1",
+          "release": "5.1.1",
+          "recordId": "SLV-1354",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "El Salvador replacement slice: the 14 current first-level divisions from Overture 2026-10-21.0 replace the 14 Natural Earth rows.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

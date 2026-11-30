@@ -1,0 +1,2137 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseLicense": "ODbL-1.0",
+  "databaseLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "records": [
+    {
+      "id": "sq-subdivision-np-p1",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "880b3a86-b799-4583-8a80-ac3382960ebf"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P1"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104008"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10489132"
+        }
+      ],
+      "names": [
+        {
+          "value": "Koshi",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Koshi Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-11T15:43:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Kosi",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 1",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-11T15:43:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "कोशी प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-11T15:43:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "कोशी प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-09-11T15:43:30Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-11T15:43:30Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:876892da-7ce5-42ef-89e8-4b9a78c97a21",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-11T15:43:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            86.1554946899414,
+            26.34775733947754,
+            88.2015380859375,
+            28.11343002319336
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 10110,
+          "sha256": "946d72a3b3962002409ab823519fc0b6c1f45b13f83cde33d3010c5d74233005"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+            "sourceTimestamp": "2026-09-11T15:43:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104008",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-11T15:43:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104008",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-11T15:43:30Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-11T15:43:30Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "880b3a86-b799-4583-8a80-ac3382960ebf",
+          "sourceTimestamp": "2026-09-11T15:43:30Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-np-p2",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "b4815241-5d17-45de-8775-731c6e2045e4"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P2"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104009"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10489318"
+        }
+      ],
+      "names": [
+        {
+          "value": "Madhesh",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Madhesh Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-09-30T17:38:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Madhes",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 2",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "मधेश प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-09-30T17:38:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "मधेश प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-09-30T17:38:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "मिथिला प्रदेश",
+          "script": "Deva",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-30T17:38:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Mithila Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-09-30T17:38:43Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-09-30T17:38:43Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:9761bf21-2db1-4446-932a-870849d2666b",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-30T17:38:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            84.48379516601562,
+            26.42243766784668,
+            87.01961517333984,
+            27.463747024536133
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 7308,
+          "sha256": "415c3a5506e2c8db812f8c86e6932a0558216e6ec89f85ba7f04228ee90711eb"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+            "sourceTimestamp": "2026-09-30T17:38:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104009",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-09-30T17:38:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104009",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-09-30T17:38:43Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-09-30T17:38:43Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "b4815241-5d17-45de-8775-731c6e2045e4",
+          "sourceTimestamp": "2026-09-30T17:38:43Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-np-p3",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "6fe904b9-0ca0-435a-88da-a440e95236a7"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P3"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104015"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10489317"
+        }
+      ],
+      "names": [
+        {
+          "value": "Bagmati",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bagamati Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 3",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "बागमती प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "बागमती प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bagamati Pradesh",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Bagmati Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-13T15:28:29Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:15dc4526-046e-4885-a30b-3740717f2cbb",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            83.91934967041016,
+            26.919065475463867,
+            86.57264709472656,
+            28.385833740234375
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 9091,
+          "sha256": "c9da15f7023ab4450d47cab1b1118224ba4bac1fbb8747d7155b430b5dee911c"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104015",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104015",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "6fe904b9-0ca0-435a-88da-a440e95236a7",
+          "sourceTimestamp": "2026-10-13T15:28:29Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-np-p4",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "c6f1e46c-1e42-4c56-9359-501a417de522"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P4"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104016"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10489605"
+        }
+      ],
+      "names": [
+        {
+          "value": "Gandaki",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gandaki Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 4",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "गण्डकी प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "गण्डकी प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Gandaki Pradesh",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-13T15:28:29Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-13T15:28:29Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:803f94a3-f4e4-4086-8929-f46880c6fc96",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            82.87510681152344,
+            27.43755340576172,
+            85.19783782958984,
+            29.331256866455078
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 5180,
+          "sha256": "8ee1d88051bbef07e6151f52fc76d58f90b84f59109823c090e0a95e5a54647f"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104016",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104016",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-13T15:28:29Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "c6f1e46c-1e42-4c56-9359-501a417de522",
+          "sourceTimestamp": "2026-10-13T15:28:29Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-np-p5",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "f04a3b00-5e67-451c-b5f5-f8b787164d32"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P5"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104014"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10493722"
+        }
+      ],
+      "names": [
+        {
+          "value": "Lumbini",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Lumbini Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 5",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "लुम्बिनी प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "लुम्बिनी प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Lumbini Pradesh",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-12T08:31:38Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:43f6b00f-69f7-4f89-8819-501b5c0f37ec",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            81.05976104736328,
+            27.330163955688477,
+            84.02845764160156,
+            28.86928367614746
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 6213,
+          "sha256": "6803aebd8412a6215a2683c00eac15c21f1bcf4bdd950d8efd71b41dac92991d"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104014",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104014",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "f04a3b00-5e67-451c-b5f5-f8b787164d32",
+          "sourceTimestamp": "2026-10-12T08:31:38Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-np-p6",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P6"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104017"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10493723"
+        }
+      ],
+      "names": [
+        {
+          "value": "Karnali",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Karnali Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 6",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "कर्णाली प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "कर्णाली प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Karnali Pradesh",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-12T08:31:38Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-12T08:31:38Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:31c460e1-f707-4651-b256-96667c9967bc",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            80.98091125488281,
+            28.16945457458496,
+            83.6799545288086,
+            30.446945190429688
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 5270,
+          "sha256": "6c9eab7fd6d7636dd9289711a28ac7731d4318fb37ca2760fa4a747b7997fc2a"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104017",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104017",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-12T08:31:38Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "e542412c-47a3-4bf7-8cda-44ce5b1f0f35",
+          "sourceTimestamp": "2026-10-12T08:31:38Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    },
+    {
+      "id": "sq-subdivision-np-p7",
+      "status": "active",
+      "identifiers": [
+        {
+          "system": "overture-gers",
+          "value": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf"
+        },
+        {
+          "system": "iso-3166-2",
+          "value": "NP-P7"
+        },
+        {
+          "system": "wikidata",
+          "value": "Q25104019"
+        },
+        {
+          "system": "osm-relation",
+          "value": "10488187"
+        }
+      ],
+      "names": [
+        {
+          "value": "Sudurpashchim",
+          "language": "en",
+          "script": "Latn",
+          "kind": "canonical",
+          "acceptedAsAnswer": true,
+          "displayEligible": true,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/display",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sudurpashchim Province",
+          "language": "en",
+          "script": "Latn",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+              "propertyPath": "/names/common/en",
+              "sourceTimestamp": "2026-10-07T09:48:14Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sudur Paschim",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Province No. 7",
+          "language": "en",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/names/aliases",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "सुदूरपश्चिम प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "official",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+              "propertyPath": "/names/primary",
+              "sourceTimestamp": "2026-10-07T09:48:14Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "सुदूरपश्चिम प्रदेश",
+          "language": "ne",
+          "script": "Deva",
+          "kind": "common",
+          "acceptedAsAnswer": true,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+              "propertyPath": "/names/common/ne",
+              "sourceTimestamp": "2026-10-07T09:48:14Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "value": "Sudurpashchim Pradesh",
+          "script": "Latn",
+          "kind": "alternate",
+          "acceptedAsAnswer": false,
+          "displayEligible": false,
+          "provenance": [
+            {
+              "sourceId": "overture-divisions",
+              "release": "2026-10-21.0",
+              "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+              "propertyPath": "/names/rules",
+              "sourceTimestamp": "2026-10-07T09:48:14Z",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "administration": {
+        "countryCodes": [
+          "NP"
+        ],
+        "level": 1
+      },
+      "relationships": {
+        "administrativeParents": [
+          {
+            "targetId": "overture-gers:05661c9d-68f5-4a26-a653-05f6ef959b50",
+            "role": "default-parent",
+            "provenance": [
+              {
+                "sourceId": "overture-divisions",
+                "release": "2026-10-21.0",
+                "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+                "propertyPath": "/parent_division_id",
+                "sourceTimestamp": "2026-10-07T09:48:14Z",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "sovereigns": [
+          {
+            "targetId": "iso-3166-1-alpha-2:NP",
+            "role": "sovereign",
+            "provenance": [
+              {
+                "sourceId": "project-editorial",
+                "propertyPath": "/relationships/sovereigns",
+                "retrievedAt": "2026-11-08"
+              }
+            ]
+          }
+        ],
+        "geographicRegions": [
+          "geo-south-asia"
+        ],
+        "quizCollections": [
+          "quiz-nepal-provinces"
+        ]
+      },
+      "geometryReferences": [
+        {
+          "id": "overture-division-area:fdf7aedd-ec27-4ca6-9081-822e443cc97a",
+          "source": {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T09:48:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          "variant": "land-and-territorial",
+          "availability": "embedded-runtime",
+          "bbox": [
+            80.05706787109375,
+            28.394319534301758,
+            81.80838012695312,
+            30.21971893310547
+          ],
+          "geometryType": "POLYGON",
+          "vertexCount": 3765,
+          "sha256": "8b9aaed627de0673e40bfc047f48425d83fe0ac1f5c88d15f25c80f0693068b3"
+        }
+      ],
+      "politicalPerspectives": [
+        {
+          "mode": "manual-review",
+          "entities": [],
+          "provenance": [
+            {
+              "sourceId": "project-editorial",
+              "propertyPath": "/politicalPerspectives",
+              "retrievedAt": "2026-11-08"
+            }
+          ]
+        }
+      ],
+      "fieldProvenance": {
+        "/identifiers": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+            "sourceTimestamp": "2026-10-07T09:48:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104019",
+            "propertyPath": "/identifiers/wikidata",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/names": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+            "propertyPath": "/names",
+            "sourceTimestamp": "2026-10-07T09:48:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "wikidata",
+            "recordId": "Q25104019",
+            "propertyPath": "/labels/en",
+            "url": "https://www.wikidata.org/",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/administration": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+            "propertyPath": "/admin_level",
+            "sourceTimestamp": "2026-10-07T09:48:14Z",
+            "retrievedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/administration",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/geographicRegions": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/geographicRegions",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/relationships/quizCollections": [
+          {
+            "sourceId": "project-editorial",
+            "propertyPath": "/relationships/quizCollections",
+            "retrievedAt": "2026-11-08"
+          }
+        ],
+        "/geometryReferences": [
+          {
+            "sourceId": "overture-divisions",
+            "release": "2026-10-21.0",
+            "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+            "propertyPath": "/geometry",
+            "sourceTimestamp": "2026-10-07T09:48:14Z",
+            "retrievedAt": "2026-11-08"
+          }
+        ]
+      },
+      "sourceSnapshots": [
+        {
+          "sourceId": "overture-divisions",
+          "release": "2026-10-21.0",
+          "recordId": "cc4b4e52-bdf6-4d51-a713-5d9f75d5d8cf",
+          "sourceTimestamp": "2026-10-07T09:48:14Z",
+          "retrievedAt": "2026-11-08"
+        }
+      ],
+      "review": {
+        "reason": "Nepal replacement slice: Natural Earth still uses the pre-2015 zone model, so the seven current provinces come from Overture. All 14 legacy rows are retired because no zone corresponds to a province, which means saved Nepal progress cannot carry over.",
+        "reviewedAt": "2026-11-08",
+        "sourceUrl": "https://docs.overturemaps.org/schema/reference/divisions/division/",
+        "sourceLicense": "ODbL-1.0"
+      }
+    }
+  ]
+}

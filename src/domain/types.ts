@@ -1,4 +1,5 @@
 import type { Feature, Geometry } from "geojson";
+import type { RuntimeNameCandidate } from "./canonical";
 
 export type RawAdmin1Properties = {
   adm1_code?: string;
@@ -49,6 +50,14 @@ export type RawAdmin1Properties = {
   postal?: string;
   iso_3166_2?: string;
   wikidataid?: string;
+  canonical_id?: string;
+  overture_id?: string;
+  canonical_source_release?: string;
+  canonical_wikidata_id?: string;
+  canonical_names?: RuntimeNameCandidate[];
+  /** Region overrides baked in by the build for units that follow their physical region. */
+  geo_region?: string;
+  geo_subregion?: string;
 };
 
 export type NativeName = {
@@ -78,12 +87,18 @@ export type SubdivisionMediaData = {
 
 export type SubdivisionProperties = {
   id: string;
+  canonicalId?: string;
   adm1Code: string;
   countryCode: string;
   countryIso2?: string;
   country: string;
   region: string;
   subregion: string;
+  /** The country's own region, unaffected by per-unit overrides. */
+  countryRegion?: string;
+  countrySubregion?: string;
+  /** Sovereign state, limited-recognition state, territory, or other special area. */
+  entityType?: "sovereign" | "limited-recognition" | "territory" | "other";
   name: string;
   localNames: string[];
   nativeNames: NativeName[];
@@ -91,10 +106,14 @@ export type SubdivisionProperties = {
   typeEn: string;
   code?: string;
   wikidataId?: string;
+  overtureId?: string;
+  canonicalSourceRelease?: string;
+  canonicalWikidataId?: string;
   postal?: string;
   longitude?: number;
   latitude?: number;
   aliases: string[];
+  nameCandidates?: RuntimeNameCandidate[];
   colorIndex: number;
 };
 
@@ -103,6 +122,7 @@ export type SubdivisionFeature = Feature<Geometry, SubdivisionProperties>;
 export type Scope =
   | { kind: "world"; value: "world" }
   | { kind: "region"; value: string }
+  | { kind: "collection"; value: string }
   | { kind: "country"; value: string };
 
 export type CountrySummary = {
@@ -110,7 +130,15 @@ export type CountrySummary = {
   name: string;
   region: string;
   subregion: string;
+  entityType?: "sovereign" | "limited-recognition" | "territory" | "other";
   count: number;
+};
+
+export type CollectionSummary = {
+  id: string;
+  name: string;
+  count: number;
+  countries: number;
 };
 
 export type RegionSummary = {

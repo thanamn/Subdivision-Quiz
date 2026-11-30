@@ -1,4 +1,4 @@
-import { CheckCircle2, Globe2, MapPinned, MousePointer2, X } from "lucide-react";
+import { CheckCircle2, MapPinned, MousePointer2, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 export function TutorialOverlay({
@@ -72,11 +72,6 @@ export function TutorialOverlay({
         >
           <X size={18} aria-hidden="true" />
         </button>
-
-        <div className="tutorial-kicker">
-          <Globe2 size={18} aria-hidden="true" />
-          <span>How to play</span>
-        </div>
 
         <h2 id="tutorial-title">
           <span>First-level divisions</span>

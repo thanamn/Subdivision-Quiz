@@ -194,7 +194,7 @@ beforeEach(() => {
   window.localStorage.clear();
   window.history.pushState(null, "", "/");
   installFetchMock();
-  vi.spyOn(window, "confirm").mockReturnValue(true);
+  vi.spyOn(window, "confirm");
   vi.spyOn(Math, "random").mockReturnValue(0);
 });
 
@@ -252,6 +252,50 @@ describe("App loading and shell", () => {
     await screen.findByRole("heading", { level: 2, name: "Japan" });
     expect(screen.getByRole("button", { name: "Click" })).toHaveClass("is-active");
     expect(window.location.search).toBe("?country=JPN&mode=find");
+  });
+
+  it("lets an explicit ?mode=type override a saved Click preference", async () => {
+    window.localStorage.setItem(QUIZ_MODE_KEY, "find");
+    await renderLoaded("/?country=JPN&mode=type");
+
+    await screen.findByRole("heading", { level: 2, name: "Japan" });
+    expect(screen.getByRole("button", { name: "Type" })).toHaveClass("is-active");
+    expect(screen.getByRole("button", { name: "Type" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Click" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(window.location.search).toBe("?country=JPN&mode=type");
+  });
+
+  it("opens the World scope from an explicit URL even with another scope saved", async () => {
+    window.localStorage.setItem(
+      "subdivision-quiz:last-scope",
+      JSON.stringify({ kind: "country", value: "JPN" }),
+    );
+    await renderLoaded("/?scope=world&mode=type");
+
+    await screen.findByRole("heading", { level: 2, name: "World" });
+    expect(window.location.search).toBe("?scope=world&mode=type");
+  });
+
+  it("keeps working when localStorage is blocked", async () => {
+    const blocked = () => {
+      throw new DOMException("blocked", "SecurityError");
+    };
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(blocked);
+
+    await renderLoaded("/?country=MEX&mode=type");
+
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Mexico" }),
+    ).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Type a subdivision")).toBeInTheDocument();
   });
 
   it("switches quiz modes and persists the current mode", async () => {
@@ -349,7 +393,6 @@ describe("App loading and shell", () => {
       name: "First-level divisions around the world",
     });
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText("How to play")).toBeInTheDocument();
     expect(
       within(dialog).getByText(
         "Many names can work for the same place, like Hokkaidō, Hokkaido, or 北海道.",
@@ -412,6 +455,80 @@ describe("App Type mode", () => {
     expect(metricValue("found")).toBe("0");
   });
 
+  it("does not auto-add a short name while a longer name is still being typed", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    await renderLoaded("/?scope=world&mode=type");
+
+    const input = screen.getByPlaceholderText("Type a subdivision");
+    await user.type(input, "Mon");
+
+    expect(metricValue("found")).toBe("0");
+    expect(input).toHaveValue("Mon");
+    expect(screen.getByText(/Press Enter to add "Mon"/)).toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+
+    expect(metricValue("found")).toBe("1");
+    expect(screen.getByText("Added Mon State.")).toBeInTheDocument();
+  });
+
+  it("still completes a longer name that starts with a short one", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    await renderLoaded("/?scope=world&mode=type");
+
+    await user.type(screen.getByPlaceholderText("Type a subdivision"), "Monaghan");
+
+    await screen.findByText("Added Monaghan.");
+    expect(metricValue("found")).toBe("1");
+  });
+
+  it("restores elapsed time from the previous session and clears it on reset", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    window.localStorage.setItem(
+      "subdivision-quiz:progress:country:MEX",
+      JSON.stringify(["MEX-2727"]),
+    );
+    window.localStorage.setItem(
+      "subdivision-quiz:progress:country:MEX:elapsed",
+      "125000",
+    );
+    await renderLoaded("/?country=MEX&mode=type");
+
+    await waitFor(() => expect(metricValue("time")).toBe("2:05"));
+
+    await user.click(screen.getByText("Options"));
+    await user.click(screen.getByRole("button", { name: "Reset progress" }));
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "Reset progress" }),
+    );
+
+    await waitFor(() => expect(metricValue("time")).toBe("0:00"));
+    expect(
+      window.localStorage.getItem("subdivision-quiz:progress:country:MEX:elapsed"),
+    ).toBeNull();
+  });
+
+  it("closes the Options menu with Escape and outside clicks", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(TUTORIAL_KEY, "1");
+    await renderLoaded("/?country=MEX&mode=type");
+
+    const menu = document.querySelector("details.session-menu") as HTMLDetailsElement;
+    await user.click(screen.getByText("Options"));
+    await waitFor(() => expect(menu.open).toBe(true));
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(menu.open).toBe(false));
+
+    await user.click(screen.getByText("Options"));
+    await waitFor(() => expect(menu.open).toBe(true));
+    await user.click(document.body);
+    await waitFor(() => expect(menu.open).toBe(false));
+  });
+
   it("surfaces ambiguous world guesses without choosing one automatically", async () => {
     const user = userEvent.setup();
     await renderLoaded("/?mode=type");
@@ -440,7 +557,10 @@ describe("App Type mode", () => {
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
 
-    expect(window.confirm).toHaveBeenCalledWith("Restart the Mexico quiz?");
+    expect(screen.getByRole("alertdialog")).toHaveTextContent("Restart the Mexico quiz?");
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "Reset progress" }),
+    );
     await waitFor(() => expect(window.localStorage.getItem(activeKey)).toBe("[]"));
     expect(window.localStorage.getItem(otherKey)).toBe(JSON.stringify(["keep-me"]));
     expect(screen.getByText("Progress reset.")).toBeInTheDocument();
@@ -599,11 +719,27 @@ describe("App Find mode", () => {
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
 
-    expect(window.confirm).toHaveBeenCalledWith("Restart the Japan quiz?");
+    let dialog = screen.getByRole("alertdialog");
+    expect(dialog).toHaveTextContent("Restart the Japan quiz?");
+    await user.click(within(dialog).getByRole("button", { name: "Reset progress" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(screen.getByText("Progress reset.")).toBeInTheDocument();
 
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "End and reveal" }));
+
+    dialog = screen.getByRole("alertdialog");
+    expect(dialog).toHaveTextContent("End the Japan quiz and reveal the remaining answers?");
+    await user.click(within(dialog).getByRole("button", { name: "Keep playing" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(screen.queryByText("Quiz ended")).not.toBeInTheDocument();
+
+    await user.click(screen.getByText("Options"));
+    await user.click(screen.getByRole("button", { name: "End and reveal" }));
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "End and reveal" }),
+    );
+    expect(window.confirm).not.toHaveBeenCalled();
 
     expect(screen.getByText("Quiz ended. The remaining subdivisions are revealed.")).toBeInTheDocument();
     expect(screen.getAllByText("Quiz ended").length).toBeGreaterThan(0);

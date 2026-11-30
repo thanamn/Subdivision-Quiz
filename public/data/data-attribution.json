@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "runtimeFiles": [
+    {
+      "path": "data/admin1.topo.json",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "sources": [
+        "overture-divisions",
+        "natural-earth-admin1",
+        "wikidata",
+        "project-editorial"
+      ],
+      "attribution": "Overture Maps Foundation and contributors; Natural Earth; Wikidata; Subdivision Quiz editorial data",
+      "notes": "Japan and Mexico use canonical Overture identity/name metadata with Natural Earth runtime geometry; Indonesia, Kazakhstan, Nepal, Myanmar, Latvia, Norway, the Philippines and North Macedonia use Overture 2026-10-21.0 balanced land geometry with canonical identity and names; other jurisdictions remain legacy fallbacks."
+    },
+    {
+      "path": "data/country-regions.json",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "sources": [
+        "world-countries",
+        "project-editorial"
+      ],
+      "attribution": "mledoze/countries contributors; Subdivision Quiz editorial data"
+    },
+    {
+      "path": "data/subdivision-media.json",
+      "license": "per-asset",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "sources": [
+        "wikimedia-commons",
+        "project-editorial"
+      ],
+      "attribution": "Per-asset creator, license, and attribution fields in subdivision-media.json",
+      "notes": "Flags and emblems remain independently licensed and do not inherit the geographic database license."
+    }
+  ]
+}

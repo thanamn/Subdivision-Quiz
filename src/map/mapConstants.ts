@@ -7,6 +7,7 @@ export const FOCUS_TINY_MIN_ZOOM = 28;
 export const FOCUS_PADDING_X = 140;
 export const FOCUS_PADDING_Y = 110;
 export const TINY_MARKERS_KEY = "subdivision-quiz:tiny-markers";
+export const PROJECTION_KEY = "subdivision-quiz:projection";
 export const TINY_GEOGRAPHIC_AREA = 0.0000015;
 export const TINY_PROJECTED_MAX_SIDE = 24;
 export const TINY_PROJECTED_MAX_AREA = 130;

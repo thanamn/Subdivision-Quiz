@@ -6,7 +6,14 @@ import type {
   SubdivisionFeature,
   SubdivisionProperties,
 } from "../domain/types";
-import { compactAliases, removeEnglishTypeWords, splitAliases } from "./aliases";
+import {
+  compactAliases,
+  filterAlternateNames,
+  isCodeLikeAbbreviation,
+  removeEnglishTypeWords,
+  splitAliases,
+} from "./aliases";
+import { entityFor } from "./entities";
 import { normalizeGuess } from "./normalization";
 import {
   DISPLAY_NAME_OVERRIDES,
@@ -184,6 +191,16 @@ function naturalEarthNativeNames(
   return names;
 }
 
+// Natural Earth joins alternative administrative types with "|" ("Commune|Municipality").
+function formatTypeLabel(value?: string) {
+  const parts = (value || "")
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  return parts.length ? parts.join(" / ") : "Subdivision";
+}
+
 function toSubdivisionFeature(
   feature: RawSubdivisionFeature,
   index: number,
@@ -192,6 +209,7 @@ function toSubdivisionFeature(
   const raw = feature.properties;
   const countryCode = raw.adm0_a3 || "UNK";
   const countryInfo = countryRegions[countryCode];
+  const entity = entityFor(countryCode);
   const country = countryInfo?.name || raw.admin || raw.geonunit || countryCode;
   const name = bestEnglishName(raw);
 
@@ -218,36 +236,60 @@ function toSubdivisionFeature(
       name,
     ),
   );
-  const aliases = compactAliases([
-    name,
-    raw.name,
-    validNameEnAlias(raw, name),
-    raw.name_alt,
-    fallbackLocalNativeName?.name,
-    raw.gn_name,
-    ...(raw.adm1_code ? EXTRA_ALIAS_OVERRIDES[raw.adm1_code] || [] : []),
-    ...nativeNames.map((nativeName) => nativeName.name),
-  ]);
+  const nameCandidates = raw.canonical_names?.length
+    ? raw.canonical_names.map((candidate) => ({ ...candidate }))
+    : undefined;
+  const aliases = nameCandidates
+    ? compactAliases(
+        nameCandidates
+          .filter((candidate) => candidate.acceptedAsAnswer)
+          .map((candidate) => candidate.value),
+      )
+    : compactAliases([
+        name,
+        // `name` is Natural Earth's own spelling, so only stored codes are dropped here.
+        ...splitAliases(raw.name).filter((alias) => !isCodeLikeAbbreviation(alias)),
+        validNameEnAlias(raw, name),
+        ...filterAlternateNames([raw.name_alt], {
+          corroboratingValues: [raw.name, raw.name_en, raw.gn_name, raw.name_local],
+          primaryName: name,
+        }),
+        fallbackLocalNativeName?.name,
+        ...filterAlternateNames([raw.gn_name], {
+          corroboratingValues: [raw.name, raw.name_en, raw.name_alt, raw.name_local],
+          primaryName: name,
+        }),
+        ...(raw.adm1_code ? EXTRA_ALIAS_OVERRIDES[raw.adm1_code] || [] : []),
+        ...nativeNames.map((nativeName) => nativeName.name),
+      ]);
 
   const properties: SubdivisionProperties = {
     id: raw.adm1_code || `${countryCode}-${index}`,
+    canonicalId: raw.canonical_id,
     adm1Code: raw.adm1_code || `${countryCode}-${index}`,
     countryCode,
     countryIso2: raw.iso_a2,
     country,
-    region: countryInfo?.region || "Other",
-    subregion: countryInfo?.subregion || "Other",
+    region: raw.geo_region || entity?.continent || countryInfo?.region || "Other",
+    subregion: raw.geo_subregion || countryInfo?.subregion || "Other",
+    countryRegion: entity?.continent || countryInfo?.region || "Other",
+    entityType: entity?.entityType,
+    countrySubregion: countryInfo?.subregion || "Other",
     name,
     localNames,
     nativeNames,
-    type: raw.type || raw.type_en || "Subdivision",
-    typeEn: raw.type_en || raw.type || "Subdivision",
+    type: formatTypeLabel(raw.type || raw.type_en),
+    typeEn: formatTypeLabel(raw.type_en || raw.type),
     code: raw.iso_3166_2,
     wikidataId: raw.wikidataid,
+    overtureId: raw.overture_id,
+    canonicalSourceRelease: raw.canonical_source_release,
+    canonicalWikidataId: raw.canonical_wikidata_id,
     postal: raw.postal,
     longitude: raw.longitude,
     latitude: raw.latitude,
     aliases,
+    nameCandidates,
     colorIndex: preferredCountryColorIndex(countryCode, COLOR_PALETTE_SIZE),
   };
 

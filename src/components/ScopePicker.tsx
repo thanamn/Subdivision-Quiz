@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useId,
   useMemo,
@@ -7,14 +8,16 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Check, ChevronDown, Globe2, MapPinned, Search } from "lucide-react";
-import type { CountrySummary, RegionSummary, Scope } from "../domain/types";
-import { normalizeGuess } from "../geo";
+import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
+import { isTerritoryType, normalizeGuess } from "../geo";
 import type { QuizMode } from "../quiz/quizTypes";
 import { QuizModeSwitch } from "./QuizModeSwitch";
 
-type ScopeCategory = "country" | "region";
+type ScopeCategory = "country" | "region" | "collection";
+type ScopeOption = CountrySummary | RegionSummary | CollectionSummary;
 
 export function ScopePicker({
+  collections,
   countries,
   quizMode,
   regions,
@@ -22,6 +25,7 @@ export function ScopePicker({
   setQuizMode,
   setScope,
 }: {
+  collections: CollectionSummary[];
   countries: CountrySummary[];
   quizMode: QuizMode;
   regions: RegionSummary[];
@@ -36,33 +40,61 @@ export function ScopePicker({
   const searchRef = useRef<HTMLInputElement | null>(null);
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<ScopeCategory>(
-    scope.kind === "region" ? "region" : "country",
+    scope.kind === "region" || scope.kind === "collection" ? scope.kind : "country",
   );
   const [query, setQuery] = useState("");
   const [highlightIndex, setHighlightIndex] = useState(0);
+  const [showTerritories, setShowTerritories] = useState(false);
 
   const currentLabel = useMemo(() => {
     if (scope.kind === "country") {
       return countries.find((country) => country.code === scope.value)?.name || scope.value;
     }
 
+    if (scope.kind === "collection") {
+      return collections.find((collection) => collection.id === scope.value)?.name || scope.value;
+    }
+
     return scope.kind === "region" ? scope.value : "World";
-  }, [countries, scope]);
+  }, [collections, countries, scope]);
 
   const normalizedQuery = normalizeGuess(query);
-  const options = useMemo(() => {
+  const matches = useMemo(() => {
     if (category === "region") {
       return regions.filter((region) =>
         normalizeGuess(region.name).includes(normalizedQuery),
       );
     }
 
-    return countries.filter((country) => {
+    if (category === "collection") {
+      return collections.filter((collection) =>
+        normalizeGuess(collection.name).includes(normalizedQuery),
+      );
+    }
+
+    // countries first, territories and special areas after them
+    const found = countries.filter((country) => {
       const name = normalizeGuess(country.name);
       const code = normalizeGuess(country.code);
       return name.includes(normalizedQuery) || code === normalizedQuery;
     });
-  }, [category, countries, normalizedQuery, regions]);
+    return [
+      ...found.filter((country) => !isTerritoryType(country.entityType)),
+      ...found.filter((country) => isTerritoryType(country.entityType)),
+    ];
+  }, [category, collections, countries, normalizedQuery, regions]);
+
+  // Territories stay folded away until searched for, opened, or already selected.
+  const mainCount =
+    category === "country"
+      ? matches.filter((option) => !isTerritoryType((option as CountrySummary).entityType)).length
+      : matches.length;
+  const territoryCount = matches.length - mainCount;
+  const selectedIsTerritory =
+    scope.kind === "country" &&
+    isTerritoryType(countries.find((country) => country.code === scope.value)?.entityType);
+  const territoriesVisible = showTerritories || Boolean(normalizedQuery) || selectedIsTerritory;
+  const options = territoriesVisible ? matches : matches.slice(0, mainCount);
 
   useEffect(() => {
     setHighlightIndex(0);
@@ -97,6 +129,28 @@ export function ScopePicker({
     };
   }, [open]);
 
+  const categoryNoun = category === "country" ? "countries" : category === "region" ? "regions" : "collections";
+
+  function scopeFor(option: ScopeOption): Scope {
+    if (category === "country") {
+      return { kind: "country", value: (option as CountrySummary).code };
+    }
+    if (category === "collection") {
+      return { kind: "collection", value: (option as CollectionSummary).id };
+    }
+    return { kind: "region", value: option.name };
+  }
+
+  function describe(option: ScopeOption) {
+    if (category === "country") {
+      const country = option as CountrySummary;
+      const note = country.entityType === "limited-recognition" ? " · limited recognition" : "";
+      return `${country.region} · ${country.count.toLocaleString()} ${country.count === 1 ? "subdivision" : "subdivisions"}${note}`;
+    }
+    const group = option as RegionSummary | CollectionSummary;
+    return `${group.countries.toLocaleString()} ${group.countries === 1 ? "country" : "countries"} · ${group.count.toLocaleString()} ${group.count === 1 ? "subdivision" : "subdivisions"}`;
+  }
+
   function chooseScope(nextScope: Scope) {
     setScope(nextScope);
     setQuery("");
@@ -115,12 +169,7 @@ export function ScopePicker({
       setHighlightIndex((current) => Math.max(0, current - 1));
     } else if (event.key === "Enter" && options.length) {
       event.preventDefault();
-      const option = options[highlightIndex] || options[0];
-      chooseScope(
-        category === "country" && "code" in option
-          ? { kind: "country", value: option.code }
-          : { kind: "region", value: option.name },
-      );
+      chooseScope(scopeFor(options[highlightIndex] || options[0]));
     }
   }
 
@@ -148,7 +197,7 @@ export function ScopePicker({
             <div className="map-picker-heading">
               <div>
                 <strong>Choose a map</strong>
-                <span>World, region, or country</span>
+                <span>World, region, collection, or country</span>
               </div>
               <button
                 type="button"
@@ -180,11 +229,20 @@ export function ScopePicker({
               >
                 Regions
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={category === "collection"}
+                className={category === "collection" ? "is-active" : ""}
+                onClick={() => setCategory("collection")}
+              >
+                Collections
+              </button>
             </div>
 
             <label className="map-picker-search">
               <span className="sr-only">
-                {category === "country" ? "Search countries" : "Search regions"}
+                Search {categoryNoun}
               </span>
               <Search size={17} aria-hidden="true" />
               <input
@@ -196,8 +254,8 @@ export function ScopePicker({
                 aria-activedescendant={
                   options.length ? `${listboxId}-option-${highlightIndex}` : undefined
                 }
-                aria-label={category === "country" ? "Search countries" : "Search regions"}
-                placeholder={category === "country" ? "Search countries" : "Search regions"}
+                aria-label={`Search ${categoryNoun}`}
+                placeholder={`Search ${categoryNoun}`}
                 autoComplete="off"
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={handleSearchKeyDown}
@@ -208,49 +266,54 @@ export function ScopePicker({
               className="map-picker-results"
               id={listboxId}
               role="listbox"
-              aria-label={category === "country" ? "Country results" : "Region results"}
+              aria-label={`${category[0].toUpperCase()}${category.slice(1)} results`}
             >
               {options.length ? (
                 options.map((option, index) => {
-                  const country = "code" in option ? option : null;
-                  const region = country ? null : (option as RegionSummary);
-                  const selected = country
-                    ? scope.kind === "country" && scope.value === country.code
-                    : scope.kind === "region" && scope.value === option.name;
+                  const optionScope = scopeFor(option);
+                  const selected =
+                    scope.kind === optionScope.kind && scope.value === optionScope.value;
 
                   return (
+                    <Fragment key={optionScope.value}>
+                      {index === mainCount && territoryCount ? (
+                        <div className="map-picker-group" role="presentation">
+                          Territories and special areas
+                        </div>
+                      ) : null}
                     <button
-                      key={country?.code || option.name}
                       id={`${listboxId}-option-${index}`}
                       type="button"
                       role="option"
                       aria-selected={selected}
                       className={index === highlightIndex ? "is-highlighted" : ""}
                       onMouseEnter={() => setHighlightIndex(index)}
-                      onClick={() =>
-                        chooseScope(
-                          country
-                            ? { kind: "country", value: country.code }
-                            : { kind: "region", value: option.name },
-                        )
-                      }
+                      onClick={() => chooseScope(optionScope)}
                     >
                       <span>
                         <strong>{option.name}</strong>
-                        <small>
-                          {country
-                            ? `${country.region} · ${country.count.toLocaleString()} ${country.count === 1 ? "subdivision" : "subdivisions"}`
-                            : `${region?.countries.toLocaleString()} ${region?.countries === 1 ? "country" : "countries"} · ${region?.count.toLocaleString()} ${region?.count === 1 ? "subdivision" : "subdivisions"}`}
-                        </small>
+                        <small>{describe(option)}</small>
                       </span>
                       {selected ? <Check size={16} aria-hidden="true" /> : null}
                     </button>
+                    </Fragment>
                   );
                 })
               ) : (
                 <p className="map-picker-empty">No matching maps.</p>
               )}
             </div>
+
+            {category === "country" && territoryCount && !normalizedQuery && !selectedIsTerritory ? (
+              <button
+                type="button"
+                className="map-picker-fold"
+                aria-expanded={showTerritories}
+                onClick={() => setShowTerritories((current) => !current)}
+              >
+                {showTerritories ? "Hide" : "Show"} territories and special areas ({territoryCount})
+              </button>
+            ) : null}
           </section>
         ) : null}
       </div>

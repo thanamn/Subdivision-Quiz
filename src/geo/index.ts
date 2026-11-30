@@ -5,8 +5,10 @@ export {
   preferredCountryColorIndex,
 } from "./countryColors";
 export { normalizeGuess } from "./normalization";
-export { buildNameIndex } from "./nameIndex";
+export { buildNameIndex, hasCompetingLongerName } from "./nameIndex";
+export { entityFor, isTerritoryType, type EntityType } from "./entities";
 export {
+  buildCollectionSummaries,
   buildCountrySummaries,
   buildRegionSummaries,
   byCountryThenName,

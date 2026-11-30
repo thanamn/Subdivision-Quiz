@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "policies": [
+    {
+      "id": "jurisdiction-japan-admin1",
+      "label": "Japan prefectures",
+      "match": { "countryCodes": ["JP"] },
+      "playableLevels": [{ "subtypes": ["region"], "adminLevels": [1] }],
+      "dependencyTreatment": "separate-jurisdictions",
+      "geographicRegions": ["geo-east-asia"],
+      "quizCollections": ["quiz-japan-prefectures"],
+      "perspectivePolicy": "manual-review",
+      "review": {
+        "reason": "Straightforward 47-prefecture representative policy.",
+        "reviewedAt": "2026-08-22"
+      }
+    },
+    {
+      "id": "jurisdiction-united-states-admin1",
+      "label": "United States states and District of Columbia",
+      "match": {
+        "countryCodes": ["US"],
+        "sovereignIds": ["iso-3166-1-alpha-2:US"]
+      },
+      "playableLevels": [{ "subtypes": ["region"], "adminLevels": [1] }],
+      "dependencyTreatment": "separate-jurisdictions",
+      "geographicRegions": ["geo-northern-america"],
+      "quizCollections": ["quiz-united-states-admin1", "quiz-united-states-and-territories"],
+      "perspectivePolicy": "manual-review",
+      "notes": "Overseas entities retain their physical geographic regions and may separately join the US-and-territories quiz collection.",
+      "review": {
+        "reason": "Keep sovereignty, administration, geography, and quiz grouping independent.",
+        "reviewedAt": "2026-08-22"
+      }
+    },
+    {
+      "id": "jurisdiction-france-admin1",
+      "label": "France regions with separately reviewed overseas jurisdictions",
+      "match": {
+        "countryCodes": ["FR"],
+        "sovereignIds": ["iso-3166-1-alpha-2:FR"]
+      },
+      "playableLevels": [{ "subtypes": ["region"], "adminLevels": [1] }],
+      "dependencyTreatment": "manual-review",
+      "geographicRegions": ["geo-western-europe"],
+      "quizCollections": ["quiz-france-regions", "quiz-france-and-overseas"],
+      "perspectivePolicy": "manual-review",
+      "notes": "The France-only Overture hierarchy has 13 regions; each overseas entity needs its own playable-level and geography decision.",
+      "review": {
+        "reason": "Avoid treating departments and overseas dependencies as one implicit level.",
+        "reviewedAt": "2026-08-22"
+      }
+    },
+    {
+      "id": "jurisdiction-vietnam-2025",
+      "label": "Vietnam 2025 provincial-level units",
+      "match": { "countryCodes": ["VN"] },
+      "playableLevels": [{ "subtypes": ["region"], "adminLevels": [1] }],
+      "dependencyTreatment": "separate-jurisdictions",
+      "geographicRegions": ["geo-southeast-asia"],
+      "quizCollections": ["quiz-vietnam-provinces-2025"],
+      "perspectivePolicy": "manual-review",
+      "notes": "Expected count is 34; the source release must not reintroduce pre-reorganization units.",
+      "review": {
+        "reason": "Protect the recent 34-unit reorganization during source migration.",
+        "reviewedAt": "2026-08-22"
+      }
+    },
+    {
+      "id": "jurisdiction-mexico-admin1",
+      "label": "Mexico federal entities",
+      "match": { "countryCodes": ["MX"] },
+      "playableLevels": [{ "subtypes": ["region"], "adminLevels": [1] }],
+      "dependencyTreatment": "separate-jurisdictions",
+      "geographicRegions": ["geo-north-america"],
+      "quizCollections": ["quiz-mexico-federal-entities"],
+      "perspectivePolicy": "manual-review",
+      "notes": "Expected count is 32; ISO and administrative codes are stored but rejected as answers by default.",
+      "review": {
+        "reason": "Protect the federal-entity level and typed answer-name policy.",
+        "reviewedAt": "2026-08-22"
+      }
+    }
+  ]
+}

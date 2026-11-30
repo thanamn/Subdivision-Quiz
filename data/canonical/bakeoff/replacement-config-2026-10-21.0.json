@@ -1,0 +1,4210 @@
+{
+  "schemaVersion": "1.0.0",
+  "releaseId": "2026-10-21.0",
+  "nameLanguages": [
+    "en",
+    "id",
+    "kk",
+    "ru",
+    "ne",
+    "my",
+    "lv",
+    "nb",
+    "nn",
+    "tl",
+    "fil",
+    "mk",
+    "sq",
+    "sl",
+    "hu",
+    "ro",
+    "mi",
+    "bs",
+    "fr",
+    "kg",
+    "ln",
+    "sw",
+    "ar",
+    "am",
+    "zgh",
+    "sr-ec",
+    "sr-el",
+    "so",
+    "prs",
+    "ps",
+    "tk",
+    "ca",
+    "gn",
+    "es",
+    "hy",
+    "bar",
+    "bg",
+    "be",
+    "ay",
+    "qu",
+    "pt",
+    "ms",
+    "dz",
+    "sg",
+    "gsw",
+    "it",
+    "zh",
+    "zdj",
+    "cs",
+    "sk",
+    "de",
+    "da",
+    "ti",
+    "et",
+    "fi",
+    "sv",
+    "fj",
+    "ka",
+    "el",
+    "hr",
+    "ht",
+    "fa",
+    "he",
+    "jam",
+    "st",
+    "lt",
+    "dv",
+    "mt",
+    "mn",
+    "pau",
+    "pl",
+    "rw",
+    "ta",
+    "nl",
+    "ss",
+    "th",
+    "tg",
+    "to",
+    "tr",
+    "uz",
+    "bi",
+    "sm",
+    "af",
+    "nr",
+    "ny",
+    "az",
+    "rn",
+    "bn",
+    "tn",
+    "hi",
+    "ckb",
+    "is",
+    "ky",
+    "km",
+    "ko",
+    "lo",
+    "mg",
+    "ur",
+    "ho",
+    "tet",
+    "zh-hant",
+    "uk",
+    "rar",
+    "kl",
+    "ch",
+    "pap"
+  ],
+  "querySubtypes": [
+    "country",
+    "dependency",
+    "region",
+    "county"
+  ],
+  "jurisdictions": [
+    {
+      "id": "indonesia",
+      "label": "Indonesia",
+      "countryCodes": [
+        "ID"
+      ],
+      "adm0Code": "IDN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Province list that predates the 2022-2024 Papua splits."
+    },
+    {
+      "id": "kazakhstan",
+      "label": "Kazakhstan",
+      "countryCodes": [
+        "KZ"
+      ],
+      "adm0Code": "KAZ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Regions created in 2022 plus Astana, Almaty and Shymkent."
+    },
+    {
+      "id": "nepal",
+      "label": "Nepal",
+      "countryCodes": [
+        "NP"
+      ],
+      "adm0Code": "NPL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Seven provinces replacing the pre-2015 zones."
+    },
+    {
+      "id": "myanmar",
+      "label": "Myanmar",
+      "countryCodes": [
+        "MM"
+      ],
+      "adm0Code": "MMR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Fifteen first-level units, excluding rows without an ISO code.",
+      "requireRegionCode": true
+    },
+    {
+      "id": "latvia",
+      "label": "Latvia",
+      "countryCodes": [
+        "LV"
+      ],
+      "adm0Code": "LVA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Municipalities and state cities after the 2021 reform."
+    },
+    {
+      "id": "norway",
+      "label": "Norway",
+      "countryCodes": [
+        "NO"
+      ],
+      "adm0Code": "NOR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Fifteen counties after the 2024 split of Viken, Vestfold og Telemark and Troms og Finnmark."
+    },
+    {
+      "id": "philippines",
+      "label": "Philippines",
+      "countryCodes": [
+        "PH"
+      ],
+      "adm0Code": "PHL",
+      "playableSubtypes": [
+        "county",
+        "region"
+      ],
+      "adminLevels": [
+        1,
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "county",
+          "adminLevel": 2
+        },
+        {
+          "subtype": "region",
+          "adminLevel": 1,
+          "regionCodes": [
+            "PH-00"
+          ]
+        }
+      ],
+      "focus": "Eighty-two provinces at administrative level 2, plus the province-less National Capital Region."
+    },
+    {
+      "id": "north-macedonia",
+      "label": "North Macedonia",
+      "countryCodes": [
+        "MK"
+      ],
+      "adm0Code": "MKD",
+      "playableSubtypes": [
+        "region",
+        "county"
+      ],
+      "adminLevels": [
+        1,
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        },
+        {
+          "subtype": "county",
+          "adminLevel": 2
+        }
+      ],
+      "excludeWikidataIds": [
+        "Q2575820"
+      ],
+      "focus": "Eighty municipalities: seventy outside Skopje plus the ten that make up the City of Skopje."
+    },
+    {
+      "id": "slovenia",
+      "label": "Slovenia",
+      "countryCodes": [
+        "SI"
+      ],
+      "adm0Code": "SVN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Slovenia has no administrative level between the state and its 212 municipalities; the statistical regions are not administrative."
+    },
+    {
+      "id": "hungary",
+      "label": "Hungary",
+      "countryCodes": [
+        "HU"
+      ],
+      "adm0Code": "HUN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Nineteen counties plus Budapest. The 23 cities with county rights are municipalities inside counties."
+    },
+    {
+      "id": "mauritius",
+      "label": "Mauritius",
+      "countryCodes": [
+        "MU"
+      ],
+      "adm0Code": "MUS",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Nine districts plus the outer islands Rodrigues, Agaléga and Saint Brandon."
+    },
+    {
+      "id": "new-zealand",
+      "label": "New Zealand",
+      "countryCodes": [
+        "NZ"
+      ],
+      "adm0Code": "NZL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Sixteen regions plus the Chatham Islands territory."
+    },
+    {
+      "id": "moldova",
+      "label": "Moldova",
+      "countryCodes": [
+        "MD"
+      ],
+      "adm0Code": "MDA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "Thirty-two districts, three municipalities, Gagauzia and the Transnistria territorial unit."
+    },
+    {
+      "id": "uganda",
+      "label": "Uganda",
+      "countryCodes": [
+        "UG"
+      ],
+      "adm0Code": "UGA",
+      "playableSubtypes": [
+        "county"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "county",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "Districts, including the new city units; the four regions are not administrative."
+    },
+    {
+      "id": "bosnia-and-herzegovina",
+      "label": "Bosnia and Herzegovina",
+      "countryCodes": [
+        "BA"
+      ],
+      "adm0Code": "BIH",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "The two entities and the Brčko District, the ISO 3166-2 first level. Cantons are a finer level for a later collection."
+    },
+    {
+      "id": "dr-congo",
+      "label": "DR Congo",
+      "countryCodes": [
+        "CD"
+      ],
+      "adm0Code": "COD",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of DR Congo (region, admin level 1)."
+    },
+    {
+      "id": "ghana",
+      "label": "Ghana",
+      "countryCodes": [
+        "GH"
+      ],
+      "adm0Code": "GHA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Ghana (region, admin level 1)."
+    },
+    {
+      "id": "kenya",
+      "label": "Kenya",
+      "countryCodes": [
+        "KE"
+      ],
+      "adm0Code": "KEN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Kenya (region, admin level 1). Disputed areas without an ISO code are excluded.",
+      "requireRegionCode": true
+    },
+    {
+      "id": "algeria",
+      "label": "Algeria",
+      "countryCodes": [
+        "DZ"
+      ],
+      "adm0Code": "DZA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Algeria (region, admin level 1)."
+    },
+    {
+      "id": "mali",
+      "label": "Mali",
+      "countryCodes": [
+        "ML"
+      ],
+      "adm0Code": "MLI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Mali (region, admin level 1)."
+    },
+    {
+      "id": "ethiopia",
+      "label": "Ethiopia",
+      "countryCodes": [
+        "ET"
+      ],
+      "adm0Code": "ETH",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Ethiopia (region, admin level 1)."
+    },
+    {
+      "id": "lebanon",
+      "label": "Lebanon",
+      "countryCodes": [
+        "LB"
+      ],
+      "adm0Code": "LBN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Lebanon (region, admin level 1)."
+    },
+    {
+      "id": "morocco",
+      "label": "Morocco",
+      "countryCodes": [
+        "MA"
+      ],
+      "adm0Code": "MAR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Morocco (region, admin level 1). Disputed areas without an ISO code are excluded.",
+      "requireRegionCode": true
+    },
+    {
+      "id": "montenegro",
+      "label": "Montenegro",
+      "countryCodes": [
+        "ME"
+      ],
+      "adm0Code": "MNE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Montenegro (region, admin level 1)."
+    },
+    {
+      "id": "somalia",
+      "label": "Somalia",
+      "countryCodes": [
+        "SO"
+      ],
+      "adm0Code": "SOM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Somalia (region, admin level 1)."
+    },
+    {
+      "id": "ivory-coast",
+      "label": "Ivory Coast",
+      "countryCodes": [
+        "CI"
+      ],
+      "adm0Code": "CIV",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Ivory Coast (region, admin level 1)."
+    },
+    {
+      "id": "afghanistan",
+      "label": "Afghanistan",
+      "countryCodes": [
+        "AF"
+      ],
+      "adm0Code": "AFG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Afghanistan (region, admin level 1)."
+    },
+    {
+      "id": "albania",
+      "label": "Albania",
+      "countryCodes": [
+        "AL"
+      ],
+      "adm0Code": "ALB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Albania (region, admin level 1)."
+    },
+    {
+      "id": "andorra",
+      "label": "Andorra",
+      "countryCodes": [
+        "AD"
+      ],
+      "adm0Code": "AND",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Andorra (region, admin level 1)."
+    },
+    {
+      "id": "argentina",
+      "label": "Argentina",
+      "countryCodes": [
+        "AR"
+      ],
+      "adm0Code": "ARG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Argentina (region, admin level 1)."
+    },
+    {
+      "id": "armenia",
+      "label": "Armenia",
+      "countryCodes": [
+        "AM"
+      ],
+      "adm0Code": "ARM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Armenia (region, admin level 1)."
+    },
+    {
+      "id": "antigua-and-barbuda",
+      "label": "Antigua and Barbuda",
+      "countryCodes": [
+        "AG"
+      ],
+      "adm0Code": "ATG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Antigua and Barbuda (region, admin level 1)."
+    },
+    {
+      "id": "australia",
+      "label": "Australia",
+      "countryCodes": [
+        "AU"
+      ],
+      "adm0Code": "AUS",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Australia (region, admin level 1). Disputed or separately listed areas are excluded.",
+      "excludeWikidataIds": [
+        "Q133888",
+        "Q172216"
+      ]
+    },
+    {
+      "id": "austria",
+      "label": "Austria",
+      "countryCodes": [
+        "AT"
+      ],
+      "adm0Code": "AUT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Austria (region, admin level 1)."
+    },
+    {
+      "id": "benin",
+      "label": "Benin",
+      "countryCodes": [
+        "BJ"
+      ],
+      "adm0Code": "BEN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Benin (region, admin level 1)."
+    },
+    {
+      "id": "bulgaria",
+      "label": "Bulgaria",
+      "countryCodes": [
+        "BG"
+      ],
+      "adm0Code": "BGR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Bulgaria (region, admin level 1)."
+    },
+    {
+      "id": "belarus",
+      "label": "Belarus",
+      "countryCodes": [
+        "BY"
+      ],
+      "adm0Code": "BLR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Belarus (region, admin level 1)."
+    },
+    {
+      "id": "belize",
+      "label": "Belize",
+      "countryCodes": [
+        "BZ"
+      ],
+      "adm0Code": "BLZ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Belize (region, admin level 1)."
+    },
+    {
+      "id": "bolivia",
+      "label": "Bolivia",
+      "countryCodes": [
+        "BO"
+      ],
+      "adm0Code": "BOL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Bolivia (region, admin level 1)."
+    },
+    {
+      "id": "brazil",
+      "label": "Brazil",
+      "countryCodes": [
+        "BR"
+      ],
+      "adm0Code": "BRA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Brazil (region, admin level 1)."
+    },
+    {
+      "id": "barbados",
+      "label": "Barbados",
+      "countryCodes": [
+        "BB"
+      ],
+      "adm0Code": "BRB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Barbados (region, admin level 1)."
+    },
+    {
+      "id": "brunei",
+      "label": "Brunei",
+      "countryCodes": [
+        "BN"
+      ],
+      "adm0Code": "BRN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Brunei (region, admin level 1)."
+    },
+    {
+      "id": "bhutan",
+      "label": "Bhutan",
+      "countryCodes": [
+        "BT"
+      ],
+      "adm0Code": "BTN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Bhutan (region, admin level 1)."
+    },
+    {
+      "id": "central-african-republic",
+      "label": "Central African Republic",
+      "countryCodes": [
+        "CF"
+      ],
+      "adm0Code": "CAF",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Central African Republic (region, admin level 1)."
+    },
+    {
+      "id": "canada",
+      "label": "Canada",
+      "countryCodes": [
+        "CA"
+      ],
+      "adm0Code": "CAN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Canada (region, admin level 1)."
+    },
+    {
+      "id": "switzerland",
+      "label": "Switzerland",
+      "countryCodes": [
+        "CH"
+      ],
+      "adm0Code": "CHE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Switzerland (region, admin level 1)."
+    },
+    {
+      "id": "chile",
+      "label": "Chile",
+      "countryCodes": [
+        "CL"
+      ],
+      "adm0Code": "CHL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Chile (region, admin level 1)."
+    },
+    {
+      "id": "china",
+      "label": "China",
+      "countryCodes": [
+        "CN"
+      ],
+      "adm0Code": "CHN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of China (region, admin level 1). Disputed or separately listed areas are excluded.",
+      "excludeWikidataIds": [
+        "Q230830"
+      ]
+    },
+    {
+      "id": "cameroon",
+      "label": "Cameroon",
+      "countryCodes": [
+        "CM"
+      ],
+      "adm0Code": "CMR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Cameroon (region, admin level 1)."
+    },
+    {
+      "id": "republic-of-the-congo",
+      "label": "Republic of the Congo",
+      "countryCodes": [
+        "CG"
+      ],
+      "adm0Code": "COG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Republic of the Congo (region, admin level 1)."
+    },
+    {
+      "id": "colombia",
+      "label": "Colombia",
+      "countryCodes": [
+        "CO"
+      ],
+      "adm0Code": "COL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Colombia (region, admin level 1)."
+    },
+    {
+      "id": "comoros",
+      "label": "Comoros",
+      "countryCodes": [
+        "KM"
+      ],
+      "adm0Code": "COM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Comoros (region, admin level 1)."
+    },
+    {
+      "id": "cape-verde",
+      "label": "Cape Verde",
+      "countryCodes": [
+        "CV"
+      ],
+      "adm0Code": "CPV",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Cape Verde (region, admin level 1)."
+    },
+    {
+      "id": "costa-rica",
+      "label": "Costa Rica",
+      "countryCodes": [
+        "CR"
+      ],
+      "adm0Code": "CRI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Costa Rica (region, admin level 1)."
+    },
+    {
+      "id": "cuba",
+      "label": "Cuba",
+      "countryCodes": [
+        "CU"
+      ],
+      "adm0Code": "CUB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Cuba (region, admin level 1)."
+    },
+    {
+      "id": "czechia",
+      "label": "Czechia",
+      "countryCodes": [
+        "CZ"
+      ],
+      "adm0Code": "CZE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Czechia (region, admin level 1)."
+    },
+    {
+      "id": "germany",
+      "label": "Germany",
+      "countryCodes": [
+        "DE"
+      ],
+      "adm0Code": "DEU",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Germany (region, admin level 1)."
+    },
+    {
+      "id": "djibouti",
+      "label": "Djibouti",
+      "countryCodes": [
+        "DJ"
+      ],
+      "adm0Code": "DJI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Djibouti (region, admin level 1)."
+    },
+    {
+      "id": "dominica",
+      "label": "Dominica",
+      "countryCodes": [
+        "DM"
+      ],
+      "adm0Code": "DMA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Dominica (region, admin level 1)."
+    },
+    {
+      "id": "denmark",
+      "label": "Denmark",
+      "countryCodes": [
+        "DK"
+      ],
+      "adm0Code": "DNK",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Denmark (region, admin level 1)."
+    },
+    {
+      "id": "dominican-republic",
+      "label": "Dominican Republic",
+      "countryCodes": [
+        "DO"
+      ],
+      "adm0Code": "DOM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Dominican Republic (region, admin level 1)."
+    },
+    {
+      "id": "ecuador",
+      "label": "Ecuador",
+      "countryCodes": [
+        "EC"
+      ],
+      "adm0Code": "ECU",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Ecuador (region, admin level 1)."
+    },
+    {
+      "id": "eritrea",
+      "label": "Eritrea",
+      "countryCodes": [
+        "ER"
+      ],
+      "adm0Code": "ERI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Eritrea (region, admin level 1)."
+    },
+    {
+      "id": "estonia",
+      "label": "Estonia",
+      "countryCodes": [
+        "EE"
+      ],
+      "adm0Code": "EST",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Estonia (region, admin level 1)."
+    },
+    {
+      "id": "finland",
+      "label": "Finland",
+      "countryCodes": [
+        "FI"
+      ],
+      "adm0Code": "FIN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Finland (region, admin level 1)."
+    },
+    {
+      "id": "fiji",
+      "label": "Fiji",
+      "countryCodes": [
+        "FJ"
+      ],
+      "adm0Code": "FJI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Fiji (region, admin level 1)."
+    },
+    {
+      "id": "micronesia",
+      "label": "Micronesia",
+      "countryCodes": [
+        "FM"
+      ],
+      "adm0Code": "FSM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Micronesia (region, admin level 1)."
+    },
+    {
+      "id": "gabon",
+      "label": "Gabon",
+      "countryCodes": [
+        "GA"
+      ],
+      "adm0Code": "GAB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Gabon (region, admin level 1)."
+    },
+    {
+      "id": "georgia",
+      "label": "Georgia",
+      "countryCodes": [
+        "GE"
+      ],
+      "adm0Code": "GEO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Georgia (region, admin level 1)."
+    },
+    {
+      "id": "guinea-bissau",
+      "label": "Guinea-Bissau",
+      "countryCodes": [
+        "GW"
+      ],
+      "adm0Code": "GNB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Guinea-Bissau (region, admin level 1)."
+    },
+    {
+      "id": "greece",
+      "label": "Greece",
+      "countryCodes": [
+        "GR"
+      ],
+      "adm0Code": "GRC",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Greece (region, admin level 1)."
+    },
+    {
+      "id": "grenada",
+      "label": "Grenada",
+      "countryCodes": [
+        "GD"
+      ],
+      "adm0Code": "GRD",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Grenada (region, admin level 1)."
+    },
+    {
+      "id": "guatemala",
+      "label": "Guatemala",
+      "countryCodes": [
+        "GT"
+      ],
+      "adm0Code": "GTM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Guatemala (region, admin level 1)."
+    },
+    {
+      "id": "guyana",
+      "label": "Guyana",
+      "countryCodes": [
+        "GY"
+      ],
+      "adm0Code": "GUY",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Guyana (region, admin level 1)."
+    },
+    {
+      "id": "honduras",
+      "label": "Honduras",
+      "countryCodes": [
+        "HN"
+      ],
+      "adm0Code": "HND",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Honduras (region, admin level 1)."
+    },
+    {
+      "id": "croatia",
+      "label": "Croatia",
+      "countryCodes": [
+        "HR"
+      ],
+      "adm0Code": "HRV",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Croatia (region, admin level 1)."
+    },
+    {
+      "id": "haiti",
+      "label": "Haiti",
+      "countryCodes": [
+        "HT"
+      ],
+      "adm0Code": "HTI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Haiti (region, admin level 1)."
+    },
+    {
+      "id": "iran",
+      "label": "Iran",
+      "countryCodes": [
+        "IR"
+      ],
+      "adm0Code": "IRN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Iran (region, admin level 1)."
+    },
+    {
+      "id": "israel",
+      "label": "Israel",
+      "countryCodes": [
+        "IL"
+      ],
+      "adm0Code": "ISR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Israel (region, admin level 1)."
+    },
+    {
+      "id": "jamaica",
+      "label": "Jamaica",
+      "countryCodes": [
+        "JM"
+      ],
+      "adm0Code": "JAM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Jamaica (region, admin level 1)."
+    },
+    {
+      "id": "jordan",
+      "label": "Jordan",
+      "countryCodes": [
+        "JO"
+      ],
+      "adm0Code": "JOR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Jordan (region, admin level 1)."
+    },
+    {
+      "id": "kuwait",
+      "label": "Kuwait",
+      "countryCodes": [
+        "KW"
+      ],
+      "adm0Code": "KWT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Kuwait (region, admin level 1)."
+    },
+    {
+      "id": "liberia",
+      "label": "Liberia",
+      "countryCodes": [
+        "LR"
+      ],
+      "adm0Code": "LBR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Liberia (region, admin level 1)."
+    },
+    {
+      "id": "liechtenstein",
+      "label": "Liechtenstein",
+      "countryCodes": [
+        "LI"
+      ],
+      "adm0Code": "LIE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Liechtenstein (region, admin level 1)."
+    },
+    {
+      "id": "lesotho",
+      "label": "Lesotho",
+      "countryCodes": [
+        "LS"
+      ],
+      "adm0Code": "LSO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Lesotho (region, admin level 1)."
+    },
+    {
+      "id": "lithuania",
+      "label": "Lithuania",
+      "countryCodes": [
+        "LT"
+      ],
+      "adm0Code": "LTU",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Lithuania (region, admin level 1)."
+    },
+    {
+      "id": "monaco",
+      "label": "Monaco",
+      "countryCodes": [
+        "MC"
+      ],
+      "adm0Code": "MCO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Monaco (region, admin level 1)."
+    },
+    {
+      "id": "maldives",
+      "label": "Maldives",
+      "countryCodes": [
+        "MV"
+      ],
+      "adm0Code": "MDV",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Maldives (region, admin level 1)."
+    },
+    {
+      "id": "malta",
+      "label": "Malta",
+      "countryCodes": [
+        "MT"
+      ],
+      "adm0Code": "MLT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Malta (region, admin level 1)."
+    },
+    {
+      "id": "mongolia",
+      "label": "Mongolia",
+      "countryCodes": [
+        "MN"
+      ],
+      "adm0Code": "MNG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Mongolia (region, admin level 1)."
+    },
+    {
+      "id": "mozambique",
+      "label": "Mozambique",
+      "countryCodes": [
+        "MZ"
+      ],
+      "adm0Code": "MOZ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Mozambique (region, admin level 1)."
+    },
+    {
+      "id": "malaysia",
+      "label": "Malaysia",
+      "countryCodes": [
+        "MY"
+      ],
+      "adm0Code": "MYS",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Malaysia (region, admin level 1)."
+    },
+    {
+      "id": "niger",
+      "label": "Niger",
+      "countryCodes": [
+        "NE"
+      ],
+      "adm0Code": "NER",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Niger (region, admin level 1)."
+    },
+    {
+      "id": "nigeria",
+      "label": "Nigeria",
+      "countryCodes": [
+        "NG"
+      ],
+      "adm0Code": "NGA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Nigeria (region, admin level 1)."
+    },
+    {
+      "id": "nicaragua",
+      "label": "Nicaragua",
+      "countryCodes": [
+        "NI"
+      ],
+      "adm0Code": "NIC",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Nicaragua (region, admin level 1)."
+    },
+    {
+      "id": "oman",
+      "label": "Oman",
+      "countryCodes": [
+        "OM"
+      ],
+      "adm0Code": "OMN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Oman (region, admin level 1)."
+    },
+    {
+      "id": "palau",
+      "label": "Palau",
+      "countryCodes": [
+        "PW"
+      ],
+      "adm0Code": "PLW",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Palau (region, admin level 1)."
+    },
+    {
+      "id": "poland",
+      "label": "Poland",
+      "countryCodes": [
+        "PL"
+      ],
+      "adm0Code": "POL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Poland (region, admin level 1)."
+    },
+    {
+      "id": "portugal",
+      "label": "Portugal",
+      "countryCodes": [
+        "PT"
+      ],
+      "adm0Code": "PRT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Portugal (region, admin level 1)."
+    },
+    {
+      "id": "paraguay",
+      "label": "Paraguay",
+      "countryCodes": [
+        "PY"
+      ],
+      "adm0Code": "PRY",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Paraguay (region, admin level 1)."
+    },
+    {
+      "id": "romania",
+      "label": "Romania",
+      "countryCodes": [
+        "RO"
+      ],
+      "adm0Code": "ROU",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Romania (region, admin level 1)."
+    },
+    {
+      "id": "rwanda",
+      "label": "Rwanda",
+      "countryCodes": [
+        "RW"
+      ],
+      "adm0Code": "RWA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Rwanda (region, admin level 1)."
+    },
+    {
+      "id": "saudi-arabia",
+      "label": "Saudi Arabia",
+      "countryCodes": [
+        "SA"
+      ],
+      "adm0Code": "SAU",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Saudi Arabia (region, admin level 1)."
+    },
+    {
+      "id": "senegal",
+      "label": "Senegal",
+      "countryCodes": [
+        "SN"
+      ],
+      "adm0Code": "SEN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Senegal (region, admin level 1)."
+    },
+    {
+      "id": "singapore",
+      "label": "Singapore",
+      "countryCodes": [
+        "SG"
+      ],
+      "adm0Code": "SGP",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Singapore (region, admin level 1)."
+    },
+    {
+      "id": "solomon-islands",
+      "label": "Solomon Islands",
+      "countryCodes": [
+        "SB"
+      ],
+      "adm0Code": "SLB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Solomon Islands (region, admin level 1)."
+    },
+    {
+      "id": "el-salvador",
+      "label": "El Salvador",
+      "countryCodes": [
+        "SV"
+      ],
+      "adm0Code": "SLV",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of El Salvador (region, admin level 1)."
+    },
+    {
+      "id": "san-marino",
+      "label": "San Marino",
+      "countryCodes": [
+        "SM"
+      ],
+      "adm0Code": "SMR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of San Marino (region, admin level 1)."
+    },
+    {
+      "id": "suriname",
+      "label": "Suriname",
+      "countryCodes": [
+        "SR"
+      ],
+      "adm0Code": "SUR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Suriname (region, admin level 1)."
+    },
+    {
+      "id": "slovakia",
+      "label": "Slovakia",
+      "countryCodes": [
+        "SK"
+      ],
+      "adm0Code": "SVK",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Slovakia (region, admin level 1)."
+    },
+    {
+      "id": "sweden",
+      "label": "Sweden",
+      "countryCodes": [
+        "SE"
+      ],
+      "adm0Code": "SWE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Sweden (region, admin level 1)."
+    },
+    {
+      "id": "eswatini",
+      "label": "Eswatini",
+      "countryCodes": [
+        "SZ"
+      ],
+      "adm0Code": "SWZ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Eswatini (region, admin level 1)."
+    },
+    {
+      "id": "syria",
+      "label": "Syria",
+      "countryCodes": [
+        "SY"
+      ],
+      "adm0Code": "SYR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Syria (region, admin level 1). Disputed or separately listed areas are excluded.",
+      "excludeWikidataIds": [
+        "Q1428532"
+      ]
+    },
+    {
+      "id": "togo",
+      "label": "Togo",
+      "countryCodes": [
+        "TG"
+      ],
+      "adm0Code": "TGO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Togo (region, admin level 1)."
+    },
+    {
+      "id": "thailand",
+      "label": "Thailand",
+      "countryCodes": [
+        "TH"
+      ],
+      "adm0Code": "THA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Thailand (region, admin level 1)."
+    },
+    {
+      "id": "tajikistan",
+      "label": "Tajikistan",
+      "countryCodes": [
+        "TJ"
+      ],
+      "adm0Code": "TJK",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Tajikistan (region, admin level 1)."
+    },
+    {
+      "id": "tonga",
+      "label": "Tonga",
+      "countryCodes": [
+        "TO"
+      ],
+      "adm0Code": "TON",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Tonga (region, admin level 1)."
+    },
+    {
+      "id": "turkiye",
+      "label": "Türkiye",
+      "countryCodes": [
+        "TR"
+      ],
+      "adm0Code": "TUR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Türkiye (region, admin level 1)."
+    },
+    {
+      "id": "uruguay",
+      "label": "Uruguay",
+      "countryCodes": [
+        "UY"
+      ],
+      "adm0Code": "URY",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Uruguay (region, admin level 1)."
+    },
+    {
+      "id": "united-states",
+      "label": "United States",
+      "countryCodes": [
+        "US"
+      ],
+      "adm0Code": "USA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of United States (region, admin level 1)."
+    },
+    {
+      "id": "uzbekistan",
+      "label": "Uzbekistan",
+      "countryCodes": [
+        "UZ"
+      ],
+      "adm0Code": "UZB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Uzbekistan (region, admin level 1)."
+    },
+    {
+      "id": "saint-vincent-and-the-grenadines",
+      "label": "Saint Vincent and the Grenadines",
+      "countryCodes": [
+        "VC"
+      ],
+      "adm0Code": "VCT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Saint Vincent and the Grenadines (region, admin level 1)."
+    },
+    {
+      "id": "venezuela",
+      "label": "Venezuela",
+      "countryCodes": [
+        "VE"
+      ],
+      "adm0Code": "VEN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Venezuela (region, admin level 1)."
+    },
+    {
+      "id": "vanuatu",
+      "label": "Vanuatu",
+      "countryCodes": [
+        "VU"
+      ],
+      "adm0Code": "VUT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Vanuatu (region, admin level 1)."
+    },
+    {
+      "id": "samoa",
+      "label": "Samoa",
+      "countryCodes": [
+        "WS"
+      ],
+      "adm0Code": "WSM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Samoa (region, admin level 1)."
+    },
+    {
+      "id": "south-africa",
+      "label": "South Africa",
+      "countryCodes": [
+        "ZA"
+      ],
+      "adm0Code": "ZAF",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of South Africa (region, admin level 1)."
+    },
+    {
+      "id": "zambia",
+      "label": "Zambia",
+      "countryCodes": [
+        "ZM"
+      ],
+      "adm0Code": "ZMB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Zambia (region, admin level 1)."
+    },
+    {
+      "id": "zimbabwe",
+      "label": "Zimbabwe",
+      "countryCodes": [
+        "ZW"
+      ],
+      "adm0Code": "ZWE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Zimbabwe (region, admin level 1)."
+    },
+    {
+      "id": "angola",
+      "label": "Angola",
+      "countryCodes": [
+        "AO"
+      ],
+      "adm0Code": "AGO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Angola (region, admin level 1)."
+    },
+    {
+      "id": "united-arab-emirates",
+      "label": "United Arab Emirates",
+      "countryCodes": [
+        "AE"
+      ],
+      "adm0Code": "ARE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of United Arab Emirates (region, admin level 1)."
+    },
+    {
+      "id": "burundi",
+      "label": "Burundi",
+      "countryCodes": [
+        "BI"
+      ],
+      "adm0Code": "BDI",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Burundi (region, admin level 1)."
+    },
+    {
+      "id": "bangladesh",
+      "label": "Bangladesh",
+      "countryCodes": [
+        "BD"
+      ],
+      "adm0Code": "BGD",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Bangladesh (region, admin level 1)."
+    },
+    {
+      "id": "bahrain",
+      "label": "Bahrain",
+      "countryCodes": [
+        "BH"
+      ],
+      "adm0Code": "BHR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Bahrain (region, admin level 1)."
+    },
+    {
+      "id": "bahamas",
+      "label": "Bahamas",
+      "countryCodes": [
+        "BS"
+      ],
+      "adm0Code": "BHS",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Bahamas (region, admin level 1)."
+    },
+    {
+      "id": "botswana",
+      "label": "Botswana",
+      "countryCodes": [
+        "BW"
+      ],
+      "adm0Code": "BWA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Botswana (region, admin level 1)."
+    },
+    {
+      "id": "cyprus",
+      "label": "Cyprus",
+      "countryCodes": [
+        "CY"
+      ],
+      "adm0Code": "CYP",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Cyprus (region, admin level 1)."
+    },
+    {
+      "id": "egypt",
+      "label": "Egypt",
+      "countryCodes": [
+        "EG"
+      ],
+      "adm0Code": "EGY",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Egypt (region, admin level 1). Disputed or separately listed areas are excluded.",
+      "excludeWikidataIds": [
+        "Q796684"
+      ]
+    },
+    {
+      "id": "gambia",
+      "label": "Gambia",
+      "countryCodes": [
+        "GM"
+      ],
+      "adm0Code": "GMB",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Gambia (region, admin level 1)."
+    },
+    {
+      "id": "equatorial-guinea",
+      "label": "Equatorial Guinea",
+      "countryCodes": [
+        "GQ"
+      ],
+      "adm0Code": "GNQ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Equatorial Guinea (region, admin level 1)."
+    },
+    {
+      "id": "india",
+      "label": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "adm0Code": "IND",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of India (region, admin level 1). Disputed or separately listed areas are excluded.",
+      "excludeWikidataIds": [
+        "Q606223"
+      ]
+    },
+    {
+      "id": "iraq",
+      "label": "Iraq",
+      "countryCodes": [
+        "IQ"
+      ],
+      "adm0Code": "IRQ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Iraq (region, admin level 1)."
+    },
+    {
+      "id": "iceland",
+      "label": "Iceland",
+      "countryCodes": [
+        "IS"
+      ],
+      "adm0Code": "ISL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Iceland (region, admin level 1)."
+    },
+    {
+      "id": "kyrgyzstan",
+      "label": "Kyrgyzstan",
+      "countryCodes": [
+        "KG"
+      ],
+      "adm0Code": "KGZ",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Kyrgyzstan (region, admin level 1)."
+    },
+    {
+      "id": "cambodia",
+      "label": "Cambodia",
+      "countryCodes": [
+        "KH"
+      ],
+      "adm0Code": "KHM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Cambodia (region, admin level 1)."
+    },
+    {
+      "id": "kiribati",
+      "label": "Kiribati",
+      "countryCodes": [
+        "KI"
+      ],
+      "adm0Code": "KIR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Kiribati (region, admin level 1)."
+    },
+    {
+      "id": "south-korea",
+      "label": "South Korea",
+      "countryCodes": [
+        "KR"
+      ],
+      "adm0Code": "KOR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of South Korea (region, admin level 1)."
+    },
+    {
+      "id": "laos",
+      "label": "Laos",
+      "countryCodes": [
+        "LA"
+      ],
+      "adm0Code": "LAO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Laos (region, admin level 1)."
+    },
+    {
+      "id": "libya",
+      "label": "Libya",
+      "countryCodes": [
+        "LY"
+      ],
+      "adm0Code": "LBY",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Libya (region, admin level 1)."
+    },
+    {
+      "id": "saint-lucia",
+      "label": "Saint Lucia",
+      "countryCodes": [
+        "LC"
+      ],
+      "adm0Code": "LCA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Saint Lucia (region, admin level 1)."
+    },
+    {
+      "id": "madagascar",
+      "label": "Madagascar",
+      "countryCodes": [
+        "MG"
+      ],
+      "adm0Code": "MDG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Madagascar (region, admin level 1)."
+    },
+    {
+      "id": "mauritania",
+      "label": "Mauritania",
+      "countryCodes": [
+        "MR"
+      ],
+      "adm0Code": "MRT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Mauritania (region, admin level 1)."
+    },
+    {
+      "id": "namibia",
+      "label": "Namibia",
+      "countryCodes": [
+        "NA"
+      ],
+      "adm0Code": "NAM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Namibia (region, admin level 1)."
+    },
+    {
+      "id": "pakistan",
+      "label": "Pakistan",
+      "countryCodes": [
+        "PK"
+      ],
+      "adm0Code": "PAK",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Pakistan (region, admin level 1)."
+    },
+    {
+      "id": "panama",
+      "label": "Panama",
+      "countryCodes": [
+        "PA"
+      ],
+      "adm0Code": "PAN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Panama (region, admin level 1)."
+    },
+    {
+      "id": "peru",
+      "label": "Peru",
+      "countryCodes": [
+        "PE"
+      ],
+      "adm0Code": "PER",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Peru (region, admin level 1)."
+    },
+    {
+      "id": "papua-new-guinea",
+      "label": "Papua New Guinea",
+      "countryCodes": [
+        "PG"
+      ],
+      "adm0Code": "PNG",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Papua New Guinea (region, admin level 1)."
+    },
+    {
+      "id": "north-korea",
+      "label": "North Korea",
+      "countryCodes": [
+        "KP"
+      ],
+      "adm0Code": "PRK",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of North Korea (region, admin level 1)."
+    },
+    {
+      "id": "qatar",
+      "label": "Qatar",
+      "countryCodes": [
+        "QA"
+      ],
+      "adm0Code": "QAT",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Qatar (region, admin level 1)."
+    },
+    {
+      "id": "russia",
+      "label": "Russia",
+      "countryCodes": [
+        "RU"
+      ],
+      "adm0Code": "RUS",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Russia (region, admin level 1)."
+    },
+    {
+      "id": "sudan",
+      "label": "Sudan",
+      "countryCodes": [
+        "SD"
+      ],
+      "adm0Code": "SDN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Sudan (region, admin level 1)."
+    },
+    {
+      "id": "sierra-leone",
+      "label": "Sierra Leone",
+      "countryCodes": [
+        "SL"
+      ],
+      "adm0Code": "SLE",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Sierra Leone (region, admin level 1)."
+    },
+    {
+      "id": "seychelles",
+      "label": "Seychelles",
+      "countryCodes": [
+        "SC"
+      ],
+      "adm0Code": "SYC",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Seychelles (region, admin level 1)."
+    },
+    {
+      "id": "chad",
+      "label": "Chad",
+      "countryCodes": [
+        "TD"
+      ],
+      "adm0Code": "TCD",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Chad (region, admin level 1)."
+    },
+    {
+      "id": "turkmenistan",
+      "label": "Turkmenistan",
+      "countryCodes": [
+        "TM"
+      ],
+      "adm0Code": "TKM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Turkmenistan (region, admin level 1)."
+    },
+    {
+      "id": "timor-leste",
+      "label": "Timor-Leste",
+      "countryCodes": [
+        "TL"
+      ],
+      "adm0Code": "TLS",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Timor-Leste (region, admin level 1)."
+    },
+    {
+      "id": "trinidad-and-tobago",
+      "label": "Trinidad and Tobago",
+      "countryCodes": [
+        "TT"
+      ],
+      "adm0Code": "TTO",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Trinidad and Tobago (region, admin level 1)."
+    },
+    {
+      "id": "tunisia",
+      "label": "Tunisia",
+      "countryCodes": [
+        "TN"
+      ],
+      "adm0Code": "TUN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Tunisia (region, admin level 1)."
+    },
+    {
+      "id": "taiwan",
+      "label": "Taiwan",
+      "countryCodes": [
+        "TW"
+      ],
+      "adm0Code": "TWN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Taiwan (region, admin level 1)."
+    },
+    {
+      "id": "tanzania",
+      "label": "Tanzania",
+      "countryCodes": [
+        "TZ"
+      ],
+      "adm0Code": "TZA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Tanzania (region, admin level 1)."
+    },
+    {
+      "id": "ukraine",
+      "label": "Ukraine",
+      "countryCodes": [
+        "UA"
+      ],
+      "adm0Code": "UKR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Ukraine (region, admin level 1)."
+    },
+    {
+      "id": "yemen",
+      "label": "Yemen",
+      "countryCodes": [
+        "YE"
+      ],
+      "adm0Code": "YEM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Yemen (region, admin level 1)."
+    },
+    {
+      "id": "american-samoa",
+      "label": "American Samoa",
+      "countryCodes": [
+        "AS"
+      ],
+      "adm0Code": "ASM",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of American Samoa (region, admin level 2)."
+    },
+    {
+      "id": "bermuda",
+      "label": "Bermuda",
+      "countryCodes": [
+        "BM"
+      ],
+      "adm0Code": "BMU",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Bermuda (region, admin level 2)."
+    },
+    {
+      "id": "cook-islands",
+      "label": "Cook Islands",
+      "countryCodes": [
+        "CK"
+      ],
+      "adm0Code": "COK",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Cook Islands (region, admin level 2)."
+    },
+    {
+      "id": "greenland",
+      "label": "Greenland",
+      "countryCodes": [
+        "GL"
+      ],
+      "adm0Code": "GRL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Greenland (region, admin level 2)."
+    },
+    {
+      "id": "northern-mariana-islands",
+      "label": "Northern Mariana Islands",
+      "countryCodes": [
+        "MP"
+      ],
+      "adm0Code": "MNP",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Northern Mariana Islands (region, admin level 2)."
+    },
+    {
+      "id": "montserrat",
+      "label": "Montserrat",
+      "countryCodes": [
+        "MS"
+      ],
+      "adm0Code": "MSR",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Montserrat (region, admin level 2)."
+    },
+    {
+      "id": "new-caledonia",
+      "label": "New Caledonia",
+      "countryCodes": [
+        "NC"
+      ],
+      "adm0Code": "NCL",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of New Caledonia (region, admin level 2)."
+    },
+    {
+      "id": "french-polynesia",
+      "label": "French Polynesia",
+      "countryCodes": [
+        "PF"
+      ],
+      "adm0Code": "PYF",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of French Polynesia (region, admin level 2)."
+    },
+    {
+      "id": "saint-helena-ascension-and-tristan-da-cunha",
+      "label": "Saint Helena, Ascension and Tristan da Cunha",
+      "countryCodes": [
+        "SH"
+      ],
+      "adm0Code": "SHN",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Saint Helena, Ascension and Tristan da Cunha (region, admin level 2)."
+    },
+    {
+      "id": "turks-and-caicos-islands",
+      "label": "Turks and Caicos Islands",
+      "countryCodes": [
+        "TC"
+      ],
+      "adm0Code": "TCA",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Turks and Caicos Islands (region, admin level 2)."
+    },
+    {
+      "id": "wallis-and-futuna",
+      "label": "Wallis and Futuna",
+      "countryCodes": [
+        "WF"
+      ],
+      "adm0Code": "WLF",
+      "playableSubtypes": [
+        "region"
+      ],
+      "adminLevels": [
+        2
+      ],
+      "playable": [
+        {
+          "subtype": "region",
+          "adminLevel": 2
+        }
+      ],
+      "focus": "First-level divisions of Wallis and Futuna (region, admin level 2)."
+    },
+    {
+      "id": "aruba",
+      "label": "Aruba",
+      "countryCodes": [
+        "AW"
+      ],
+      "adm0Code": "ABW",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Aruba (dependency, admin level 1)."
+    },
+    {
+      "id": "saint-barthelemy",
+      "label": "Saint Barthélemy",
+      "countryCodes": [
+        "BL"
+      ],
+      "adm0Code": "BLM",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Saint Barthélemy (dependency, admin level 1)."
+    },
+    {
+      "id": "curacao",
+      "label": "Curaçao",
+      "countryCodes": [
+        "CW"
+      ],
+      "adm0Code": "CUW",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Curaçao (dependency, admin level 1)."
+    },
+    {
+      "id": "falkland-islands",
+      "label": "Falkland Islands",
+      "countryCodes": [
+        "FK"
+      ],
+      "adm0Code": "FLK",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Falkland Islands (dependency, admin level 1)."
+    },
+    {
+      "id": "gibraltar",
+      "label": "Gibraltar",
+      "countryCodes": [
+        "GI"
+      ],
+      "adm0Code": "GIB",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Gibraltar (dependency, admin level 1)."
+    },
+    {
+      "id": "heard-island-and-mcdonald-islands",
+      "label": "Heard Island and McDonald Islands",
+      "countryCodes": [
+        "HM"
+      ],
+      "adm0Code": "HMD",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Heard Island and McDonald Islands (dependency, admin level 1)."
+    },
+    {
+      "id": "british-indian-ocean-territory",
+      "label": "British Indian Ocean Territory",
+      "countryCodes": [
+        "IO"
+      ],
+      "adm0Code": "IOT",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of British Indian Ocean Territory (dependency, admin level 1)."
+    },
+    {
+      "id": "norfolk-island",
+      "label": "Norfolk Island",
+      "countryCodes": [
+        "NF"
+      ],
+      "adm0Code": "NFK",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Norfolk Island (dependency, admin level 1)."
+    },
+    {
+      "id": "niue",
+      "label": "Niue",
+      "countryCodes": [
+        "NU"
+      ],
+      "adm0Code": "NIU",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Niue (dependency, admin level 1)."
+    },
+    {
+      "id": "pitcairn-islands",
+      "label": "Pitcairn Islands",
+      "countryCodes": [
+        "PN"
+      ],
+      "adm0Code": "PCN",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of Pitcairn Islands (dependency, admin level 1)."
+    },
+    {
+      "id": "south-georgia",
+      "label": "South Georgia",
+      "countryCodes": [
+        "GS"
+      ],
+      "adm0Code": "SGS",
+      "playableSubtypes": [
+        "dependency"
+      ],
+      "adminLevels": [
+        1
+      ],
+      "playable": [
+        {
+          "subtype": "dependency",
+          "adminLevel": 1
+        }
+      ],
+      "focus": "First-level divisions of South Georgia (dependency, admin level 1)."
+    }
+  ]
+}
