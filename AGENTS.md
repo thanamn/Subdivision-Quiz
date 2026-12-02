@@ -57,6 +57,7 @@ Read these before acting on the related area. They record context, constraints, 
 - **Design polish (partly done):** `docs/ideas/design-polish-2026-11.md` — check what already shipped before repeating work.
 - **Map picker (not scheduled):** `docs/ideas/map-picker.md`.
 - **Index:** `docs/ideas/README.md`.
+- **Work queue:** `TODO.md` — the canonical list of remaining work. Add new items there with the next `TODO-##` ID before starting them.
 
 ## Implementation Notes
 

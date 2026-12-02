@@ -1,5 +1,8 @@
 # Ideas and open decisions
 
+The scheduled work queue lives in [`../../TODO.md`](../../TODO.md). This folder
+is the unscheduled idea bank.
+
 This folder holds product thinking that is not yet law. `AGENTS.md` points
 here so a future agent can find the context before changing behaviour. When a
 document's status changes, update it here and in the document itself.
