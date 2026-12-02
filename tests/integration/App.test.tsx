@@ -533,6 +533,26 @@ describe("App Type mode", () => {
     expect(metricValue("found")).toBe("1");
   });
 
+  it("reloads progress written by another tab", async () => {
+    const features = featuresFor("MEX");
+    const key = "subdivision-quiz:progress:country:MEX";
+    window.localStorage.setItem(key, JSON.stringify([features[0].properties.id]));
+
+    await renderLoaded("/?country=MEX&mode=type");
+    expect(metricValue("found")).toBe("1");
+
+    const nextValue = JSON.stringify([
+      features[0].properties.id,
+      features[1].properties.id,
+    ]);
+    window.localStorage.setItem(key, nextValue);
+    window.dispatchEvent(
+      new StorageEvent("storage", { key, newValue: nextValue }),
+    );
+
+    await waitFor(() => expect(metricValue("found")).toBe("2"));
+  });
+
   it("restores elapsed time from the previous session and clears it on reset", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(TUTORIAL_KEY, "1");
@@ -576,6 +596,28 @@ describe("App Type mode", () => {
     await waitFor(() => expect(menu.open).toBe(true));
     await user.click(document.body);
     await waitFor(() => expect(menu.open).toBe(false));
+  });
+
+  it("suggests a near match after a miss", async () => {
+    const user = userEvent.setup();
+    await renderLoaded("/?country=JPN&mode=type");
+
+    await user.type(screen.getByPlaceholderText("Type a subdivision"), "Hokkaid");
+    await user.keyboard("{Enter}");
+
+    expect(await screen.findByText(/Did you mean/)).toBeInTheDocument();
+    expect(metricValue("found")).toBe("0");
+  });
+
+  it("accepts Name, Country to resolve an ambiguous name", async () => {
+    const user = userEvent.setup();
+    await renderLoaded("/?scope=world&mode=type");
+
+    await user.type(screen.getByPlaceholderText("Type a subdivision"), "La Paz, Bolivia");
+    await user.keyboard("{Enter}");
+
+    await screen.findByText("Added La Paz.");
+    expect(metricValue("found")).toBe("1");
   });
 
   it("surfaces ambiguous world guesses without choosing one automatically", async () => {
@@ -797,6 +839,16 @@ describe("App Find mode", () => {
 
     expect(screen.getByText("Quiz ended. The remaining subdivisions are revealed.")).toBeInTheDocument();
     expect(screen.getAllByText("Quiz ended").length).toBeGreaterThan(0);
+
+    const receipt = screen.getByRole("dialog", { name: "Japan" });
+    expect(within(receipt).getByText("Ended")).toBeInTheDocument();
+    expect(
+      within(receipt).getByText("The remaining subdivisions are revealed."),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(receipt).getByRole("button", { name: "Review answers" }),
+    );
     expect(screen.getByRole("heading", { name: "Missing" })).toBeInTheDocument();
   });
 });

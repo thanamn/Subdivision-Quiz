@@ -52,6 +52,72 @@ export function buildNameIndex(features: SubdivisionFeature[]) {
   return index;
 }
 
+function boundedDistance(a: string, b: string, max: number) {
+  if (Math.abs(a.length - b.length) > max) {
+    return max + 1;
+  }
+
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let row = 1; row <= a.length; row += 1) {
+    const current = [row];
+    let rowMinimum = row;
+    for (let column = 1; column <= b.length; column += 1) {
+      const cost = a[row - 1] === b[column - 1] ? 0 : 1;
+      const value = Math.min(
+        previous[column] + 1,
+        current[column - 1] + 1,
+        previous[column - 1] + cost,
+      );
+      current[column] = value;
+      rowMinimum = Math.min(rowMinimum, value);
+    }
+    if (rowMinimum > max) {
+      return max + 1;
+    }
+    previous = current;
+  }
+
+  return previous[b.length];
+}
+
+/** Close accepted names for a miss, used for "Did you mean …?". */
+export function nearestAcceptedNames(
+  index: Map<string, SubdivisionFeature[]>,
+  query: string,
+  limit = 2,
+) {
+  const normalized = normalizeGuess(query);
+  if (normalized.length < 3) {
+    return [];
+  }
+
+  const maxDistance = normalized.length <= 4 ? 1 : 2;
+  const matches: Array<{ distance: number; name: string }> = [];
+  const seen = new Set<string>();
+
+  for (const [key, features] of index) {
+    if (Math.abs(key.length - normalized.length) > maxDistance) {
+      continue;
+    }
+    const distance = boundedDistance(normalized, key, maxDistance);
+    if (distance > maxDistance) {
+      continue;
+    }
+    for (const feature of features) {
+      const name = feature.properties.name;
+      if (!seen.has(name)) {
+        seen.add(name);
+        matches.push({ distance, name });
+      }
+    }
+  }
+
+  return matches
+    .sort((a, b) => a.distance - b.distance || a.name.length - b.name.length)
+    .slice(0, limit)
+    .map((match) => match.name);
+}
+
 /**
  * True when `normalizedQuery` exactly matches a not-yet-found subdivision but a
  * longer accepted name starting with it would add a different, unfound one.

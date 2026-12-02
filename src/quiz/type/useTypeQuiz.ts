@@ -1,7 +1,10 @@
 import { useCallback, useState } from "react";
 import type { Dispatch, FormEvent, RefObject, SetStateAction } from "react";
 import { normalizeGuess } from "../../geo/normalization";
-import { hasCompetingLongerName } from "../../geo/nameIndex";
+import {
+  hasCompetingLongerName,
+  nearestAcceptedNames,
+} from "../../geo/nameIndex";
 import { byCountryThenName } from "../../geo/scope";
 import type { MatchMode } from "../quizTypes";
 import type { SubdivisionFeature } from "../../domain/types";
@@ -19,6 +22,37 @@ function featureDetail(feature: SubdivisionFeature) {
   return normalizeGuess(country) === normalizeGuess(name)
     ? typeEn
     : `${typeEn} in ${country}`;
+}
+
+/** Resolve "Name" or "Name, Country" against the active list. */
+function matchesForGuess(
+  index: Map<string, SubdivisionFeature[]>,
+  rawGuess: string,
+) {
+  const comma = rawGuess.lastIndexOf(",");
+  const namePart = comma > 0 ? rawGuess.slice(0, comma) : rawGuess;
+  const countryPart = comma > 0 ? rawGuess.slice(comma + 1).trim() : "";
+  const normalized = normalizeGuess(namePart);
+  if (!normalized) {
+    return { matches: [] as SubdivisionFeature[], normalized };
+  }
+
+  const matches = index.get(normalized) || [];
+  if (!countryPart) {
+    return { matches, normalized };
+  }
+
+  const country = normalizeGuess(countryPart);
+  return {
+    matches: matches.filter((feature) => {
+      const { country: name, countryCode, countryIso2 } = feature.properties;
+      return [name, countryCode, countryIso2].some((value) => {
+        const normalizedValue = normalizeGuess(value || "");
+        return normalizedValue === country || normalizedValue.includes(country);
+      });
+    }),
+    normalized,
+  };
 }
 
 export function useTypeQuiz({
@@ -107,17 +141,28 @@ export function useTypeQuiz({
 
   const tryGuess = useCallback(
     (rawGuess: string, silent = false) => {
-      const normalized = normalizeGuess(rawGuess);
+      const { matches, normalized } = matchesForGuess(activeNameIndex, rawGuess);
       if (!normalized) {
         return false;
       }
 
-      const matches = activeNameIndex.get(normalized) || [];
       const unseen = matches.filter((feature) => !guessed.has(feature.properties.id));
 
       if (!unseen.length) {
         if (!silent) {
-          setNotice(matches.length ? "Already found." : "No exact match in this quiz.");
+          const suggestions = matches.length
+            ? []
+            : nearestAcceptedNames(activeNameIndex, normalized);
+          const suggestion = suggestions.length
+            ? `Did you mean ${suggestions.map((name) => `"${name}"`).join(" or ")}?`
+            : "";
+          setNotice(
+            matches.length
+              ? "Already found."
+              : suggestion
+                ? `No exact match. ${suggestion}`
+                : "No exact match in this quiz.",
+          );
           setFeedback(
             matches.length
               ? {
@@ -128,7 +173,9 @@ export function useTypeQuiz({
               : {
                   kind: "miss",
                   title: "No exact match",
-                  detail: "Try another spelling, a local name, or a shorter form.",
+                  detail:
+                    suggestion ||
+                    "Try another spelling, a local name, or a shorter form.",
                 },
           );
         }
@@ -163,13 +210,12 @@ export function useTypeQuiz({
     setQuery(value);
     setAmbiguous([]);
 
-    const normalized = normalizeGuess(value);
+    const { matches, normalized } = matchesForGuess(activeNameIndex, value);
     if (!normalized) {
       setFeedback(null);
       return;
     }
 
-    const matches = activeNameIndex.get(normalized) || [];
     const unseen = matches.filter((feature) => !guessed.has(feature.properties.id));
     if (unseen.length === 1) {
       setFeedback({

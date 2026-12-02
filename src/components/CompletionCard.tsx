@@ -6,6 +6,7 @@ export function CompletionCard({
   completed,
   elapsed,
   findStats,
+  gaveUp = false,
   label,
   onClose,
   onExitPractice,
@@ -20,6 +21,7 @@ export function CompletionCard({
   completed: number;
   elapsed: number;
   findStats: FindStats;
+  gaveUp?: boolean;
   label: string;
   onClose: () => void;
   onExitPractice?: () => void;
@@ -88,16 +90,20 @@ export function CompletionCard({
       }}
     >
       <section className="completion-card" ref={cardRef}>
-        <span className="completion-eyebrow">Complete</span>
+        <span className="completion-eyebrow">
+          {gaveUp ? "Ended" : "Complete"}
+        </span>
         <h2 id="completion-title">{label}</h2>
         <p className="completion-lede" id="completion-lede">
-          Every subdivision accounted for.
+          {gaveUp
+            ? "The remaining subdivisions are revealed."
+            : "Every subdivision accounted for."}
         </p>
 
         <div className="completion-stats">
           <div>
             <strong>{percent}%</strong>
-            <span>complete</span>
+            <span>{gaveUp ? "found" : "complete"}</span>
           </div>
           <div>
             <strong>{formatDuration(elapsed)}</strong>

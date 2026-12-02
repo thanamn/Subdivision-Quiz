@@ -61,6 +61,9 @@ preserves fallback chunk registrations so `data:canonical` can run alone.
 - Elapsed: `<progressKey>:elapsed`, saved beside progress.
 - Preferences: last scope, quiz mode, match mode, theme, tutorial dismissal.
 - URL: scope + mode, kept in step with history (`pushState` for changes).
+- Cross-tab: a `storage` event for the active progress key reloads that scope and
+  keeps the other tab from being silently overwritten.
+- Elapsed time pauses while the tab is hidden and resumes on return.
 
 ---
 
@@ -143,6 +146,8 @@ last unit completed (not restored from storage)
 ### Return, Back, theme
 
 - Reload restores progress and elapsed time; no welcome-back card yet.
+- Hidden tabs pause the clock; progress written in another tab refreshes the
+  active scope.
 - Back/forward follows `?country=`, `?region=`, `?collection=`, `?scope=`, `?mode=`.
 - Theme persists; defaults to the system preference on first visit.
 
@@ -158,6 +163,9 @@ last unit completed (not restored from storage)
 - **Suggestion feedback** replaces the notice text instead of adding a row. The
   type HUD's notice row has a fixed height, so typing never re-fits the map.
   When media is available, the row also shows the subdivision flag or emblem.
+- **Timer** excludes time spent in a hidden tab and pauses during practice.
+- **Progress** is last-writer-wins across tabs, but the other tab now reloads
+  the active scope instead of continuing from stale in-memory state.
 - **A failed detail chunk** leaves the coarse world geometry in place. There is
   no visible retry yet.
 - **Media and native-name failures** degrade rather than block.
@@ -205,7 +213,6 @@ before and while a suggestion is shown.
 | Detail chunks | A failed chunk silently keeps the coarse shape. | Users cannot tell whether the map is as detailed as intended; a retry/notice would help. |
 | Initial load | One 5.8 MB topology fetch blocks the first map. | Slower connections wait with only the notice bar. Splitting or streaming would improve first paint. |
 | Progress rings | Rings show only that scope's own progress, not World progress. | A country can look empty in the picker while its units are coloured in World. It is correct but needs a hint in the UI. |
-| Cross-tab | Two tabs overwrite progress. | Real data loss if someone plays in two tabs. `storage` events could sync. |
 | Practice URL | Practice is session-only and not in the URL. | Reloading exits practice without warning. |
 | Review | Full list is filtered/sorted on open. | Fine at 4,567 units; becomes relevant if lists get larger. |
 | Native names | A late native-name load can overwrite an answer notice. | Small feedback race. |

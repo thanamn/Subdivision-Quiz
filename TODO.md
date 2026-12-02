@@ -67,10 +67,6 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## P1 · Experience
 
-- [ ] **TODO-08 · Cross-tab progress sync** — `M`
-  Two tabs can overwrite each other's progress. Listen for `storage` events and
-  merge or reload the active scope, or warn on conflict.
-
 - [ ] **TODO-09 · Detail-chunk failure recovery** — `M`
   A failed `detail/<ISO3>.topo.json` silently leaves the coarse world shape.
   Show a small "detail unavailable · retry" notice and retry the fetch.
@@ -83,10 +79,6 @@ they are scheduled here; this file is the canonical list of what is left.
   Returning players silently get restored progress. Show a short resume card
   with found/total, percent, and elapsed time, plus Continue / Start over.
 
-- [ ] **TODO-12 · End-quiz summary** — `M`
-  "End and reveal" still ends without closure. Reuse the result receipt with
-  "practice the ones you missed" as the primary action.
-
 - [ ] **TODO-13 · Personal bests and streak** — `M`
   Store best time/accuracy per scope and a first-click streak. Show them on the
   completion card and in the HUD.
@@ -95,17 +87,9 @@ they are scheduled here; this file is the canonical list of what is left.
   Both are consequential and irreversible. Add a short undo toast that restores
   the previous target instead of a confirmation dialog.
 
-- [ ] **TODO-15 · Better miss handling** — `M`
-  "No exact match" should suggest the nearest accepted name ("Did you mean …?"),
-  and the matcher should accept "Name, Country" for ambiguous answers.
-
 - [ ] **TODO-16 · Tooltip on focus and Type-mode keyboard map** — `M`
   Keyboard users never see shape names because tooltips only fire on mouse
   move. Add focus tooltips, and let arrows pan / `+`/`-` zoom in Type mode.
-
-- [ ] **TODO-17 · Timer fairness** — `S`
-  The timer keeps counting while the tab is hidden. Pause on visibility change
-  and show a "paused" state, or label it as elapsed real time.
 
 - [ ] **TODO-18 · Review grouping and state badges** — `M`
   Group answers by country with progress, show Found/Revealed/Wrong badges, and
@@ -184,6 +168,11 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-03** — Timer pauses while the tab is hidden and resumes on return.
+- **2026-12-03** — Progress written by another tab reloads the active scope.
+- **2026-12-03** — “End and reveal” opens the result receipt with an Ended state.
+- **2026-12-03** — Miss suggestions (“Did you mean …?”) and “Name, Country”
+  disambiguation.
 - **2026-12-01** — Saint-Pierre abbreviations and collectivity aliases; known
   Greenland park gap documented (`abfbc64`).
 - **2026-12-01** — Stable type feedback row: fixed height, flags, 16px padding,

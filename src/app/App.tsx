@@ -400,6 +400,37 @@ export default function App() {
   }, [currentProgressKey, elapsed, progressKey, progressReady]);
 
   useEffect(() => {
+    if (!progressReady || progressKey !== currentProgressKey) {
+      return undefined;
+    }
+
+    function handleStorage(event: StorageEvent) {
+      if (event.key !== currentProgressKey) {
+        return;
+      }
+
+      try {
+        const loaded = loadProgress(currentProgressKey, quizMode);
+        setGuessed(loaded.guessed);
+        setRevealedIds(loaded.revealedIds);
+        findQuiz.setFindStats(loaded.findStats);
+        setNotice("Progress updated from another tab.");
+      } catch {
+        // A malformed write from another tab leaves this tab unchanged.
+      }
+    }
+
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, [
+    currentProgressKey,
+    findQuiz.setFindStats,
+    progressKey,
+    progressReady,
+    quizMode,
+  ]);
+
+  useEffect(() => {
     if (quizMode === "type" && window.matchMedia("(min-width: 720px)").matches) {
       inputRef.current?.focus();
     }
@@ -411,7 +442,8 @@ export default function App() {
 
   function performGiveUp() {
     setGaveUp(true);
-    setActivityOpen(true);
+    setActivityOpen(false);
+    setCompletionOpen(true);
     if (quizMode === "find") {
       findQuiz.giveUpFindQuiz();
       return;
@@ -579,11 +611,12 @@ export default function App() {
           }}
         />
       ) : null}
-      {completionOpen && complete ? (
+      {completionOpen && (complete || gaveUp) ? (
         <CompletionCard
           completed={completedActiveCount}
           elapsed={displayElapsed}
           findStats={displayFindStats}
+          gaveUp={gaveUp}
           label={displayLabel}
           onExitPractice={() => {
             setCompletionOpen(false);
