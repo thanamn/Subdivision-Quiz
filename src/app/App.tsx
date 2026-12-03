@@ -5,9 +5,11 @@ import { EMPTY_FIND_STATS } from "../quiz/quizTypes";
 import {
   initialQuizMode,
   initialScope,
+  initialSpellingHelp,
   initialTheme,
   initialTutorialOpen,
   MATCH_MODE_KEY,
+  SPELLING_HELP_KEY,
   THEME_KEY,
   TUTORIAL_KEY,
 } from "./storage";
@@ -92,6 +94,7 @@ export default function App() {
   );
   const [completionOpen, setCompletionOpen] = useState(false);
   const [theme, setTheme] = useState(initialTheme);
+  const [spellingHelp, setSpellingHelp] = useState(initialSpellingHelp);
   const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
   const {
     allFeatures: worldFeatures,
@@ -210,6 +213,7 @@ export default function App() {
     setGuessed,
     setNotice,
     setRecent,
+    spellingHelp,
     startQuizTimer,
   });
   const shouldLoadSubdivisionMedia =
@@ -291,6 +295,10 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     writeStorage(THEME_KEY, theme);
   }, [theme]);
+
+  useEffect(() => {
+    writeStorage(SPELLING_HELP_KEY, spellingHelp ? "1" : "0");
+  }, [spellingHelp]);
 
   useEffect(() => {
     function handlePopState() {
@@ -691,7 +699,11 @@ export default function App() {
                         gaveUp={gaveUp}
                         giveUpQuiz={giveUpQuiz}
                         guessedCount={guessed.size}
+                        onToggleSpellingHelp={() =>
+                          setSpellingHelp((current) => !current)
+                        }
                         restartQuiz={restartQuiz}
+                        spellingHelp={spellingHelp}
                       />
                     ) : (
                       <FindActions

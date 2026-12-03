@@ -64,6 +64,7 @@ export function useTypeQuiz({
   setGuessed,
   setNotice,
   setRecent,
+  spellingHelp,
   startQuizTimer,
 }: {
   activeNameIndex: Map<string, SubdivisionFeature[]>;
@@ -74,6 +75,7 @@ export function useTypeQuiz({
   setGuessed: Dispatch<SetStateAction<Set<string>>>;
   setNotice: (notice: string) => void;
   setRecent: Dispatch<SetStateAction<SubdivisionFeature[]>>;
+  spellingHelp: boolean;
   startQuizTimer: () => void;
 }) {
   const [query, setQuery] = useState("");
@@ -150,34 +152,33 @@ export function useTypeQuiz({
 
       if (!unseen.length) {
         if (!silent) {
-          const suggestions = matches.length
-            ? []
-            : nearestAcceptedNames(activeNameIndex, normalized);
-          const suggestion = suggestions.length
-            ? `Did you mean ${suggestions.map((name) => `"${name}"`).join(" or ")}?`
-            : "";
-          setNotice(
-            matches.length
-              ? "Already found."
-              : suggestion
+          if (matches.length) {
+            setNotice("Already found.");
+            setFeedback({
+              kind: "duplicate",
+              title: "Already found",
+              detail: `${matches[0].properties.name} · ${matches[0].properties.country}`,
+            });
+          } else {
+            const suggestions = spellingHelp
+              ? nearestAcceptedNames(activeNameIndex, normalized)
+              : [];
+            const suggestion = suggestions.length
+              ? `Did you mean ${suggestions.map((name) => `"${name}"`).join(" or ")}?`
+              : "";
+            setNotice(
+              suggestion
                 ? `No exact match. ${suggestion}`
                 : "No exact match in this quiz.",
-          );
-          setFeedback(
-            matches.length
-              ? {
-                  kind: "duplicate",
-                  title: "Already found",
-                  detail: `${matches[0].properties.name} · ${matches[0].properties.country}`,
-                }
-              : {
-                  kind: "miss",
-                  title: "No exact match",
-                  detail:
-                    suggestion ||
-                    "Try another spelling, a local name, or a shorter form.",
-                },
-          );
+            );
+            setFeedback({
+              kind: "miss",
+              title: "No exact match",
+              detail:
+                suggestion ||
+                "Try another spelling, a local name, or a shorter form.",
+            });
+          }
         }
         return false;
       }
@@ -203,7 +204,7 @@ export function useTypeQuiz({
       );
       return true;
     },
-    [activeNameIndex, addGuesses, guessed, matchMode, setNotice],
+    [activeNameIndex, addGuesses, guessed, matchMode, setNotice, spellingHelp],
   );
 
   function handleQueryChange(value: string) {

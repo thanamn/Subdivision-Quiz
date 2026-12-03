@@ -5,12 +5,16 @@ export function SessionMenu({
   canEnd,
   canReset,
   giveUpQuiz,
+  onToggleSpellingHelp,
   restartQuiz,
+  spellingHelp,
 }: {
   canEnd: boolean;
   canReset: boolean;
   giveUpQuiz: () => void;
+  onToggleSpellingHelp?: () => void;
   restartQuiz: () => void;
+  spellingHelp?: boolean;
 }) {
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
   const [open, setOpen] = useState(false);
@@ -71,6 +75,19 @@ export function SessionMenu({
           <Flag size={16} aria-hidden="true" />
           End and reveal
         </button>
+        {spellingHelp !== undefined && onToggleSpellingHelp ? (
+          <label className="session-toggle">
+            <input
+              type="checkbox"
+              checked={spellingHelp}
+              onChange={onToggleSpellingHelp}
+            />
+            <span>
+              Spelling help
+              <small>Suggest close names after a miss</small>
+            </span>
+          </label>
+        ) : null}
       </div>
     </details>
   );

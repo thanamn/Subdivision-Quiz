@@ -33,13 +33,17 @@ export function TypeActions({
   gaveUp,
   giveUpQuiz,
   guessedCount,
+  onToggleSpellingHelp,
   restartQuiz,
+  spellingHelp,
 }: {
   complete: boolean;
   gaveUp: boolean;
   giveUpQuiz: () => void;
   guessedCount: number;
+  onToggleSpellingHelp: () => void;
   restartQuiz: () => void;
+  spellingHelp: boolean;
 }) {
   return (
     <div className="panel-actions type-actions">
@@ -47,7 +51,9 @@ export function TypeActions({
         canEnd={!gaveUp && !complete}
         canReset={Boolean(guessedCount || gaveUp)}
         giveUpQuiz={giveUpQuiz}
+        onToggleSpellingHelp={onToggleSpellingHelp}
         restartQuiz={restartQuiz}
+        spellingHelp={spellingHelp}
       />
     </div>
   );

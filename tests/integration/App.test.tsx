@@ -598,8 +598,21 @@ describe("App Type mode", () => {
     await waitFor(() => expect(menu.open).toBe(false));
   });
 
-  it("suggests a near match after a miss", async () => {
+  it("does not suggest near matches unless spelling help is enabled", async () => {
     const user = userEvent.setup();
+    await renderLoaded("/?country=JPN&mode=type");
+
+    await user.type(screen.getByPlaceholderText("Type a subdivision"), "Hokkaid");
+    await user.keyboard("{Enter}");
+
+    expect(screen.getByText("No exact match in this quiz.")).toBeInTheDocument();
+    expect(screen.queryByText(/Did you mean/)).not.toBeInTheDocument();
+    expect(metricValue("found")).toBe("0");
+  });
+
+  it("suggests a near match when spelling help is enabled", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem("subdivision-quiz:spelling-help", "1");
     await renderLoaded("/?country=JPN&mode=type");
 
     await user.type(screen.getByPlaceholderText("Type a subdivision"), "Hokkaid");
@@ -607,6 +620,19 @@ describe("App Type mode", () => {
 
     expect(await screen.findByText(/Did you mean/)).toBeInTheDocument();
     expect(metricValue("found")).toBe("0");
+  });
+
+  it("toggles spelling help from Options", async () => {
+    const user = userEvent.setup();
+    await renderLoaded("/?country=JPN&mode=type");
+
+    await user.click(screen.getByText("Options"));
+    const checkbox = screen.getByRole("checkbox", { name: /Spelling help/ });
+    expect(checkbox).not.toBeChecked();
+
+    await user.click(checkbox);
+    expect(checkbox).toBeChecked();
+    expect(window.localStorage.getItem("subdivision-quiz:spelling-help")).toBe("1");
   });
 
   it("accepts Name, Country to resolve an ambiguous name", async () => {

@@ -171,8 +171,8 @@ they are scheduled here; this file is the canonical list of what is left.
 - **2026-12-03** — Timer pauses while the tab is hidden and resumes on return.
 - **2026-12-03** — Progress written by another tab reloads the active scope.
 - **2026-12-03** — “End and reveal” opens the result receipt with an Ended state.
-- **2026-12-03** — Miss suggestions (“Did you mean …?”) and “Name, Country”
-  disambiguation.
+- **2026-12-03** — Opt-in Spelling help (off by default) suggests close names
+  after a miss; “Name, Country” disambiguation.
 - **2026-12-01** — Saint-Pierre abbreviations and collectivity aliases; known
   Greenland park gap documented (`abfbc64`).
 - **2026-12-01** — Stable type feedback row: fixed height, flags, 16px padding,

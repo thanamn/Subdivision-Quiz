@@ -7,8 +7,17 @@ export const MATCH_MODE_KEY = "subdivision-quiz:match-mode";
 export const QUIZ_MODE_KEY = "subdivision-quiz:quiz-mode";
 export const TUTORIAL_KEY = "subdivision-quiz:tutorial-dismissed:v2";
 export const THEME_KEY = "subdivision-quiz:theme";
+export const SPELLING_HELP_KEY = "subdivision-quiz:spelling-help";
 
 export type Theme = "light" | "dark";
+
+export function initialSpellingHelp() {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  return readStorage(SPELLING_HELP_KEY) === "1";
+}
 
 export function initialTheme(): Theme {
   if (typeof window === "undefined") {

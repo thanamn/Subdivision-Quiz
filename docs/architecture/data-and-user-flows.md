@@ -59,7 +59,8 @@ preserves fallback chunk registrations so `data:canonical` can run alone.
 - Progress: `subdivision-quiz:progress:<scope>` (Type) or `find-progress` (Click),
   storing accepted IDs/revealed IDs/stats.
 - Elapsed: `<progressKey>:elapsed`, saved beside progress.
-- Preferences: last scope, quiz mode, match mode, theme, tutorial dismissal.
+- Preferences: last scope, quiz mode, match mode, theme, spelling help,
+  tutorial dismissal.
 - URL: scope + mode, kept in step with history (`pushState` for changes).
 - Cross-tab: a `storage` event for the active progress key reloads that scope and
   keeps the other tab from being silently overwritten.
@@ -95,7 +96,8 @@ Map trigger → Countries / Regions / Collections
 ```text
 type → normalize → exact accepted-name lookup
   → preview "Press Enter to add …" plus its flag in the fixed-height notice row
-  → Enter → unique match: add; several: choose; none: miss feedback
+  → Enter → unique match: add; several: choose; none: miss
+     (Spelling help, off by default, can suggest close names)
   → add: update guessed, recent, timer, notice, map colour, progress
 ```
 
@@ -163,6 +165,8 @@ last unit completed (not restored from storage)
 - **Suggestion feedback** replaces the notice text instead of adding a row. The
   type HUD's notice row has a fixed height, so typing never re-fits the map.
   When media is available, the row also shows the subdivision flag or emblem.
+- **Spelling help** is a persisted option, off by default. When off, a miss is
+  just “No exact match”; when on, it suggests close accepted names.
 - **Timer** excludes time spent in a hidden tab and pauses during practice.
 - **Progress** is last-writer-wins across tabs, but the other tab now reloads
   the active scope instead of continuing from stale in-memory state.
