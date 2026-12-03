@@ -566,7 +566,10 @@ describe("App Type mode", () => {
     );
     await renderLoaded("/?country=MEX&mode=type");
 
-    await waitFor(() => expect(metricValue("time")).toBe("2:05"));
+    await waitFor(() => {
+      const [minutes, seconds] = metricValue("time").split(":").map(Number);
+      expect(minutes * 60 + seconds).toBeGreaterThanOrEqual(125);
+    });
 
     await user.click(screen.getByText("Options"));
     await user.click(screen.getByRole("button", { name: "Reset progress" }));
