@@ -31,21 +31,19 @@ they are scheduled here; this file is the canonical list of what is left.
   into collections. Blocks TODO-03 and TODO-07.
   See `docs/ideas/playable-levels-decision.md`.
 
-- [ ] **TODO-02 · Retain Overture inputs before the release window closes** — `M`
-  Overture 2026-10-21.0 expires around **2026-12-20**. The 193 replacement jobs
-  are retained, but France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina
-  Faso, Guinea and Azerbaijan are not. Retain what the next migrations need, or
-  explicitly plan for a newer release.
-  See `data/canonical/README.md`.
-
 - [ ] **TODO-03 · Make the eight finer-than-first-level lists official** — `L`
   France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina Faso, Guinea
   currently quiz a finer level. Make the official first level the default and
-  move the finer list into a named collection. Depends on TODO-01/02.
+  move the finer list into a named collection. Depends on TODO-01; the
+  `2026-10-21.0` inputs for both levels are retained. The extract's unit counts
+  need review first: Malawi has 82 county rows for 28 districts, Italy 109
+  counties for 110 provinces, and France 13 Overture regions for the
+  18-region official list (overseas regions are modelled separately).
 
 - [ ] **TODO-04 · Curate Azerbaijan's mixed first level** — `M`
-  The 78 units mix rayons with overlapping city units. Hand-curate the Overture
-  list, record the policy, and update the ledger.
+  The 78 units mix rayons with overlapping city units. The retained Overture
+  extract has 80 first-level rows. Hand-curate the list, record the policy, and
+  update the ledger.
 
 - [ ] **TODO-05 · Audit the remaining unaudited lists** — `L`
   27 `unaudited` countries plus 18 special codes. Start with count mismatches,
@@ -168,6 +166,11 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-04** — Retained `2026-10-21.0` extract and both geometry tiers for
+  the nine countries the next migrations need. The config and extract now cover
+  202 jurisdictions; France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina
+  Faso and Guinea keep the official and finer levels, Azerbaijan keeps its
+  first level. Also fixed the importer's Windows relative-path error.
 - **2026-12-03** — Timer pauses while the tab is hidden and resumes on return.
 - **2026-12-03** — Progress written by another tab reloads the active scope.
 - **2026-12-03** — “End and reveal” opens the result receipt with an Ended state.

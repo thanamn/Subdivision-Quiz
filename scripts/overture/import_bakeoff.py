@@ -462,8 +462,12 @@ def main() -> None:
         json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
+    try:
+        display_path = args.output.resolve().relative_to(ROOT)
+    except ValueError:
+        display_path = args.output
     print(
-        f"Wrote {args.output.relative_to(ROOT)} with "
+        f"Wrote {display_path} with "
         f"{sum(len(item['divisions']) for item in jurisdictions)} jurisdiction candidates"
     )
 

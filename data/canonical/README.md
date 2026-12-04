@@ -154,3 +154,22 @@ Use a Python that has DuckDB (`python`, not necessarily `py`).
 The current replacement release is `2026-10-21.0` (schema v2.0.0). Japan and Mexico
 still cite the original `2026-08-19.0` pin, which remains valid because its
 extract is retained.
+
+### Retained ahead of migration
+
+The extract and both geometry tiers also retain nine countries that have no
+replacement job yet, so the next migration can be built offline after the
+public release window closes:
+
+- France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina Faso and Guinea keep
+  both their official first level (region, admin level 1) and the finer level
+  their pending quiz list uses (county, admin level 2).
+- Azerbaijan keeps its 80 first-level rows; the overlapping administrative city
+  units still need hand curation before migration.
+
+Retention is source evidence, not a promise that the migration will use every
+row. Unit counts in the retained extract can differ from the current quiz list:
+Malawi's county level has 82 rows against 28 districts, Italy has 109 counties
+against 110 provinces, and France has 13 Overture regions against the 18-region
+official count (the overseas regions are modelled separately). Resolve those in
+the migration jobs and the playable-level ledger, not by editing the extract.
