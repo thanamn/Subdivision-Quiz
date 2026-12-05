@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://subdivision-quiz.local/schema/administrative-systems.schema.json",
+  "title": "Administrative systems catalog",
+  "description": "A reviewed inventory of the administrative systems and levels a country uses. It is source evidence for the multi-level quiz model, not runtime data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "reason", "sourcePolicy", "countries", "sources"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "status": { "enum": ["pilot", "active"] },
+    "reason": { "type": "string", "minLength": 20 },
+    "sourcePolicy": { "$ref": "#/definitions/sourcePolicy" },
+    "countries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/country" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/source" }
+    }
+  },
+  "definitions": {
+    "sourcePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["truthStandard", "revisionPinning", "counts", "geometry", "flags", "perspectives"],
+      "properties": {
+        "truthStandard": { "type": "string", "minLength": 20 },
+        "revisionPinning": { "type": "string", "minLength": 20 },
+        "counts": { "type": "string", "minLength": 20 },
+        "geometry": { "type": "string", "minLength": 20 },
+        "flags": { "type": "string", "minLength": 20 },
+        "perspectives": { "type": "string", "minLength": 20 }
+      }
+    },
+    "country": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "name", "defaultLevelId", "systems"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "defaultLevelId": { "type": "string", "minLength": 3 },
+        "systems": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/system" }
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "appliesTo", "levels"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "label": { "type": "string", "minLength": 1 },
+        "appliesTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "parentSystemId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "notes": { "type": "string" },
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/level" }
+        }
+      }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rank",
+        "label",
+        "pluralLabel",
+        "unitType",
+        "officialStatus",
+        "relationship",
+        "parentLevelIds",
+        "expectedCount",
+        "countStatus",
+        "coverage",
+        "geometry",
+        "names",
+        "flags",
+        "status",
+        "verification",
+        "sources"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "rank": { "type": "integer", "minimum": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "pluralLabel": { "type": "string", "minLength": 1 },
+        "localName": { "type": "string", "minLength": 1 },
+        "unitType": { "type": "string", "minLength": 1 },
+        "officialStatus": {
+          "enum": ["official", "de-facto", "statistical", "electoral", "judicial", "ceremonial", "traditional", "historical"]
+        },
+        "relationship": { "enum": ["contains", "overlaps", "parallel"] },
+        "parentLevelIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)?$" }
+        },
+        "expectedCount": { "type": ["integer", "null"], "minimum": 0 },
+        "countStatus": { "enum": ["reported", "estimated", "varies", "unknown"] },
+        "countAsOf": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "countNote": { "type": "string" },
+        "coverage": { "enum": ["complete", "partial", "varies", "unknown"] },
+        "geometry": { "$ref": "#/definitions/geometry" },
+        "names": { "$ref": "#/definitions/names" },
+        "flags": { "$ref": "#/definitions/flags" },
+        "status": { "enum": ["catalogued", "verified", "playable"] },
+        "verification": { "enum": ["wikipedia-only", "cross-checked", "official-source"] },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "countStatus": { "enum": ["reported", "estimated"] } } },
+          "then": { "properties": { "expectedCount": { "type": "integer", "minimum": 0 } } }
+        },
+        {
+          "if": { "properties": { "countStatus": { "enum": ["varies", "unknown"] } } },
+          "then": { "properties": { "expectedCount": { "type": "null" } } }
+        }
+      ]
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["available", "partial", "unavailable", "unknown"] },
+        "source": { "type": "string" },
+        "sourceRelease": { "type": "string" },
+        "sourceSubtype": { "type": "string" },
+        "sourceAdminLevel": { "type": "integer", "minimum": 0 },
+        "featureCount": { "type": ["integer", "null"], "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "names": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "languages"],
+      "properties": {
+        "status": { "enum": ["available", "partial", "unknown"] },
+        "languages": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["available", "partial", "none", "unknown"] },
+        "note": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "title", "url", "retrievedAt", "license", "licenseUrl"],
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "type": { "enum": ["wikipedia", "official", "dataset"] },
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 8 },
+        "revisionId": { "type": "integer", "minimum": 1 },
+        "revisionTimestamp": { "type": "string" },
+        "retrievedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "minLength": 8 }
+      }
+    }
+  }
+}

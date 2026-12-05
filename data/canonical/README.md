@@ -38,6 +38,11 @@ not be edited to make a lasting correction.
   list uses, its status, and its expected count. Validation fails when a list's
   count drifts from its entry, so change the ledger in the same commit as a
   deliberate list change.
+- `systems/` is the administrative-systems catalog for the multi-level model.
+  `pilot.json` covers France, the United Kingdom, Bosnia and Herzegovina, India,
+  and Japan. It records systems, levels, relationships, source revisions, and
+  geometry availability; it is not runtime data. See
+  `docs/data-foundation/administrative-systems/README.md`.
 - `editorial/overlays.json` stores additions, field/name/media overrides,
   exclusions, merges, and splits. Every decision requires review metadata.
 - `media.json` is the manual flag/emblem/coat-of-arms ledger. Assets retain

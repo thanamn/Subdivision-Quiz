@@ -1,0 +1,150 @@
+# Administrative systems catalog
+
+**Status:** pilot, started 2026-12-05.
+**Decision:** the app is moving to a catalog-driven multi-level model. The
+official first level stays the default; other reviewed levels are opt-in.
+**Data:** `data/canonical/systems/pilot.json`
+**Schema:** `data/canonical/schema/administrative-systems.schema.json`
+**Test:** `tests/unit/data/administrativeSystems.test.ts`
+
+This is the inventory that has to exist before the app can offer more than one
+level per country. It is not runtime data, and none of the pilot levels are
+playable yet.
+
+---
+
+## 1. What the catalog records
+
+One country can have more than one **system**. A system is a set of levels that
+apply to a territory and share a government tradition. Examples:
+
+- the United Kingdom has one system for the four constituent countries and a
+  separate local-government system for England, Scotland, Wales, and Northern
+  Ireland;
+- Bosnia and Herzegovina has a state system, a Federation system with cantons,
+  a Republika Srpska system without cantons, and the Brčko District;
+- France has the shared national hierarchy and a separate overseas
+  departments-and-regions system.
+
+Each system has **levels**. A level records:
+
+- local and English labels, unit type, and depth (`rank`);
+- official status: `official`, `de facto`, `statistical`, `electoral`,
+  `judicial`, `ceremonial`, `traditional`, or `historical`;
+- how it relates to its parents: `contains`, `overlaps`, or `parallel`;
+- expected count, how that count was obtained, and the date it was true;
+- coverage: complete, partial, varies, or unknown;
+- geometry availability, names, and flags as separate facts;
+- review status: `catalogued`, `verified`, or `playable`;
+- the source revisions behind every claim.
+
+The key separation is:
+
+> **catalogued** means we have recorded that the level exists.
+> **verified** means a second, authoritative source agrees.
+> **playable** means the app has reviewed names, geometry, and counts.
+
+A level can be catalogued with no geometry. It can be catalogued with an unknown
+count. It must not be promoted to playable until those gaps are resolved.
+
+## 2. Truth rules
+
+These are the rules the pilot is built on.
+
+1. **Pin the source.** Every Wikipedia citation uses a revision id, timestamp,
+   and permanent `oldid` URL. A moving page is not a source.
+2. **Wikipedia is a starting point, not the final authority.** A level marked
+   `wikipedia-only` has not earned `verified`. The next pass must cross-check
+   national statistical offices, laws, or official registers.
+3. **Never force a tree.** Cantons overlap communes; official cities overlap
+   municipalities; autonomous district councils overlap districts; overseas
+   regions and departments are coextensive. The model records the relationship
+   instead of inventing a parent.
+4. **Do not infer a national count.** A count from one state, one entity, or one
+   dataset is not a national count. If the source does not state it, the count
+   is null with `countStatus: "varies"` or `"unknown"`.
+5. **Separate the level from the data.** A level can exist while its geometry is
+   unavailable. A dataset can have rows that do not match the official list.
+   Record both facts.
+6. **Do not call a coat of arms a flag.** Flags and emblems are separate; most
+   sub-national levels have neither an official flag nor a licensed asset.
+7. **Respect perspectives.** Disputed areas keep the existing perspective
+   policy. The catalog records the source and perspective rather than presenting
+   one view as neutral.
+
+## 3. What the pilot covers
+
+Five countries were chosen because each stresses a different failure mode:
+
+| Country | Systems | Levels | Why it is in the pilot |
+| --- | ---: | ---: | --- |
+| France | 2 | 9 | Overlapping cantons, municipal arrondissements, overseas coextensive regions/departments |
+| United Kingdom | 5 | 15 | No unified local-government layer; four nations; asymmetric parishes/communities |
+| Bosnia and Herzegovina | 4 | 8 | Two entities plus a condominium; cantons only in one entity; overlapping official cities |
+| India | 1 | 8 | Deep hierarchy; rural and urban systems in parallel; transitional district count |
+| Japan | 1 | 5 | Subprefectures only in some prefectures; historical districts; special wards and city wards |
+
+The machine-readable catalog also records the Overture `2026-10-21.0` feature
+counts for each first and second level. Those counts are evidence, not truth:
+
+| Country | Overture regions | Overture counties | Catalogued first level |
+| --- | ---: | ---: | --- |
+| France | 13 | 97 | 18 regions |
+| United Kingdom | 4 | 216 | 4 constituent countries |
+| Bosnia and Herzegovina | 3 | 121 | 3 first-level units |
+| India | 37 | 787 | 36 states and union territories |
+| Japan | 47 | 1742 | 47 prefectures |
+
+The mismatches are the point. India has one more Overture region than the
+catalogued count. Bosnia has 121 county rows against 143 municipalities. France
+has 97 county rows against 101 departments. A build must reconcile these, not
+assume the dataset is the list.
+
+## 4. What the pilot deliberately does not decide
+
+- **Runtime scope keys.** Adding a level to progress, URLs, completion, and
+  reset is a separate implementation project.
+- **Picker design.** The catalog does not decide how a level is chosen.
+- **Playable quality bar.** A level needs names, geometry, and a reviewed count
+  before it can be playable; the pilot does not promote any level.
+- **Every remaining country.** The pilot is five countries. The catalog is
+  designed to grow, not to claim global coverage.
+- **Flags at scale.** The pilot records availability only; a licensed media
+  pipeline is still needed.
+
+## 5. Next steps
+
+1. Cross-check the five pilot countries against official sources and change
+   `verification` only when that is done.
+2. Add the next batch: Germany, Spain, Italy, Philippines, Chile, Tanzania, and
+   a small state (Vatican or Tuvalu) to test city-states and very short lists.
+3. Add the catalog to `npm run data:validate` once the shape is stable.
+4. Decide the runtime model: level-aware scope, progress key, URL, completion,
+   review, and picker.
+5. Pick the first 3–5 playable alternates with good geometry. The retained
+   Overture inputs already cover the eight finer-level countries from
+   TODO-02.
+6. Measure geometry size and render cost before promising "all levels".
+
+## 6. Adding a country
+
+1. Identify every system that applies to the country, including overseas and
+   autonomous parts.
+2. For each system, list the levels and their relationships. Do not collapse
+   parallel or overlapping levels into one list.
+3. Pin a source revision for every level. Prefer an official source where one
+   exists.
+4. Record counts only when stated; otherwise use `varies` or `unknown`.
+5. Record geometry availability separately. Use the retained Overture release
+   counts as evidence, and note mismatches.
+6. Add the country to the catalog and run the test.
+7. Do not mark a level `verified` or `playable` without the corresponding
+   review.
+
+## 7. Related
+
+- Decision ledger: `docs/ideas/playable-levels-decision.md`
+- List audit and known gaps: `docs/data-foundation/playable-list-audit.md`
+- Data flow map: `docs/architecture/data-and-user-flows.md`
+- Retained sources: `data/canonical/README.md`
+- Work queue: `TODO.md`

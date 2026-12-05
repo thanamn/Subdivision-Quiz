@@ -25,16 +25,10 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## P0 · Data correctness
 
-- [ ] **TODO-01 · Decide the playable-level policy** — `L` · product
-  Is the promise one canonical first-level list per country, or the most fun
-  list? Decide before changing defaults, adding a level picker, or moving lists
-  into collections. Blocks TODO-03 and TODO-07.
-  See `docs/ideas/playable-levels-decision.md`.
-
-- [ ] **TODO-03 · Make the eight finer-than-first-level lists official** — `L`
+- [ ] **TODO-03 · Add the eight finer lists as alternates** — `L`
   France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina Faso, Guinea
-  currently quiz a finer level. Make the official first level the default and
-  move the finer list into a named collection. Depends on TODO-01; the
+  currently quiz a finer level. Under the multi-level model, make the official
+  first level the default and the finer list an opt-in alternate. The
   `2026-10-21.0` inputs for both levels are retained. The extract's unit counts
   need review first: Malawi has 82 county rows for 28 districts, Italy 109
   counties for 110 provinces, and France 13 Overture regions for the
@@ -58,8 +52,16 @@ they are scheduled here; this file is the canonical list of what is left.
 
 - [ ] **TODO-07 · Decide Saint-Pierre and Miquelon's level** — `M`
   The app quizzes the two communes; the collectivity name is now an alias for
-  both. Decide whether the collectivity should be the single unit. Depends on
-  TODO-01.
+  both. Under the multi-level model, decide whether the collectivity or the
+  communes should be the default, and whether the other becomes an alternate.
+
+- [ ] **TODO-29 · Complete the administrative systems catalog** — `L`
+  The five-country pilot (France, United Kingdom, Bosnia and Herzegovina,
+  India, Japan) is in `data/canonical/systems/pilot.json`. Cross-check it
+  against official sources, add the next batch (Germany, Spain, Italy,
+  Philippines, Chile, Tanzania, and a small state), and wire the catalog into
+  `npm run data:validate`.
+  See `docs/data-foundation/administrative-systems/README.md`.
 
 ---
 
@@ -141,9 +143,10 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Open decisions
 
-- **Playable levels** — `docs/ideas/playable-levels-decision.md`. First level is
-  still the default; the UK is a documented exception; alternate levels are
-  undecided. Resolve before TODO-01/03/07.
+- **Playable levels** — decided 2026-12-05: catalog-driven multi-level model,
+  first level default, reviewed alternates opt-in. See
+  `docs/ideas/playable-levels-decision.md`; runtime work is tracked by TODO-03
+  and TODO-29.
 - **Practice persistence** — practice is session-only and not in the URL.
   Decide whether it should survive a reload.
 - **Cross-tab semantics** — last-writer-wins today; decide merge vs reload vs
@@ -166,6 +169,11 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-05** — Decided the playable-level policy: catalog-driven multi-level
+  model, official first level as the default, reviewed alternates opt-in. Added
+  the five-country administrative-systems pilot (France, UK, Bosnia and
+  Herzegovina, India, Japan), its schema, truth rules, and a test that pins
+  sources and catches dangling parent/source links.
 - **2026-12-04** — Retained `2026-10-21.0` extract and both geometry tiers for
   the nine countries the next migrations need. The config and extract now cover
   202 jurisdictions; France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina

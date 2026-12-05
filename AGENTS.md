@@ -32,7 +32,7 @@ Run `npm run check` before considering code changes done.
 - Keep controls compact, but avoid squeezing button labels on tablet/mobile widths.
 - Small places and island countries should remain geographically honest, but may need markers, insets, or detail tiles so they are playable.
 - Avoid overly US-specific language in generic UI copy.
-- First level is the default product promise, not just a data label. The UK council-area list is a recorded exception. Read `docs/ideas/playable-levels-decision.md` before changing a country's level or adding a level picker.
+- First level is the default product promise, not just a data label. The app is moving to a catalog-driven multi-level model: reviewed alternate levels are opt-in, and a country may have more than one administrative system. Read `docs/ideas/playable-levels-decision.md` and `docs/data-foundation/administrative-systems/README.md` before changing a country's level or adding a level picker.
 
 ## Data And Naming
 
@@ -53,7 +53,8 @@ Run `npm run check` before considering code changes done.
 
 Read these before acting on the related area. They record context, constraints, and rejected options; they are not instructions to implement.
 
-- **Playable levels (open):** `docs/ideas/playable-levels-decision.md` — first level stays the default; the UK is a documented exception; alternate or finer levels are undecided. Decide before changing a country's level or adding a level picker.
+- **Playable levels (decided 2026-12-05):** `docs/ideas/playable-levels-decision.md` - first level stays the default; reviewed alternates are opt-in; the pilot catalog is `data/canonical/systems/pilot.json`. Runtime progress/URL/picker work is still open.
+- **Administrative systems catalog (pilot):** `docs/data-foundation/administrative-systems/README.md` - five-country pilot, source rules, and the schema for systems/levels. Read it before adding a country or level.
 - **Design polish (partly done):** `docs/ideas/design-polish-2026-11.md` — check what already shipped before repeating work.
 - **Map picker (not scheduled):** `docs/ideas/map-picker.md`.
 - **Index:** `docs/ideas/README.md`.

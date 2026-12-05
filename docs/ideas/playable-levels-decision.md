@@ -1,8 +1,11 @@
-# Playable levels: decision ledger (open)
+# Playable levels: decision ledger (decided 2026-12-05)
 
-**Status:** open. No decision has been made. First level remains the default
-until this document says otherwise.
-**Last updated:** 2026-11-30
+**Status:** decided 2026-12-05. The app is moving to a catalog-driven multi-level
+model: the official first level stays the default, and other reviewed levels are
+opt-in. Runtime work has not started. The pilot catalog is
+`data/canonical/systems/pilot.json`; the model and truth rules are in
+`docs/data-foundation/administrative-systems/README.md`.
+**Last updated:** 2026-12-05
 **Owner:** product decision (thana)
 **Related:** `docs/data-foundation/playable-list-audit.md`,
 `data/canonical/policies/playable-levels.json`,
@@ -12,6 +15,38 @@ This is the place to come back to before changing a country's playable level,
 adding a level picker, or moving a list into a collection. Read the whole thing
 before touching `playable-levels.json`; the issue ledger at the bottom is the
 part that is easy to forget.
+
+---
+
+## 0. Decision (2026-12-05)
+
+**Chosen model:** catalog-driven multi-level quizzes.
+
+- The **official first level remains the default** for every country.
+- Other reviewed levels are **opt-in alternates**, not replacements for the
+  default.
+- A country can have more than one **administrative system**. Systems and levels
+  are recorded before any runtime work, including parallel and overlapping
+  tiers.
+- A level is `catalogued` before it is `verified`, and `verified` before it is
+  `playable`. Geometry, names, flags, and counts are separate facts.
+- The UK council-area list is no longer a one-off exception; it becomes an
+  alternate under the England system. France, Italy, Spain, Belgium, Sri Lanka,
+  Malawi, Burkina Faso, and Guinea follow the same pattern: official first level
+  as default, finer list as an alternate.
+- Azerbaijan's mixed list is split into its actual levels instead of being
+  curated into one mixed quiz.
+
+**Pilot:** five countries chosen to stress the model — France, the United
+Kingdom, Bosnia and Herzegovina, India, and Japan. See
+`docs/data-foundation/administrative-systems/README.md` and
+`data/canonical/systems/pilot.json`.
+
+**Not decided yet:** runtime progress keys, URLs, completion, reset, the picker
+surface, the playable quality bar, and how quickly to expand beyond the pilot.
+
+The options and costs below are retained as the context that led to this
+decision. Where they conflict with this section, this section wins.
 
 ---
 
@@ -153,7 +188,11 @@ One default per country. Countries with a reviewed alternate get an explicit
 
 ---
 
-## 4. Recommendation
+## 4. Recommendation (historical, superseded by §0)
+
+The recommendation below was written before the 2026-12-05 decision. Keep it as
+context for why the smaller options were considered; the decision above is the
+current policy.
 
 1. **Do not redefine "first level" globally.** Keep it as the default and the
    public promise.
@@ -199,10 +238,10 @@ Status values: `open` (undecided), `blocked` (needs a decision above),
 
 | ID | Area | Issue / risk | Next step | Status |
 | --- | --- | --- | --- | --- |
-| PL-01 | Product | "First level" currently means identity, data contract and difficulty at once. | Write the one-sentence promise. | open |
-| PL-02 | Product | No rule for when a country gets a fun list instead of the official one. | Decide whether UK-style exceptions are the model. | blocked |
-| PL-03 | Data | One list per country has no place to declare alternates. | Add `levels[]` only if C/D wins; collection policy if B wins. | blocked |
-| PL-04 | Data | Ledger entries assume one list and one count per country. | Define per-level ledger shape and drift validation. | blocked |
+| PL-01 | Product | "First level" currently means identity, data contract and difficulty at once. | Written: first level is the default; reviewed alternates are opt-in. | done |
+| PL-02 | Product | No rule for when a country gets a fun list instead of the official one. | Decided: every reviewed level is an alternate; the official first level stays the default. | done |
+| PL-03 | Data | One list per country has no place to declare alternates. | Pilot catalog uses `systems[]` and `levels[]`; runtime schema still pending. | in progress |
+| PL-04 | Data | Ledger entries assume one list and one count per country. | Pilot schema records per-level counts; validation is still a test, not `data:validate`. | in progress |
 | PL-05 | Progress | Progress keys are `scope + mode`; a second level would collide. | If C/D: add level to the key and migrate existing keys. | blocked |
 | PL-06 | Progress | "Country complete" currently means the one list is complete. | Define complete per level; avoid double-counting. | blocked |
 | PL-07 | Progress | Reset currently clears the active scope. | Define "reset this level" vs "reset all levels". | blocked |
@@ -211,11 +250,11 @@ Status values: `open` (undecided), `blocked` (needs a decision above),
 | PL-10 | UI | The picker has no room or pattern for a second choice. | Prototype a level row or a "More levels" link. | ready |
 | PL-11 | UI | Header/completion/review copy would need the level name. | Define labels ("France · Departments"). | ready |
 | PL-12 | Sharing | Result text and links must name the level. | Extend share copy and URL tests. | ready |
-| PL-13 | Sources | Only some countries have a reliable alternate level. | Inventory Overture/national sources per candidate. | open |
-| PL-14 | Sources | Overture 2026-10-21.0 expires around 2026-12-20. | Retain candidates that are needed now. | open |
+| PL-13 | Sources | Only some countries have a reliable alternate level. | Inventory Overture/national sources per candidate. | in progress |
+| PL-14 | Sources | Overture 2026-10-21.0 expires around 2026-12-20. | Retained on 2026-12-04 for the next nine migrations. | done |
 | PL-15 | Licensing | New national sources need attribution and ledger entries. | Add source rows before ingest. | ready |
 | PL-16 | Identity | Stable IDs must survive level changes and progress migration. | Define the crosswalk and retirement rules. | open |
-| PL-17 | Curation | A picker full of thin or low-quality alternates is worse than none. | Set a quality bar: reviewed source + count + names. | open |
+| PL-17 | Curation | A picker full of thin or low-quality alternates is worse than none. | Set a quality bar: reviewed source + count + names. | in progress |
 | PL-18 | Difficulty | Finer levels add many tiny units and harder searches. | Plan markers/insets and target-size rules. | ready |
 | PL-19 | Scopes | World/region quizzes would mix countries on different levels. | Define whether that is allowed and how it is labelled. | open |
 | PL-20 | Matching | Search index and aliases are built per active list. | Confirm no cross-level duplicate-name surprises. | ready |
@@ -225,8 +264,8 @@ Status values: `open` (undecided), `blocked` (needs a decision above),
 | PL-24 | Onboarding | Help copy assumes one list per country. | Update the tutorial if levels become visible. | ready |
 | PL-25 | Maintenance | Every added level is another list to audit, update and validate. | Budget review time per level. | open |
 | PL-26 | Evidence | We have no usage data to justify a level picker. | Decide what would count as demand. | open |
-| PL-27 | Consistency | UK already has an exception; other countries do not. | Decide whether to keep, generalise, or revert it. | open |
-| PL-28 | Scope | The fun list is tempting as the default everywhere. | Keep first level as the default unless explicitly decided. | open |
+| PL-27 | Consistency | UK already has an exception; other countries do not. | Decided: council areas become an England alternate, not an exception. | done |
+| PL-28 | Scope | The fun list is tempting as the default everywhere. | Decided: official first level stays the default. | done |
 
 ---
 
