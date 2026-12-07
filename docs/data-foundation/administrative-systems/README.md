@@ -1,14 +1,14 @@
 # Administrative systems catalog
 
-**Status:** pilot, started 2026-12-05.
+**Status:** pilot, started 2026-12-05; second batch added 2026-12-08.
 **Decision:** the app is moving to a catalog-driven multi-level model. The
 official first level stays the default; other reviewed levels are opt-in.
-**Data:** `data/canonical/systems/pilot.json`
+**Data:** `data/canonical/systems/catalog.json`
 **Schema:** `data/canonical/schema/administrative-systems.schema.json`
 **Test:** `tests/unit/data/administrativeSystems.test.ts`
 
 This is the inventory that has to exist before the app can offer more than one
-level per country. It is not runtime data, and none of the pilot levels are
+level per country. It is not runtime data, and none of the catalogued levels are
 playable yet.
 
 ---
@@ -49,7 +49,7 @@ count. It must not be promoted to playable until those gaps are resolved.
 
 ## 2. Truth rules
 
-These are the rules the pilot is built on.
+These are the rules the catalog is built on.
 
 1. **Pin the source.** Every Wikipedia citation uses a revision id, timestamp,
    and permanent `oldid` URL. A moving page is not a source.
@@ -72,17 +72,26 @@ These are the rules the pilot is built on.
    policy. The catalog records the source and perspective rather than presenting
    one view as neutral.
 
-## 3. What the pilot covers
+## 3. What the catalog covers
 
-Five countries were chosen because each stresses a different failure mode:
+Twelve countries have been catalogued so far. The first five stress the model's
+structural failure modes; the second batch adds federal, regional, island, and
+microstate cases.
 
-| Country | Systems | Levels | Why it is in the pilot |
+| Country | Systems | Levels | Why it is in the catalog |
 | --- | ---: | ---: | --- |
 | France | 2 | 9 | Overlapping cantons, municipal arrondissements, overseas coextensive regions/departments |
 | United Kingdom | 5 | 15 | No unified local-government layer; four nations; asymmetric parishes/communities |
 | Bosnia and Herzegovina | 4 | 8 | Two entities plus a condominium; cantons only in one entity; overlapping official cities |
 | India | 1 | 8 | Deep hierarchy; rural and urban systems in parallel; transitional district count |
 | Japan | 1 | 5 | Subprefectures only in some prefectures; historical districts; special wards and city wards |
+| Germany | 1 | 6 | City-states; government districts only in four states; municipal associations |
+| Spain | 1 | 6 | Jurisdictional rather than strict hierarchy; uniprovincial communities; island councils; comarcas |
+| Italy | 1 | 5 | Provinces and equivalents: metropolitan cities, free consortia, autonomous provinces, Aosta Valley |
+| Philippines | 1 | 5 | Independent cities, the National Capital Region, component cities, and barangays |
+| Chile | 1 | 3 | 346 communes but 345 municipalities; Cabo de Hornos manages a grouping |
+| Tanzania | 1 | 6 | Mainland/Zanzibar split; divisions, wards, villages/streets, hamlets |
+| Tuvalu | 1 | 2 | Nine islands but eight councils; Niulakita is administered as part of Niutao |
 
 The machine-readable catalog also records the Overture `2026-10-21.0` feature
 counts for each first and second level. Those counts are evidence, not truth:
@@ -94,34 +103,44 @@ counts for each first and second level. Those counts are evidence, not truth:
 | Bosnia and Herzegovina | 3 | 121 | 3 first-level units |
 | India | 37 | 787 | 36 states and union territories |
 | Japan | 47 | 1742 | 47 prefectures |
+| Germany | 16 | 399 | 16 states |
+| Spain | 20 | 50 | 19 communities and cities |
+| Italy | 20 | 109 | 20 regions |
+| Philippines | 18 | 82 | 18 regions |
+| Chile | 16 | 56 | 16 regions |
+| Tanzania | 31 | 195 | 31 regions |
+| Tuvalu | 8 | 34 | 8 councils |
 
 The mismatches are the point. India has one more Overture region than the
 catalogued count. Bosnia has 121 county rows against 143 municipalities. France
-has 97 county rows against 101 departments. A build must reconcile these, not
-assume the dataset is the list.
+has 97 county rows against 101 departments. Germany has 399 against 400/401.
+Italy has 109 against 110. Tanzania has 195 against 184 districts. Tuvalu's 34
+county rows are islets, not the eight councils. A build must reconcile these,
+not assume the dataset is the list.
 
-## 4. What the pilot deliberately does not decide
+## 4. What the catalog deliberately does not decide
 
 - **Runtime scope keys.** Adding a level to progress, URLs, completion, and
   reset is a separate implementation project.
 - **Picker design.** The catalog does not decide how a level is chosen.
 - **Playable quality bar.** A level needs names, geometry, and a reviewed count
-  before it can be playable; the pilot does not promote any level.
-- **Every remaining country.** The pilot is five countries. The catalog is
-  designed to grow, not to claim global coverage.
-- **Flags at scale.** The pilot records availability only; a licensed media
+  before it can be playable; the catalog does not promote any level.
+- **Global coverage.** Twelve countries are catalogued. The catalog is designed
+  to grow, not to claim that every country is covered.
+- **Flags at scale.** The catalog records availability only; a licensed media
   pipeline is still needed.
 
 ## 5. Next steps
 
-1. Cross-check the five pilot countries against official sources and change
-   `verification` only when that is done.
-2. Add the next batch: Germany, Spain, Italy, Philippines, Chile, Tanzania, and
-   a small state (Vatican or Tuvalu) to test city-states and very short lists.
+1. Cross-check the twelve catalogued countries against official sources and
+   change `verification` only when that is done.
+2. Add the next batch, prioritising countries whose systems differ again:
+   federal states with reserved powers, autonomous regions, city-states, and
+   countries with strong parallel customary or urban systems.
 3. Add the catalog to `npm run data:validate` once the shape is stable.
 4. Decide the runtime model: level-aware scope, progress key, URL, completion,
    review, and picker.
-5. Pick the first 3–5 playable alternates with good geometry. The retained
+5. Pick the first 3-5 playable alternates with good geometry. The retained
    Overture inputs already cover the eight finer-level countries from
    TODO-02.
 6. Measure geometry size and render cost before promising "all levels".

@@ -1,7 +1,7 @@
 import Ajv from "ajv";
 import { describe, expect, it } from "vitest";
 import schema from "../../../data/canonical/schema/administrative-systems.schema.json";
-import catalog from "../../../data/canonical/systems/pilot.json";
+import catalog from "../../../data/canonical/systems/catalog.json";
 
 const ajv = new Ajv({ allErrors: true, strict: false });
 const validate = ajv.compile(schema);
@@ -10,7 +10,7 @@ function systemKey(countryCode: string, systemId: string) {
   return `${countryCode}/${systemId}`;
 }
 
-describe("administrative systems pilot", () => {
+describe("administrative systems catalog", () => {
   it("matches the catalog schema", () => {
     const valid = validate(catalog);
     expect(validate.errors, JSON.stringify(validate.errors, null, 2)).toBeNull();

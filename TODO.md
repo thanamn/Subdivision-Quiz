@@ -56,11 +56,10 @@ they are scheduled here; this file is the canonical list of what is left.
   communes should be the default, and whether the other becomes an alternate.
 
 - [ ] **TODO-29 · Complete the administrative systems catalog** — `L`
-  The five-country pilot (France, United Kingdom, Bosnia and Herzegovina,
-  India, Japan) is in `data/canonical/systems/pilot.json`. Cross-check it
-  against official sources, add the next batch (Germany, Spain, Italy,
-  Philippines, Chile, Tanzania, and a small state), and wire the catalog into
-  `npm run data:validate`.
+  Twelve countries are catalogued in `data/canonical/systems/catalog.json`
+  (France, UK, Bosnia and Herzegovina, India, Japan, Germany, Spain, Italy,
+  Philippines, Chile, Tanzania, Tuvalu). Cross-check them against official
+  sources, add the next batch, and wire the catalog into `npm run data:validate`.
   See `docs/data-foundation/administrative-systems/README.md`.
 
 ---
@@ -169,6 +168,12 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-08** — Added the second catalog batch: Germany, Spain, Italy, the
+  Philippines, Chile, Tanzania, and Tuvalu. The catalog now covers 12 countries,
+  20 systems, 78 levels, and 56 pinned sources, and was renamed from
+  `pilot.json` to `catalog.json`. The schema gained an optional structural
+  `note` and a `varies` official status for levels whose legal form differs by
+  region.
 - **2026-12-05** — Decided the playable-level policy: catalog-driven multi-level
   model, official first level as the default, reviewed alternates opt-in. Added
   the five-country administrative-systems pilot (France, UK, Bosnia and

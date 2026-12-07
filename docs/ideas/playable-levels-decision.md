@@ -2,8 +2,8 @@
 
 **Status:** decided 2026-12-05. The app is moving to a catalog-driven multi-level
 model: the official first level stays the default, and other reviewed levels are
-opt-in. Runtime work has not started. The pilot catalog is
-`data/canonical/systems/pilot.json`; the model and truth rules are in
+opt-in. Runtime work has not started. The catalog is
+`data/canonical/systems/catalog.json`; the model and truth rules are in
 `docs/data-foundation/administrative-systems/README.md`.
 **Last updated:** 2026-12-05
 **Owner:** product decision (thana)
@@ -37,13 +37,14 @@ part that is easy to forget.
 - Azerbaijan's mixed list is split into its actual levels instead of being
   curated into one mixed quiz.
 
-**Pilot:** five countries chosen to stress the model — France, the United
-Kingdom, Bosnia and Herzegovina, India, and Japan. See
-`docs/data-foundation/administrative-systems/README.md` and
-`data/canonical/systems/pilot.json`.
+**Catalog:** twelve countries chosen to stress the model. The first five are
+France, the United Kingdom, Bosnia and Herzegovina, India, and Japan; the second
+batch adds Germany, Spain, Italy, the Philippines, Chile, Tanzania, and Tuvalu.
+See `docs/data-foundation/administrative-systems/README.md` and
+`data/canonical/systems/catalog.json`.
 
 **Not decided yet:** runtime progress keys, URLs, completion, reset, the picker
-surface, the playable quality bar, and how quickly to expand beyond the pilot.
+surface, the playable quality bar, and how quickly to expand beyond this catalog.
 
 The options and costs below are retained as the context that led to this
 decision. Where they conflict with this section, this section wins.

@@ -1,0 +1,3856 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "pilot",
+  "reason": "Pilot catalog for the multi-level quiz model. It records the administrative systems, tiers, relationships, counts, source revisions, and geometry availability for twelve countries chosen to stress non-linear structures. The first batch is France, the United Kingdom, Bosnia and Herzegovina, India, and Japan; the second is Germany, Spain, Italy, the Philippines, Chile, Tanzania, and Tuvalu. It is source evidence, not runtime data, and no level is playable yet.",
+  "sourcePolicy": {
+    "truthStandard": "Wikipedia is the starting point for this pilot, not the final authority. Every level cites a pinned revision, and a level may not become playable until it is cross-checked against a national statistical office, law, or other authoritative source.",
+    "revisionPinning": "Every Wikipedia source records its revision id and timestamp. The URL is the permanent oldid link, so the reviewed text cannot change under the catalog.",
+    "counts": "A count is recorded only when the cited source states it. Unknown or varying counts stay null with an explicit countStatus. Never infer a national count from one state, one entity, or one dataset.",
+    "geometry": "Geometry availability is independent of whether a level exists. Overture feature counts are evidence of what a source contains, not proof that the source matches the official list.",
+    "flags": "Flags and emblems are recorded only where a licensed source exists. Most sub-national levels have no flag, and a coat of arms is not silently treated as a flag.",
+    "perspectives": "Disputed areas follow the existing perspective policy. The catalog records which source and perspective a count or boundary comes from rather than presenting one perspective as neutral."
+  },
+  "countries": [
+    {
+      "code": "FRA",
+      "name": "France",
+      "defaultLevelId": "france/region",
+      "systems": [
+        {
+          "id": "france",
+          "label": "France",
+          "appliesTo": [
+            "FR"
+          ],
+          "notes": "The shared national hierarchy. Regions, departments, arrondissements, cantons, and communes are not a strict tree: cantons are electoral constituencies that overlap communes, and municipal arrondissements exist only in Paris, Marseille, and Lyon.",
+          "levels": [
+            {
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "localName": "région",
+              "unitType": "region",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 18,
+              "countStatus": "reported",
+              "countAsOf": "2022-01-01",
+              "countNote": "13 metropolitan regions (including Corsica) plus 5 overseas regions. The metropolitan count has been stable since 2016; overseas arrangements can change.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 13,
+                "note": "Overture FR has 13 region rows. The five overseas regions are modelled under separate country codes or are absent."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Regional flags and logos are not uniform; several regions use a logo rather than an official flag."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-france@1383791140",
+                "wiki:regions-france@1373552794"
+              ]
+            },
+            {
+              "id": "department",
+              "rank": 2,
+              "label": "Department",
+              "pluralLabel": "Departments",
+              "localName": "département",
+              "unitType": "department",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 101,
+              "countStatus": "reported",
+              "countAsOf": "2025-01-01",
+              "countNote": "96 metropolitan departments plus 5 overseas departments. Each overseas department is coextensive with an overseas region.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 97,
+                "note": "Overture FR has 97 county rows against 101 departments; the overseas departments are partly separate or missing."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Many departments use coats of arms rather than flags."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-france@1383791140",
+                "wiki:departments-france@1385805918"
+              ]
+            },
+            {
+              "id": "arrondissement",
+              "rank": 3,
+              "label": "Arrondissement",
+              "pluralLabel": "Arrondissements",
+              "localName": "arrondissement",
+              "unitType": "arrondissement",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "department"
+              ],
+              "expectedCount": 333,
+              "countStatus": "reported",
+              "countAsOf": "2023-01-01",
+              "countNote": "Includes 13 overseas arrondissements. An arrondissement is not a public legal entity; it is the territory overseen by a subprefect.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Overture does not expose French arrondissements as a playable level in the retained release."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:arrondissements-france@1378295392",
+                "wiki:admin-divisions-france@1383791140"
+              ]
+            },
+            {
+              "id": "canton",
+              "rank": 3,
+              "label": "Canton",
+              "pluralLabel": "Cantons",
+              "localName": "canton",
+              "unitType": "canton",
+              "officialStatus": "electoral",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "department"
+              ],
+              "expectedCount": 2054,
+              "countStatus": "reported",
+              "countAsOf": "2015-03-01",
+              "countNote": "Electoral constituencies created for departmental elections. They overlap communes and are not a parent tier. The 2013 reform reduced the count from 4,032 and abolished the cantons of Martinique and Guyana.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not a public or legal entity and not retained as a playable geometry level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:cantons-france@1369872938",
+                "wiki:admin-divisions-france@1383791140"
+              ]
+            },
+            {
+              "id": "commune",
+              "rank": 4,
+              "label": "Commune",
+              "pluralLabel": "Communes",
+              "localName": "commune",
+              "unitType": "commune",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "department"
+              ],
+              "expectedCount": 34746,
+              "countStatus": "estimated",
+              "countAsOf": "2025-01-01",
+              "countNote": "The Departments article gives 34,746 communes as of 2025; the Communes article says about 34,000 including 129 overseas communes. Mergers (communes nouvelles) change the count, so treat this as an estimate.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Overture does not retain French communes as a playable level. A national source or OSM would be needed."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Many communes have coats of arms; official flags are not universal."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:departments-france@1385805918",
+                "wiki:communes-france@1387828652"
+              ]
+            },
+            {
+              "id": "municipal-arrondissement",
+              "rank": 5,
+              "label": "Municipal arrondissement",
+              "pluralLabel": "Municipal arrondissements",
+              "localName": "arrondissement municipal",
+              "unitType": "municipal-arrondissement",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "commune"
+              ],
+              "expectedCount": 45,
+              "countStatus": "reported",
+              "countAsOf": "2025-01-01",
+              "countNote": "20 in Paris, 16 in Marseille, and 9 in Lyon. They exist only in those three communes and have no budget of their own.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Only three communes; not retained as a playable level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-france@1383791140",
+                "wiki:communes-france@1387828652"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "france-overseas",
+          "label": "Overseas departments and regions",
+          "appliesTo": [
+            "GP",
+            "MQ",
+            "GF",
+            "RE",
+            "YT"
+          ],
+          "parentSystemId": "france",
+          "notes": "The five overseas departments and regions are coextensive pairs with two assemblies. The overseas collectivities, New Caledonia, and the overseas territory have separate systems and are not yet catalogued.",
+          "levels": [
+            {
+              "id": "overseas-region",
+              "rank": 1,
+              "label": "Overseas region",
+              "pluralLabel": "Overseas regions",
+              "localName": "région d'outre-mer",
+              "unitType": "region",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 5,
+              "countStatus": "reported",
+              "countAsOf": "2022-01-01",
+              "countNote": "Guadeloupe, Martinique, French Guiana, Mayotte, and Réunion.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "Overture models these under their own country codes; a per-territory check is needed."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-france@1383791140",
+                "wiki:regions-france@1373552794"
+              ]
+            },
+            {
+              "id": "overseas-department",
+              "rank": 2,
+              "label": "Overseas department",
+              "pluralLabel": "Overseas departments",
+              "localName": "département d'outre-mer",
+              "unitType": "department",
+              "officialStatus": "official",
+              "relationship": "parallel",
+              "parentLevelIds": [
+                "overseas-region"
+              ],
+              "expectedCount": 5,
+              "countStatus": "reported",
+              "countAsOf": "2022-01-01",
+              "countNote": "Each overseas region is coextensive with one overseas department; the two assemblies sit in parallel rather than one containing the other.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "Coextensive with the overseas region; the same geometry can serve both levels."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-france@1383791140",
+                "wiki:departments-france@1385805918"
+              ]
+            },
+            {
+              "id": "overseas-commune",
+              "rank": 3,
+              "label": "Overseas commune",
+              "pluralLabel": "Overseas communes",
+              "localName": "commune",
+              "unitType": "commune",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "overseas-department"
+              ],
+              "expectedCount": 129,
+              "countStatus": "reported",
+              "countAsOf": "2025-01-01",
+              "countNote": "The five overseas departments contain 129 communes. Mayotte has communes but no arrondissements.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained in the Overture release."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-france@1383791140",
+                "wiki:communes-france@1387828652"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GBR",
+      "name": "United Kingdom",
+      "defaultLevelId": "uk/constituent-country",
+      "systems": [
+        {
+          "id": "uk",
+          "label": "United Kingdom",
+          "appliesTo": [
+            "GB"
+          ],
+          "notes": "There is no single unified local-government layer. The four constituent countries are the official first level, and each nation then has its own system.",
+          "levels": [
+            {
+              "id": "constituent-country",
+              "rank": 1,
+              "label": "Constituent country",
+              "pluralLabel": "Constituent countries",
+              "unitType": "constituent-country",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 4,
+              "countStatus": "reported",
+              "countNote": "England, Scotland, Wales, and Northern Ireland.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 4,
+                "note": "Overture GB region rows match the four constituent countries."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "England, Scotland, Wales, and Northern Ireland each have a recognised flag."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-geography-uk@1388721020",
+                "wiki:countries-uk@1388908623"
+              ]
+            },
+            {
+              "id": "itl1-region",
+              "rank": 1,
+              "label": "ITL 1 region",
+              "pluralLabel": "ITL 1 regions",
+              "unitType": "statistical-region",
+              "officialStatus": "statistical",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": 12,
+              "countStatus": "reported",
+              "countNote": "Nine regions of England plus Scotland, Wales, and Northern Ireland. A statistical geography, not a single elected administrative tier.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Overture GB region rows are the four constituent countries, not the 12 ITL 1 regions."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-geography-uk@1388721020",
+                "wiki:countries-uk@1388908623"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "england",
+          "label": "England",
+          "appliesTo": [
+            "England"
+          ],
+          "parentSystemId": "uk",
+          "notes": "Local government is not standardised. Principal areas cover almost all of England, with City of London and the Isles of Scilly as sui generis exceptions. Civil parishes do not cover the whole country.",
+          "levels": [
+            {
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "unitType": "statistical-region",
+              "officialStatus": "statistical",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 9,
+              "countStatus": "reported",
+              "countNote": "Nine English regions used for ITL 1 statistics and some strategic authorities. Not a uniform elected government tier.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not separated from the four GB constituent-country rows in Overture."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-geography-uk@1388721020",
+                "wiki:local-government-england@1378356952"
+              ]
+            },
+            {
+              "id": "local-authority-district",
+              "rank": 2,
+              "label": "Local authority district",
+              "pluralLabel": "Local authority districts",
+              "unitType": "district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 294,
+              "countStatus": "reported",
+              "countAsOf": "2026-06-01",
+              "countNote": "294 districts. The same source reports 132 unitary authorities and 164 two-tier non-metropolitan districts; those components sum to 296, so the classification needs a cross-check against the local-government register.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 216,
+                "note": "Overture GB has 216 county rows, fewer than the 294 districts; the rows may mix counties, unitary areas, and districts."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Many authorities use coats of arms rather than flags."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-england@1378356952",
+                "wiki:admin-geography-uk@1388721020"
+              ]
+            },
+            {
+              "id": "civil-parish",
+              "rank": 3,
+              "label": "Civil parish",
+              "pluralLabel": "Civil parishes",
+              "unitType": "parish",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "local-authority-district"
+              ],
+              "expectedCount": 10475,
+              "countStatus": "reported",
+              "countAsOf": "2021-12-01",
+              "countNote": "10,475 parishes in England as of December 2021. Parishes do not cover the whole country, especially larger urban areas.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-england@1378356952"
+              ]
+            },
+            {
+              "id": "ward",
+              "rank": 4,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "unitType": "electoral-ward",
+              "officialStatus": "electoral",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "local-authority-district"
+              ],
+              "expectedCount": 7026,
+              "countStatus": "reported",
+              "countAsOf": "2021-12-01",
+              "countNote": "7,026 local-government wards in England as of December 2021. Wards are electoral areas and cross parish boundaries in places.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-england@1378356952"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scotland",
+          "label": "Scotland",
+          "appliesTo": [
+            "Scotland"
+          ],
+          "parentSystemId": "uk",
+          "notes": "32 council areas are the uniform local-government tier. Community councils are not universal and have limited functions.",
+          "levels": [
+            {
+              "id": "council-area",
+              "rank": 1,
+              "label": "Council area",
+              "pluralLabel": "Council areas",
+              "unitType": "unitary-authority",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 32,
+              "countStatus": "reported",
+              "countNote": "32 unitary councils.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified 32-area extraction from Overture has not been made."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "gd"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-scotland@1389546881",
+                "wiki:admin-geography-uk@1388721020"
+              ]
+            },
+            {
+              "id": "community-council-area",
+              "rank": 2,
+              "label": "Community council area",
+              "pluralLabel": "Community council areas",
+              "unitType": "community",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "council-area"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Community councils are not universal and have few powers beyond raising local issues. No single national count is recorded here.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "gd"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-scotland@1389546881",
+                "wiki:admin-geography-uk@1388721020"
+              ]
+            },
+            {
+              "id": "ward",
+              "rank": 2,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "unitType": "electoral-ward",
+              "officialStatus": "electoral",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "council-area"
+              ],
+              "expectedCount": null,
+              "countStatus": "unknown",
+              "countNote": "Council areas are divided into wards; the pilot did not take a ward count from the cited source.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "gd"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-scotland@1389546881"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wales",
+          "label": "Wales",
+          "appliesTo": [
+            "Wales"
+          ],
+          "parentSystemId": "uk",
+          "notes": "22 principal areas are the unitary tier. Every part of Wales is covered by a community, but only some communities have a community council.",
+          "levels": [
+            {
+              "id": "principal-area",
+              "rank": 1,
+              "label": "Principal area",
+              "pluralLabel": "Principal areas",
+              "unitType": "unitary-authority",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 22,
+              "countStatus": "reported",
+              "countNote": "11 county boroughs and 11 counties; four also hold city status.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified 22-area extraction from Overture has not been made."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "cy"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-wales@1367686394",
+                "wiki:admin-geography-uk@1388721020"
+              ]
+            },
+            {
+              "id": "community",
+              "rank": 2,
+              "label": "Community",
+              "pluralLabel": "Communities",
+              "unitType": "community",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "principal-area"
+              ],
+              "expectedCount": 878,
+              "countStatus": "reported",
+              "countNote": "878 communities in Wales; 734 have a community council.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "cy"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-wales@1367686394"
+              ]
+            },
+            {
+              "id": "ward",
+              "rank": 2,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "unitType": "electoral-ward",
+              "officialStatus": "electoral",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "principal-area"
+              ],
+              "expectedCount": 762,
+              "countStatus": "reported",
+              "countNote": "762 electoral wards in Wales.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "cy"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-wales@1367686394"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "northern-ireland",
+          "label": "Northern Ireland",
+          "appliesTo": [
+            "Northern Ireland"
+          ],
+          "parentSystemId": "uk",
+          "notes": "11 districts are unitary authorities. District electoral areas (DEAs) are the electoral grouping below them; wards are the smallest electoral unit.",
+          "levels": [
+            {
+              "id": "district",
+              "rank": 1,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "unitType": "unitary-authority",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 11,
+              "countStatus": "reported",
+              "countNote": "11 districts in operation since 2015.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified 11-area extraction from Overture has not been made."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-northern-ireland@1375206487",
+                "wiki:admin-geography-uk@1388721020"
+              ]
+            },
+            {
+              "id": "district-electoral-area",
+              "rank": 2,
+              "label": "District electoral area",
+              "pluralLabel": "District electoral areas",
+              "unitType": "electoral-area",
+              "officialStatus": "electoral",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": 80,
+              "countStatus": "reported",
+              "countNote": "80 DEAs across the 11 districts; Belfast has 10, the others 7 each.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-northern-ireland@1375206487"
+              ]
+            },
+            {
+              "id": "ward",
+              "rank": 3,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "unitType": "electoral-ward",
+              "officialStatus": "electoral",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "district-electoral-area"
+              ],
+              "expectedCount": null,
+              "countStatus": "unknown",
+              "countNote": "Each DEA contains 5, 6, or 7 wards; the pilot did not take the national ward count from the cited source.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-government-northern-ireland@1375206487"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "defaultLevelId": "state/first-level-unit",
+      "systems": [
+        {
+          "id": "state",
+          "label": "Bosnia and Herzegovina",
+          "appliesTo": [
+            "BA"
+          ],
+          "notes": "The state is divided into two entities and the Brčko District, a condominium. Below that the two entities use different systems: the Federation has cantons, Republika Srpska does not.",
+          "levels": [
+            {
+              "id": "first-level-unit",
+              "rank": 1,
+              "label": "First-level unit",
+              "pluralLabel": "First-level units",
+              "unitType": "entity-or-district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 3,
+              "countStatus": "reported",
+              "countNote": "The Federation of Bosnia and Herzegovina, Republika Srpska, and Brčko District. Brčko is a condominium of the two entities, not a third entity.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 3,
+                "note": "Overture BA region rows match the two entities plus Brčko District."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "bs",
+                  "hr",
+                  "sr"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "The two entities and Brčko District each have a flag."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:political-entities-bih@1387578345",
+                "wiki:brcko-district@1381586944"
+              ]
+            },
+            {
+              "id": "official-city",
+              "rank": 2,
+              "label": "Official city",
+              "pluralLabel": "Official cities",
+              "unitType": "city",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "first-level-unit"
+              ],
+              "expectedCount": 4,
+              "countStatus": "reported",
+              "countNote": "Banja Luka, Mostar, Sarajevo, and East Sarajevo. Their powers sit between municipality and canton/entity, and their territories overlap municipalities.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unknown",
+                "note": "Overlapping city areas are not a separate Overture level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "bs",
+                  "hr",
+                  "sr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:political-entities-bih@1387578345"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "federation-bih",
+          "label": "Federation of Bosnia and Herzegovina",
+          "appliesTo": [
+            "FBiH"
+          ],
+          "parentSystemId": "state",
+          "notes": "The Federation has ten cantons. Cantons contain municipalities; local communities are the lowest level.",
+          "levels": [
+            {
+              "id": "canton",
+              "rank": 2,
+              "label": "Canton",
+              "pluralLabel": "Cantons",
+              "unitType": "canton",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state/first-level-unit"
+              ],
+              "expectedCount": 10,
+              "countStatus": "reported",
+              "countNote": "Ten cantons, unique to the Federation. Some are ethnically mixed and have special legislative procedures.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "Overture BA county rows are municipalities, not cantons; a separate canton extraction is needed."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "bs",
+                  "hr",
+                  "sr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:federation-bih@1381912541",
+                "wiki:cantons-fbih@1380715214"
+              ]
+            },
+            {
+              "id": "municipality",
+              "rank": 3,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "canton"
+              ],
+              "expectedCount": 79,
+              "countStatus": "reported",
+              "countNote": "79 municipalities in the Federation, grouped into the ten cantons.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 121,
+                "note": "Overture BA has 121 county rows across both entities against 143 municipalities; partial and not split by entity in the count."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "bs",
+                  "hr",
+                  "sr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:municipalities-bih@1343600734",
+                "wiki:federation-bih@1381912541"
+              ]
+            },
+            {
+              "id": "local-community",
+              "rank": 4,
+              "label": "Local community",
+              "pluralLabel": "Local communities",
+              "unitType": "local-community",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "municipality"
+              ],
+              "expectedCount": 1451,
+              "countStatus": "reported",
+              "countNote": "1,451 local communities in the Federation; 78 of the 79 municipalities have established them.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "bs",
+                  "hr",
+                  "sr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-communities-bih@1379878437"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "republika-srpska",
+          "label": "Republika Srpska",
+          "appliesTo": [
+            "RS"
+          ],
+          "parentSystemId": "state",
+          "notes": "Republika Srpska has no canton tier. Municipalities sit directly below the entity, with local communities below them.",
+          "levels": [
+            {
+              "id": "municipality",
+              "rank": 2,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state/first-level-unit"
+              ],
+              "expectedCount": 64,
+              "countStatus": "reported",
+              "countNote": "64 municipalities in Republika Srpska.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 121,
+                "note": "The 121 Overture county rows cover both entities and are not split by entity in the count."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "sr",
+                  "bs",
+                  "hr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:municipalities-bih@1343600734",
+                "wiki:political-entities-bih@1387578345"
+              ]
+            },
+            {
+              "id": "local-community",
+              "rank": 3,
+              "label": "Local community",
+              "pluralLabel": "Local communities",
+              "unitType": "local-community",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "municipality"
+              ],
+              "expectedCount": null,
+              "countStatus": "unknown",
+              "countNote": "Local communities exist in Republika Srpska, but the pilot source gives a count only for the Federation.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "sr",
+                  "bs",
+                  "hr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:local-communities-bih@1379878437"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brcko-district",
+          "label": "Brčko District",
+          "appliesTo": [
+            "Brčko District"
+          ],
+          "parentSystemId": "state",
+          "notes": "Brčko is a self-governing condominium of the two entities. It is not part of either entity's canton or municipality system.",
+          "levels": [
+            {
+              "id": "local-community",
+              "rank": 2,
+              "label": "Local community",
+              "pluralLabel": "Local communities",
+              "unitType": "local-community",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state/first-level-unit"
+              ],
+              "expectedCount": null,
+              "countStatus": "unknown",
+              "countNote": "Local communities exist in Brčko District; the pilot source does not give a count.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "bs",
+                  "hr",
+                  "sr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:brcko-district@1381586944",
+                "wiki:local-communities-bih@1379878437"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IND",
+      "name": "India",
+      "defaultLevelId": "union/state-or-union-territory",
+      "systems": [
+        {
+          "id": "union",
+          "label": "Union of India",
+          "appliesTo": [
+            "IN"
+          ],
+          "notes": "States and union territories are the first level. Below them, revenue administration and rural-development administration are parallel in places, and urban local bodies run alongside rural blocks and villages.",
+          "levels": [
+            {
+              "id": "state-or-union-territory",
+              "rank": 1,
+              "label": "State or union territory",
+              "pluralLabel": "States and union territories",
+              "unitType": "state-or-union-territory",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 36,
+              "countStatus": "reported",
+              "countNote": "28 states and 8 union territories, including the National Capital Territory of Delhi.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 37,
+                "note": "Overture IN has 37 region rows against 36 reported states and union territories; the extra row needs review."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "States and union territories generally use emblems rather than official flags."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718",
+                "wiki:states-uts-india@1388160871"
+              ]
+            },
+            {
+              "id": "division",
+              "rank": 2,
+              "label": "Division",
+              "pluralLabel": "Divisions",
+              "unitType": "division",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state-or-union-territory"
+              ],
+              "expectedCount": 102,
+              "countStatus": "reported",
+              "countAsOf": "2022-09-01",
+              "countNote": "102 divisions in 18 of the 28 states and 3 of the 8 union territories. Coverage is partial, not nationwide.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718"
+              ]
+            },
+            {
+              "id": "district",
+              "rank": 3,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "unitType": "district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "division",
+                "state-or-union-territory"
+              ],
+              "expectedCount": 802,
+              "countStatus": "reported",
+              "countAsOf": "2025-12-09",
+              "countNote": "802 districts as of 9 December 2025. The count includes Mahe and Yanam (census districts) and the temporary Maha Kumbh Mela district, and excludes the Itanagar Capital Complex; treat it as transitional.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 787,
+                "note": "Overture IN has 787 county rows against 802 reported districts."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718",
+                "wiki:districts-india@1388070484"
+              ]
+            },
+            {
+              "id": "subdistrict",
+              "rank": 4,
+              "label": "Subdistrict",
+              "pluralLabel": "Subdistricts",
+              "localName": "tehsil / taluk / mandal / circle",
+              "unitType": "subdistrict",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Tehsils, taluks, mandals, and circles. Local names and counts vary by state; the pilot has not fixed a national count.",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718"
+              ]
+            },
+            {
+              "id": "block",
+              "rank": 5,
+              "label": "Community development block",
+              "pluralLabel": "Community development blocks",
+              "unitType": "development-block",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "subdistrict"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Rural-development administration. Counts vary by state and date; the source gives a table rather than a single national total.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718"
+              ]
+            },
+            {
+              "id": "village",
+              "rank": 6,
+              "label": "Revenue village",
+              "pluralLabel": "Revenue villages",
+              "unitType": "village",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "block"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Hundreds of thousands nationally. The pilot deliberately does not record a national count without a current official table.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718"
+              ]
+            },
+            {
+              "id": "urban-local-body",
+              "rank": 4,
+              "label": "Urban local body",
+              "pluralLabel": "Urban local bodies",
+              "unitType": "urban-local-body",
+              "officialStatus": "official",
+              "relationship": "parallel",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Municipal corporations, municipalities, and town panchayats run parallel to rural blocks and villages. No single national count is recorded here.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718"
+              ]
+            },
+            {
+              "id": "autonomous-district-council",
+              "rank": 2,
+              "label": "Autonomous district council",
+              "pluralLabel": "Autonomous district councils",
+              "unitType": "autonomous-district-council",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "state-or-union-territory"
+              ],
+              "expectedCount": 10,
+              "countStatus": "reported",
+              "countNote": "Ten Sixth Schedule autonomous district councils. They overlap the ordinary district map in the northeast.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "hi"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-india@1382417718"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JPN",
+      "name": "Japan",
+      "defaultLevelId": "japan/prefecture",
+      "systems": [
+        {
+          "id": "japan",
+          "label": "Japan",
+          "appliesTo": [
+            "JP"
+          ],
+          "notes": "Three basic levels: national, prefectural, and municipal. Subprefectures are used only in some prefectures; districts lost administrative functions by 1926; wards are submunicipal.",
+          "levels": [
+            {
+              "id": "prefecture",
+              "rank": 1,
+              "label": "Prefecture",
+              "pluralLabel": "Prefectures",
+              "localName": "todōfuken",
+              "unitType": "prefecture",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 47,
+              "countStatus": "reported",
+              "countNote": "43 ken, 2 fu (Osaka and Kyoto), 1 dō (Hokkaidō), and 1 to (Tokyo).",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 47,
+                "note": "Overture JP region rows match the 47 prefectures."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "ja",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "Each prefecture has a flag and emblem."
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-japan@1261581592",
+                "wiki:prefectures-japan@1388918210"
+              ]
+            },
+            {
+              "id": "subprefecture",
+              "rank": 2,
+              "label": "Subprefecture",
+              "pluralLabel": "Subprefectures",
+              "localName": "shichō",
+              "unitType": "subprefecture",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "prefecture"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Only some prefectures use them. Hokkaidō replaced 14 subprefectures with 9 general subprefectural bureaus and 5 subprefectural bureaus in 2010; Yamagata has 4.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "ja",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:subprefectures-japan@1363833088",
+                "wiki:admin-divisions-japan@1261581592"
+              ]
+            },
+            {
+              "id": "district",
+              "rank": 2,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "localName": "gun",
+              "unitType": "district",
+              "officialStatus": "historical",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "prefecture"
+              ],
+              "expectedCount": null,
+              "countStatus": "unknown",
+              "countNote": "Districts lost administrative functions by 1926. Names survive in addresses and electoral boundaries, but this is not a current administrative tier.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Historical tier; not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "ja",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:districts-japan@1332685485",
+                "wiki:admin-divisions-japan@1261581592"
+              ]
+            },
+            {
+              "id": "municipality",
+              "rank": 2,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "localName": "shikuchōson",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "prefecture"
+              ],
+              "expectedCount": 1741,
+              "countStatus": "reported",
+              "countAsOf": "2018-10-01",
+              "countNote": "1,718 municipalities (792 cities, 743 towns, 183 villages) plus 23 special wards of Tokyo. The source snapshot is from October 2018 and needs a current check. Twenty designated cities are a class of city, not a separate tier.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 1742,
+                "note": "Overture JP has 1,742 county rows against 1,741 reported units; close but not an exact match."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "ja",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:admin-divisions-japan@1261581592",
+                "wiki:municipalities-japan@1332948110"
+              ]
+            },
+            {
+              "id": "ward",
+              "rank": 3,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "localName": "ku",
+              "unitType": "ward",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "municipality"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Wards of designated cities and submunicipal units. Counts vary and are not a single national tier.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "ja",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "sources": [
+                "wiki:wards-japan@1221754634",
+                "wiki:admin-divisions-japan@1261581592"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DEU",
+      "name": "Germany",
+      "defaultLevelId": "germany/state",
+      "systems": [
+        {
+          "id": "germany",
+          "label": "Germany",
+          "appliesTo": [
+            "DE"
+          ],
+          "notes": "A federal state with 16 Länder. The city-states are both states and municipalities, and the municipality level can sit at different depths depending on the state and on whether a municipal association exists.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "state",
+              "rank": 1,
+              "label": "State",
+              "pluralLabel": "States",
+              "localName": "Land",
+              "unitType": "federal-state",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 16,
+              "countStatus": "reported",
+              "countNote": "13 area states and 3 city-states (Berlin, Hamburg, and Bremen). Bavaria, Saxony, and Thuringia use the title Freistaat.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 16,
+                "note": "Overture DE region rows match the 16 states."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "de"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "Each state has a flag."
+              },
+              "sources": [
+                "wiki:admin-divisions-germany@1387906738"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "government-district",
+              "rank": 2,
+              "label": "Government district",
+              "pluralLabel": "Government districts",
+              "localName": "Regierungsbezirk",
+              "unitType": "government-district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state"
+              ],
+              "expectedCount": 19,
+              "countStatus": "reported",
+              "countNote": "Only four states use them: Baden-Württemberg (4), Bavaria (7), Hesse (3), and North Rhine-Westphalia (5). The other states are directly divided into districts.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "de"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:regierungsbezirk@1387253666"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "district",
+              "rank": 3,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "localName": "Kreis",
+              "unitType": "district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "government-district",
+                "state"
+              ],
+              "expectedCount": 400,
+              "countStatus": "reported",
+              "countAsOf": "2017-01-01",
+              "countNote": "294 rural districts plus 106 urban districts = 400 (2017). A second source says 294 + 107 = 401; the extra urban district needs review. Districts sit below the state, and below a government district where one exists.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 399,
+                "note": "Overture DE has 399 county rows against 400 or 401 districts."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "de"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Many districts use coats of arms rather than flags."
+              },
+              "sources": [
+                "wiki:districts-germany@1352321007",
+                "wiki:list-districts-germany@1374136219",
+                "wiki:admin-divisions-germany@1387906738"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipality",
+              "rank": 4,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "localName": "Gemeinde",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "The source gives 2,380 municipalities in the New states as of 1 January 2024 and a long-term decline, but not a current national total. The count changes through mergers.",
+              "coverage": "varies",
+              "note": "Urban districts and the city-states are both municipalities and districts/states, so a strict four-level tree is wrong. The municipality is the lowest general-purpose tier.",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "de"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:municipalities-germany@1367599427"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipal-association",
+              "rank": 4,
+              "label": "Municipal association",
+              "pluralLabel": "Municipal associations",
+              "localName": "Amt / Verbandsgemeinde / Verwaltungsgemeinschaft",
+              "unitType": "municipal-association",
+              "officialStatus": "varies",
+              "relationship": "parallel",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "The name and structure differ by state (Amt, Amtsgemeinde, Verbandsgemeinde, Verwaltungsgemeinschaft, and others). Some municipalities belong to one; others are association-free.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "de"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-germany@1387906738",
+                "wiki:municipalities-germany@1367599427"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "city-district",
+              "rank": 2,
+              "label": "City district",
+              "pluralLabel": "City districts",
+              "localName": "Bezirk",
+              "unitType": "city-district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Berlin and Hamburg are subdivided into districts; Bremen consists of two urban districts, Bremen and Bremerhaven, which are not contiguous.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified city-district extraction has not been made."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "de"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-germany@1387906738"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ESP",
+      "name": "Spain",
+      "defaultLevelId": "spain/autonomous-community-or-city",
+      "systems": [
+        {
+          "id": "spain",
+          "label": "Spain",
+          "appliesTo": [
+            "ES"
+          ],
+          "notes": "The state, the autonomous communities and cities, and local entities are separate spheres defined by jurisdiction rather than a strict hierarchy. Provinces are territorial building blocks and constituencies; nine have no provincial council.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "autonomous-community-or-city",
+              "rank": 1,
+              "label": "Autonomous community or city",
+              "pluralLabel": "Autonomous communities and cities",
+              "localName": "comunidad autónoma / ciudad autónoma",
+              "unitType": "autonomous-community-or-city",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 19,
+              "countStatus": "reported",
+              "countNote": "17 autonomous communities plus the autonomous cities of Ceuta and Melilla.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 20,
+                "note": "Overture ES has 20 region rows against 19 communities and cities; the extra row needs review."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "The autonomous communities and cities have flags."
+              },
+              "sources": [
+                "wiki:admin-divisions-spain@1384627913",
+                "wiki:autonomous-communities-spain@1389992017"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "province",
+              "rank": 2,
+              "label": "Province",
+              "pluralLabel": "Provinces",
+              "localName": "provincia",
+              "unitType": "province",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "autonomous-community-or-city"
+              ],
+              "expectedCount": 50,
+              "countStatus": "reported",
+              "countNote": "50 provinces. Seven autonomous communities are uniprovincial; nine provinces have no provincial council; Ceuta and Melilla are not part of any province.",
+              "coverage": "complete",
+              "note": "The system is jurisdictional, not a strict hierarchy. Provinces are also electoral constituencies, and in uniprovincial communities the province and community are coextensive.",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 50,
+                "note": "Overture ES county rows match the 50 provinces."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Many provinces use coats of arms rather than flags."
+              },
+              "sources": [
+                "wiki:provinces-spain@1378557648",
+                "wiki:admin-divisions-spain@1384627913"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipality",
+              "rank": 3,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "localName": "municipio / concejo",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "province"
+              ],
+              "expectedCount": 8131,
+              "countStatus": "reported",
+              "countAsOf": "2022-01-01",
+              "countNote": "8,131 municipalities as of 2022, including Ceuta and Melilla. Municipalities cannot cross provincial boundaries.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:municipalities-spain@1388493280",
+                "wiki:admin-divisions-spain@1384627913"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "submunicipal-entity",
+              "rank": 4,
+              "label": "Submunicipal entity",
+              "pluralLabel": "Submunicipal entities",
+              "localName": "entidad singular de población / entidad local menor",
+              "unitType": "submunicipal-entity",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "municipality"
+              ],
+              "expectedCount": 3683,
+              "countStatus": "reported",
+              "countAsOf": "2022-01-01",
+              "countNote": "3,683 sub-municipal entities alongside the 8,131 municipalities. Their legal forms and powers vary.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-spain@1384627913"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "comarca",
+              "rank": 3,
+              "label": "Comarca",
+              "pluralLabel": "Comarcas",
+              "unitType": "comarca",
+              "officialStatus": "varies",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "autonomous-community-or-city",
+                "province"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "42 comarcas in Catalonia and 33 in Aragon have legal councils; seven in the Basque Country and El Bierzo also have a formal status. Other regions define comarcas without specific functions. Comarcas can cross provincial boundaries.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:comarcas-spain@1390074761",
+                "wiki:admin-divisions-spain@1384627913"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "island-council",
+              "rank": 2,
+              "label": "Island council",
+              "pluralLabel": "Island councils",
+              "localName": "cabildo insular / consejo insular",
+              "unitType": "island-council",
+              "officialStatus": "official",
+              "relationship": "parallel",
+              "parentLevelIds": [
+                "autonomous-community-or-city"
+              ],
+              "expectedCount": 7,
+              "countStatus": "reported",
+              "countNote": "Seven island councils: four in the Balearic Islands and three in the Canary Islands. They exercise provincial functions alongside the regional government.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified island-council extraction has not been made."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:admin-divisions-spain@1384627913",
+                "wiki:provinces-spain@1378557648"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ITA",
+      "name": "Italy",
+      "defaultLevelId": "italy/region",
+      "systems": [
+        {
+          "id": "italy",
+          "label": "Italy",
+          "appliesTo": [
+            "IT"
+          ],
+          "notes": "Twenty regions, five with special autonomy. The second level mixes ordinary provinces, autonomous provinces, metropolitan cities, free municipal consortia, regional decentralization entities, and the Aosta Valley region exercising provincial powers.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "localName": "regione",
+              "unitType": "region",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 20,
+              "countStatus": "reported",
+              "countNote": "20 regions, five of them autonomous with special status.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 20,
+                "note": "Overture IT region rows match the 20 regions."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "it"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "Each region has a flag."
+              },
+              "sources": [
+                "wiki:admin-divisions-italy@1380609944",
+                "wiki:admin-divisions-italy@1380609944"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "second-level-body",
+              "rank": 2,
+              "label": "Province or equivalent",
+              "pluralLabel": "Provinces and equivalents",
+              "localName": "provincia / città metropolitana / libero consorzio comunale",
+              "unitType": "province-or-equivalent",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 110,
+              "countStatus": "reported",
+              "countNote": "110 second-level institutional bodies: 82 ordinary provinces, 2 autonomous provinces, 4 regional decentralization entities, 6 free municipal consortia, 15 metropolitan cities, and the Aosta Valley region exercising provincial powers.",
+              "coverage": "complete",
+              "note": "Aosta Valley and Friuli-Venezia Giulia are not divided into ordinary provinces; their provincial functions are exercised differently. The level is one tier, not one uniform legal type.",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 109,
+                "note": "Overture IT has 109 county rows against 110 second-level bodies."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "it"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:provinces-italy@1373155163",
+                "wiki:metropolitan-cities-italy@1373676169",
+                "wiki:admin-divisions-italy@1380609944"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "comune",
+              "rank": 3,
+              "label": "Comune",
+              "pluralLabel": "Comuni",
+              "localName": "comune",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "second-level-body"
+              ],
+              "expectedCount": 7894,
+              "countStatus": "reported",
+              "countAsOf": "2026-01-01",
+              "countNote": "7,894 comuni as of 2026. Aosta Valley goes straight from region to comune; comuni with at least 250,000 residents may be divided into circoscrizioni.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "it"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:comuni-italy@1376873523",
+                "wiki:admin-divisions-italy@1380609944"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "circoscrizione",
+              "rank": 4,
+              "label": "Circoscrizione",
+              "pluralLabel": "Circoscrizioni",
+              "unitType": "submunicipal-district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "comune"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Only comuni with at least 250,000 residents are divided into circoscrizioni; the number and delegated powers vary by comune.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "it"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:comuni-italy@1376873523"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "frazione",
+              "rank": 4,
+              "label": "Frazione",
+              "pluralLabel": "Frazioni",
+              "unitType": "hamlet",
+              "officialStatus": "traditional",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "comune"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Frazioni may have limited elective assemblies; they are not a uniform administrative tier.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "it"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:comuni-italy@1376873523"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHL",
+      "name": "Philippines",
+      "defaultLevelId": "philippines/region",
+      "systems": [
+        {
+          "id": "philippines",
+          "label": "Philippines",
+          "appliesTo": [
+            "PH"
+          ],
+          "notes": "Regions, provinces, cities and municipalities, and barangays. Independent cities are outside provincial jurisdiction, and the National Capital Region is not divided into provinces. Regional government exists only in the Bangsamoro Autonomous Region.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "localName": "rehiyon",
+              "unitType": "region",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 18,
+              "countStatus": "reported",
+              "countAsOf": "2024-01-01",
+              "countNote": "18 regions: 17 administrative groupings plus the Bangsamoro Autonomous Region in Muslim Mindanao. Only BARMM has an elected regional government.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 18,
+                "note": "Overture PH region rows match the 18 regions."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "fil"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "Some regions have flags; many use a logo."
+              },
+              "sources": [
+                "wiki:admin-divisions-philippines@1374508935",
+                "wiki:regions-philippines@1389773853"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "province",
+              "rank": 2,
+              "label": "Province",
+              "pluralLabel": "Provinces",
+              "localName": "lalawigan / probinsiya",
+              "unitType": "province",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 82,
+              "countStatus": "reported",
+              "countNote": "82 provinces. Independent cities and the National Capital Region are administratively independent of any provincial government.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 82,
+                "note": "Overture PH county rows match the 82 provinces."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "fil"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:provinces-philippines@1388390199",
+                "wiki:admin-divisions-philippines@1374508935"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "city",
+              "rank": 3,
+              "label": "City",
+              "pluralLabel": "Cities",
+              "localName": "lungsod",
+              "unitType": "city",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "province",
+                "region"
+              ],
+              "expectedCount": 149,
+              "countStatus": "reported",
+              "countAsOf": "2023-07-08",
+              "countNote": "149 cities: 34 highly urbanized, 4 independent component, and the rest component cities. 38 cities are independent of any province. The HUC/ICC split is reported inconsistently as 33+5 in one section and 34+4 in another.",
+              "coverage": "complete",
+              "note": "Component cities sit within provinces; independent cities do not. The city level is therefore not a single uniform parent relationship.",
+              "geometry": {
+                "status": "unknown",
+                "note": "Overture PH county rows are provinces, not cities; a city layer is not retained."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "fil"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:cities-philippines@1389760598",
+                "wiki:admin-divisions-philippines@1374508935"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipality",
+              "rank": 3,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "localName": "bayan / munisipyo",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "province"
+              ],
+              "expectedCount": 1493,
+              "countStatus": "reported",
+              "countAsOf": "2024-06-30",
+              "countNote": "1,493 municipalities as of 30 June 2024.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A municipal layer is not retained."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "fil"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:municipalities-philippines@1383806303"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "barangay",
+              "rank": 4,
+              "label": "Barangay",
+              "pluralLabel": "Barangays",
+              "unitType": "barangay",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "city",
+                "municipality"
+              ],
+              "expectedCount": 42010,
+              "countStatus": "reported",
+              "countAsOf": "2026-04-01",
+              "countNote": "42,010 barangays as of April 2026. Adams and Kalayaan each contain only one barangay. Sitios and puroks are unofficial subdivisions.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "fil"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:barangays-philippines@1380837356",
+                "wiki:admin-divisions-philippines@1374508935"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CHL",
+      "name": "Chile",
+      "defaultLevelId": "chile/region",
+      "systems": [
+        {
+          "id": "chile",
+          "label": "Chile",
+          "appliesTo": [
+            "CL"
+          ],
+          "notes": "Sixteen regions, 56 provinces, and 346 communes. There are 345 municipalities because the municipality of Cabo de Hornos also manages the Cape Horn/Antarctica grouping.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "localName": "región",
+              "unitType": "region",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 16,
+              "countStatus": "reported",
+              "countNote": "16 regions, each with a directly elected regional governor and a regional board.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 16,
+                "note": "Overture CL region rows match the 16 regions."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:admin-divisions-chile@1324808714",
+                "wiki:regions-chile@1380545234"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "province",
+              "rank": 2,
+              "label": "Province",
+              "pluralLabel": "Provinces",
+              "localName": "provincia",
+              "unitType": "province",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 56,
+              "countStatus": "reported",
+              "countNote": "56 provinces, each headed by a provincial presidential delegate appointed by the President.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 56,
+                "note": "Overture CL county rows match the 56 provinces."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:provinces-chile@1371584165",
+                "wiki:regions-chile@1380545234"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "commune",
+              "rank": 3,
+              "label": "Commune",
+              "pluralLabel": "Communes",
+              "localName": "comuna",
+              "unitType": "commune",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "province"
+              ],
+              "expectedCount": 346,
+              "countStatus": "reported",
+              "countNote": "346 communes administered by 345 municipalities. The municipality of Cabo de Hornos manages the grouping of Cape Horn and Antarctica.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:admin-divisions-chile@1324808714",
+                "wiki:communes-chile@1344766093"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TZA",
+      "name": "Tanzania",
+      "defaultLevelId": "tanzania/region",
+      "systems": [
+        {
+          "id": "tanzania",
+          "label": "Tanzania",
+          "appliesTo": [
+            "TZ"
+          ],
+          "notes": "Thirty-one regions, 184 districts, and a sequence of divisions, wards, villages/streets, and hamlets. Zanzibar's five regions form a separate administrative system with its own local government.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "localName": "mkoa",
+              "unitType": "region",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 31,
+              "countStatus": "reported",
+              "countNote": "31 regions. Zanzibar's five regions are part of a separate administrative system with its own local government.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 31,
+                "note": "Overture TZ region rows match the 31 regions."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "sw",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-tanzania@1217921400",
+                "wiki:regions-tanzania@1375229043"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "district",
+              "rank": 2,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "localName": "wilaya",
+              "unitType": "district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 184,
+              "countStatus": "reported",
+              "countAsOf": "2021-01-01",
+              "countNote": "184 districts as of 2021: rural District Councils and urban Town, Municipal, and City Councils. Cities are administered by their own councils and are not considered to be located within a district.",
+              "coverage": "complete",
+              "note": "The district count includes Zanzibar's districts. Urban councils are a different legal type from rural district councils.",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 195,
+                "note": "Overture TZ has 195 county rows against 184 districts."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "sw",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-tanzania@1217921400",
+                "wiki:districts-tanzania@1304528868"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "division",
+              "rank": 3,
+              "label": "Division",
+              "pluralLabel": "Divisions",
+              "localName": "tarafa",
+              "unitType": "division",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Divisions subdivide districts; the source does not give a national count.",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "sw",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-tanzania@1217921400"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "ward",
+              "rank": 4,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "localName": "kata",
+              "unitType": "ward",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "division"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Wards subdivide divisions. Urban wards are divided into streets (mtaa); rural wards into villages (kijiji).",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "sw",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-tanzania@1217921400"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "village-or-street",
+              "rank": 5,
+              "label": "Village or street",
+              "pluralLabel": "Villages and streets",
+              "localName": "kijiji / mtaa",
+              "unitType": "village-or-street",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "ward"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Rural wards contain villages; urban wards contain streets. Villages may be further divided into hamlets (kitongoji).",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "sw",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-tanzania@1217921400"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "hamlet",
+              "rank": 6,
+              "label": "Hamlet",
+              "pluralLabel": "Hamlets",
+              "localName": "kitongoji",
+              "unitType": "hamlet",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "village-or-street"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Villages may be subdivided into hamlets; the source gives no national count.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "sw",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-tanzania@1217921400"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TUV",
+      "name": "Tuvalu",
+      "defaultLevelId": "tuvalu/island-council",
+      "systems": [
+        {
+          "id": "tuvalu",
+          "label": "Tuvalu",
+          "appliesTo": [
+            "TV"
+          ],
+          "notes": "Nine islands (six atolls and three reef islands), but eight local-government councils: one town council and seven island councils. Niulakita is an island administered as part of Niutao.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "island",
+              "rank": 1,
+              "label": "Island",
+              "pluralLabel": "Islands",
+              "localName": "motu / fenua",
+              "unitType": "island",
+              "officialStatus": "traditional",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": 9,
+              "countStatus": "reported",
+              "countNote": "Nine islands: six atolls and three reef islands. Niulakita is an island but is administered as part of Niutao.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "Overture TV county rows are 34 islets, not the nine islands."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "tvl",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:tuvalu@1389900093",
+                "wiki:islands-of-tuvalu@1368845008"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "island-council",
+              "rank": 1,
+              "label": "Island council",
+              "pluralLabel": "Island councils",
+              "localName": "kaupule",
+              "unitType": "island-council",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 8,
+              "countStatus": "reported",
+              "countNote": "One town council (Funafuti) and seven island councils. Niulakita does not have a separate council and is administered as part of Niutao.",
+              "coverage": "complete",
+              "note": "The council map and the physical island map do not match one-to-one; this is the deliberate overlap the multi-level catalog has to preserve.",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 8,
+                "note": "Overture TV region rows match the eight councils."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "tvl",
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:tuvalu@1389900093",
+                "wiki:islands-of-tuvalu@1368845008"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki:admin-divisions-france@1383791140",
+      "type": "wikipedia",
+      "title": "Administrative divisions of France",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1383791140",
+      "revisionId": 1383791140,
+      "revisionTimestamp": "2026-11-04T22:05:33Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regions-france@1373552794",
+      "type": "wikipedia",
+      "title": "Regions of France",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1373552794",
+      "revisionId": 1373552794,
+      "revisionTimestamp": "2026-09-06T16:26:37Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:departments-france@1385805918",
+      "type": "wikipedia",
+      "title": "Departments of France",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1385805918",
+      "revisionId": 1385805918,
+      "revisionTimestamp": "2026-11-15T08:12:21Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:arrondissements-france@1378295392",
+      "type": "wikipedia",
+      "title": "Arrondissements of France",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1378295392",
+      "revisionId": 1378295392,
+      "revisionTimestamp": "2026-10-03T21:25:17Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:cantons-france@1369872938",
+      "type": "wikipedia",
+      "title": "Cantons of France",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1369872938",
+      "revisionId": 1369872938,
+      "revisionTimestamp": "2026-08-17T18:35:16Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:communes-france@1387828652",
+      "type": "wikipedia",
+      "title": "Communes of France",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387828652",
+      "revisionId": 1387828652,
+      "revisionTimestamp": "2026-11-25T17:20:25Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-geography-uk@1388721020",
+      "type": "wikipedia",
+      "title": "Administrative geography of the United Kingdom",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388721020",
+      "revisionId": 1388721020,
+      "revisionTimestamp": "2026-11-29T18:58:19Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:countries-uk@1388908623",
+      "type": "wikipedia",
+      "title": "Countries of the United Kingdom",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388908623",
+      "revisionId": 1388908623,
+      "revisionTimestamp": "2026-11-30T21:09:03Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-government-england@1378356952",
+      "type": "wikipedia",
+      "title": "Local government in England",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1378356952",
+      "revisionId": 1378356952,
+      "revisionTimestamp": "2026-10-04T03:11:04Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-government-scotland@1389546881",
+      "type": "wikipedia",
+      "title": "Local government in Scotland",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389546881",
+      "revisionId": 1389546881,
+      "revisionTimestamp": "2026-12-04T09:32:12Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-government-wales@1367686394",
+      "type": "wikipedia",
+      "title": "Local government in Wales",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1367686394",
+      "revisionId": 1367686394,
+      "revisionTimestamp": "2026-08-04T15:30:59Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-government-northern-ireland@1375206487",
+      "type": "wikipedia",
+      "title": "Local government in Northern Ireland",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1375206487",
+      "revisionId": 1375206487,
+      "revisionTimestamp": "2026-09-16T12:44:15Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:political-entities-bih@1387578345",
+      "type": "wikipedia",
+      "title": "Political entities of Bosnia and Herzegovina",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387578345",
+      "revisionId": 1387578345,
+      "revisionTimestamp": "2026-11-24T17:04:57Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:federation-bih@1381912541",
+      "type": "wikipedia",
+      "title": "Federation of Bosnia and Herzegovina",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1381912541",
+      "revisionId": 1381912541,
+      "revisionTimestamp": "2026-10-25T15:54:55Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:cantons-fbih@1380715214",
+      "type": "wikipedia",
+      "title": "Cantons of the Federation of Bosnia and Herzegovina",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380715214",
+      "revisionId": 1380715214,
+      "revisionTimestamp": "2026-10-17T11:50:05Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-bih@1343600734",
+      "type": "wikipedia",
+      "title": "Municipalities of Bosnia and Herzegovina",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1343600734",
+      "revisionId": 1343600734,
+      "revisionTimestamp": "2026-03-15T08:33:41Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:brcko-district@1381586944",
+      "type": "wikipedia",
+      "title": "Brčko District",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1381586944",
+      "revisionId": 1381586944,
+      "revisionTimestamp": "2026-10-23T14:30:28Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-communities-bih@1379878437",
+      "type": "wikipedia",
+      "title": "Local communities in Bosnia and Herzegovina",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1379878437",
+      "revisionId": 1379878437,
+      "revisionTimestamp": "2026-10-12T11:59:31Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-india@1382417718",
+      "type": "wikipedia",
+      "title": "Administrative divisions of India",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1382417718",
+      "revisionId": 1382417718,
+      "revisionTimestamp": "2026-10-28T16:22:19Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:states-uts-india@1388160871",
+      "type": "wikipedia",
+      "title": "States and union territories of India",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388160871",
+      "revisionId": 1388160871,
+      "revisionTimestamp": "2026-11-26T21:23:45Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:districts-india@1388070484",
+      "type": "wikipedia",
+      "title": "List of districts in India",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388070484",
+      "revisionId": 1388070484,
+      "revisionTimestamp": "2026-11-26T13:32:42Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-japan@1261581592",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Japan",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1261581592",
+      "revisionId": 1261581592,
+      "revisionTimestamp": "2024-12-06T21:16:04Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:prefectures-japan@1388918210",
+      "type": "wikipedia",
+      "title": "Prefectures of Japan",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388918210",
+      "revisionId": 1388918210,
+      "revisionTimestamp": "2026-11-30T22:16:38Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-japan@1332948110",
+      "type": "wikipedia",
+      "title": "Municipalities of Japan",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1332948110",
+      "revisionId": 1332948110,
+      "revisionTimestamp": "2026-01-14T20:08:31Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:subprefectures-japan@1363833088",
+      "type": "wikipedia",
+      "title": "Subprefectures of Japan",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1363833088",
+      "revisionId": 1363833088,
+      "revisionTimestamp": "2026-07-12T19:18:41Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:districts-japan@1332685485",
+      "type": "wikipedia",
+      "title": "Districts of Japan",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1332685485",
+      "revisionId": 1332685485,
+      "revisionTimestamp": "2026-01-13T06:03:47Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:wards-japan@1221754634",
+      "type": "wikipedia",
+      "title": "Wards of Japan",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1221754634",
+      "revisionId": 1221754634,
+      "revisionTimestamp": "2024-05-01T20:06:21Z",
+      "retrievedAt": "2026-12-05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-germany@1387906738",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Germany",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387906738",
+      "revisionId": 1387906738,
+      "revisionTimestamp": "2026-11-25T23:31:17Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:districts-germany@1352321007",
+      "type": "wikipedia",
+      "title": "Districts of Germany",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1352321007",
+      "revisionId": 1352321007,
+      "revisionTimestamp": "2026-05-03T14:38:50Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:list-districts-germany@1374136219",
+      "type": "wikipedia",
+      "title": "List of districts of Germany",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1374136219",
+      "revisionId": 1374136219,
+      "revisionTimestamp": "2026-09-10T02:08:45Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-germany@1367599427",
+      "type": "wikipedia",
+      "title": "Municipalities of Germany",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1367599427",
+      "revisionId": 1367599427,
+      "revisionTimestamp": "2026-08-04T01:53:48Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regierungsbezirk@1387253666",
+      "type": "wikipedia",
+      "title": "Regierungsbezirk",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387253666",
+      "revisionId": 1387253666,
+      "revisionTimestamp": "2026-11-23T04:40:13Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-spain@1384627913",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Spain",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384627913",
+      "revisionId": 1384627913,
+      "revisionTimestamp": "2026-11-09T05:54:11Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:autonomous-communities-spain@1389992017",
+      "type": "wikipedia",
+      "title": "Autonomous communities of Spain",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389992017",
+      "revisionId": 1389992017,
+      "revisionTimestamp": "2026-12-06T22:35:07Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:provinces-spain@1378557648",
+      "type": "wikipedia",
+      "title": "Provinces of Spain",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1378557648",
+      "revisionId": 1378557648,
+      "revisionTimestamp": "2026-10-05T00:38:35Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-spain@1388493280",
+      "type": "wikipedia",
+      "title": "Municipalities of Spain",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388493280",
+      "revisionId": 1388493280,
+      "revisionTimestamp": "2026-11-28T11:53:09Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:comarcas-spain@1390074761",
+      "type": "wikipedia",
+      "title": "Comarcas of Spain",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390074761",
+      "revisionId": 1390074761,
+      "revisionTimestamp": "2026-12-07T09:09:03Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-italy@1380609944",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Italy",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380609944",
+      "revisionId": 1380609944,
+      "revisionTimestamp": "2026-10-16T20:27:20Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:provinces-italy@1373155163",
+      "type": "wikipedia",
+      "title": "Provinces of Italy",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1373155163",
+      "revisionId": 1373155163,
+      "revisionTimestamp": "2026-09-04T09:03:06Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:comuni-italy@1376873523",
+      "type": "wikipedia",
+      "title": "Comuni of Italy",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1376873523",
+      "revisionId": 1376873523,
+      "revisionTimestamp": "2026-09-26T18:49:04Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:metropolitan-cities-italy@1373676169",
+      "type": "wikipedia",
+      "title": "Metropolitan cities of Italy",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1373676169",
+      "revisionId": 1373676169,
+      "revisionTimestamp": "2026-09-07T07:01:07Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-philippines@1374508935",
+      "type": "wikipedia",
+      "title": "Administrative divisions of the Philippines",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1374508935",
+      "revisionId": 1374508935,
+      "revisionTimestamp": "2026-09-12T14:18:46Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regions-philippines@1389773853",
+      "type": "wikipedia",
+      "title": "Regions of the Philippines",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389773853",
+      "revisionId": 1389773853,
+      "revisionTimestamp": "2026-12-05T16:16:11Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:provinces-philippines@1388390199",
+      "type": "wikipedia",
+      "title": "Provinces of the Philippines",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388390199",
+      "revisionId": 1388390199,
+      "revisionTimestamp": "2026-11-28T00:16:39Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:cities-philippines@1389760598",
+      "type": "wikipedia",
+      "title": "Cities of the Philippines",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389760598",
+      "revisionId": 1389760598,
+      "revisionTimestamp": "2026-12-05T14:10:15Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-philippines@1383806303",
+      "type": "wikipedia",
+      "title": "Municipalities of the Philippines",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1383806303",
+      "revisionId": 1383806303,
+      "revisionTimestamp": "2026-11-05T00:02:09Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:barangays-philippines@1380837356",
+      "type": "wikipedia",
+      "title": "Barangays of the Philippines",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380837356",
+      "revisionId": 1380837356,
+      "revisionTimestamp": "2026-10-18T07:01:36Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-chile@1324808714",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Chile",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1324808714",
+      "revisionId": 1324808714,
+      "revisionTimestamp": "2025-11-29T17:47:51Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regions-chile@1380545234",
+      "type": "wikipedia",
+      "title": "Regions of Chile",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380545234",
+      "revisionId": 1380545234,
+      "revisionTimestamp": "2026-10-16T11:17:26Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:provinces-chile@1371584165",
+      "type": "wikipedia",
+      "title": "Provinces of Chile",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1371584165",
+      "revisionId": 1371584165,
+      "revisionTimestamp": "2026-08-27T06:39:23Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:communes-chile@1344766093",
+      "type": "wikipedia",
+      "title": "Communes of Chile",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1344766093",
+      "revisionId": 1344766093,
+      "revisionTimestamp": "2026-03-22T12:06:40Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-tanzania@1217921400",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Tanzania",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1217921400",
+      "revisionId": 1217921400,
+      "revisionTimestamp": "2024-04-08T17:31:38Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regions-tanzania@1375229043",
+      "type": "wikipedia",
+      "title": "Regions of Tanzania",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1375229043",
+      "revisionId": 1375229043,
+      "revisionTimestamp": "2026-09-16T15:31:47Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:districts-tanzania@1304528868",
+      "type": "wikipedia",
+      "title": "Districts of Tanzania",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1304528868",
+      "revisionId": 1304528868,
+      "revisionTimestamp": "2025-08-06T15:32:21Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:tuvalu@1389900093",
+      "type": "wikipedia",
+      "title": "Tuvalu",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389900093",
+      "revisionId": 1389900093,
+      "revisionTimestamp": "2026-12-06T09:19:32Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:islands-of-tuvalu@1368845008",
+      "type": "wikipedia",
+      "title": "Islands of Tuvalu",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1368845008",
+      "revisionId": 1368845008,
+      "revisionTimestamp": "2026-08-11T11:33:21Z",
+      "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}

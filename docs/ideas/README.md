@@ -9,7 +9,7 @@ document's status changes, update it here and in the document itself.
 
 | Document | Status | Last updated | What it covers |
 | --- | --- | --- | --- |
-| [`playable-levels-decision.md`](playable-levels-decision.md) | **Decided 2026-12-05; pilot underway** | 2026-12-05 | Multi-level catalog, first level default, alternates opt-in; the old options and 28 issues remain as context |
+| [`playable-levels-decision.md`](playable-levels-decision.md) | **Decided 2026-12-05; 12-country pilot catalog** | 2026-12-08 | Multi-level catalog, first level default, alternates opt-in; the old options and 28 issues remain as context |
 | [`design-polish-2026-11.md`](design-polish-2026-11.md) | Partly implemented | 2026-11-30 | Visual system, microinteractions, completion, review, share, accessibility, performance |
 | [`map-picker.md`](map-picker.md) | Not scheduled | 2026-11-08 | Map previews and picking a scope on the map |
 

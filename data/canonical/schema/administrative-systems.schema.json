@@ -101,7 +101,7 @@
         "localName": { "type": "string", "minLength": 1 },
         "unitType": { "type": "string", "minLength": 1 },
         "officialStatus": {
-          "enum": ["official", "de-facto", "statistical", "electoral", "judicial", "ceremonial", "traditional", "historical"]
+          "enum": ["official", "de-facto", "statistical", "electoral", "judicial", "ceremonial", "traditional", "historical", "varies"]
         },
         "relationship": { "enum": ["contains", "overlaps", "parallel"] },
         "parentLevelIds": {
@@ -112,6 +112,7 @@
         "countStatus": { "enum": ["reported", "estimated", "varies", "unknown"] },
         "countAsOf": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
         "countNote": { "type": "string" },
+        "note": { "type": "string" },
         "coverage": { "enum": ["complete", "partial", "varies", "unknown"] },
         "geometry": { "$ref": "#/definitions/geometry" },
         "names": { "$ref": "#/definitions/names" },
