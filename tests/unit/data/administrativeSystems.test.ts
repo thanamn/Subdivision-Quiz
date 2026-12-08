@@ -23,8 +23,8 @@ describe("administrative systems catalog", () => {
     expect(result.issues, JSON.stringify(result.issues, null, 2)).toEqual([]);
     expect(result.countryCount).toBe(19);
     expect(result.systemCount).toBe(27);
-    expect(result.levelCount).toBe(110);
-    expect(result.sourceCount).toBe(96);
+    expect(result.levelCount).toBe(111);
+    expect(result.sourceCount).toBe(111);
   });
 
   it("rejects duplicate country codes", () => {

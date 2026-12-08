@@ -94,8 +94,43 @@ second levels. It has already corrected several catalog entries:
 - **Bosnia and Herzegovina:** the first level is two entities plus Brčko
   District; Brčko is a condominium/local self-government unit, not a third
   entity.
+- **Italy:** 20 regions confirmed by ISTAT; the second level is 107
+  supra-municipal units, not 110. The earlier 110 breakdown needs reconciliation
+  with ISTAT's current figure.
+- **Philippines:** 18 regions, 82 provinces, 149 cities, and 1,493 municipalities
+  confirmed by the PSA PSGC (30 September 2026). The city split is 33 highly
+  urbanized cities and 116 other cities.
+- **Chile:** 16 regions, 56 provinces, and 346 communes confirmed by the
+  Biblioteca del Congreso Nacional.
+- **Tanzania:** 31 regions confirmed (26 mainland + 5 Zanzibar); the 184-district
+  figure remains unverified because the NBS report does not print a national
+  total.
+- **Tuvalu:** eight Falekaupule/Kaupule confirmed by the Falekaupule Act 1997;
+  the eight council areas cover nine named islands, with Niulakita administered
+  as part of Niutao.
+- **Russia:** the official Russian government portal lists 89 federal subjects,
+  including Crimea, Sevastopol, and the four 2022 annexed units. The catalog uses
+  the 83-unit de jure perspective; the two figures are different framings, not a
+  data error.
+- **Mexico:** INEGI's headline is 2,478 municipality-level units including
+  Mexico City's 16 boroughs; 2,478 - 16 = 2,462 municipalities in the 31 states,
+  which is the catalog's municipality count.
+- **Canada:** Statistics Canada counts 5,161 census subdivisions, the general
+  term for municipalities and municipal equivalents. The catalog records that
+  as a separate statistical level; "about 3,700" is only an estimate of
+  incorporated municipal governments.
+- **Australia:** nine internal states/territories are confirmed, but the ABS
+  ASGS ninth code is "Other Territories", not Jervis Bay alone. The ABS LGA
+  count is 567 including unincorporated areas and non-spatial codes; Overture's
+  599 is a different dataset.
+- **Nigeria, Indonesia, Singapore:** 37 states/FCT, 38 provinces, and 5 planning
+  regions/55 planning areas were confirmed by NBS, Kemendagri, and OneMap
+  respectively.
 
 The remaining levels stay `wikipedia-only` until they get the same treatment.
+Current coverage: **39 of 111 levels cross-checked**; the other 72 still need an
+official source. The catalog now cites 111 sources in total, including 28
+official government sources.
 
 ## 4. What the catalog covers
 
@@ -122,7 +157,7 @@ disputed-territory perspective.
 | Nigeria | 1 | 4 | 36 states plus the Federal Capital Territory; 774 LGAs; six geopolitical zones |
 | Indonesia | 1 | 4 | 38 provinces; 514 regencies/cities; 7,288 districts; 83,971 villages; special regions |
 | Mexico | 1 | 5 | 32 entities; municipality count conflicts; Mexico City boroughs; intrastate regions |
-| Canada | 1 | 5 | Provinces vs territories; statistical census divisions; ~3,700 municipalities; upper tiers and boroughs |
+| Canada | 1 | 6 | Provinces vs territories; statistical census divisions and subdivisions; ~3,700 municipal governments; upper tiers and boroughs |
 | Australia | 1 | 3 | Nine internal states/territories; LGAs vary; unincorporated areas |
 | Singapore | 1 | 6 | City-state; planning regions/areas/subzones; CDCs, town councils, survey districts |
 

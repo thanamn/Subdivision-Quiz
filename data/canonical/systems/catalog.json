@@ -2374,7 +2374,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "region",
               "rank": 1,
               "label": "Region",
@@ -2409,12 +2409,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-italy@1380609944",
-                "wiki:admin-divisions-italy@1380609944"
+                "wiki:admin-divisions-italy@1380609944",
+                "official:istat-asi-2024"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "second-level-body",
               "rank": 2,
               "label": "Province or equivalent",
@@ -2426,9 +2427,9 @@
               "parentLevelIds": [
                 "region"
               ],
-              "expectedCount": 110,
+              "expectedCount": 107,
               "countStatus": "reported",
-              "countNote": "110 second-level institutional bodies: 82 ordinary provinces, 2 autonomous provinces, 4 regional decentralization entities, 6 free municipal consortia, 15 metropolitan cities, and the Aosta Valley region exercising provincial powers.",
+              "countNote": "ISTAT's 2024 yearbook counts 107 supra-municipal territorial units. The earlier catalog breakdown (82 ordinary provinces + 2 autonomous provinces + 4 regional decentralization entities + 6 free municipal consortia + 15 metropolitan cities + Aosta Valley) sums to 110 and needs reconciliation with ISTAT's current figure.",
               "coverage": "complete",
               "note": "Aosta Valley and Friuli-Venezia Giulia are not divided into ordinary provinces; their provincial functions are exercised differently. The level is one tier, not one uniform legal type.",
               "geometry": {
@@ -2438,7 +2439,7 @@
                 "sourceSubtype": "county",
                 "sourceAdminLevel": 2,
                 "featureCount": 109,
-                "note": "Overture IT has 109 county rows against 110 second-level bodies."
+                "note": "Overture IT has 109 county rows against ISTAT's 107 supra-municipal units."
               },
               "names": {
                 "status": "available",
@@ -2452,7 +2453,8 @@
               "sources": [
                 "wiki:provinces-italy@1373155163",
                 "wiki:metropolitan-cities-italy@1373676169",
-                "wiki:admin-divisions-italy@1380609944"
+                "wiki:admin-divisions-italy@1380609944",
+                "official:istat-asi-2024"
               ]
             },
             {
@@ -2579,7 +2581,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "region",
               "rank": 1,
               "label": "Region",
@@ -2616,12 +2618,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-philippines@1374508935",
-                "wiki:regions-philippines@1389773853"
+                "wiki:regions-philippines@1389773853",
+                "official:psa-psgc-2026"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "province",
               "rank": 2,
               "label": "Province",
@@ -2658,12 +2661,13 @@
               },
               "sources": [
                 "wiki:provinces-philippines@1388390199",
-                "wiki:admin-divisions-philippines@1374508935"
+                "wiki:admin-divisions-philippines@1374508935",
+                "official:psa-psgc-2026"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "city",
               "rank": 3,
               "label": "City",
@@ -2679,7 +2683,7 @@
               "expectedCount": 149,
               "countStatus": "reported",
               "countAsOf": "2023-07-08",
-              "countNote": "149 cities: 34 highly urbanized, 4 independent component, and the rest component cities. 38 cities are independent of any province. The HUC/ICC split is reported inconsistently as 33+5 in one section and 34+4 in another.",
+              "countNote": "149 cities as of 30 September 2026 (PSA PSGC): 33 highly urbanized cities and 116 other cities. 38 cities are independent of any province. The older 34 HUC + 4 ICC breakdown needs reconciliation with the PSA classification.",
               "coverage": "complete",
               "note": "Component cities sit within provinces; independent cities do not. The city level is therefore not a single uniform parent relationship.",
               "geometry": {
@@ -2698,12 +2702,13 @@
               },
               "sources": [
                 "wiki:cities-philippines@1389760598",
-                "wiki:admin-divisions-philippines@1374508935"
+                "wiki:admin-divisions-philippines@1374508935",
+                "official:psa-psgc-2026"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "municipality",
               "rank": 3,
               "label": "Municipality",
@@ -2735,7 +2740,8 @@
                 "status": "partial"
               },
               "sources": [
-                "wiki:municipalities-philippines@1383806303"
+                "wiki:municipalities-philippines@1383806303",
+                "official:psa-psgc-2026"
               ]
             },
             {
@@ -2795,7 +2801,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "region",
               "rank": 1,
               "label": "Region",
@@ -2829,12 +2835,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-chile@1324808714",
-                "wiki:regions-chile@1380545234"
+                "wiki:regions-chile@1380545234",
+                "official:bcn-chile-dpa"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "province",
               "rank": 2,
               "label": "Province",
@@ -2870,12 +2877,13 @@
               },
               "sources": [
                 "wiki:provinces-chile@1371584165",
-                "wiki:regions-chile@1380545234"
+                "wiki:regions-chile@1380545234",
+                "official:bcn-chile-dpa"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "commune",
               "rank": 3,
               "label": "Commune",
@@ -2906,7 +2914,8 @@
               },
               "sources": [
                 "wiki:admin-divisions-chile@1324808714",
-                "wiki:communes-chile@1344766093"
+                "wiki:communes-chile@1344766093",
+                "official:bcn-chile-dpa"
               ]
             }
           ]
@@ -2928,7 +2937,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "region",
               "rank": 1,
               "label": "Region",
@@ -2940,7 +2949,7 @@
               "parentLevelIds": [],
               "expectedCount": 31,
               "countStatus": "reported",
-              "countNote": "31 regions. Zanzibar's five regions are part of a separate administrative system with its own local government.",
+              "countNote": "31 regions: 26 in Tanzania Mainland and 5 in Zanzibar. Zanzibar is a semi-autonomous jurisdiction with its own government, but its five regions are counted within the national 31.",
               "coverage": "complete",
               "geometry": {
                 "status": "available",
@@ -2963,7 +2972,8 @@
               },
               "sources": [
                 "wiki:admin-divisions-tanzania@1217921400",
-                "wiki:regions-tanzania@1375229043"
+                "wiki:regions-tanzania@1375229043",
+                "official:nbs-tanzania-2022"
               ]
             },
             {
@@ -2983,7 +2993,7 @@
               "expectedCount": 184,
               "countStatus": "reported",
               "countAsOf": "2021-01-01",
-              "countNote": "184 districts as of 2021: rural District Councils and urban Town, Municipal, and City Councils. Cities are administered by their own councils and are not considered to be located within a district.",
+              "countNote": "184 districts as of 2021, from the Wikipedia figure. The NBS 2022 administrative-units report enumerates districts and councils but does not print a national total, so 184 remains unverified against an official count.",
               "coverage": "complete",
               "note": "The district count includes Zanzibar's districts. Urban councils are a different legal type from rural district councils.",
               "geometry": {
@@ -3007,7 +3017,8 @@
               },
               "sources": [
                 "wiki:admin-divisions-tanzania@1217921400",
-                "wiki:districts-tanzania@1304528868"
+                "wiki:districts-tanzania@1304528868",
+                "official:nbs-tanzania-2022"
               ]
             },
             {
@@ -3173,7 +3184,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "island",
               "rank": 1,
               "label": "Island",
@@ -3203,12 +3214,14 @@
               },
               "sources": [
                 "wiki:tuvalu@1389900093",
-                "wiki:islands-of-tuvalu@1368845008"
-              ]
+                "wiki:islands-of-tuvalu@1368845008",
+                "official:tuvalu-falekaupule-act-1997"
+              ],
+              "note": "The Falekaupule Act's Schedule 1 enumerates nine island names and eight Falekaupule areas; Niulakita is administered as part of Niutao."
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "island-council",
               "rank": 1,
               "label": "Island council",
@@ -3220,7 +3233,7 @@
               "parentLevelIds": [],
               "expectedCount": 8,
               "countStatus": "reported",
-              "countNote": "One town council (Funafuti) and seven island councils. Niulakita does not have a separate council and is administered as part of Niutao.",
+              "countNote": "One town council (Funafuti) and seven island councils. The Falekaupule Act establishes eight Falekaupule with areas of authority corresponding to the islands; Niulakita is administered as part of Niutao.",
               "coverage": "complete",
               "note": "The council map and the physical island map do not match one-to-one; this is the deliberate overlap the multi-level catalog has to preserve.",
               "geometry": {
@@ -3244,7 +3257,8 @@
               },
               "sources": [
                 "wiki:tuvalu@1389900093",
-                "wiki:islands-of-tuvalu@1368845008"
+                "wiki:islands-of-tuvalu@1368845008",
+                "official:tuvalu-falekaupule-act-1997"
               ]
             }
           ]
@@ -3278,7 +3292,7 @@
               "parentLevelIds": [],
               "expectedCount": 83,
               "countStatus": "reported",
-              "countNote": "De jure count excluding the internationally unrecognized 2022 annexations: 21 republics, 9 krais, 46 oblasts, 2 federal cities, 1 autonomous oblast, and 4 autonomous okrugs = 83. Sources that include the annexed territories list 89. The catalog follows the app's 83-unit perspective.",
+              "countNote": "The catalog uses the 83-unit de jure perspective: 21 republics, 9 krais, 46 oblasts, 2 federal cities, 1 autonomous oblast, and 4 autonomous okrugs. The official Russian government portal lists 89 subjects, including Crimea, Sevastopol, and the four 2022 annexed units; that count is not internationally recognized. The two figures are different perspectives, not a data error.",
               "coverage": "complete",
               "geometry": {
                 "status": "available",
@@ -3300,7 +3314,8 @@
               },
               "sources": [
                 "wiki:admin-divisions-russia@1386720226",
-                "wiki:federal-subjects-russia@1380488923"
+                "wiki:federal-subjects-russia@1380488923",
+                "official:government-russia-regions"
               ]
             },
             {
@@ -3468,7 +3483,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "state-or-fct",
               "rank": 1,
               "label": "State or Federal Capital Territory",
@@ -3501,12 +3516,13 @@
               },
               "sources": [
                 "wiki:nigeria@1389519855",
-                "wiki:admin-divisions-nigeria@1386778840"
+                "wiki:admin-divisions-nigeria@1386778840",
+                "official:nbs-nigeria-about"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "lga",
               "rank": 2,
               "label": "Local government area",
@@ -3542,7 +3558,8 @@
               },
               "sources": [
                 "wiki:local-government-areas-nigeria@1388839539",
-                "wiki:nigeria@1389519855"
+                "wiki:nigeria@1389519855",
+                "official:nbs-nigeria-about"
               ]
             },
             {
@@ -3630,7 +3647,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "province",
               "rank": 1,
               "label": "Province",
@@ -3665,12 +3682,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-indonesia@1389916286",
-                "wiki:provinces-indonesia@1389997778"
+                "wiki:provinces-indonesia@1389997778",
+                "official:kemendagri-2025"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "regency-or-city",
               "rank": 2,
               "label": "Regency or city",
@@ -3707,7 +3725,8 @@
               },
               "sources": [
                 "wiki:regencies-indonesia@1381951020",
-                "wiki:admin-divisions-indonesia@1389916286"
+                "wiki:admin-divisions-indonesia@1389916286",
+                "official:kemendagri-2025"
               ]
             },
             {
@@ -3803,7 +3822,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "federative-entity",
               "rank": 1,
               "label": "Federative entity",
@@ -3838,12 +3857,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-mexico@1389945788",
-                "wiki:states-mexico@1381248033"
+                "wiki:states-mexico@1381248033",
+                "official:inegi-mexico-2025"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "municipality",
               "rank": 2,
               "label": "Municipality",
@@ -3858,7 +3878,7 @@
               "expectedCount": 2462,
               "countStatus": "reported",
               "countAsOf": "2024-12-01",
-              "countNote": "2,462 municipalities in the 31 states as of December 2024. Other sections give 2,460 (March 2024) and 2,478/2,479 when the 16 Mexico City boroughs are included. The exact total is unsettled by date and by whether boroughs count as municipality-equivalent.",
+              "countNote": "2,462 municipalities in the 31 states, excluding Mexico City's 16 boroughs. INEGI's headline 2025 count is 2,478 municipality-level units when the 16 CDMX demarcaciones are included; 2,478 - 16 = 2,462.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -3880,12 +3900,13 @@
               },
               "sources": [
                 "wiki:municipalities-mexico@1377666720",
-                "wiki:admin-divisions-mexico@1389945788"
+                "wiki:admin-divisions-mexico@1389945788",
+                "official:inegi-mexico-2025"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "mexico-city-borough",
               "rank": 2,
               "label": "Mexico City borough",
@@ -3916,7 +3937,8 @@
               },
               "sources": [
                 "wiki:boroughs-mexico-city@1374100102",
-                "wiki:municipalities-mexico@1377666720"
+                "wiki:municipalities-mexico@1377666720",
+                "official:inegi-mexico-2025"
               ]
             },
             {
@@ -4008,7 +4030,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "province-or-territory",
               "rank": 1,
               "label": "Province or territory",
@@ -4042,7 +4064,8 @@
                 "note": "Each province and territory has a flag."
               },
               "sources": [
-                "wiki:admin-divisions-canada@1390107128"
+                "wiki:admin-divisions-canada@1390107128",
+                "official:canada-ircc-land-climate"
               ]
             },
             {
@@ -4081,8 +4104,44 @@
               ]
             },
             {
+              "id": "census-subdivision",
+              "rank": 3,
+              "label": "Census subdivision",
+              "pluralLabel": "Census subdivisions",
+              "unitType": "census-subdivision",
+              "officialStatus": "statistical",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "census-division"
+              ],
+              "expectedCount": 5161,
+              "countStatus": "reported",
+              "countAsOf": "2021-01-01",
+              "countNote": "5,161 census subdivisions in the 2021 census. Statistics Canada defines a census subdivision as the general term for municipalities or areas treated as municipal equivalents; not all are incorporated municipal governments.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified census-subdivision extraction has not been made."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
+              "sources": [
+                "official:statcan-sgc-2021"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "cross-checked",
               "id": "municipality",
               "rank": 3,
               "label": "Municipality",
@@ -4095,7 +4154,7 @@
               ],
               "expectedCount": 3700,
               "countStatus": "estimated",
-              "countNote": "About 3,700 municipal governments. The count is approximate and changes with amalgamations; forms include cities, towns, villages, and rural municipalities.",
+              "countNote": "About 3,700 incorporated municipal governments, an estimate rather than an official national count. Statistics Canada's 5,161 census subdivisions include municipalities and municipal equivalents, so the two figures are not the same definition.",
               "coverage": "varies",
               "geometry": {
                 "status": "unavailable",
@@ -4112,7 +4171,8 @@
                 "status": "partial"
               },
               "sources": [
-                "wiki:municipalities-canada@1385327323"
+                "wiki:municipalities-canada@1385327323",
+                "official:statcan-sgc-2021"
               ]
             },
             {
@@ -4205,7 +4265,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "state-or-territory",
               "rank": 1,
               "label": "State or territory",
@@ -4238,8 +4298,11 @@
                 "note": "Each state and internal territory has a flag."
               },
               "sources": [
-                "wiki:admin-divisions-australia@1389229825"
-              ]
+                "wiki:admin-divisions-australia@1389229825",
+                "official:geoscience-australia-territories",
+                "official:abs-asgs-state-territory"
+              ],
+              "note": "Six states plus the ACT, the Northern Territory, and the Jervis Bay Territory. The ABS ASGS also has nine state/territory codes, but its ninth is 'Other Territories', aggregating Jervis Bay with Christmas Island, Cocos (Keeling) Islands, and Norfolk Island, so an ABS-derived nine-polygon layer is not the same nine units."
             },
             {
               "status": "catalogued",
@@ -4257,7 +4320,7 @@
               ],
               "expectedCount": null,
               "countStatus": "varies",
-              "countNote": "The source gives a table of LGAs by state and territory as of December 2023 rather than a national total. The ACT has no separate LGAs; unincorporated areas exist in several states.",
+              "countNote": "The source gives a table of LGAs by state and territory as of December 2023 rather than a national total. The ABS ASGS count is 567 LGAs, including unincorporated areas and 19 non-spatial special-purpose codes; Overture's 599 rows are a different dataset. The ACT has no separate LGAs; unincorporated areas exist in several states.",
               "coverage": "partial",
               "geometry": {
                 "status": "partial",
@@ -4278,7 +4341,8 @@
                 "status": "partial"
               },
               "sources": [
-                "wiki:local-government-australia@1388302632"
+                "wiki:local-government-australia@1388302632",
+                "official:abs-asgs-lga"
               ]
             },
             {
@@ -4334,7 +4398,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "region",
               "rank": 1,
               "label": "Region",
@@ -4367,12 +4431,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-singapore@1336355429",
-                "wiki:regions-singapore@1386348283"
+                "wiki:regions-singapore@1386348283",
+                "official:singapore-onemap"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "planning-area",
               "rank": 2,
               "label": "Planning area",
@@ -4407,7 +4472,8 @@
               },
               "sources": [
                 "wiki:planning-areas-singapore@1377892249",
-                "wiki:regions-singapore@1386348283"
+                "wiki:regions-singapore@1386348283",
+                "official:singapore-onemap"
               ]
             },
             {
@@ -5577,6 +5643,141 @@
       "retrievedAt": "2026-12-09",
       "license": "Official government source",
       "licenseUrl": "https://geoportal.statistics.gov.uk/datasets/local-authority-districts-april-2025-names-and-codes-in-the-uk-v2/about"
+    },
+    {
+      "id": "official:nbs-nigeria-about",
+      "type": "official",
+      "title": "National Bureau of Statistics, Nigeria — About Us",
+      "url": "https://nigerianstat.gov.ng/page/about-us",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://nigerianstat.gov.ng/page/about-us"
+    },
+    {
+      "id": "official:kemendagri-2025",
+      "type": "official",
+      "title": "Kementerian Dalam Negeri RI — Kepmen 300.2.2-2138/2025",
+      "url": "https://peraturan.bpk.go.id/Download/384753/Lampiran-Kepmen%20300.2.2-2138%20Tahun%202025.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://peraturan.bpk.go.id/Download/384753/Lampiran-Kepmen%20300.2.2-2138%20Tahun%202025.pdf"
+    },
+    {
+      "id": "official:inegi-mexico-2025",
+      "type": "official",
+      "title": "INEGI — Clasificación de países, entidades federativas y municipios 2025",
+      "url": "https://inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463924036.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463924036.pdf"
+    },
+    {
+      "id": "official:canada-ircc-land-climate",
+      "type": "official",
+      "title": "Government of Canada — Land and climate",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html"
+    },
+    {
+      "id": "official:geoscience-australia-territories",
+      "type": "official",
+      "title": "Geoscience Australia — Australia's external territories",
+      "url": "https://www.ga.gov.au/scientific-topics/national-location-information/geography/external-territories",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.ga.gov.au/scientific-topics/national-location-information/geography/external-territories"
+    },
+    {
+      "id": "official:abs-asgs-state-territory",
+      "type": "official",
+      "title": "ABS — ASGS Edition 4, Australia and State/Territory",
+      "url": "https://abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/australia-and-stateterritory",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/main-structure-and-greater-capital-city-statistical-areas/australia-and-stateterritory"
+    },
+    {
+      "id": "official:abs-asgs-lga",
+      "type": "official",
+      "title": "ABS — ASGS Edition 4, Local Government Areas",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/non-abs-structures/local-government-areas",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/non-abs-structures/local-government-areas"
+    },
+    {
+      "id": "official:statcan-sgc-2021",
+      "type": "official",
+      "title": "Statistics Canada — Standard Geographical Classification 2021",
+      "url": "https://statcan.gc.ca/en/subjects/standard/sgc/2021/introduction",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://statcan.gc.ca/en/subjects/standard/sgc/2021/introduction"
+    },
+    {
+      "id": "official:singapore-onemap",
+      "type": "official",
+      "title": "Singapore Land Authority OneMap / SingStat — Planning boundaries",
+      "url": "https://popquery.onemap.gov.sg/",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://popquery.onemap.gov.sg/"
+    },
+    {
+      "id": "official:istat-asi-2024",
+      "type": "official",
+      "title": "ISTAT — Annuario Statistico Italiano 2024, Capitolo 1 Territorio",
+      "url": "https://www.istat.it/storage/ASI/2024/capitoli/C01.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.istat.it/storage/ASI/2024/capitoli/C01.pdf"
+    },
+    {
+      "id": "official:psa-psgc-2026",
+      "type": "official",
+      "title": "Philippine Statistics Authority — Philippine Standard Geographic Code, 3rd Quarter 2026",
+      "url": "https://psa.gov.ph/classification/psgc",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://psa.gov.ph/classification/psgc"
+    },
+    {
+      "id": "official:bcn-chile-dpa",
+      "type": "official",
+      "title": "Biblioteca del Congreso Nacional de Chile — División Política-Administrativa",
+      "url": "https://www.bcn.cl/siit/nuestropais/div_pol-adm.htm",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.bcn.cl/siit/nuestropais/div_pol-adm.htm"
+    },
+    {
+      "id": "official:nbs-tanzania-2022",
+      "type": "official",
+      "title": "National Bureau of Statistics, Tanzania — 2022 Census Administrative Units Report",
+      "url": "https://www.nbs.go.tz/uploads/statistics/documents/en-1705484562-Administrative_units_Population_Distribution_Report_Tanzania_volume1a.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.nbs.go.tz/uploads/statistics/documents/en-1705484562-Administrative_units_Population_Distribution_Report_Tanzania_volume1a.pdf"
+    },
+    {
+      "id": "official:tuvalu-falekaupule-act-1997",
+      "type": "official",
+      "title": "Tuvalu — Falekaupule Act 1997 (Act 8 of 1997)",
+      "url": "https://faolex.fao.org/docs/pdf/tuv169401.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://faolex.fao.org/docs/pdf/tuv169401.pdf"
+    },
+    {
+      "id": "official:government-russia-regions",
+      "type": "official",
+      "title": "Government of Russia — Regions",
+      "url": "http://government.ru/regions/",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "http://government.ru/regions/"
     }
   ]
 }

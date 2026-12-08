@@ -60,8 +60,8 @@ they are scheduled here; this file is the canonical list of what is left.
   (France, UK, Bosnia and Herzegovina, India, Japan, Germany, Spain, Italy,
   Philippines, Chile, Tanzania, Tuvalu, Russia, Nigeria, Indonesia, Mexico,
   Canada, Australia, Singapore). The catalog is now checked by
-  `npm run data:validate`; the remaining work is cross-checking the counts
-  against official sources and adding the next batch.
+  `npm run data:validate`; 39 of 111 levels are cross-checked against 28
+  official sources, and 72 still need that pass.
   See `docs/data-foundation/administrative-systems/README.md`.
 
 ---
@@ -170,6 +170,11 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-09** — Cross-checked 39 of 111 catalogued levels against 28 official
+  government sources and wired the catalog into `npm run data:validate`.
+  Corrected India districts to 790, English districts to 296, Italy's second
+  level to 107, and clarified Canada's census subdivisions, Mexico's CDMX
+  borough count, Tuvalu's eight councils, and Russia's 83-versus-89 perspective.
 - **2026-12-09** — Added the third catalog batch: Russia, Nigeria, Indonesia,
   Mexico, Canada, Australia, and Singapore. The catalog now covers 19 countries,
   27 systems, 110 levels, and 83 pinned sources, including federal subjects,
