@@ -56,10 +56,11 @@ they are scheduled here; this file is the canonical list of what is left.
   communes should be the default, and whether the other becomes an alternate.
 
 - [ ] **TODO-29 · Complete the administrative systems catalog** — `L`
-  Twelve countries are catalogued in `data/canonical/systems/catalog.json`
+  Nineteen countries are catalogued in `data/canonical/systems/catalog.json`
   (France, UK, Bosnia and Herzegovina, India, Japan, Germany, Spain, Italy,
-  Philippines, Chile, Tanzania, Tuvalu). Cross-check them against official
-  sources, add the next batch, and wire the catalog into `npm run data:validate`.
+  Philippines, Chile, Tanzania, Tuvalu, Russia, Nigeria, Indonesia, Mexico,
+  Canada, Australia, Singapore). Cross-check them against official sources, add
+  the next batch, and wire the catalog into `npm run data:validate`.
   See `docs/data-foundation/administrative-systems/README.md`.
 
 ---
@@ -168,6 +169,11 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-09** — Added the third catalog batch: Russia, Nigeria, Indonesia,
+  Mexico, Canada, Australia, and Singapore. The catalog now covers 19 countries,
+  27 systems, 110 levels, and 83 pinned sources, including federal subjects,
+  disputed-territory perspective, statistical census divisions, and a city-state
+  with overlapping planning, community, and electoral systems.
 - **2026-12-08** — Added the second catalog batch: Germany, Spain, Italy, the
   Philippines, Chile, Tanzania, and Tuvalu. The catalog now covers 12 countries,
   20 systems, 78 levels, and 56 pinned sources, and was renamed from

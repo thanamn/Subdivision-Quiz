@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "status": "pilot",
-  "reason": "Pilot catalog for the multi-level quiz model. It records the administrative systems, tiers, relationships, counts, source revisions, and geometry availability for twelve countries chosen to stress non-linear structures. The first batch is France, the United Kingdom, Bosnia and Herzegovina, India, and Japan; the second is Germany, Spain, Italy, the Philippines, Chile, Tanzania, and Tuvalu. It is source evidence, not runtime data, and no level is playable yet.",
+  "reason": "Pilot catalog for the multi-level quiz model. It records the administrative systems, tiers, relationships, counts, source revisions, and geometry availability for nineteen countries chosen to stress non-linear structures. The first batch is France, the United Kingdom, Bosnia and Herzegovina, India, and Japan; the second is Germany, Spain, Italy, the Philippines, Chile, Tanzania, and Tuvalu; the third is Russia, Nigeria, Indonesia, Mexico, Canada, Australia, and Singapore. It is source evidence, not runtime data, and no level is playable yet.",
   "sourcePolicy": {
     "truthStandard": "Wikipedia is the starting point for this pilot, not the final authority. Every level cites a pinned revision, and a level may not become playable until it is cross-checked against a national statistical office, law, or other authoritative source.",
     "revisionPinning": "Every Wikipedia source records its revision id and timestamp. The URL is the permanent oldid link, so the reviewed text cannot change under the catalog.",
@@ -3233,6 +3233,1301 @@
           ]
         }
       ]
+    },
+    {
+      "code": "RUS",
+      "name": "Russia",
+      "defaultLevelId": "russia/federal-subject",
+      "systems": [
+        {
+          "id": "russia",
+          "label": "Russia",
+          "appliesTo": [
+            "RU"
+          ],
+          "notes": "A federation of federal subjects, with federal districts as monitoring groupings and a separate municipal layer that often, but not always, follows the administrative districts. The count depends on whether the internationally unrecognized 2022 annexations are included.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "federal-subject",
+              "rank": 1,
+              "label": "Federal subject",
+              "pluralLabel": "Federal subjects",
+              "localName": "subyekt federatsii",
+              "unitType": "federal-subject",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 83,
+              "countStatus": "reported",
+              "countNote": "De jure count excluding the internationally unrecognized 2022 annexations: 21 republics, 9 krais, 46 oblasts, 2 federal cities, 1 autonomous oblast, and 4 autonomous okrugs = 83. Sources that include the annexed territories list 89. The catalog follows the app's 83-unit perspective.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 83,
+                "note": "Overture RU region rows match the 83-unit perspective."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "ru"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:admin-divisions-russia@1386720226",
+                "wiki:federal-subjects-russia@1380488923"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "federal-district",
+              "rank": 1,
+              "label": "Federal district",
+              "pluralLabel": "Federal districts",
+              "localName": "federalny okrug",
+              "unitType": "federal-district",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": 8,
+              "countStatus": "reported",
+              "countNote": "Eight federal districts. They are not mentioned in the constitution, have no competences of their own, and do not manage regional affairs.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "ru"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:federal-districts-russia@1388566035",
+                "wiki:admin-divisions-russia@1386720226"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "district",
+              "rank": 2,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "localName": "raion / okrug",
+              "unitType": "district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "federal-subject"
+              ],
+              "expectedCount": 1893,
+              "countStatus": "reported",
+              "countAsOf": "2023-01-01",
+              "countNote": "1,893 administrative districts as of 2023, including 20 in the Russian-occupied territories of Ukraine; 1,823 municipal districts including 14 in Crimea. If the three federal cities are included, the total is 2,040. The exact count depends on the perspective and on administrative vs municipal definitions.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 2304,
+                "note": "Overture RU has 2,304 county rows against 1,893 administrative or 1,823 municipal districts."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "ru"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:districts-russia@1334195587",
+                "wiki:admin-divisions-russia@1386720226"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipal-formation",
+              "rank": 3,
+              "label": "Municipal formation",
+              "pluralLabel": "Municipal formations",
+              "unitType": "municipal-formation",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": 20846,
+              "countStatus": "reported",
+              "countAsOf": "2020-01-01",
+              "countNote": "20,846 municipal divisions as of 1 January 2020: 1,673 municipal districts, 635 urban okrugs, 33 municipal okrugs, and the remainder settlements. Municipal and administrative boundaries often coincide but not always.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "ru"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:municipal-divisions-russia@1347033021"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "city-district",
+              "rank": 3,
+              "label": "City district",
+              "pluralLabel": "City districts",
+              "localName": "gorodskoy raion",
+              "unitType": "city-district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "federal-subject"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Major cities outside Moscow and St. Petersburg are divided into city districts; counts vary by city.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "ru"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:districts-russia@1334195587"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NGA",
+      "name": "Nigeria",
+      "defaultLevelId": "nigeria/state-or-fct",
+      "systems": [
+        {
+          "id": "nigeria",
+          "label": "Nigeria",
+          "appliesTo": [
+            "NG"
+          ],
+          "notes": "A federation of 36 states and the Federal Capital Territory, with 774 local government areas. The six geopolitical zones group states for economic and political purposes but are not a government tier.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "state-or-fct",
+              "rank": 1,
+              "label": "State or Federal Capital Territory",
+              "pluralLabel": "States and the Federal Capital Territory",
+              "unitType": "state-or-federal-territory",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 37,
+              "countStatus": "reported",
+              "countNote": "36 states plus the Federal Capital Territory (Abuja).",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 37,
+                "note": "Overture NG region rows match the 37 units."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:nigeria@1389519855",
+                "wiki:admin-divisions-nigeria@1386778840"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "lga",
+              "rank": 2,
+              "label": "Local government area",
+              "pluralLabel": "Local government areas",
+              "localName": "LGA",
+              "unitType": "local-government-area",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state-or-fct"
+              ],
+              "expectedCount": 774,
+              "countStatus": "reported",
+              "countNote": "768 local government areas plus 6 area councils = 774. Each LGA is divided into at least 10 and at most 20 wards.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 773,
+                "note": "Overture NG has 773 county rows against 774 LGAs."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:local-government-areas-nigeria@1388839539",
+                "wiki:nigeria@1389519855"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "ward",
+              "rank": 3,
+              "label": "Ward",
+              "pluralLabel": "Wards",
+              "unitType": "ward",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "lga"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Each LGA has 10-20 wards; no national count is recorded here.",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:local-government-areas-nigeria@1388839539"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "geopolitical-zone",
+              "rank": 1,
+              "label": "Geopolitical zone",
+              "pluralLabel": "Geopolitical zones",
+              "unitType": "geopolitical-zone",
+              "officialStatus": "statistical",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": 6,
+              "countStatus": "reported",
+              "countNote": "Six zones grouping the states; not an administrative government tier.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:geopolitical-zones-nigeria@1360299046"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IDN",
+      "name": "Indonesia",
+      "defaultLevelId": "indonesia/province",
+      "systems": [
+        {
+          "id": "indonesia",
+          "label": "Indonesia",
+          "appliesTo": [
+            "ID"
+          ],
+          "notes": "Provinces contain regencies and cities, which contain districts, which contain villages. Several provinces have special status, and local terms vary: distrik in Papua, kapanewon/kemantren in Yogyakarta, mukim/gampong in Aceh, and desa dinas/desa adat in Bali.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "province",
+              "rank": 1,
+              "label": "Province",
+              "pluralLabel": "Provinces",
+              "localName": "provinsi",
+              "unitType": "province",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 38,
+              "countStatus": "reported",
+              "countNote": "38 provinces; nine have special status, including Aceh, Jakarta, Yogyakarta, Papua, and West Papua.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 38,
+                "note": "Overture ID region rows match the 38 provinces."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "id"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "Provinces have flags and coats of arms."
+              },
+              "sources": [
+                "wiki:admin-divisions-indonesia@1389916286",
+                "wiki:provinces-indonesia@1389997778"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "regency-or-city",
+              "rank": 2,
+              "label": "Regency or city",
+              "pluralLabel": "Regencies and cities",
+              "localName": "kabupaten / kota",
+              "unitType": "regency-or-city",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "province"
+              ],
+              "expectedCount": 514,
+              "countStatus": "reported",
+              "countAsOf": "2025-01-01",
+              "countNote": "416 regencies (kabupaten) and 98 cities (kota) as of 2025.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 514,
+                "note": "Overture ID county rows match the 514 regencies and cities."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "id"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:regencies-indonesia@1381951020",
+                "wiki:admin-divisions-indonesia@1389916286"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "district",
+              "rank": 3,
+              "label": "District",
+              "pluralLabel": "Districts",
+              "localName": "kecamatan / distrik / kapanewon / kemantren",
+              "unitType": "district",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "regency-or-city"
+              ],
+              "expectedCount": 7288,
+              "countStatus": "reported",
+              "countAsOf": "2023-01-01",
+              "countNote": "7,288 districts as of 2023. The local term is usually kecamatan; distrik in Papua, kapanewon/kemantren in Yogyakarta.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "id"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:districts-indonesia@1327946057",
+                "wiki:admin-divisions-indonesia@1389916286"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "village",
+              "rank": 4,
+              "label": "Village",
+              "pluralLabel": "Villages",
+              "localName": "desa / kelurahan",
+              "unitType": "village",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "district"
+              ],
+              "expectedCount": 83971,
+              "countStatus": "reported",
+              "countAsOf": "2023-01-01",
+              "countNote": "83,971 administrative villages: rural desa and urban kelurahan. Aceh has mukim and gampong; Bali distinguishes desa dinas and desa adat.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "id"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:villages-indonesia@1367082100",
+                "wiki:admin-divisions-indonesia@1389916286"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MEX",
+      "name": "Mexico",
+      "defaultLevelId": "mexico/federative-entity",
+      "systems": [
+        {
+          "id": "mexico",
+          "label": "Mexico",
+          "appliesTo": [
+            "MX"
+          ],
+          "notes": "31 states plus Mexico City. States are divided into municipalities; Mexico City is divided into 16 boroughs instead. Eleven states also group their municipalities into intrastate regions or districts.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "federative-entity",
+              "rank": 1,
+              "label": "Federative entity",
+              "pluralLabel": "Federative entities",
+              "localName": "entidad federativa",
+              "unitType": "federative-entity",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 32,
+              "countStatus": "reported",
+              "countNote": "31 states plus Mexico City, which has been a fully autonomous federative entity since 2016.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 32,
+                "note": "Overture MX region rows match the 32 federative entities."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial",
+                "note": "States generally use coats of arms rather than flags."
+              },
+              "sources": [
+                "wiki:admin-divisions-mexico@1389945788",
+                "wiki:states-mexico@1381248033"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipality",
+              "rank": 2,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "localName": "municipio",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "federative-entity"
+              ],
+              "expectedCount": 2462,
+              "countStatus": "reported",
+              "countAsOf": "2024-12-01",
+              "countNote": "2,462 municipalities in the 31 states as of December 2024. Other sections give 2,460 (March 2024) and 2,478/2,479 when the 16 Mexico City boroughs are included. The exact total is unsettled by date and by whether boroughs count as municipality-equivalent.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 2475,
+                "note": "Overture MX has 2,475 county rows; compare with 2,462 municipalities or 2,478 municipality-level units."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:municipalities-mexico@1377666720",
+                "wiki:admin-divisions-mexico@1389945788"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "mexico-city-borough",
+              "rank": 2,
+              "label": "Mexico City borough",
+              "pluralLabel": "Mexico City boroughs",
+              "localName": "demarcación territorial",
+              "unitType": "borough",
+              "officialStatus": "official",
+              "relationship": "parallel",
+              "parentLevelIds": [
+                "federative-entity"
+              ],
+              "expectedCount": 16,
+              "countStatus": "reported",
+              "countNote": "Mexico City is not divided into municipalities; its 16 boroughs are municipality-equivalent.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified borough extraction has not been made."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:boroughs-mexico-city@1374100102",
+                "wiki:municipalities-mexico@1377666720"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "intrastate-region",
+              "rank": 2,
+              "label": "Intrastate region",
+              "pluralLabel": "Intrastate regions",
+              "unitType": "intrastate-region",
+              "officialStatus": "varies",
+              "relationship": "overlaps",
+              "parentLevelIds": [
+                "federative-entity"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Eleven states group their municipalities into regions or districts; the number and legal status vary. Oaxaca, for example, groups 570 municipalities into 30 districts and then 8 regions.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-mexico@1389945788"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "locality",
+              "rank": 3,
+              "label": "Locality",
+              "pluralLabel": "Localities",
+              "localName": "localidad / colonia",
+              "unitType": "locality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "municipality"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Municipalities are divided into localities, colonias, or other internal units; counts vary and are not a uniform tier.",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "es"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:municipalities-mexico@1377666720",
+                "wiki:admin-divisions-mexico@1389945788"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAN",
+      "name": "Canada",
+      "defaultLevelId": "canada/province-or-territory",
+      "systems": [
+        {
+          "id": "canada",
+          "label": "Canada",
+          "appliesTo": [
+            "CA"
+          ],
+          "notes": "Ten provinces and three territories. Provinces have constitutional powers; territories have powers delegated by the federal Parliament. Below that, census divisions are statistical, while municipal structures vary by province.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "province-or-territory",
+              "rank": 1,
+              "label": "Province or territory",
+              "pluralLabel": "Provinces and territories",
+              "unitType": "province-or-territory",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 13,
+              "countStatus": "reported",
+              "countNote": "10 provinces and 3 territories. Provinces have constitutional powers; territories have powers delegated by the federal Parliament.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 13,
+                "note": "Overture CA region rows match the 13 provinces and territories."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en",
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "Each province and territory has a flag."
+              },
+              "sources": [
+                "wiki:admin-divisions-canada@1390107128"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "census-division",
+              "rank": 2,
+              "label": "Census division",
+              "pluralLabel": "Census divisions",
+              "unitType": "census-division",
+              "officialStatus": "statistical",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "province-or-territory"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Census divisions are statistical areas with no government. In some provinces they correspond to counties; in the prairies they group multiple administrative divisions; in Newfoundland and Labrador they are set by Statistics Canada.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unknown",
+                "note": "Overture CA county rows are 1,537 and do not map cleanly to census divisions."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:census-divisions-canada@1373631185"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "municipality",
+              "rank": 3,
+              "label": "Municipality",
+              "pluralLabel": "Municipalities",
+              "unitType": "municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "census-division"
+              ],
+              "expectedCount": 3700,
+              "countStatus": "estimated",
+              "countNote": "About 3,700 municipal governments. The count is approximate and changes with amalgamations; forms include cities, towns, villages, and rural municipalities.",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:municipalities-canada@1385327323"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "upper-tier-municipality",
+              "rank": 2,
+              "label": "Upper-tier municipality",
+              "pluralLabel": "Upper-tier municipalities",
+              "unitType": "upper-tier-municipality",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "province-or-territory"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Some provinces have regional or county governments between the province and the local municipality; others do not. Not a uniform tier.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:municipalities-canada@1385327323"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "borough",
+              "rank": 3,
+              "label": "Borough",
+              "pluralLabel": "Boroughs",
+              "localName": "arrondissement",
+              "unitType": "borough",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "municipality"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Only eight Quebec municipalities are divided into boroughs (arrondissements); other provinces use different internal units.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en",
+                  "fr"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:municipalities-canada@1385327323"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AUS",
+      "name": "Australia",
+      "defaultLevelId": "australia/state-or-territory",
+      "systems": [
+        {
+          "id": "australia",
+          "label": "Australia",
+          "appliesTo": [
+            "AU"
+          ],
+          "notes": "Six states and three internal territories. Local government is a state/territory responsibility; the ACT has no separate LGAs, and several states have unincorporated areas.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "state-or-territory",
+              "rank": 1,
+              "label": "State or territory",
+              "pluralLabel": "States and territories",
+              "unitType": "state-or-territory",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 9,
+              "countStatus": "reported",
+              "countNote": "Six states, the Northern Territory, the Australian Capital Territory, and the Jervis Bay Territory. External territories are separate.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 11,
+                "note": "Overture AU has 11 region rows against 9 internal states/territories; the extra rows likely include external territories."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "available",
+                "note": "Each state and internal territory has a flag."
+              },
+              "sources": [
+                "wiki:admin-divisions-australia@1389229825"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "local-government-area",
+              "rank": 2,
+              "label": "Local government area",
+              "pluralLabel": "Local government areas",
+              "localName": "LGA",
+              "unitType": "local-government-area",
+              "officialStatus": "official",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "state-or-territory"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "The source gives a table of LGAs by state and territory as of December 2023 rather than a national total. The ACT has no separate LGAs; unincorporated areas exist in several states.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "partial",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 599,
+                "note": "Overture AU has 599 county rows, likely LGAs; the national total is not fixed in the source."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "partial"
+              },
+              "sources": [
+                "wiki:local-government-australia@1388302632"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "unincorporated-area",
+              "rank": 2,
+              "label": "Unincorporated area",
+              "pluralLabel": "Unincorporated areas",
+              "unitType": "unincorporated-area",
+              "officialStatus": "official",
+              "relationship": "parallel",
+              "parentLevelIds": [
+                "state-or-territory"
+              ],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "The ACT is administered as a single unincorporated area; Victoria has French Island, six alpine resorts, and Gabo Island outside any LGA; other states have unincorporated areas.",
+              "coverage": "partial",
+              "geometry": {
+                "status": "unknown",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:local-government-australia@1388302632"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SGP",
+      "name": "Singapore",
+      "defaultLevelId": "singapore/region",
+      "systems": [
+        {
+          "id": "singapore",
+          "label": "Singapore",
+          "appliesTo": [
+            "SG"
+          ],
+          "notes": "A unitary city-state with no provinces or states. It is subdivided for urban planning, statistics, community development, land administration, and electoral purposes; these systems overlap and none is a general-purpose local government tier.",
+          "levels": [
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "region",
+              "rank": 1,
+              "label": "Region",
+              "pluralLabel": "Regions",
+              "unitType": "planning-region",
+              "officialStatus": "statistical",
+              "relationship": "contains",
+              "parentLevelIds": [],
+              "expectedCount": 5,
+              "countStatus": "reported",
+              "countNote": "Five urban-planning regions used by the Urban Redevelopment Authority and adopted by other agencies.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "region",
+                "sourceAdminLevel": 1,
+                "featureCount": 5,
+                "note": "Overture SG region rows match the five planning regions."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-singapore@1336355429",
+                "wiki:regions-singapore@1386348283"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "planning-area",
+              "rank": 2,
+              "label": "Planning area",
+              "pluralLabel": "Planning areas",
+              "unitType": "planning-area",
+              "officialStatus": "statistical",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "region"
+              ],
+              "expectedCount": 55,
+              "countStatus": "reported",
+              "countNote": "55 planning areas, including two water catchment areas; seven have no residents.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "available",
+                "source": "overture",
+                "sourceRelease": "2026-10-21.0",
+                "sourceSubtype": "county",
+                "sourceAdminLevel": 2,
+                "featureCount": 55,
+                "note": "Overture SG county rows match the 55 planning areas."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:planning-areas-singapore@1377892249",
+                "wiki:regions-singapore@1386348283"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "subzone",
+              "rank": 3,
+              "label": "Subzone",
+              "pluralLabel": "Subzones",
+              "unitType": "subzone",
+              "officialStatus": "statistical",
+              "relationship": "contains",
+              "parentLevelIds": [
+                "planning-area"
+              ],
+              "expectedCount": 332,
+              "countStatus": "reported",
+              "countNote": "332 subzones for statistical purposes.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unavailable",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:planning-areas-singapore@1377892249",
+                "wiki:admin-divisions-singapore@1336355429"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "cdc-district",
+              "rank": 1,
+              "label": "CDC district",
+              "pluralLabel": "CDC districts",
+              "unitType": "community-development-district",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": 5,
+              "countStatus": "reported",
+              "countNote": "Five Community Development Council districts, each chaired by a mayor. CDCs are statutory community bodies, not general-purpose local governments.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "A verified CDC boundary extraction has not been made."
+              },
+              "names": {
+                "status": "available",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:community-development-council@1374279282",
+                "wiki:admin-divisions-singapore@1336355429"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "town-council-area",
+              "rank": 1,
+              "label": "Town council area",
+              "pluralLabel": "Town council areas",
+              "unitType": "town-council-area",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": null,
+              "countStatus": "varies",
+              "countNote": "Town council boundaries follow electoral constituencies and change before elections; no fixed count is recorded.",
+              "coverage": "varies",
+              "geometry": {
+                "status": "unknown",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-singapore@1336355429"
+              ]
+            },
+            {
+              "status": "catalogued",
+              "verification": "wikipedia-only",
+              "id": "survey-district",
+              "rank": 2,
+              "label": "Survey district",
+              "pluralLabel": "Survey districts",
+              "unitType": "survey-district",
+              "officialStatus": "official",
+              "relationship": "overlaps",
+              "parentLevelIds": [],
+              "expectedCount": 64,
+              "countStatus": "reported",
+              "countNote": "64 survey districts: 34 mukim and 30 town subdivisions, used for land administration. Postal districts (83) are a separate system.",
+              "coverage": "complete",
+              "geometry": {
+                "status": "unknown",
+                "note": "Not retained as a playable level."
+              },
+              "names": {
+                "status": "partial",
+                "languages": [
+                  "en"
+                ]
+              },
+              "flags": {
+                "status": "none"
+              },
+              "sources": [
+                "wiki:admin-divisions-singapore@1336355429"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "sources": [
@@ -3849,6 +5144,303 @@
       "revisionId": 1368845008,
       "revisionTimestamp": "2026-08-11T11:33:21Z",
       "retrievedAt": "2026-12-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-russia@1386720226",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Russia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386720226",
+      "revisionId": 1386720226,
+      "revisionTimestamp": "2026-11-20T04:29:26Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:federal-subjects-russia@1380488923",
+      "type": "wikipedia",
+      "title": "Federal subjects of Russia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380488923",
+      "revisionId": 1380488923,
+      "revisionTimestamp": "2026-10-16T01:09:14Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:federal-districts-russia@1388566035",
+      "type": "wikipedia",
+      "title": "Federal districts of Russia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388566035",
+      "revisionId": 1388566035,
+      "revisionTimestamp": "2026-11-28T20:47:09Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:districts-russia@1334195587",
+      "type": "wikipedia",
+      "title": "Districts of Russia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1334195587",
+      "revisionId": 1334195587,
+      "revisionTimestamp": "2026-01-22T03:06:47Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipal-divisions-russia@1347033021",
+      "type": "wikipedia",
+      "title": "Municipal divisions of Russia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1347033021",
+      "revisionId": 1347033021,
+      "revisionTimestamp": "2026-04-04T08:20:57Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:nigeria@1389519855",
+      "type": "wikipedia",
+      "title": "Nigeria",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389519855",
+      "revisionId": 1389519855,
+      "revisionTimestamp": "2026-12-04T04:49:57Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-nigeria@1386778840",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Nigeria",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386778840",
+      "revisionId": 1386778840,
+      "revisionTimestamp": "2026-11-20T14:57:17Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-government-areas-nigeria@1388839539",
+      "type": "wikipedia",
+      "title": "Local government areas of Nigeria",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388839539",
+      "revisionId": 1388839539,
+      "revisionTimestamp": "2026-11-30T11:11:14Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:geopolitical-zones-nigeria@1360299046",
+      "type": "wikipedia",
+      "title": "Geopolitical zones of Nigeria",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1360299046",
+      "revisionId": 1360299046,
+      "revisionTimestamp": "2026-06-20T15:21:46Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-indonesia@1389916286",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Indonesia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389916286",
+      "revisionId": 1389916286,
+      "revisionTimestamp": "2026-12-06T12:54:24Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:provinces-indonesia@1389997778",
+      "type": "wikipedia",
+      "title": "Provinces of Indonesia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389997778",
+      "revisionId": 1389997778,
+      "revisionTimestamp": "2026-12-06T23:25:49Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regencies-indonesia@1381951020",
+      "type": "wikipedia",
+      "title": "Regencies of Indonesia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1381951020",
+      "revisionId": 1381951020,
+      "revisionTimestamp": "2026-10-25T20:04:16Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:districts-indonesia@1327946057",
+      "type": "wikipedia",
+      "title": "Districts of Indonesia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1327946057",
+      "revisionId": 1327946057,
+      "revisionTimestamp": "2025-12-17T00:35:46Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:villages-indonesia@1367082100",
+      "type": "wikipedia",
+      "title": "Villages of Indonesia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1367082100",
+      "revisionId": 1367082100,
+      "revisionTimestamp": "2026-07-31T21:46:07Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-mexico@1389945788",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Mexico",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389945788",
+      "revisionId": 1389945788,
+      "revisionTimestamp": "2026-12-06T17:21:40Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:states-mexico@1381248033",
+      "type": "wikipedia",
+      "title": "States of Mexico",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1381248033",
+      "revisionId": 1381248033,
+      "revisionTimestamp": "2026-10-21T00:18:14Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-mexico@1377666720",
+      "type": "wikipedia",
+      "title": "Municipalities of Mexico",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1377666720",
+      "revisionId": 1377666720,
+      "revisionTimestamp": "2026-09-30T12:52:29Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:boroughs-mexico-city@1374100102",
+      "type": "wikipedia",
+      "title": "Boroughs of Mexico City",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1374100102",
+      "revisionId": 1374100102,
+      "revisionTimestamp": "2026-09-09T21:10:12Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-canada@1390107128",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Canada",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390107128",
+      "revisionId": 1390107128,
+      "revisionTimestamp": "2026-12-07T15:03:23Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:census-divisions-canada@1373631185",
+      "type": "wikipedia",
+      "title": "Census divisions of Canada",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1373631185",
+      "revisionId": 1373631185,
+      "revisionTimestamp": "2026-09-07T00:57:43Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:municipalities-canada@1385327323",
+      "type": "wikipedia",
+      "title": "Municipalities of Canada",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1385327323",
+      "revisionId": 1385327323,
+      "revisionTimestamp": "2026-11-12T20:31:11Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-australia@1389229825",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Australia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389229825",
+      "revisionId": 1389229825,
+      "revisionTimestamp": "2026-12-02T14:13:59Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:local-government-australia@1388302632",
+      "type": "wikipedia",
+      "title": "Local government in Australia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388302632",
+      "revisionId": 1388302632,
+      "revisionTimestamp": "2026-11-27T13:57:19Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:admin-divisions-singapore@1336355429",
+      "type": "wikipedia",
+      "title": "Administrative divisions of Singapore",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1336355429",
+      "revisionId": 1336355429,
+      "revisionTimestamp": "2026-02-03T08:47:46Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:regions-singapore@1386348283",
+      "type": "wikipedia",
+      "title": "Regions of Singapore",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386348283",
+      "revisionId": 1386348283,
+      "revisionTimestamp": "2026-11-18T01:56:16Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:planning-areas-singapore@1377892249",
+      "type": "wikipedia",
+      "title": "Planning areas of Singapore",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1377892249",
+      "revisionId": 1377892249,
+      "revisionTimestamp": "2026-10-01T20:02:33Z",
+      "retrievedAt": "2026-12-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki:community-development-council@1374279282",
+      "type": "wikipedia",
+      "title": "Community Development Council",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1374279282",
+      "revisionId": 1374279282,
+      "revisionTimestamp": "2026-09-11T00:37:45Z",
+      "retrievedAt": "2026-12-09",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }

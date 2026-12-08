@@ -37,9 +37,10 @@ part that is easy to forget.
 - Azerbaijan's mixed list is split into its actual levels instead of being
   curated into one mixed quiz.
 
-**Catalog:** twelve countries chosen to stress the model. The first five are
+**Catalog:** nineteen countries chosen to stress the model. The first five are
 France, the United Kingdom, Bosnia and Herzegovina, India, and Japan; the second
-batch adds Germany, Spain, Italy, the Philippines, Chile, Tanzania, and Tuvalu.
+adds Germany, Spain, Italy, the Philippines, Chile, Tanzania, and Tuvalu; the
+third adds Russia, Nigeria, Indonesia, Mexico, Canada, Australia, and Singapore.
 See `docs/data-foundation/administrative-systems/README.md` and
 `data/canonical/systems/catalog.json`.
 

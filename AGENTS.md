@@ -54,7 +54,7 @@ Run `npm run check` before considering code changes done.
 Read these before acting on the related area. They record context, constraints, and rejected options; they are not instructions to implement.
 
 - **Playable levels (decided 2026-12-05):** `docs/ideas/playable-levels-decision.md` - first level stays the default; reviewed alternates are opt-in; the catalog is `data/canonical/systems/catalog.json`. Runtime progress/URL/picker work is still open.
-- **Administrative systems catalog (pilot):** `docs/data-foundation/administrative-systems/README.md` - twelve-country catalog, source rules, and the schema for systems/levels. Read it before adding a country or level.
+- **Administrative systems catalog (pilot):** `docs/data-foundation/administrative-systems/README.md` - nineteen-country catalog, source rules, and the schema for systems/levels. Read it before adding a country or level.
 - **Design polish (partly done):** `docs/ideas/design-polish-2026-11.md` — check what already shipped before repeating work.
 - **Map picker (not scheduled):** `docs/ideas/map-picker.md`.
 - **Index:** `docs/ideas/README.md`.

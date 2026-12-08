@@ -1,6 +1,6 @@
 # Administrative systems catalog
 
-**Status:** pilot, started 2026-12-05; second batch added 2026-12-08.
+**Status:** pilot, started 2026-12-05; second batch added 2026-12-08; third batch added 2026-12-09.
 **Decision:** the app is moving to a catalog-driven multi-level model. The
 official first level stays the default; other reviewed levels are opt-in.
 **Data:** `data/canonical/systems/catalog.json`
@@ -74,9 +74,10 @@ These are the rules the catalog is built on.
 
 ## 3. What the catalog covers
 
-Twelve countries have been catalogued so far. The first five stress the model's
-structural failure modes; the second batch adds federal, regional, island, and
-microstate cases.
+Nineteen countries have been catalogued so far. The first five stress the
+model's structural failure modes; the second adds federal, regional, island, and
+microstate cases; the third adds large federations, a city-state, and a
+disputed-territory perspective.
 
 | Country | Systems | Levels | Why it is in the catalog |
 | --- | ---: | ---: | --- |
@@ -92,6 +93,13 @@ microstate cases.
 | Chile | 1 | 3 | 346 communes but 345 municipalities; Cabo de Hornos manages a grouping |
 | Tanzania | 1 | 6 | Mainland/Zanzibar split; divisions, wards, villages/streets, hamlets |
 | Tuvalu | 1 | 2 | Nine islands but eight councils; Niulakita is administered as part of Niutao |
+| Russia | 1 | 5 | Federal subjects, federal districts, administrative vs municipal districts, disputed-territory perspective |
+| Nigeria | 1 | 4 | 36 states plus the Federal Capital Territory; 774 LGAs; six geopolitical zones |
+| Indonesia | 1 | 4 | 38 provinces; 514 regencies/cities; 7,288 districts; 83,971 villages; special regions |
+| Mexico | 1 | 5 | 32 entities; municipality count conflicts; Mexico City boroughs; intrastate regions |
+| Canada | 1 | 5 | Provinces vs territories; statistical census divisions; ~3,700 municipalities; upper tiers and boroughs |
+| Australia | 1 | 3 | Nine internal states/territories; LGAs vary; unincorporated areas |
+| Singapore | 1 | 6 | City-state; planning regions/areas/subzones; CDCs, town councils, survey districts |
 
 The machine-readable catalog also records the Overture `2026-10-21.0` feature
 counts for each first and second level. Those counts are evidence, not truth:
@@ -110,13 +118,22 @@ counts for each first and second level. Those counts are evidence, not truth:
 | Chile | 16 | 56 | 16 regions |
 | Tanzania | 31 | 195 | 31 regions |
 | Tuvalu | 8 | 34 | 8 councils |
+| Russia | 83 | 2304 | 83 federal subjects |
+| Nigeria | 37 | 773 | 37 states and the FCT |
+| Indonesia | 38 | 514 | 38 provinces |
+| Mexico | 32 | 2475 | 32 federative entities |
+| Canada | 13 | 1537 | 13 provinces and territories |
+| Australia | 11 | 599 | 9 internal states/territories |
+| Singapore | 5 | 55 | 5 planning regions |
 
 The mismatches are the point. India has one more Overture region than the
 catalogued count. Bosnia has 121 county rows against 143 municipalities. France
 has 97 county rows against 101 departments. Germany has 399 against 400/401.
 Italy has 109 against 110. Tanzania has 195 against 184 districts. Tuvalu's 34
-county rows are islets, not the eight councils. A build must reconcile these,
-not assume the dataset is the list.
+county rows are islets, not the eight councils. Russia has 2,304 against
+1,893/1,823 districts. Mexico has 2,475 against 2,462 municipalities or 2,478
+municipality-level units. Australia has 11 against 9 internal states and
+territories. A build must reconcile these, not assume the dataset is the list.
 
 ## 4. What the catalog deliberately does not decide
 
@@ -125,14 +142,14 @@ not assume the dataset is the list.
 - **Picker design.** The catalog does not decide how a level is chosen.
 - **Playable quality bar.** A level needs names, geometry, and a reviewed count
   before it can be playable; the catalog does not promote any level.
-- **Global coverage.** Twelve countries are catalogued. The catalog is designed
-  to grow, not to claim that every country is covered.
+- **Global coverage.** Nineteen countries are catalogued. The catalog is
+  designed to grow, not to claim that every country is covered.
 - **Flags at scale.** The catalog records availability only; a licensed media
   pipeline is still needed.
 
 ## 5. Next steps
 
-1. Cross-check the twelve catalogued countries against official sources and
+1. Cross-check the nineteen catalogued countries against official sources and
    change `verification` only when that is done.
 2. Add the next batch, prioritising countries whose systems differ again:
    federal states with reserved powers, autonomous regions, city-states, and

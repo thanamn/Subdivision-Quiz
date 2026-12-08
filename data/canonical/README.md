@@ -39,10 +39,11 @@ not be edited to make a lasting correction.
   count drifts from its entry, so change the ledger in the same commit as a
   deliberate list change.
 - `systems/` is the administrative-systems catalog for the multi-level model.
-  `catalog.json` currently covers twelve countries: France, the United Kingdom,
+  `catalog.json` currently covers nineteen countries: France, the United Kingdom,
   Bosnia and Herzegovina, India, Japan, Germany, Spain, Italy, the Philippines,
-  Chile, Tanzania, and Tuvalu. It records systems, levels, relationships,
-  source revisions, and geometry availability; it is not runtime data. See
+  Chile, Tanzania, Tuvalu, Russia, Nigeria, Indonesia, Mexico, Canada, Australia,
+  and Singapore. It records systems, levels, relationships, source revisions,
+  and geometry availability; it is not runtime data. See
   `docs/data-foundation/administrative-systems/README.md`.
 - `editorial/overlays.json` stores additions, field/name/media overrides,
   exclusions, merges, and splits. Every decision requires review metadata.
