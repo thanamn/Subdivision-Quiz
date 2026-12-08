@@ -82,8 +82,9 @@ npm run data:validate
 `npm run check` includes this command before the Vitest and production build
 steps. Validation covers JSON Schema structure plus cross-document source IDs,
 duplicate IDs, typed-name semantics, overlay action requirements, the explicit
-release pin, local media references, region overrides, and the playable-level
-ledger against the lists the app serves.
+release pin, local media references, region overrides, the playable-level
+ledger against the lists the app serves, and the administrative-systems catalog
+(`data/canonical/systems/catalog.json`).
 
 Remote media availability is intentionally not required for an offline build.
 The later enrichment/report phase will perform network-aware broken-reference

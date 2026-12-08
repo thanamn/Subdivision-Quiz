@@ -72,7 +72,32 @@ These are the rules the catalog is built on.
    policy. The catalog records the source and perspective rather than presenting
    one view as neutral.
 
-## 3. What the catalog covers
+## 3. Cross-checking official counts
+
+Official sources are recorded with `type: "official"` and a stable URL. A level
+is promoted from `wikipedia-only` to `cross-checked` only when an official or
+dataset source confirms the count or structure. The shared validator enforces
+that rule: a `cross-checked` level without an official source is an error.
+
+The first official pass covers the default first level and the most contentious
+second levels. It has already corrected several catalog entries:
+
+- **India districts:** 790 in the Local Government Directory on 2026-12-08, not
+  the earlier 802 snapshot.
+- **UK local-authority districts:** 296 in England as of April 2025; the UK-wide
+  total is 361. The earlier 294 figure was stale.
+- **Germany districts:** 400 current (294 rural + 106 independent cities); 401
+  was the pre-July-2021 count before Eisenach merged.
+- **Japan municipalities:** 1,718 narrow municipalities, or 1,741 municipal-level
+  units when Tokyo's 23 special wards are included. The catalog uses the wider
+  definition and says so.
+- **Bosnia and Herzegovina:** the first level is two entities plus Brčko
+  District; Brčko is a condominium/local self-government unit, not a third
+  entity.
+
+The remaining levels stay `wikipedia-only` until they get the same treatment.
+
+## 4. What the catalog covers
 
 Nineteen countries have been catalogued so far. The first five stress the
 model's structural failure modes; the second adds federal, regional, island, and
@@ -127,15 +152,17 @@ counts for each first and second level. Those counts are evidence, not truth:
 | Singapore | 5 | 55 | 5 planning regions |
 
 The mismatches are the point. India has one more Overture region than the
-catalogued count. Bosnia has 121 county rows against 143 municipalities. France
-has 97 county rows against 101 departments. Germany has 399 against 400/401.
-Italy has 109 against 110. Tanzania has 195 against 184 districts. Tuvalu's 34
-county rows are islets, not the eight councils. Russia has 2,304 against
-1,893/1,823 districts. Mexico has 2,475 against 2,462 municipalities or 2,478
-municipality-level units. Australia has 11 against 9 internal states and
-territories. A build must reconcile these, not assume the dataset is the list.
+catalogued count, and its district count is 790 in the Local Government
+Directory rather than the earlier 802 snapshot. Bosnia has 121 county rows
+against 143 municipalities. France has 97 county rows against 101 departments.
+Germany has 399 against 400 (401 was the pre-July-2021 count). Italy has 109
+against 110. Tanzania has 195 against 184 districts. Tuvalu's 34 county rows are
+islets, not the eight councils. Russia has 2,304 against 1,893/1,823 districts.
+Mexico has 2,475 against 2,462 municipalities or 2,478 municipality-level units.
+Australia has 11 against 9 internal states and territories. A build must
+reconcile these, not assume the dataset is the list.
 
-## 4. What the catalog deliberately does not decide
+## 5. What the catalog deliberately does not decide
 
 - **Runtime scope keys.** Adding a level to progress, URLs, completion, and
   reset is a separate implementation project.
@@ -147,14 +174,18 @@ territories. A build must reconcile these, not assume the dataset is the list.
 - **Flags at scale.** The catalog records availability only; a licensed media
   pipeline is still needed.
 
-## 5. Next steps
+## 6. Next steps
 
 1. Cross-check the nineteen catalogued countries against official sources and
    change `verification` only when that is done.
 2. Add the next batch, prioritising countries whose systems differ again:
    federal states with reserved powers, autonomous regions, city-states, and
    countries with strong parallel customary or urban systems.
-3. Add the catalog to `npm run data:validate` once the shape is stable.
+3. The catalog is included in `npm run data:validate` through
+   `scripts/canonical/administrativeSystems.ts`, which checks the schema, IDs,
+   default and parent links, source references, count consistency, geometry
+   claims, and the rule that a `cross-checked` level needs an official or
+   dataset source.
 4. Decide the runtime model: level-aware scope, progress key, URL, completion,
    review, and picker.
 5. Pick the first 3-5 playable alternates with good geometry. The retained
@@ -162,7 +193,7 @@ territories. A build must reconcile these, not assume the dataset is the list.
    TODO-02.
 6. Measure geometry size and render cost before promising "all levels".
 
-## 6. Adding a country
+## 7. Adding a country
 
 1. Identify every system that applies to the country, including overseas and
    autonomous parts.
@@ -177,7 +208,7 @@ territories. A build must reconcile these, not assume the dataset is the list.
 7. Do not mark a level `verified` or `playable` without the corresponding
    review.
 
-## 7. Related
+## 8. Related
 
 - Decision ledger: `docs/ideas/playable-levels-decision.md`
 - List audit and known gaps: `docs/data-foundation/playable-list-audit.md`

@@ -19,6 +19,7 @@ import {
 import { buildEntitiesDocument, CONTINENTS_SNAPSHOT_PATH, ENTITIES_PATH } from "./entities";
 import { COUNTRY_OUTLINES_PATH } from "./pipeline/countryOutlines";
 import { REGION_POLICY_PATH } from "./pipeline/regions";
+import { validateAdministrativeSystems } from "./administrativeSystems";
 
 const PLAYABLE_LEVELS_PATH = "data/canonical/policies/playable-levels.json";
 
@@ -37,6 +38,10 @@ type ValidationResult = {
   bakeoffJurisdictionCount: number;
   bakeoffDivisionCount: number;
   outlineCount: number;
+  administrativeCountryCount: number;
+  administrativeSystemCount: number;
+  administrativeLevelCount: number;
+  administrativeSourceCount: number;
   issues: ValidationIssue[];
 };
 
@@ -1419,6 +1424,9 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     0,
   );
 
+  const administrativeSystems = validateAdministrativeSystems(root);
+  issues.push(...administrativeSystems.issues);
+
   return {
     documentCount: documents.length,
     recordCount: records.length,
@@ -1429,6 +1437,10 @@ export function validateFoundationDocuments(root = defaultRoot): ValidationResul
     bakeoffJurisdictionCount: bakeoffJurisdictions.length,
     bakeoffDivisionCount,
     outlineCount,
+    administrativeCountryCount: administrativeSystems.countryCount,
+    administrativeSystemCount: administrativeSystems.systemCount,
+    administrativeLevelCount: administrativeSystems.levelCount,
+    administrativeSourceCount: administrativeSystems.sourceCount,
     issues,
   };
 }
@@ -1454,6 +1466,7 @@ function main() {
       `${result.sourceCount} source ledger entries`,
       `${result.bakeoffDivisionCount} bake-off candidates across ${result.bakeoffJurisdictionCount} cases`,
       `${result.outlineCount} country outline fallbacks`,
+      `${result.administrativeLevelCount} catalogued administrative levels across ${result.administrativeCountryCount} countries`,
     ].join("; "),
   );
 }

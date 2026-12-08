@@ -59,8 +59,9 @@ they are scheduled here; this file is the canonical list of what is left.
   Nineteen countries are catalogued in `data/canonical/systems/catalog.json`
   (France, UK, Bosnia and Herzegovina, India, Japan, Germany, Spain, Italy,
   Philippines, Chile, Tanzania, Tuvalu, Russia, Nigeria, Indonesia, Mexico,
-  Canada, Australia, Singapore). Cross-check them against official sources, add
-  the next batch, and wire the catalog into `npm run data:validate`.
+  Canada, Australia, Singapore). The catalog is now checked by
+  `npm run data:validate`; the remaining work is cross-checking the counts
+  against official sources and adding the next batch.
   See `docs/data-foundation/administrative-systems/README.md`.
 
 ---

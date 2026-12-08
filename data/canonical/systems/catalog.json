@@ -37,7 +37,7 @@
               "expectedCount": 18,
               "countStatus": "reported",
               "countAsOf": "2022-01-01",
-              "countNote": "13 metropolitan regions (including Corsica) plus 5 overseas regions. The metropolitan count has been stable since 2016; overseas arrangements can change.",
+              "countNote": "13 metropolitan regions (including Corsica) plus 5 overseas regions. INSEE's statistical France is 18 regions and 101 departments; the overseas collectivities are separate.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -59,10 +59,11 @@
                 "note": "Regional flags and logos are not uniform; several regions use a logo rather than an official flag."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-divisions-france@1383791140",
-                "wiki:regions-france@1373552794"
+                "wiki:regions-france@1373552794",
+                "official:insee-france-c1696"
               ]
             },
             {
@@ -80,7 +81,7 @@
               "expectedCount": 101,
               "countStatus": "reported",
               "countAsOf": "2025-01-01",
-              "countNote": "96 metropolitan departments plus 5 overseas departments. Each overseas department is coextensive with an overseas region.",
+              "countNote": "96 metropolitan departments plus 5 overseas departments. INSEE confirms 101 departments within the 18-region statistical France.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -102,10 +103,11 @@
                 "note": "Many departments use coats of arms rather than flags."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-divisions-france@1383791140",
-                "wiki:departments-france@1385805918"
+                "wiki:departments-france@1385805918",
+                "official:insee-france-c1696"
               ]
             },
             {
@@ -431,11 +433,13 @@
                 "note": "England, Scotland, Wales, and Northern Ireland each have a recognised flag."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-geography-uk@1388721020",
-                "wiki:countries-uk@1388908623"
-              ]
+                "wiki:countries-uk@1388908623",
+                "official:govuk-uk-toponymic"
+              ],
+              "note": "Constitutionally four constituent parts. The ONS first statistical level is 12 ITL1 regions, so the four-country level is a quiz convention rather than an ONS first-order geography."
             },
             {
               "id": "itl1-region",
@@ -464,10 +468,11 @@
                 "status": "none"
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-geography-uk@1388721020",
-                "wiki:countries-uk@1388908623"
+                "wiki:countries-uk@1388908623",
+                "official:ons-itl"
               ]
             }
           ]
@@ -525,10 +530,10 @@
               "parentLevelIds": [
                 "region"
               ],
-              "expectedCount": 294,
+              "expectedCount": 296,
               "countStatus": "reported",
-              "countAsOf": "2026-06-01",
-              "countNote": "294 districts. The same source reports 132 unitary authorities and 164 two-tier non-metropolitan districts; those components sum to 296, so the classification needs a cross-check against the local-government register.",
+              "countAsOf": "2025-04-01",
+              "countNote": "296 districts in England as of April 2025 (MHCLG/ONS). The UK-wide total is 361: 296 England + 22 Wales + 32 Scotland + 11 Northern Ireland. The earlier 294 figure was a stale snapshot.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -537,7 +542,7 @@
                 "sourceSubtype": "county",
                 "sourceAdminLevel": 2,
                 "featureCount": 216,
-                "note": "Overture GB has 216 county rows, fewer than the 294 districts; the rows may mix counties, unitary areas, and districts."
+                "note": "Overture GB has 216 county rows against 296 English districts; the rows may mix counties, unitary areas, and districts."
               },
               "names": {
                 "status": "available",
@@ -550,10 +555,12 @@
                 "note": "Many authorities use coats of arms rather than flags."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:local-government-england@1378356952",
-                "wiki:admin-geography-uk@1388721020"
+                "wiki:admin-geography-uk@1388721020",
+                "official:mhclg-england-deprivation-2025",
+                "official:ons-lad-april-2025"
               ]
             },
             {
@@ -1021,11 +1028,13 @@
                 "note": "The two entities and Brčko District each have a flag."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:political-entities-bih@1387578345",
-                "wiki:brcko-district@1381586944"
-              ]
+                "wiki:brcko-district@1381586944",
+                "official:fipa-bih"
+              ],
+              "note": "Two entities plus Brčko District. Brčko is a condominium and a unit of local self-government, not a third entity."
             },
             {
               "id": "official-city",
@@ -1377,10 +1386,11 @@
                 "note": "States and union territories generally use emblems rather than official flags."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-divisions-india@1382417718",
-                "wiki:states-uts-india@1388160871"
+                "wiki:states-uts-india@1388160871",
+                "official:mha-india-ar-2024-25"
               ]
             },
             {
@@ -1431,10 +1441,10 @@
                 "division",
                 "state-or-union-territory"
               ],
-              "expectedCount": 802,
+              "expectedCount": 790,
               "countStatus": "reported",
-              "countAsOf": "2025-12-09",
-              "countNote": "802 districts as of 9 December 2025. The count includes Mahe and Yanam (census districts) and the temporary Maha Kumbh Mela district, and excludes the Itanagar Capital Complex; treat it as transitional.",
+              "countAsOf": "2026-12-08",
+              "countNote": "790 districts in the Ministry of Panchayati Raj's Local Government Directory on 8 December 2026. District counts are transitional; the earlier 802 snapshot included census and temporary units, and LGD has shown 784-790 recently.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -1443,7 +1453,7 @@
                 "sourceSubtype": "county",
                 "sourceAdminLevel": 2,
                 "featureCount": 787,
-                "note": "Overture IN has 787 county rows against 802 reported districts."
+                "note": "Overture IN has 787 county rows against 790 LGD districts."
               },
               "names": {
                 "status": "available",
@@ -1456,10 +1466,11 @@
                 "status": "partial"
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-divisions-india@1382417718",
-                "wiki:districts-india@1388070484"
+                "wiki:districts-india@1388070484",
+                "official:lgd-india"
               ]
             },
             {
@@ -1690,10 +1701,11 @@
                 "note": "Each prefecture has a flag and emblem."
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-divisions-japan@1261581592",
-                "wiki:prefectures-japan@1388918210"
+                "wiki:prefectures-japan@1388918210",
+                "official:stat-japan-handbook-2026"
               ]
             },
             {
@@ -1784,8 +1796,7 @@
               ],
               "expectedCount": 1741,
               "countStatus": "reported",
-              "countAsOf": "2018-10-01",
-              "countNote": "1,718 municipalities (792 cities, 743 towns, 183 villages) plus 23 special wards of Tokyo. The source snapshot is from October 2018 and needs a current check. Twenty designated cities are a class of city, not a separate tier.",
+              "countNote": "1,718 municipalities (792 cities, 743 towns, 183 villages) plus 23 Tokyo special wards = 1,741 municipal-level units. The narrow official 'municipality' count is 1,718; the catalog uses the wider municipal-level definition. Some sources show 1,724 when six Northern-Territory villages are included.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -1807,10 +1818,12 @@
                 "status": "partial"
               },
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "sources": [
                 "wiki:admin-divisions-japan@1261581592",
-                "wiki:municipalities-japan@1332948110"
+                "wiki:municipalities-japan@1332948110",
+                "official:stat-japan-handbook-2026",
+                "official:mic-japan-municipalities"
               ]
             },
             {
@@ -1869,7 +1882,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "state",
               "rank": 1,
               "label": "State",
@@ -1903,7 +1916,8 @@
                 "note": "Each state has a flag."
               },
               "sources": [
-                "wiki:admin-divisions-germany@1387906738"
+                "wiki:admin-divisions-germany@1387906738",
+                "official:destatis-bundeslaender"
               ]
             },
             {
@@ -1943,7 +1957,7 @@
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "district",
               "rank": 3,
               "label": "District",
@@ -1958,8 +1972,8 @@
               ],
               "expectedCount": 400,
               "countStatus": "reported",
-              "countAsOf": "2017-01-01",
-              "countNote": "294 rural districts plus 106 urban districts = 400 (2017). A second source says 294 + 107 = 401; the extra urban district needs review. Districts sit below the state, and below a government district where one exists.",
+              "countAsOf": "2024-01-01",
+              "countNote": "400 current: 294 rural districts (Landkreise) plus 106 independent cities (kreisfreie Städte). The 401 figure is pre-1 July 2021, before Eisenach merged into Wartburgkreis.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -1983,7 +1997,8 @@
               "sources": [
                 "wiki:districts-germany@1352321007",
                 "wiki:list-districts-germany@1374136219",
-                "wiki:admin-divisions-germany@1387906738"
+                "wiki:admin-divisions-germany@1387906738",
+                "official:bundeswahlleiterin-kreise"
               ]
             },
             {
@@ -2112,7 +2127,7 @@
           "levels": [
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "autonomous-community-or-city",
               "rank": 1,
               "label": "Autonomous community or city",
@@ -2124,7 +2139,7 @@
               "parentLevelIds": [],
               "expectedCount": 19,
               "countStatus": "reported",
-              "countNote": "17 autonomous communities plus the autonomous cities of Ceuta and Melilla.",
+              "countNote": "17 autonomous communities plus the autonomous cities of Ceuta and Melilla. The IGN atlas confirms 17 communities and 2 autonomous cities.",
               "coverage": "complete",
               "geometry": {
                 "status": "partial",
@@ -2147,12 +2162,13 @@
               },
               "sources": [
                 "wiki:admin-divisions-spain@1384627913",
-                "wiki:autonomous-communities-spain@1389992017"
+                "wiki:autonomous-communities-spain@1389992017",
+                "official:ign-spain-ane"
               ]
             },
             {
               "status": "catalogued",
-              "verification": "wikipedia-only",
+              "verification": "cross-checked",
               "id": "province",
               "rank": 2,
               "label": "Province",
@@ -2166,7 +2182,7 @@
               ],
               "expectedCount": 50,
               "countStatus": "reported",
-              "countNote": "50 provinces. Seven autonomous communities are uniprovincial; nine provinces have no provincial council; Ceuta and Melilla are not part of any province.",
+              "countNote": "50 provinces. The IGN atlas confirms 50 provinces; Ceuta and Melilla are autonomous cities, not provinces, which is why some sources say 52 provincial-level units.",
               "coverage": "complete",
               "note": "The system is jurisdictional, not a strict hierarchy. Provinces are also electoral constituencies, and in uniprovincial communities the province and community are coextensive.",
               "geometry": {
@@ -2190,7 +2206,8 @@
               },
               "sources": [
                 "wiki:provinces-spain@1378557648",
-                "wiki:admin-divisions-spain@1384627913"
+                "wiki:admin-divisions-spain@1384627913",
+                "official:ign-spain-ane"
               ]
             },
             {
@@ -5443,6 +5460,123 @@
       "retrievedAt": "2026-12-09",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "official:insee-france-c1696",
+      "type": "official",
+      "title": "INSEE — France (champ statistique)",
+      "url": "https://www.insee.fr/fr/metadonnees/definition/c1696",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.insee.fr/fr/metadonnees/definition/c1696"
+    },
+    {
+      "id": "official:govuk-uk-toponymic",
+      "type": "official",
+      "title": "GOV.UK — Toponymic guidelines for the United Kingdom",
+      "url": "https://www.gov.uk/government/publications/toponymic-guidelines/toponymic-guidelines-for-map-and-other-editors-united-kingdom-of-great-britain-and-northern-ireland--2",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.gov.uk/government/publications/toponymic-guidelines/toponymic-guidelines-for-map-and-other-editors-united-kingdom-of-great-britain-and-northern-ireland--2"
+    },
+    {
+      "id": "official:ons-itl",
+      "type": "official",
+      "title": "ONS — International Territorial Levels",
+      "url": "https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat"
+    },
+    {
+      "id": "official:fipa-bih",
+      "type": "official",
+      "title": "FIPA BiH — Briefly about Bosnia and Herzegovina",
+      "url": "https://fipa.gov.ba/en/briefly-about-bosnia-and-herzegovina",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://fipa.gov.ba/en/briefly-about-bosnia-and-herzegovina"
+    },
+    {
+      "id": "official:mha-india-ar-2024-25",
+      "type": "official",
+      "title": "Ministry of Home Affairs, India — Annual Report 2024-25",
+      "url": "https://www.mha.gov.in/sites/default/files/AREnglish_24032026.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.mha.gov.in/sites/default/files/AREnglish_24032026.pdf"
+    },
+    {
+      "id": "official:lgd-india",
+      "type": "official",
+      "title": "Ministry of Panchayati Raj, India — Local Government Directory",
+      "url": "https://lgdirectory.gov.in/",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://lgdirectory.gov.in/"
+    },
+    {
+      "id": "official:stat-japan-handbook-2026",
+      "type": "official",
+      "title": "Statistics Bureau of Japan — Statistical Handbook of Japan 2026",
+      "url": "https://www.stat.go.jp/english/data/handbook/pdf/2026all.pdf",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.stat.go.jp/english/data/handbook/pdf/2026all.pdf"
+    },
+    {
+      "id": "official:mic-japan-municipalities",
+      "type": "official",
+      "title": "Ministry of Internal Affairs and Communications, Japan — Municipal mergers",
+      "url": "https://www.soumu.go.jp/kouiki/kouiki.html",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.soumu.go.jp/kouiki/kouiki.html"
+    },
+    {
+      "id": "official:destatis-bundeslaender",
+      "type": "official",
+      "title": "Destatis — Bundesländer",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Glossar/bundeslaender.html",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Glossar/bundeslaender.html"
+    },
+    {
+      "id": "official:bundeswahlleiterin-kreise",
+      "type": "official",
+      "title": "Die Bundeswahlleiterin — Kreise und kreisfreie Städte",
+      "url": "https://bundeswahlleiterin.de/europawahlen/2024/kreise.html",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://bundeswahlleiterin.de/europawahlen/2024/kreise.html"
+    },
+    {
+      "id": "official:ign-spain-ane",
+      "type": "official",
+      "title": "Instituto Geográfico Nacional, Spain — Atlas Nacional de España",
+      "url": "https://atlasnacional.ign.es/wane/Cartograf%C3%ADa_general_de_Espa%C3%B1a",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://atlasnacional.ign.es/wane/Cartograf%C3%ADa_general_de_Espa%C3%B1a"
+    },
+    {
+      "id": "official:mhclg-england-deprivation-2025",
+      "type": "official",
+      "title": "MHCLG — English Indices of Deprivation 2025",
+      "url": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025/english-indices-of-deprivation-2025-statistical-release",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025/english-indices-of-deprivation-2025-statistical-release"
+    },
+    {
+      "id": "official:ons-lad-april-2025",
+      "type": "official",
+      "title": "ONS — Local Authority Districts (April 2025) Names and Codes in the UK",
+      "url": "https://geoportal.statistics.gov.uk/datasets/local-authority-districts-april-2025-names-and-codes-in-the-uk-v2/about",
+      "retrievedAt": "2026-12-09",
+      "license": "Official government source",
+      "licenseUrl": "https://geoportal.statistics.gov.uk/datasets/local-authority-districts-april-2025-names-and-codes-in-the-uk-v2/about"
     }
   ]
 }
