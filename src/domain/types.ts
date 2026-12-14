@@ -123,7 +123,24 @@ export type Scope =
   | { kind: "world"; value: "world" }
   | { kind: "region"; value: string }
   | { kind: "collection"; value: string }
-  | { kind: "country"; value: string };
+  | { kind: "country"; value: string; level?: string };
+
+export type CountryLevel = {
+  id: string;
+  label: string;
+  unitLabel: string;
+  count: number;
+  default?: boolean;
+  chunk?: string;
+};
+
+export type CountryLevelIndex = Record<
+  string,
+  {
+    defaultLevelId: string;
+    levels: CountryLevel[];
+  }
+>;
 
 export type CountrySummary = {
   code: string;

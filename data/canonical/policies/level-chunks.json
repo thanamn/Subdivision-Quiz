@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "reason": "Countries whose alternate administrative levels are built from retained Overture inputs. The default level stays in the world topology; every other level is written as a separately loaded runtime chunk.",
+  "countries": [
+    {
+      "code": "CHL",
+      "name": "Chile",
+      "iso2": "CL",
+      "jurisdictionId": "chile",
+      "defaultLevelId": "region",
+      "levels": [
+        {
+          "id": "region",
+          "label": "Regions",
+          "unitLabel": "region",
+          "subtype": "region",
+          "adminLevel": 1
+        },
+        {
+          "id": "province",
+          "label": "Provinces",
+          "unitLabel": "province",
+          "subtype": "county",
+          "adminLevel": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,20 @@
 import { CircleHelp, Globe2, Moon, Share2, Sun } from "lucide-react";
 import type { Theme } from "../app/storage";
-import type { CollectionSummary, CountrySummary, RegionSummary, Scope } from "../domain/types";
+import type {
+  CollectionSummary,
+  CountryLevelIndex,
+  CountrySummary,
+  RegionSummary,
+  Scope,
+} from "../domain/types";
 import type { QuizMode } from "../quiz/quizTypes";
+import { LevelPicker } from "./LevelPicker";
 import { ScopePicker } from "./ScopePicker";
 
 export function TopBar({
   collections,
   countries,
+  countryLevels,
   openTutorial,
   quizMode,
   regions,
@@ -19,6 +27,7 @@ export function TopBar({
 }: {
   collections: CollectionSummary[];
   countries: CountrySummary[];
+  countryLevels: CountryLevelIndex;
   openTutorial: () => void;
   quizMode: QuizMode;
   regions: RegionSummary[];
@@ -47,6 +56,8 @@ export function TopBar({
         setQuizMode={setQuizMode}
         setScope={setScope}
       />
+
+      <LevelPicker countryLevels={countryLevels} scope={scope} setScope={setScope} />
 
       <div className="top-actions">
         <button

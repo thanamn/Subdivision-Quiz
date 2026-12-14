@@ -38,6 +38,11 @@ not be edited to make a lasting correction.
   list uses, its status, and its expected count. Validation fails when a list's
   count drifts from its entry, so change the ledger in the same commit as a
   deliberate list change.
+- `policies/level-chunks.json` lists the countries whose alternate levels are
+  built as lazy runtime chunks. `npm run data:levels` reads the retained extract
+  and geometry and writes `public/data/country-levels.json` plus
+  `public/data/levels/<ISO3>.<level>.topo.json`. See
+  `docs/architecture/multi-level-runtime.md`.
 - `systems/` is the administrative-systems catalog for the multi-level model.
   `catalog.json` currently covers nineteen countries: France, the United Kingdom,
   Bosnia and Herzegovina, India, Japan, Germany, Spain, Italy, the Philippines,
@@ -110,7 +115,8 @@ legacy runtime IDs. It fails if counts, crosswalks, prompts, accepted answers,
 runtime IDs, or topology arcs change unexpectedly.
 
 The complete `npm run data` sequence builds the legacy fallback first, applies
-the canonical slices second, then builds independently licensed media metadata.
+the canonical slices second, builds the alternate level chunks, then builds
+independently licensed media metadata.
 
 ## Replacement slices and re-pinning
 

@@ -15,5 +15,6 @@ export {
   featureInScope,
   scopeKey,
   scopeLabel,
+  scopeLevelLabel,
 } from "./scope";
 export { loadAdmin1Topology } from "./topology";

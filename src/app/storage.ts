@@ -41,11 +41,16 @@ export function initialScope(): Scope {
 
   const params = new URLSearchParams(window.location.search);
   const country = params.get("country");
+  const level = params.get("level");
   const region = params.get("region");
   const collection = params.get("collection");
 
   if (country) {
-    return { kind: "country", value: country.toUpperCase() };
+    return {
+      kind: "country",
+      value: country.toUpperCase(),
+      ...(level ? { level } : {}),
+    };
   }
 
   if (region) {
@@ -92,6 +97,9 @@ export function urlForScopeAndMode(scope: Scope, mode: QuizMode) {
 
   if (scope.kind === "country") {
     params.set("country", scope.value);
+    if (scope.level) {
+      params.set("level", scope.level);
+    }
   } else if (scope.kind === "region") {
     params.set("region", scope.value);
   } else if (scope.kind === "collection") {

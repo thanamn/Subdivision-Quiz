@@ -18,6 +18,7 @@ import { mergeNativeNames } from "../domain/nativeNames";
 import { wikidataIdForFeature } from "../domain/identifiers";
 import type { CountryCompletionSummary } from "./featureLists";
 import { useDetailGeometry } from "./useDetailGeometry";
+import { useCountryLevel } from "./useCountryLevel";
 import { useCompletionEffects } from "./useCompletionEffects";
 import { useNativeNames } from "./useNativeNames";
 import { usePersistedPreferences } from "./usePersistedPreferences";
@@ -58,6 +59,7 @@ import {
   featureInScope,
   scopeKey,
   scopeLabel,
+  scopeLevelLabel,
 } from "../geo/index";
 import { mediaForFeature } from "../domain/subdivisionMedia";
 import type { Scope, SubdivisionFeature } from "../domain/types";
@@ -98,6 +100,7 @@ export default function App() {
   const cancelPendingConfirm = useCallback(() => setPendingConfirm(null), []);
   const {
     allFeatures: worldFeatures,
+    countryLevels,
     countryRegionLookup,
     detailChunks,
     loadingError,
@@ -108,15 +111,36 @@ export default function App() {
     features: worldFeatures,
     scope,
   });
+  const countryLevel = useCountryLevel({
+    countryLevels,
+    countryRegionLookup,
+    scope,
+  });
   const countries = useMemo(() => buildCountrySummaries(allFeatures), [allFeatures]);
   const regions = useMemo(() => buildRegionSummaries(allFeatures), [allFeatures]);
   const collections = useMemo(() => buildCollectionSummaries(allFeatures), [allFeatures]);
-  const scopedFeatures = useMemo(
-    () => allFeatures.filter((feature) => featureInScope(feature, scope)),
-    [allFeatures, scope],
-  );
+  const scopedFeatures = useMemo(() => {
+    if (scope.kind === "country" && countryLevel.level?.chunk) {
+      return countryLevel.features ?? [];
+    }
+
+    return allFeatures.filter((feature) => featureInScope(feature, scope));
+  }, [allFeatures, countryLevel.features, countryLevel.level?.chunk, scope]);
   const key = scopeKey(scope);
-  const label = scopeLabel(scope, countries);
+  const baseLabel = scopeLabel(scope, countries);
+  const levelLabel = scopeLevelLabel(scope, countryLevels);
+  const label = levelLabel ? `${baseLabel} · ${levelLabel}` : baseLabel;
+
+  useEffect(() => {
+    if (scope.kind !== "country" || !scope.level || !Object.keys(countryLevels).length) {
+      return;
+    }
+
+    const config = countryLevels[scope.value];
+    if (!config?.levels.some((level) => level.id === scope.level)) {
+      setScope({ kind: "country", value: scope.value });
+    }
+  }, [countryLevels, scope, setScope]);
   const { nativeNameLookup, nativeNamesLoading } = useNativeNames({
     countryRegionLookup,
     label,
@@ -275,11 +299,15 @@ export default function App() {
       : prompt.secondary;
   const percent = total ? Math.round((completedActiveCount / total) * 1000) / 10 : 0;
   const displayLabel = practiceIds ? `Practice · ${label}` : label;
-  const visibleNotice = complete
-    ? "Complete. Every visible subdivision is completed."
-    : nativeNamesLoading
-      ? `Loading native names for ${label}...`
-      : notice;
+  const visibleNotice = countryLevel.error
+    ? countryLevel.error
+    : countryLevel.loading
+      ? `Loading ${countryLevel.level?.label.toLowerCase() || "level"}...`
+      : complete
+        ? "Complete. Every visible subdivision is completed."
+        : nativeNamesLoading
+          ? `Loading native names for ${label}...`
+          : notice;
   const sourceSupplementalNameCount = useMemo(
     () =>
       scopedFeatures.filter(
@@ -504,8 +532,8 @@ export default function App() {
   async function shareResult() {
     const text =
       quizMode === "find"
-        ? `I completed ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%). Correct clicks: ${guessed.size.toLocaleString()}; revealed: ${revealedIds.size.toLocaleString()}; wrong clicks: ${displayFindStats.wrong.toLocaleString()}; hints: ${displayFindStats.hints.toLocaleString()}.`
-        : `I named ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} first-level subdivisions in ${displayLabel} (${percent}%).`;
+        ? `I completed ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} subdivisions in ${displayLabel} (${percent}%). Correct clicks: ${guessed.size.toLocaleString()}; revealed: ${revealedIds.size.toLocaleString()}; wrong clicks: ${displayFindStats.wrong.toLocaleString()}; hints: ${displayFindStats.hints.toLocaleString()}.`
+        : `I named ${completedActiveCount.toLocaleString()} of ${total.toLocaleString()} subdivisions in ${displayLabel} (${percent}%).`;
 
     try {
       const result = await shareResultImage({
@@ -650,6 +678,7 @@ export default function App() {
       <TopBar
         collections={collections}
         countries={countries}
+        countryLevels={countryLevels}
         openTutorial={() => setShowTutorial(true)}
         quizMode={quizMode}
         regions={regions}

@@ -1,6 +1,7 @@
 import regionPolicy from "../../data/canonical/policies/regions.json";
 import type {
   CollectionSummary,
+  CountryLevelIndex,
   CountrySummary,
   RegionSummary,
   Scope,
@@ -139,7 +140,19 @@ export function featureInScope(feature: SubdivisionFeature, scope: Scope) {
 }
 
 export function scopeKey(scope: Scope) {
+  if (scope.kind === "country" && scope.level) {
+    return `${scope.kind}:${scope.value}:${scope.level}`;
+  }
+
   return `${scope.kind}:${scope.value}`;
+}
+
+export function scopeLevelLabel(scope: Scope, levels: CountryLevelIndex | undefined) {
+  if (scope.kind !== "country" || !scope.level) {
+    return undefined;
+  }
+
+  return levels?.[scope.value]?.levels.find((level) => level.id === scope.level)?.label;
 }
 
 export function scopeLabel(scope: Scope, countries: CountrySummary[]) {

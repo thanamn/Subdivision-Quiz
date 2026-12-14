@@ -1116,18 +1116,24 @@
       ],
       "adm0Code": "CHL",
       "playableSubtypes": [
-        "region"
+        "region",
+        "county"
       ],
       "adminLevels": [
-        1
+        1,
+        2
       ],
       "playable": [
         {
           "subtype": "region",
           "adminLevel": 1
+        },
+        {
+          "subtype": "county",
+          "adminLevel": 2
         }
       ],
-      "focus": "First-level divisions of Chile (region, admin level 1)."
+      "focus": "First-level regions (admin level 1) and the provinces used as a finer alternate (county, admin level 2)."
     },
     {
       "id": "china",

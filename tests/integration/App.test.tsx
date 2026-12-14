@@ -5,6 +5,8 @@ import { StrictMode } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import topology from "../../public/data/admin1.topo.json";
+import countryLevels from "../../public/data/country-levels.json";
+import chileProvinces from "../../public/data/levels/CHL.province.topo.json";
 import countryRegions from "../../public/data/country-regions.json";
 import subdivisionMedia from "../../public/data/subdivision-media.json";
 import App from "../../src/app/App";
@@ -123,6 +125,14 @@ function installFetchMock(lookup: SubdivisionMediaLookup = mediaLookup) {
       return responseFor(countryRegions);
     }
 
+    if (url.includes("country-levels.json")) {
+      return responseFor(countryLevels);
+    }
+
+    if (url.includes("levels/CHL.province.topo.json")) {
+      return responseFor(chileProvinces);
+    }
+
     if (url.includes("subdivision-media.json")) {
       return responseFor({ media: lookup });
     }
@@ -221,6 +231,7 @@ describe("App loading and shell", () => {
   it("shows the loading notice, then renders loaded data", async () => {
     const topologyDeferred = deferredResponse(topology);
     const countryRegionsDeferred = deferredResponse(countryRegions);
+    const countryLevelsDeferred = deferredResponse(countryLevels);
     const fetchMock = vi.fn((input: RequestInfo | URL) => {
       const url = String(input);
       if (url.includes("admin1.topo.json")) {
@@ -228,6 +239,9 @@ describe("App loading and shell", () => {
       }
       if (url.includes("country-regions.json")) {
         return countryRegionsDeferred.promise;
+      }
+      if (url.includes("country-levels.json")) {
+        return countryLevelsDeferred.promise;
       }
       throw new Error(`Unexpected fetch: ${url}`);
     });
@@ -239,9 +253,29 @@ describe("App loading and shell", () => {
 
     topologyDeferred.resolve();
     countryRegionsDeferred.resolve();
+    countryLevelsDeferred.resolve();
 
     await waitForFeatureCount(allFeatures.length);
     expect(await screen.findByText("Ready for World.")).toBeInTheDocument();
+  });
+
+  it("switches a country between its default and alternate levels", async () => {
+    const user = userEvent.setup();
+    await renderLoaded("/?country=CHL");
+    await waitForFeatureCount(16);
+
+    const level = screen.getByRole("combobox", { name: "Map level" });
+    expect(level).toHaveValue("region");
+
+    await user.selectOptions(level, "province");
+    await waitForFeatureCount(56);
+    expect(window.location.search).toContain("country=CHL");
+    expect(window.location.search).toContain("level=province");
+    expect(await screen.findByRole("heading", { level: 2, name: /Chile/ })).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "Map level" }), "region");
+    await waitForFeatureCount(16);
+    expect(window.location.search).not.toContain("level=province");
   });
 
   it("renders the top bar controls and defaults to Type mode", async () => {

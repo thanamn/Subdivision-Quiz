@@ -20,6 +20,7 @@ Guidance for Codex and other coding agents working on Subdivision Quiz.
 - `npm run check` validates the canonical data, runs the tests, and then builds.
 - `npm run data` rebuilds the generated map/name data (needs the network).
 - `npm run data:canonical` reapplies the retained canonical and replacement slices offline.
+- `npm run data:levels` builds the alternate level chunks and `public/data/country-levels.json` from the retained Overture inputs.
 - `npm run data:detail` adds Natural Earth detail chunks for countries without a replacement slice.
 - `npm run data:validate` validates the canonical data documents.
 
@@ -55,6 +56,7 @@ Read these before acting on the related area. They record context, constraints, 
 
 - **Playable levels (decided 2026-12-05):** `docs/ideas/playable-levels-decision.md` - first level stays the default; reviewed alternates are opt-in; the catalog is `data/canonical/systems/catalog.json`. Runtime progress/URL/picker work is still open.
 - **Administrative systems catalog (pilot):** `docs/data-foundation/administrative-systems/README.md` - nineteen-country catalog, source rules, and the schema for systems/levels. Read it before adding a country or level.
+- **Multi-level runtime (first slice):** `docs/architecture/multi-level-runtime.md` - level-aware scope, URL, progress keys, and the Chile regions/provinces pilot. Read it before adding an alternate level.
 - **Design polish (partly done):** `docs/ideas/design-polish-2026-11.md` — check what already shipped before repeating work.
 - **Map picker (not scheduled):** `docs/ideas/map-picker.md`.
 - **Index:** `docs/ideas/README.md`.

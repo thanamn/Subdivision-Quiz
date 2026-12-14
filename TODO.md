@@ -27,12 +27,15 @@ they are scheduled here; this file is the canonical list of what is left.
 
 - [ ] **TODO-03 · Add the eight finer lists as alternates** — `L`
   France, Italy, Spain, Belgium, Sri Lanka, Malawi, Burkina Faso, Guinea
-  currently quiz a finer level. Under the multi-level model, make the official
-  first level the default and the finer list an opt-in alternate. The
-  `2026-10-21.0` inputs for both levels are retained. The extract's unit counts
-  need review first: Malawi has 82 county rows for 28 districts, Italy 109
-  counties for 110 provinces, and France 13 Overture regions for the
-  18-region official list (overseas regions are modelled separately).
+  currently quiz a finer level. The Chile pilot now proves the runtime model
+  (level-aware scope, URL, progress key, picker, and level chunks); the
+  remaining work for these eight is the default swap: replace the world
+  topology with the official first level, keep the finer list as an alternate
+  chunk, and migrate existing progress. The `2026-10-21.0` inputs for both
+  levels are retained. The extract's unit counts need review first: Malawi has
+  82 county rows for 28 districts, Italy 109 counties for 110 provinces, and
+  France 13 Overture regions for the 18-region official list (overseas regions
+  are modelled separately).
 
 - [ ] **TODO-04 · Curate Azerbaijan's mixed first level** — `M`
   The 78 units mix rayons with overlapping city units. The retained Overture
@@ -170,6 +173,11 @@ they are scheduled here; this file is the canonical list of what is left.
 
 ## Done recently
 
+- **2026-12-14** — Added the first level-aware runtime slice for Chile: 16
+  regions as the default and 56 provinces as an opt-in alternate. The app now
+  supports `?country=CHL&level=province`, separate progress keys, a level
+  picker, lazy level chunks, and level-aware completion/share labels. Retained
+  Chile's Overture province geometry before the release window closed.
 - **2026-12-09** — Cross-checked 39 of 111 catalogued levels against 28 official
   government sources and wired the catalog into `npm run data:validate`.
   Corrected India districts to 790, English districts to 296, Italy's second

@@ -61,6 +61,13 @@ describe("initialScope", () => {
     setUrl("?country=jpn");
     expect(initialScope()).toEqual({ kind: "country", value: "JPN" });
 
+    setUrl("?country=cl&level=province");
+    expect(initialScope()).toEqual({
+      kind: "country",
+      value: "CL",
+      level: "province",
+    });
+
     setUrl("?region=Oceania");
     expect(initialScope()).toEqual({ kind: "region", value: "Oceania" });
   });
@@ -83,6 +90,7 @@ describe("urlForScopeAndMode", () => {
       { kind: "world", value: "world" },
       { kind: "region", value: "Oceania" },
       { kind: "country", value: "JPN" },
+      { kind: "country", value: "CL", level: "province" },
     ] as const;
 
     for (const scope of scopes) {
